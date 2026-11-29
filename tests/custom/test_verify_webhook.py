@@ -212,17 +212,15 @@ def test_rejects_a_verified_body_that_is_not_a_json_object() -> None:
 
 
 def test_pyproject_declares_standardwebhooks() -> None:
-    """src/whop_sdk/lib is kept by .fernignore, but pyproject.toml is generated: the
-    dependency is re-declared from extra_dependencies in the python config in
-    whop-monorepo sdks/python/fern/generators.yml. Without it, importing this helper from a
-    clean install raises ImportError."""
+    """pyproject.toml is whop-monorepo's sdks/python/templates/pyproject.toml.liquid, which
+    declares the helpers' dependencies. Without this one, importing this helper from a clean
+    install raises ImportError."""
     # tomllib is 3.11+ and this SDK supports 3.10, so read the section by hand.
     pyproject = (Path(__file__).resolve().parents[2] / "pyproject.toml").read_text()
     section = re.search(r"^\[tool\.poetry\.dependencies\]\n(.*?)(?=^\[)", pyproject, re.S | re.M)
 
     assert section is not None, "pyproject.toml has no [tool.poetry.dependencies] section"
     assert re.search(r"^standardwebhooks\s*=", section.group(1), re.M), (
-        "pyproject.toml must declare standardwebhooks. It is generated, so .fernignore "
-        "does not preserve the declaration: set extra_dependencies in the python config "
-        "in whop-monorepo sdks/python/fern/generators.yml."
+        "pyproject.toml must declare standardwebhooks: add it to whop-monorepo's "
+        "sdks/python/templates/pyproject.toml.liquid."
     )

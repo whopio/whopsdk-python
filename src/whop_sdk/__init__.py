@@ -6,6 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .version import __version__
     from .types import (
         AccessLevel,
         AccessPassOrder,
@@ -3575,6 +3576,7 @@ if typing.TYPE_CHECKING:
         UpdateWebhooksRequestEventsItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "__version__": ".version",
     "AcceptResolutionCenterCasesRequestAttachmentsItem": ".resolution_center_cases",
     "AccessLevel": ".types",
     "AccessPassOrder": ".types",
@@ -7007,6 +7009,7 @@ def __dir__():
 
 
 __all__ = [
+    "__version__",
     "AcceptResolutionCenterCasesRequestAttachmentsItem",
     "AccessLevel",
     "AccessPassOrder",

@@ -8,7 +8,14 @@ from .http_client import AsyncHttpClient, HttpClient
 from .logging import LogConfig, Logger
 
 
+def _names_user_agent(client: typing.Union[httpx.Client, httpx.AsyncClient]) -> bool:
+    agent = client.headers.get("User-Agent")
+    return agent is not None and not agent.startswith("python-httpx/")
+
+
 class BaseClientWrapper:
+    _caller_user_agent = False
+
     def __init__(
         self,
         *,
@@ -44,6 +51,8 @@ class BaseClientWrapper:
             "X-Fern-Platform": f"{platform.system().lower()}/{platform.release()}",
             **(self.get_custom_headers() or {}),
         }
+        if self._caller_user_agent and "User-Agent" not in (self.get_custom_headers() or {}):
+            headers.pop("User-Agent", None)
         if self._api_version_date is not None:
             headers["Api-Version-Date"] = self._api_version_date
         if self._idempotency_key is not None:
@@ -107,6 +116,7 @@ class SyncClientWrapper(BaseClientWrapper):
             max_stream_reconnection_attempts=max_stream_reconnection_attempts,
             logging=logging,
         )
+        self._caller_user_agent = _names_user_agent(httpx_client)
         self.httpx_client = HttpClient(
             httpx_client=httpx_client,
             base_headers=self.get_headers,
@@ -146,6 +156,7 @@ class AsyncClientWrapper(BaseClientWrapper):
             logging=logging,
         )
         self._async_token = async_token
+        self._caller_user_agent = _names_user_agent(httpx_client)
         self.httpx_client = AsyncHttpClient(
             httpx_client=httpx_client,
             base_headers=self.get_headers,
