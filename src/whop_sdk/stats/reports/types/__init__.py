@@ -56,8 +56,14 @@ if typing.TYPE_CHECKING:
     from .platform_trends_reports_response_data_reports_item_rows_item_account_country import (
         PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry,
     )
+    from .platform_trends_reports_response_data_reports_item_rows_item_business_age_band import (
+        PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand,
+    )
     from .platform_trends_reports_response_data_reports_item_rows_item_business_type import (
         PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType,
+    )
+    from .platform_trends_reports_response_data_reports_item_rows_item_customer_age_band import (
+        PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand,
     )
     from .platform_trends_reports_response_data_reports_item_rows_item_customer_country import (
         PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry,
@@ -65,8 +71,23 @@ if typing.TYPE_CHECKING:
     from .platform_trends_reports_response_data_reports_item_rows_item_industry_type import (
         PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType,
     )
+    from .platform_trends_reports_response_data_reports_item_rows_item_industry_type_group import (
+        PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup,
+    )
+    from .platform_trends_reports_response_data_reports_item_rows_item_order_value_band import (
+        PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand,
+    )
+    from .platform_trends_reports_response_data_reports_item_rows_item_owner_age_band import (
+        PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand,
+    )
+    from .platform_trends_reports_response_data_reports_item_rows_item_payments_per_customer_band import (
+        PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand,
+    )
     from .platform_trends_reports_response_data_reports_item_rows_item_product_category import (
         PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory,
+    )
+    from .platform_trends_reports_response_data_reports_item_rows_item_products_per_business_band import (
+        PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand,
     )
     from .platform_trends_reports_response_data_reports_item_window import (
         PlatformTrendsReportsResponseDataReportsItemWindow,
@@ -108,10 +129,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PlatformTrendsReportsResponseDataReportsItem": ".platform_trends_reports_response_data_reports_item",
     "PlatformTrendsReportsResponseDataReportsItemRowsItem": ".platform_trends_reports_response_data_reports_item_rows_item",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry": ".platform_trends_reports_response_data_reports_item_rows_item_account_country",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand": ".platform_trends_reports_response_data_reports_item_rows_item_business_age_band",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType": ".platform_trends_reports_response_data_reports_item_rows_item_business_type",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand": ".platform_trends_reports_response_data_reports_item_rows_item_customer_age_band",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry": ".platform_trends_reports_response_data_reports_item_rows_item_customer_country",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType": ".platform_trends_reports_response_data_reports_item_rows_item_industry_type",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup": ".platform_trends_reports_response_data_reports_item_rows_item_industry_type_group",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand": ".platform_trends_reports_response_data_reports_item_rows_item_order_value_band",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand": ".platform_trends_reports_response_data_reports_item_rows_item_owner_age_band",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand": ".platform_trends_reports_response_data_reports_item_rows_item_payments_per_customer_band",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory": ".platform_trends_reports_response_data_reports_item_rows_item_product_category",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand": ".platform_trends_reports_response_data_reports_item_rows_item_products_per_business_band",
     "PlatformTrendsReportsResponseDataReportsItemWindow": ".platform_trends_reports_response_data_reports_item_window",
     "PlatformTrendsReportsResponseDataReportsItemWindowKind": ".platform_trends_reports_response_data_reports_item_window_kind",
     "PlatformTrendsReportsResponsePageInfo": ".platform_trends_reports_response_page_info",
@@ -172,10 +200,17 @@ __all__ = [
     "PlatformTrendsReportsResponseDataReportsItem",
     "PlatformTrendsReportsResponseDataReportsItemRowsItem",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand",
     "PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory",
+    "PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand",
     "PlatformTrendsReportsResponseDataReportsItemWindow",
     "PlatformTrendsReportsResponseDataReportsItemWindowKind",
     "PlatformTrendsReportsResponsePageInfo",

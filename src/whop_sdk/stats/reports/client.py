@@ -184,7 +184,7 @@ class ReportsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PlatformTrendsReportsResponse:
         """
-        Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no `account_id`. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+        Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no `account_id`. Public mode requires no authentication.
 
         Parameters
         ----------
@@ -459,7 +459,7 @@ class AsyncReportsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PlatformTrendsReportsResponse:
         """
-        Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no `account_id`. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+        Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no `account_id`. Public mode requires no authentication.
 
         Parameters
         ----------

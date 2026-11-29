@@ -3,6 +3,18 @@
 import typing
 
 PlatformTrendsReportsRequestBreakdownBy = typing.Union[
-    typing.Literal["business_type", "industry_type", "product_category", "account_country", "customer_country"],
+    typing.Literal[
+        "business_type",
+        "industry_type",
+        "product_category",
+        "account_country",
+        "customer_country",
+        "order_value_band",
+        "customer_age_band",
+        "owner_age_band",
+        "business_age_band",
+        "products_per_business_band",
+        "payments_per_customer_band",
+    ],
     typing.Any,
 ]

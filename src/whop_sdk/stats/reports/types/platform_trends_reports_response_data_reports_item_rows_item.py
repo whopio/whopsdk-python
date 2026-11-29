@@ -3,13 +3,21 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ....core.serialization import FieldMetadata
 from ....types.money import Money
 from .platform_trends_reports_response_data_reports_item_rows_item_account_country import (
     PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry,
 )
+from .platform_trends_reports_response_data_reports_item_rows_item_business_age_band import (
+    PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand,
+)
 from .platform_trends_reports_response_data_reports_item_rows_item_business_type import (
     PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType,
+)
+from .platform_trends_reports_response_data_reports_item_rows_item_customer_age_band import (
+    PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand,
 )
 from .platform_trends_reports_response_data_reports_item_rows_item_customer_country import (
     PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry,
@@ -17,8 +25,23 @@ from .platform_trends_reports_response_data_reports_item_rows_item_customer_coun
 from .platform_trends_reports_response_data_reports_item_rows_item_industry_type import (
     PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType,
 )
+from .platform_trends_reports_response_data_reports_item_rows_item_industry_type_group import (
+    PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup,
+)
+from .platform_trends_reports_response_data_reports_item_rows_item_order_value_band import (
+    PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand,
+)
+from .platform_trends_reports_response_data_reports_item_rows_item_owner_age_band import (
+    PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand,
+)
+from .platform_trends_reports_response_data_reports_item_rows_item_payments_per_customer_band import (
+    PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand,
+)
 from .platform_trends_reports_response_data_reports_item_rows_item_product_category import (
     PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory,
+)
+from .platform_trends_reports_response_data_reports_item_rows_item_products_per_business_band import (
+    PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand,
 )
 
 
@@ -44,12 +67,29 @@ class PlatformTrendsReportsResponseDataReportsItemRowsItem(UniversalBaseModel):
     Average age in years of those businesses' owners.
     """
 
+    business_age_band: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand] = None
     business_type: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType] = None
     businesses: typing.Optional[int] = pydantic.Field(default=None)
     """
     Businesses with a paid payment.
     """
 
+    checkout_conversion: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Completed checkouts over checkouts, as a fraction.
+    """
+
+    checkouts: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Checkout sessions opened in the window, by the industry of the business selling.
+    """
+
+    completed_checkouts: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Of those checkouts, the ones that completed.
+    """
+
+    customer_age_band: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand] = None
     customer_country: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry] = None
     customers: typing.Optional[int] = pydantic.Field(default=None)
     """
@@ -62,6 +102,13 @@ class PlatformTrendsReportsResponseDataReportsItemRowsItem(UniversalBaseModel):
     """
 
     industry_type: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType] = None
+    industry_type_group: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup] = (
+        pydantic.Field(default=None)
+    )
+    """
+    Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows.
+    """
+
     median_gross_revenue: typing.Optional[Money] = pydantic.Field(default=None)
     """
     The median paid volume per business that sold.
@@ -77,20 +124,82 @@ class PlatformTrendsReportsResponseDataReportsItemRowsItem(UniversalBaseModel):
     Customers who joined Whop in the window and paid in it. A customer who pays in two groups counts in both.
     """
 
+    order_value_band: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand] = None
+    owner_age_band: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand] = None
+    p10gross_revenue: typing_extensions.Annotated[
+        typing.Optional[Money],
+        FieldMetadata(alias="p10_gross_revenue"),
+        pydantic.Field(
+            alias="p10_gross_revenue", description="The 10th percentile of paid volume per business that sold."
+        ),
+    ] = None
+    """
+    The 10th percentile of paid volume per business that sold.
+    """
+
+    p25gross_revenue: typing_extensions.Annotated[
+        typing.Optional[Money],
+        FieldMetadata(alias="p25_gross_revenue"),
+        pydantic.Field(
+            alias="p25_gross_revenue", description="The 25th percentile of paid volume per business that sold."
+        ),
+    ] = None
+    """
+    The 25th percentile of paid volume per business that sold.
+    """
+
+    p75gross_revenue: typing_extensions.Annotated[
+        typing.Optional[Money],
+        FieldMetadata(alias="p75_gross_revenue"),
+        pydantic.Field(
+            alias="p75_gross_revenue", description="The 75th percentile of paid volume per business that sold."
+        ),
+    ] = None
+    """
+    The 75th percentile of paid volume per business that sold.
+    """
+
+    p90gross_revenue: typing_extensions.Annotated[
+        typing.Optional[Money],
+        FieldMetadata(alias="p90_gross_revenue"),
+        pydantic.Field(
+            alias="p90_gross_revenue", description="The 90th percentile of paid volume per business that sold."
+        ),
+    ] = None
+    """
+    The 90th percentile of paid volume per business that sold.
+    """
+
+    payment_started: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Of those checkouts, the ones where a payment was submitted.
+    """
+
     payments: typing.Optional[int] = pydantic.Field(default=None)
     """
     Paid payments.
     """
 
+    payments_per_customer_band: typing.Optional[
+        PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand
+    ] = None
     product_category: typing.Optional[PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory] = None
     products: typing.Optional[int] = pydantic.Field(default=None)
     """
     Products with a paid payment.
     """
 
+    products_per_business_band: typing.Optional[
+        PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand
+    ] = None
     repeat_rate: typing.Optional[float] = pydantic.Field(default=None)
     """
     Share of customers who paid more than once, as a fraction.
+    """
+
+    whop_index: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Market opportunity score from 0 to 100. It weighs business earnings, businesses above $1,000 per month, customer growth, competition, and newcomers.
     """
 
     if IS_PYDANTIC_V2:
