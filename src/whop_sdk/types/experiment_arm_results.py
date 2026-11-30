@@ -32,6 +32,11 @@ class ExperimentArmResults(UniversalBaseModel):
     This arm's own parameters where they differ from the reading's. `null` when they do not.
     """
 
+    sample_size: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.
+    """
+
     statistically_significant: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
