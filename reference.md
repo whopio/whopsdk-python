@@ -53924,7 +53924,7 @@ client.accounts.preferences.update(
 <dl>
 <dd>
 
-**covers_subaccount_negative_balances:** `typing.Optional[bool]` — Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key.
+**covers_subaccount_negative_balances:** `typing.Optional[bool]` — Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key.
     
 </dd>
 </dl>

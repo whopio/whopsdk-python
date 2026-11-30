@@ -87,7 +87,7 @@ class RetrievePreferencesResponse(UniversalBaseModel):
 
     covers_subaccount_negative_balances: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Refunds on its subaccounts may also take them negative by up to this account's available balance. `null` when the account has no subaccounts.
+    Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts.
     """
 
     customer_tracking: typing.Optional[CustomerTrackingPreferences] = pydantic.Field(default=None)
