@@ -8,6 +8,9 @@ from ...types.file import File
 from .update_verifications_response_requested_information_item_errors_item import (
     UpdateVerificationsResponseRequestedInformationItemErrorsItem,
 )
+from .update_verifications_response_requested_information_item_quote import (
+    UpdateVerificationsResponseRequestedInformationItemQuote,
+)
 from .update_verifications_response_requested_information_item_response_type import (
     UpdateVerificationsResponseRequestedInformationItemResponseType,
 )
@@ -67,6 +70,11 @@ class UpdateVerificationsResponseRequestedInformationItem(UniversalBaseModel):
     options: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
+    """
+
+    quote: typing.Optional[UpdateVerificationsResponseRequestedInformationItemQuote] = pydantic.Field(default=None)
+    """
+    How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
     """
 
     requirement: str = pydantic.Field()

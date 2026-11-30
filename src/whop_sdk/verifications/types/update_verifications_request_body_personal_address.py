@@ -56,6 +56,11 @@ class UpdateVerificationsRequestBodyPersonalAddress(UniversalBaseModel):
     Phone number of the person, with country code.
     """
 
+    quote: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
+    """
+
     requested_information: typing.Optional[
         typing.List[UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem]
     ] = pydantic.Field(default=None)

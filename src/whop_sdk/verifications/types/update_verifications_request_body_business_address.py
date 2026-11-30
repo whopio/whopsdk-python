@@ -93,6 +93,11 @@ class UpdateVerificationsRequestBodyBusinessAddress(UniversalBaseModel):
     State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
     """
 
+    quote: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
+    """
+
     registration_number: typing.Optional[str] = pydantic.Field(default=None)
     """
     Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
