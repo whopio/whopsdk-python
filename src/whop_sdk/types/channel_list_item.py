@@ -6,6 +6,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel, update_forward_refs
+from .channel_account import ChannelAccount
 from .channel_list_item_kind import ChannelListItemKind
 from .channel_member import ChannelMember
 from .channel_moderation import ChannelModeration
@@ -14,6 +15,11 @@ from .file import File
 
 
 class ChannelListItem(UniversalBaseModel):
+    account: typing.Optional[ChannelAccount] = pydantic.Field(default=None)
+    """
+    Account that owns the channel. `null` when the channel has no account or was removed from your channel list.
+    """
+
     account_id: typing.Optional[str] = None
     created_at: str = pydantic.Field()
     """

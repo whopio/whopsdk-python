@@ -342,6 +342,7 @@ if typing.TYPE_CHECKING:
     from .cashback_payout_status import CashbackPayoutStatus
     from .cashback_rule import CashbackRule
     from .channel import Channel
+    from .channel_account import ChannelAccount
     from .channel_kind import ChannelKind
     from .channel_list_item import ChannelListItem
     from .channel_list_item_kind import ChannelListItemKind
@@ -2013,6 +2014,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CashbackPayoutStatus": ".cashback_payout_status",
     "CashbackRule": ".cashback_rule",
     "Channel": ".channel",
+    "ChannelAccount": ".channel_account",
     "ChannelKind": ".channel_kind",
     "ChannelListItem": ".channel_list_item",
     "ChannelListItemKind": ".channel_list_item_kind",
@@ -3570,6 +3572,7 @@ __all__ = [
     "CashbackPayoutStatus",
     "CashbackRule",
     "Channel",
+    "ChannelAccount",
     "ChannelKind",
     "ChannelListItem",
     "ChannelListItemKind",

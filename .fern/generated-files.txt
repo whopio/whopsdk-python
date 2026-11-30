@@ -2817,6 +2817,7 @@ src/whop_sdk/types/cashback_payout.py
 src/whop_sdk/types/cashback_payout_status.py
 src/whop_sdk/types/cashback_rule.py
 src/whop_sdk/types/channel.py
+src/whop_sdk/types/channel_account.py
 src/whop_sdk/types/channel_kind.py
 src/whop_sdk/types/channel_list_item.py
 src/whop_sdk/types/channel_list_item_kind.py
