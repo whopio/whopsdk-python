@@ -38,6 +38,7 @@ class RawShipmentsClient:
         account_id: typing.Optional[str] = None,
         status: typing.Optional[ListShipmentsRequestStatus] = None,
         payment_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        user_id: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         order: typing.Optional[ListShipmentsRequestOrder] = None,
@@ -49,18 +50,21 @@ class RawShipmentsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[Shipment, ListShipmentsResponse]:
         """
-        Lists an account's shipments.
+        Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 
         Parameters
         ----------
         account_id : typing.Optional[str]
-            The account to list shipments for. Defaults to the acting account.
+            The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
 
         status : typing.Optional[ListShipmentsRequestStatus]
             Filter to shipments with this delivery status.
 
         payment_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+
+        user_id : typing.Optional[str]
+            `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
 
         created_before : typing.Optional[str]
             Return shipments created before this ISO 8601 timestamp.
@@ -92,7 +96,7 @@ class RawShipmentsClient:
         Returns
         -------
         SyncPager[Shipment, ListShipmentsResponse]
-            excludes the created_after boundary row
+            narrows to one buyer
         """
         _response = self._client_wrapper.httpx_client.request(
             "shipments",
@@ -102,6 +106,7 @@ class RawShipmentsClient:
                 "account_id": account_id,
                 "status": status,
                 "payment_id": payment_id,
+                "user_id": user_id,
                 "created_before": created_before,
                 "created_after": created_after,
                 "order": order,
@@ -132,6 +137,7 @@ class RawShipmentsClient:
                         account_id=account_id,
                         status=status,
                         payment_id=payment_id,
+                        user_id=user_id,
                         created_before=created_before,
                         created_after=created_after,
                         order=order,
@@ -590,6 +596,7 @@ class AsyncRawShipmentsClient:
         account_id: typing.Optional[str] = None,
         status: typing.Optional[ListShipmentsRequestStatus] = None,
         payment_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        user_id: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         order: typing.Optional[ListShipmentsRequestOrder] = None,
@@ -601,18 +608,21 @@ class AsyncRawShipmentsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[Shipment, ListShipmentsResponse]:
         """
-        Lists an account's shipments.
+        Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 
         Parameters
         ----------
         account_id : typing.Optional[str]
-            The account to list shipments for. Defaults to the acting account.
+            The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
 
         status : typing.Optional[ListShipmentsRequestStatus]
             Filter to shipments with this delivery status.
 
         payment_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+
+        user_id : typing.Optional[str]
+            `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
 
         created_before : typing.Optional[str]
             Return shipments created before this ISO 8601 timestamp.
@@ -644,7 +654,7 @@ class AsyncRawShipmentsClient:
         Returns
         -------
         AsyncPager[Shipment, ListShipmentsResponse]
-            excludes the created_after boundary row
+            narrows to one buyer
         """
         _response = await self._client_wrapper.httpx_client.request(
             "shipments",
@@ -654,6 +664,7 @@ class AsyncRawShipmentsClient:
                 "account_id": account_id,
                 "status": status,
                 "payment_id": payment_id,
+                "user_id": user_id,
                 "created_before": created_before,
                 "created_after": created_after,
                 "order": order,
@@ -686,6 +697,7 @@ class AsyncRawShipmentsClient:
                             account_id=account_id,
                             status=status,
                             payment_id=payment_id,
+                            user_id=user_id,
                             created_before=created_before,
                             created_after=created_after,
                             order=order,

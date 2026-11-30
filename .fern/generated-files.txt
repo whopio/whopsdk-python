@@ -3843,6 +3843,7 @@ src/whop_sdk/types/shipment_legacy_payment.py
 src/whop_sdk/types/shipment_list_item.py
 src/whop_sdk/types/shipment_list_item_payment.py
 src/whop_sdk/types/shipment_lookup.py
+src/whop_sdk/types/shipment_product.py
 src/whop_sdk/types/shipment_status.py
 src/whop_sdk/types/shipment_statuses.py
 src/whop_sdk/types/shipment_substatuses.py

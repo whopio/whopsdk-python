@@ -1541,6 +1541,7 @@ if typing.TYPE_CHECKING:
     from .shipment_list_item import ShipmentListItem
     from .shipment_list_item_payment import ShipmentListItemPayment
     from .shipment_lookup import ShipmentLookup
+    from .shipment_product import ShipmentProduct
     from .shipment_status import ShipmentStatus
     from .shipment_statuses import ShipmentStatuses
     from .shipment_substatuses import ShipmentSubstatuses
@@ -3075,6 +3076,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ShipmentListItem": ".shipment_list_item",
     "ShipmentListItemPayment": ".shipment_list_item_payment",
     "ShipmentLookup": ".shipment_lookup",
+    "ShipmentProduct": ".shipment_product",
     "ShipmentStatus": ".shipment_status",
     "ShipmentStatuses": ".shipment_statuses",
     "ShipmentSubstatuses": ".shipment_substatuses",
@@ -4633,6 +4635,7 @@ __all__ = [
     "ShipmentListItem",
     "ShipmentListItemPayment",
     "ShipmentLookup",
+    "ShipmentProduct",
     "ShipmentStatus",
     "ShipmentStatuses",
     "ShipmentSubstatuses",
