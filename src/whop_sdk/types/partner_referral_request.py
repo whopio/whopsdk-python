@@ -10,11 +10,12 @@ from .partner_referral_request_request_type import PartnerReferralRequestRequest
 from .partner_referral_request_status import PartnerReferralRequestStatus
 from .partner_referral_request_status_reason import PartnerReferralRequestStatusReason
 from .partner_referral_reward import PartnerReferralReward
+from .storefront_account import StorefrontAccount
 from .user_summary import UserSummary
 
 
 class PartnerReferralRequest(UniversalBaseModel):
-    account: typing.Optional[AccountSummary] = pydantic.Field(default=None)
+    account: typing.Optional[StorefrontAccount] = pydantic.Field(default=None)
     """
     Business receiving the request, when one is assigned.
     """
