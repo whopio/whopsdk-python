@@ -17,7 +17,7 @@ class PaymentInstrument(UniversalBaseModel):
 
     crypto: typing.Optional[PaymentInstrumentCrypto] = pydantic.Field(default=None)
     """
-    Crypto payments only: the on-chain transaction that the buyer sent.
+    Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`.
     """
 
     display_name: str = pydantic.Field()

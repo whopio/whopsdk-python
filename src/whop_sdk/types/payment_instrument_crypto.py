@@ -7,6 +7,31 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class PaymentInstrumentCrypto(UniversalBaseModel):
+    deposit_address: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Address that the buyer was asked to send `token` to on `network`. Null when the payment provider has not reported it.
+    """
+
+    network: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the blockchain network that the buyer paid on, for example `Base` or `Solana`. Null when the payment provider has not reported it.
+    """
+
+    sender_address: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it.
+    """
+
+    token: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it.
+    """
+
+    token_amount: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it.
+    """
+
     transaction_hash: typing.Optional[str] = pydantic.Field(default=None)
     """
     The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction.
