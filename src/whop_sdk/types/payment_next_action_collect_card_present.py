@@ -10,7 +10,7 @@ from .payment_next_action_collect_card_present_data import PaymentNextActionColl
 class PaymentNextActionCollectCardPresent(UniversalBaseModel):
     data: PaymentNextActionCollectCardPresentData = pydantic.Field()
     """
-    What the Terminal SDK needs to collect this payment.
+    What the reader needs to collect this payment.
     """
 
     if IS_PYDANTIC_V2:

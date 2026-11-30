@@ -46,7 +46,7 @@ class CaptureSpecVideo(UniversalBaseModel):
 
     height: int = pydantic.Field()
     """
-    Required frame height in pixels — recorded footage must match exactly.
+    Required frame height in pixels. Recorded footage must match exactly.
     """
 
     min_fov_degrees: int = pydantic.Field()
@@ -76,7 +76,7 @@ class CaptureSpecVideo(UniversalBaseModel):
 
     width: int = pydantic.Field()
     """
-    Required frame width in pixels — recorded footage must match exactly.
+    Required frame width in pixels. Recorded footage must match exactly.
     """
 
     if IS_PYDANTIC_V2:
