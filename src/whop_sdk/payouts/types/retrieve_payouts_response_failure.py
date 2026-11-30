@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...types.payout_failure_limit import PayoutFailureLimit
 from .retrieve_payouts_response_failure_next_step import RetrievePayoutsResponseFailureNextStep
 
 
@@ -21,6 +22,11 @@ class RetrievePayoutsResponseFailure(UniversalBaseModel):
     funds_returned_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
+    """
+
+    limit: typing.Optional[PayoutFailureLimit] = pydantic.Field(default=None)
+    """
+    The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
     """
 
     message: typing.Optional[str] = pydantic.Field(default=None)

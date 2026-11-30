@@ -1331,6 +1331,9 @@ if typing.TYPE_CHECKING:
     from .payout_account_calculated_statuses import PayoutAccountCalculatedStatuses
     from .payout_account_latest_verification import PayoutAccountLatestVerification
     from .payout_destination_category import PayoutDestinationCategory
+    from .payout_failure_limit import PayoutFailureLimit, PayoutFailureLimit_Amount, PayoutFailureLimit_Count
+    from .payout_failure_limit_amount import PayoutFailureLimitAmount
+    from .payout_failure_limit_count import PayoutFailureLimitCount
     from .payout_method import PayoutMethod
     from .payout_method_company import PayoutMethodCompany
     from .payout_method_destination import PayoutMethodDestination
@@ -2870,6 +2873,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PayoutAccountCalculatedStatuses": ".payout_account_calculated_statuses",
     "PayoutAccountLatestVerification": ".payout_account_latest_verification",
     "PayoutDestinationCategory": ".payout_destination_category",
+    "PayoutFailureLimit": ".payout_failure_limit",
+    "PayoutFailureLimitAmount": ".payout_failure_limit_amount",
+    "PayoutFailureLimitCount": ".payout_failure_limit_count",
+    "PayoutFailureLimit_Amount": ".payout_failure_limit",
+    "PayoutFailureLimit_Count": ".payout_failure_limit",
     "PayoutMethod": ".payout_method",
     "PayoutMethodCompany": ".payout_method_company",
     "PayoutMethodDestination": ".payout_method_destination",
@@ -4429,6 +4437,11 @@ __all__ = [
     "PayoutAccountCalculatedStatuses",
     "PayoutAccountLatestVerification",
     "PayoutDestinationCategory",
+    "PayoutFailureLimit",
+    "PayoutFailureLimitAmount",
+    "PayoutFailureLimitCount",
+    "PayoutFailureLimit_Amount",
+    "PayoutFailureLimit_Count",
     "PayoutMethod",
     "PayoutMethodCompany",
     "PayoutMethodDestination",

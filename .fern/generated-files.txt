@@ -3647,6 +3647,9 @@ src/whop_sdk/types/payout_account_business_representative.py
 src/whop_sdk/types/payout_account_calculated_statuses.py
 src/whop_sdk/types/payout_account_latest_verification.py
 src/whop_sdk/types/payout_destination_category.py
+src/whop_sdk/types/payout_failure_limit.py
+src/whop_sdk/types/payout_failure_limit_amount.py
+src/whop_sdk/types/payout_failure_limit_count.py
 src/whop_sdk/types/payout_method.py
 src/whop_sdk/types/payout_method_company.py
 src/whop_sdk/types/payout_method_destination.py
