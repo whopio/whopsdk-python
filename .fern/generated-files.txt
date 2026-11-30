@@ -5,6 +5,8 @@ src/whop_sdk/_default_clients.py
 src/whop_sdk/access_tokens/__init__.py
 src/whop_sdk/access_tokens/client.py
 src/whop_sdk/access_tokens/raw_client.py
+src/whop_sdk/access_tokens/types/__init__.py
+src/whop_sdk/access_tokens/types/identity_access_tokens_response.py
 src/whop_sdk/account_links/__init__.py
 src/whop_sdk/account_links/client.py
 src/whop_sdk/account_links/raw_client.py

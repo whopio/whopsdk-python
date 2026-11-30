@@ -1665,6 +1665,7 @@ if typing.TYPE_CHECKING:
         webhooks,
     )
     from ._default_clients import DefaultAioHttpClient, DefaultAsyncHttpxClient
+    from .access_tokens import IdentityAccessTokensResponse
     from .accounts import (
         DeleteAccountsResponse,
         FormCompanyAccountsRequestBusinessAddress,
@@ -4652,6 +4653,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Gif": ".types",
     "GlobalAffiliateStatuses": ".types",
     "GrantableAuthorizedUserRoles": ".types",
+    "IdentityAccessTokensResponse": ".access_tokens",
     "IdentityProfile": ".types",
     "IdentityProfileBusinessAddress": ".types",
     "IdentityProfileKinds": ".types",
@@ -8092,6 +8094,7 @@ __all__ = [
     "Gif",
     "GlobalAffiliateStatuses",
     "GrantableAuthorizedUserRoles",
+    "IdentityAccessTokensResponse",
     "IdentityProfile",
     "IdentityProfileBusinessAddress",
     "IdentityProfileKinds",

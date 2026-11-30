@@ -138,6 +138,7 @@ PermissionAction = typing.Union[
         "iap:read",
         "identity:read",
         "identity:write",
+        "identity_token:create",
         "incorporation:read",
         "incorporation:write",
         "invoice:basic:export",
