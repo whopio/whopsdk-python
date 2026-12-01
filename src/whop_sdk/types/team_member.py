@@ -74,6 +74,11 @@ class TeamMember(UniversalBaseModel):
     `joined` for accepted members, `pending` while the invite is pending.
     """
 
+    team_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The name of the team this member leads, up to 64 characters. `null` when the team has no name, and for invites.
+    """
+
     updated_at: str = pydantic.Field()
     """
     When the membership was last updated, as an ISO 8601 timestamp.
