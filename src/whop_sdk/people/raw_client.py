@@ -75,6 +75,7 @@ class RawPeopleClient:
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         before: typing.Optional[str] = None,
+        include_total_count: typing.Optional[bool] = None,
         order: typing.Optional[ListPeopleRequestOrder] = None,
         direction: typing.Optional[ListPeopleRequestDirection] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -213,6 +214,9 @@ class RawPeopleClient:
         before : typing.Optional[str]
             Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
+        include_total_count : typing.Optional[bool]
+            Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+
         order : typing.Optional[ListPeopleRequestOrder]
             Column to sort by. Defaults to last_seen_at.
 
@@ -275,6 +279,7 @@ class RawPeopleClient:
                 "first": first,
                 "after": after,
                 "before": before,
+                "include_total_count": include_total_count,
                 "order": order,
                 "direction": direction,
             },
@@ -339,6 +344,7 @@ class RawPeopleClient:
                         first=first,
                         after=_parsed_next,
                         before=before,
+                        include_total_count=include_total_count,
                         order=order,
                         direction=direction,
                         request_options=request_options,
@@ -502,6 +508,7 @@ class AsyncRawPeopleClient:
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         before: typing.Optional[str] = None,
+        include_total_count: typing.Optional[bool] = None,
         order: typing.Optional[ListPeopleRequestOrder] = None,
         direction: typing.Optional[ListPeopleRequestDirection] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -640,6 +647,9 @@ class AsyncRawPeopleClient:
         before : typing.Optional[str]
             Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
+        include_total_count : typing.Optional[bool]
+            Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+
         order : typing.Optional[ListPeopleRequestOrder]
             Column to sort by. Defaults to last_seen_at.
 
@@ -702,6 +712,7 @@ class AsyncRawPeopleClient:
                 "first": first,
                 "after": after,
                 "before": before,
+                "include_total_count": include_total_count,
                 "order": order,
                 "direction": direction,
             },
@@ -768,6 +779,7 @@ class AsyncRawPeopleClient:
                             first=first,
                             after=_parsed_next,
                             before=before,
+                            include_total_count=include_total_count,
                             order=order,
                             direction=direction,
                             request_options=request_options,
