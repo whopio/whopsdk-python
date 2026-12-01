@@ -25,7 +25,7 @@ class RetrieveFinancialReportsResponseRowsItem(UniversalBaseModel):
 
     line_category: RetrieveFinancialReportsResponseRowsItemLineCategory = pydantic.Field()
     """
-    The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
+    The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
     """
 
     line_count: typing.Optional[int] = None

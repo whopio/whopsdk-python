@@ -26,6 +26,7 @@ if typing.TYPE_CHECKING:
     from .retrieve_financial_reports_response_rows_item_profit_and_loss_section import (
         RetrieveFinancialReportsResponseRowsItemProfitAndLossSection,
     )
+    from .retrieve_financial_reports_response_savings import RetrieveFinancialReportsResponseSavings
 _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveFinancialReportsRequestDirection": ".retrieve_financial_reports_request_direction",
     "RetrieveFinancialReportsRequestGroupBy": ".retrieve_financial_reports_request_group_by",
@@ -39,6 +40,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveFinancialReportsResponseRowsItemGrouping": ".retrieve_financial_reports_response_rows_item_grouping",
     "RetrieveFinancialReportsResponseRowsItemLineCategory": ".retrieve_financial_reports_response_rows_item_line_category",
     "RetrieveFinancialReportsResponseRowsItemProfitAndLossSection": ".retrieve_financial_reports_response_rows_item_profit_and_loss_section",
+    "RetrieveFinancialReportsResponseSavings": ".retrieve_financial_reports_response_savings",
 }
 
 
@@ -76,4 +78,5 @@ __all__ = [
     "RetrieveFinancialReportsResponseRowsItemGrouping",
     "RetrieveFinancialReportsResponseRowsItemLineCategory",
     "RetrieveFinancialReportsResponseRowsItemProfitAndLossSection",
+    "RetrieveFinancialReportsResponseSavings",
 ]

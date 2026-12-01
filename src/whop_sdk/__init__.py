@@ -2525,6 +2525,7 @@ if typing.TYPE_CHECKING:
         RetrieveFinancialReportsResponseRowsItemGrouping,
         RetrieveFinancialReportsResponseRowsItemLineCategory,
         RetrieveFinancialReportsResponseRowsItemProfitAndLossSection,
+        RetrieveFinancialReportsResponseSavings,
     )
     from .financing_applications import (
         ListFinancingApplicationsRequestDirection,
@@ -6374,6 +6375,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveFinancialReportsResponseRowsItemGrouping": ".financial_reports",
     "RetrieveFinancialReportsResponseRowsItemLineCategory": ".financial_reports",
     "RetrieveFinancialReportsResponseRowsItemProfitAndLossSection": ".financial_reports",
+    "RetrieveFinancialReportsResponseSavings": ".financial_reports",
     "RetrievePayoutsResponse": ".payouts",
     "RetrievePayoutsResponseConversion": ".payouts",
     "RetrievePayoutsResponseFailure": ".payouts",
@@ -9829,6 +9831,7 @@ __all__ = [
     "RetrieveFinancialReportsResponseRowsItemGrouping",
     "RetrieveFinancialReportsResponseRowsItemLineCategory",
     "RetrieveFinancialReportsResponseRowsItemProfitAndLossSection",
+    "RetrieveFinancialReportsResponseSavings",
     "RetrievePayoutsResponse",
     "RetrievePayoutsResponseConversion",
     "RetrievePayoutsResponseFailure",

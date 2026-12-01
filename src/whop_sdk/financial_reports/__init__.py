@@ -19,6 +19,7 @@ if typing.TYPE_CHECKING:
         RetrieveFinancialReportsResponseRowsItemGrouping,
         RetrieveFinancialReportsResponseRowsItemLineCategory,
         RetrieveFinancialReportsResponseRowsItemProfitAndLossSection,
+        RetrieveFinancialReportsResponseSavings,
     )
     from . import breakdown
     from .breakdown import (
@@ -60,6 +61,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveFinancialReportsResponseRowsItemGrouping": ".types",
     "RetrieveFinancialReportsResponseRowsItemLineCategory": ".types",
     "RetrieveFinancialReportsResponseRowsItemProfitAndLossSection": ".types",
+    "RetrieveFinancialReportsResponseSavings": ".types",
     "breakdown": ".breakdown",
 }
 
@@ -110,5 +112,6 @@ __all__ = [
     "RetrieveFinancialReportsResponseRowsItemGrouping",
     "RetrieveFinancialReportsResponseRowsItemLineCategory",
     "RetrieveFinancialReportsResponseRowsItemProfitAndLossSection",
+    "RetrieveFinancialReportsResponseSavings",
     "breakdown",
 ]

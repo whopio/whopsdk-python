@@ -9,6 +9,7 @@ from .retrieve_financial_reports_response_payment_fee_breakdown_item import (
 )
 from .retrieve_financial_reports_response_report_type import RetrieveFinancialReportsResponseReportType
 from .retrieve_financial_reports_response_rows_item import RetrieveFinancialReportsResponseRowsItem
+from .retrieve_financial_reports_response_savings import RetrieveFinancialReportsResponseSavings
 
 
 class RetrieveFinancialReportsResponse(UniversalBaseModel):
@@ -33,6 +34,11 @@ class RetrieveFinancialReportsResponse(UniversalBaseModel):
     """
 
     rows: typing.List[RetrieveFinancialReportsResponseRowsItem]
+    savings: typing.Optional[RetrieveFinancialReportsResponseSavings] = pydantic.Field(default=None)
+    """
+    Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount.
+    """
+
     total: float
 
     if IS_PYDANTIC_V2:
