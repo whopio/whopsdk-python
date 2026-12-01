@@ -4,17 +4,19 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .update_verifications_response_requested_information_item_quote_approval_likelihood import (
-    UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood,
+from .list_verifications_response_data_item_requested_information_item_prescreen_approval_likelihood import (
+    ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood,
 )
 
 
-class UpdateVerificationsResponseRequestedInformationItemQuote(UniversalBaseModel):
+class ListVerificationsResponseDataItemRequestedInformationItemPrescreen(UniversalBaseModel):
     """
-    How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
+    How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
     """
 
-    approval_likelihood: UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = pydantic.Field()
+    approval_likelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood = (
+        pydantic.Field()
+    )
     """
     How likely review is to accept the answer. `low` means review will probably refuse it.
     """

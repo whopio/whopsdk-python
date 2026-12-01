@@ -61,11 +61,11 @@ if typing.TYPE_CHECKING:
     from .create_verifications_response_requested_information_item_errors_item import (
         CreateVerificationsResponseRequestedInformationItemErrorsItem,
     )
-    from .create_verifications_response_requested_information_item_quote import (
-        CreateVerificationsResponseRequestedInformationItemQuote,
+    from .create_verifications_response_requested_information_item_prescreen import (
+        CreateVerificationsResponseRequestedInformationItemPrescreen,
     )
-    from .create_verifications_response_requested_information_item_quote_approval_likelihood import (
-        CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood,
+    from .create_verifications_response_requested_information_item_prescreen_approval_likelihood import (
+        CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood,
     )
     from .create_verifications_response_requested_information_item_response_type import (
         CreateVerificationsResponseRequestedInformationItemResponseType,
@@ -121,11 +121,11 @@ if typing.TYPE_CHECKING:
     from .list_verifications_response_data_item_requested_information_item_errors_item import (
         ListVerificationsResponseDataItemRequestedInformationItemErrorsItem,
     )
-    from .list_verifications_response_data_item_requested_information_item_quote import (
-        ListVerificationsResponseDataItemRequestedInformationItemQuote,
+    from .list_verifications_response_data_item_requested_information_item_prescreen import (
+        ListVerificationsResponseDataItemRequestedInformationItemPrescreen,
     )
-    from .list_verifications_response_data_item_requested_information_item_quote_approval_likelihood import (
-        ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood,
+    from .list_verifications_response_data_item_requested_information_item_prescreen_approval_likelihood import (
+        ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood,
     )
     from .list_verifications_response_data_item_requested_information_item_response_type import (
         ListVerificationsResponseDataItemRequestedInformationItemResponseType,
@@ -179,11 +179,11 @@ if typing.TYPE_CHECKING:
     from .retrieve_verifications_response_requested_information_item_errors_item import (
         RetrieveVerificationsResponseRequestedInformationItemErrorsItem,
     )
-    from .retrieve_verifications_response_requested_information_item_quote import (
-        RetrieveVerificationsResponseRequestedInformationItemQuote,
+    from .retrieve_verifications_response_requested_information_item_prescreen import (
+        RetrieveVerificationsResponseRequestedInformationItemPrescreen,
     )
-    from .retrieve_verifications_response_requested_information_item_quote_approval_likelihood import (
-        RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood,
+    from .retrieve_verifications_response_requested_information_item_prescreen_approval_likelihood import (
+        RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood,
     )
     from .retrieve_verifications_response_requested_information_item_response_type import (
         RetrieveVerificationsResponseRequestedInformationItemResponseType,
@@ -278,11 +278,11 @@ if typing.TYPE_CHECKING:
     from .update_verifications_response_requested_information_item_errors_item import (
         UpdateVerificationsResponseRequestedInformationItemErrorsItem,
     )
-    from .update_verifications_response_requested_information_item_quote import (
-        UpdateVerificationsResponseRequestedInformationItemQuote,
+    from .update_verifications_response_requested_information_item_prescreen import (
+        UpdateVerificationsResponseRequestedInformationItemPrescreen,
     )
-    from .update_verifications_response_requested_information_item_quote_approval_likelihood import (
-        UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood,
+    from .update_verifications_response_requested_information_item_prescreen_approval_likelihood import (
+        UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood,
     )
     from .update_verifications_response_requested_information_item_response_type import (
         UpdateVerificationsResponseRequestedInformationItemResponseType,
@@ -328,8 +328,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateVerificationsResponseOwnersItemStatus": ".create_verifications_response_owners_item_status",
     "CreateVerificationsResponseRequestedInformationItem": ".create_verifications_response_requested_information_item",
     "CreateVerificationsResponseRequestedInformationItemErrorsItem": ".create_verifications_response_requested_information_item_errors_item",
-    "CreateVerificationsResponseRequestedInformationItemQuote": ".create_verifications_response_requested_information_item_quote",
-    "CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood": ".create_verifications_response_requested_information_item_quote_approval_likelihood",
+    "CreateVerificationsResponseRequestedInformationItemPrescreen": ".create_verifications_response_requested_information_item_prescreen",
+    "CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood": ".create_verifications_response_requested_information_item_prescreen_approval_likelihood",
     "CreateVerificationsResponseRequestedInformationItemResponseType": ".create_verifications_response_requested_information_item_response_type",
     "CreateVerificationsResponseRequestedInformationItemSelectionMode": ".create_verifications_response_requested_information_item_selection_mode",
     "CreateVerificationsResponseRequiredDocumentsItem": ".create_verifications_response_required_documents_item",
@@ -358,8 +358,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListVerificationsResponseDataItemOwnersItemStatus": ".list_verifications_response_data_item_owners_item_status",
     "ListVerificationsResponseDataItemRequestedInformationItem": ".list_verifications_response_data_item_requested_information_item",
     "ListVerificationsResponseDataItemRequestedInformationItemErrorsItem": ".list_verifications_response_data_item_requested_information_item_errors_item",
-    "ListVerificationsResponseDataItemRequestedInformationItemQuote": ".list_verifications_response_data_item_requested_information_item_quote",
-    "ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood": ".list_verifications_response_data_item_requested_information_item_quote_approval_likelihood",
+    "ListVerificationsResponseDataItemRequestedInformationItemPrescreen": ".list_verifications_response_data_item_requested_information_item_prescreen",
+    "ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood": ".list_verifications_response_data_item_requested_information_item_prescreen_approval_likelihood",
     "ListVerificationsResponseDataItemRequestedInformationItemResponseType": ".list_verifications_response_data_item_requested_information_item_response_type",
     "ListVerificationsResponseDataItemRequestedInformationItemSelectionMode": ".list_verifications_response_data_item_requested_information_item_selection_mode",
     "ListVerificationsResponseDataItemRequiredDocumentsItem": ".list_verifications_response_data_item_required_documents_item",
@@ -390,8 +390,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveVerificationsResponseOwnersItemStatus": ".retrieve_verifications_response_owners_item_status",
     "RetrieveVerificationsResponseRequestedInformationItem": ".retrieve_verifications_response_requested_information_item",
     "RetrieveVerificationsResponseRequestedInformationItemErrorsItem": ".retrieve_verifications_response_requested_information_item_errors_item",
-    "RetrieveVerificationsResponseRequestedInformationItemQuote": ".retrieve_verifications_response_requested_information_item_quote",
-    "RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood": ".retrieve_verifications_response_requested_information_item_quote_approval_likelihood",
+    "RetrieveVerificationsResponseRequestedInformationItemPrescreen": ".retrieve_verifications_response_requested_information_item_prescreen",
+    "RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood": ".retrieve_verifications_response_requested_information_item_prescreen_approval_likelihood",
     "RetrieveVerificationsResponseRequestedInformationItemResponseType": ".retrieve_verifications_response_requested_information_item_response_type",
     "RetrieveVerificationsResponseRequestedInformationItemSelectionMode": ".retrieve_verifications_response_requested_information_item_selection_mode",
     "RetrieveVerificationsResponseRequiredDocumentsItem": ".retrieve_verifications_response_required_documents_item",
@@ -433,8 +433,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateVerificationsResponseOwnersItemStatus": ".update_verifications_response_owners_item_status",
     "UpdateVerificationsResponseRequestedInformationItem": ".update_verifications_response_requested_information_item",
     "UpdateVerificationsResponseRequestedInformationItemErrorsItem": ".update_verifications_response_requested_information_item_errors_item",
-    "UpdateVerificationsResponseRequestedInformationItemQuote": ".update_verifications_response_requested_information_item_quote",
-    "UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood": ".update_verifications_response_requested_information_item_quote_approval_likelihood",
+    "UpdateVerificationsResponseRequestedInformationItemPrescreen": ".update_verifications_response_requested_information_item_prescreen",
+    "UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood": ".update_verifications_response_requested_information_item_prescreen_approval_likelihood",
     "UpdateVerificationsResponseRequestedInformationItemResponseType": ".update_verifications_response_requested_information_item_response_type",
     "UpdateVerificationsResponseRequestedInformationItemSelectionMode": ".update_verifications_response_requested_information_item_selection_mode",
     "UpdateVerificationsResponseRequiredDocumentsItem": ".update_verifications_response_required_documents_item",
@@ -497,8 +497,8 @@ __all__ = [
     "CreateVerificationsResponseOwnersItemStatus",
     "CreateVerificationsResponseRequestedInformationItem",
     "CreateVerificationsResponseRequestedInformationItemErrorsItem",
-    "CreateVerificationsResponseRequestedInformationItemQuote",
-    "CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood",
+    "CreateVerificationsResponseRequestedInformationItemPrescreen",
+    "CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood",
     "CreateVerificationsResponseRequestedInformationItemResponseType",
     "CreateVerificationsResponseRequestedInformationItemSelectionMode",
     "CreateVerificationsResponseRequiredDocumentsItem",
@@ -527,8 +527,8 @@ __all__ = [
     "ListVerificationsResponseDataItemOwnersItemStatus",
     "ListVerificationsResponseDataItemRequestedInformationItem",
     "ListVerificationsResponseDataItemRequestedInformationItemErrorsItem",
-    "ListVerificationsResponseDataItemRequestedInformationItemQuote",
-    "ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood",
+    "ListVerificationsResponseDataItemRequestedInformationItemPrescreen",
+    "ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood",
     "ListVerificationsResponseDataItemRequestedInformationItemResponseType",
     "ListVerificationsResponseDataItemRequestedInformationItemSelectionMode",
     "ListVerificationsResponseDataItemRequiredDocumentsItem",
@@ -559,8 +559,8 @@ __all__ = [
     "RetrieveVerificationsResponseOwnersItemStatus",
     "RetrieveVerificationsResponseRequestedInformationItem",
     "RetrieveVerificationsResponseRequestedInformationItemErrorsItem",
-    "RetrieveVerificationsResponseRequestedInformationItemQuote",
-    "RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood",
+    "RetrieveVerificationsResponseRequestedInformationItemPrescreen",
+    "RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood",
     "RetrieveVerificationsResponseRequestedInformationItemResponseType",
     "RetrieveVerificationsResponseRequestedInformationItemSelectionMode",
     "RetrieveVerificationsResponseRequiredDocumentsItem",
@@ -602,8 +602,8 @@ __all__ = [
     "UpdateVerificationsResponseOwnersItemStatus",
     "UpdateVerificationsResponseRequestedInformationItem",
     "UpdateVerificationsResponseRequestedInformationItemErrorsItem",
-    "UpdateVerificationsResponseRequestedInformationItemQuote",
-    "UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood",
+    "UpdateVerificationsResponseRequestedInformationItemPrescreen",
+    "UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood",
     "UpdateVerificationsResponseRequestedInformationItemResponseType",
     "UpdateVerificationsResponseRequestedInformationItemSelectionMode",
     "UpdateVerificationsResponseRequiredDocumentsItem",

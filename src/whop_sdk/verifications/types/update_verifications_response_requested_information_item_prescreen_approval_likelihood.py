@@ -2,6 +2,6 @@
 
 import typing
 
-UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = typing.Union[
+UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = typing.Union[
     typing.Literal["low", "medium", "high"], typing.Any
 ]

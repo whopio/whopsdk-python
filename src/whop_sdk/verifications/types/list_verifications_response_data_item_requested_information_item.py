@@ -8,8 +8,8 @@ from ...types.file import File
 from .list_verifications_response_data_item_requested_information_item_errors_item import (
     ListVerificationsResponseDataItemRequestedInformationItemErrorsItem,
 )
-from .list_verifications_response_data_item_requested_information_item_quote import (
-    ListVerificationsResponseDataItemRequestedInformationItemQuote,
+from .list_verifications_response_data_item_requested_information_item_prescreen import (
+    ListVerificationsResponseDataItemRequestedInformationItemPrescreen,
 )
 from .list_verifications_response_data_item_requested_information_item_response_type import (
     ListVerificationsResponseDataItemRequestedInformationItemResponseType,
@@ -72,11 +72,11 @@ class ListVerificationsResponseDataItemRequestedInformationItem(UniversalBaseMod
     The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
     """
 
-    quote: typing.Optional[ListVerificationsResponseDataItemRequestedInformationItemQuote] = pydantic.Field(
+    prescreen: typing.Optional[ListVerificationsResponseDataItemRequestedInformationItemPrescreen] = pydantic.Field(
         default=None
     )
     """
-    How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
+    How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
     """
 
     requirement: str = pydantic.Field()
