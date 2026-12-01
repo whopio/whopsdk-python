@@ -47055,6 +47055,38 @@ client.stats.retrieve(
 <dl>
 <dd>
 
+**earning_partner_id:** `typing.Optional[str]` — User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_after:** `typing.Optional[str]` — Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_before:** `typing.Optional[str]` — End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**income_source:** `typing.Optional[str]` — Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **breakdown_limit:** `typing.Optional[int]` — With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
     
 </dd>
@@ -58949,6 +58981,38 @@ client.stats.time_series.retrieve(
 <dd>
 
 **activity:** `typing.Optional[RetrieveTimeSeriesRequestActivity]` — On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**earning_partner_id:** `typing.Optional[str]` — User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_after:** `typing.Optional[str]` — Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first_sale_before:** `typing.Optional[str]` — End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**income_source:** `typing.Optional[str]` — Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
     
 </dd>
 </dl>
