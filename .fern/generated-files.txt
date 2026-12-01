@@ -2768,6 +2768,7 @@ src/whop_sdk/types/automation_step_message_config.py
 src/whop_sdk/types/automation_step_preview.py
 src/whop_sdk/types/automation_step_preview_action_type.py
 src/whop_sdk/types/automation_step_preview_outcome.py
+src/whop_sdk/types/automation_step_purpose.py
 src/whop_sdk/types/automation_step_sender.py
 src/whop_sdk/types/automation_step_user_sender.py
 src/whop_sdk/types/automation_step_wait_config.py

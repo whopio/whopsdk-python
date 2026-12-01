@@ -287,6 +287,7 @@ if typing.TYPE_CHECKING:
     from .automation_step_preview import AutomationStepPreview
     from .automation_step_preview_action_type import AutomationStepPreviewActionType
     from .automation_step_preview_outcome import AutomationStepPreviewOutcome
+    from .automation_step_purpose import AutomationStepPurpose
     from .automation_step_sender import (
         AutomationStepSender,
         AutomationStepSender_EmailAddress,
@@ -1965,6 +1966,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AutomationStepPreview": ".automation_step_preview",
     "AutomationStepPreviewActionType": ".automation_step_preview_action_type",
     "AutomationStepPreviewOutcome": ".automation_step_preview_outcome",
+    "AutomationStepPurpose": ".automation_step_purpose",
     "AutomationStepSender": ".automation_step_sender",
     "AutomationStepSender_EmailAddress": ".automation_step_sender",
     "AutomationStepSender_User": ".automation_step_sender",
@@ -3529,6 +3531,7 @@ __all__ = [
     "AutomationStepPreview",
     "AutomationStepPreviewActionType",
     "AutomationStepPreviewOutcome",
+    "AutomationStepPurpose",
     "AutomationStepSender",
     "AutomationStepSender_EmailAddress",
     "AutomationStepSender_User",

@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .automation_step_action_type import AutomationStepActionType
 from .automation_step_config import AutomationStepConfig
+from .automation_step_purpose import AutomationStepPurpose
 from .automation_step_sender import AutomationStepSender
 
 
@@ -44,6 +45,11 @@ class AutomationStep(UniversalBaseModel):
     previous_step_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls.
+    """
+
+    purpose: typing.Optional[AutomationStepPurpose] = pydantic.Field(default=None)
+    """
+    Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.
     """
 
     sender: typing.Optional[AutomationStepSender] = pydantic.Field(default=None)
