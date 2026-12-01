@@ -600,7 +600,7 @@ class RawAdGroupsClient:
             Locations to target and exclude.
 
         starts_at : typing.Optional[str]
-            When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+            When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
 
         status : typing.Optional[UpdateAdGroupsRequestStatus]
             Initial status (default: `active`).
@@ -1451,7 +1451,7 @@ class AsyncRawAdGroupsClient:
             Locations to target and exclude.
 
         starts_at : typing.Optional[str]
-            When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+            When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
 
         status : typing.Optional[UpdateAdGroupsRequestStatus]
             Initial status (default: `active`).

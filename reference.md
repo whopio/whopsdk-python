@@ -2553,7 +2553,7 @@ client.ad_campaigns.update(
 <dl>
 <dd>
 
-**starts_at:** `typing.Optional[str]` — When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
+**starts_at:** `typing.Optional[str]` — When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.
     
 </dd>
 </dl>
@@ -3669,7 +3669,7 @@ client.ad_groups.update(
 <dl>
 <dd>
 
-**starts_at:** `typing.Optional[str]` — When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+**starts_at:** `typing.Optional[str]` — When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
     
 </dd>
 </dl>
