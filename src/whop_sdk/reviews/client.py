@@ -41,6 +41,7 @@ class ReviewsClient:
         created_after: typing.Optional[dt.datetime] = None,
         order: typing.Optional[ListReviewsRequestOrder] = None,
         direction: typing.Optional[ListReviewsRequestDirection] = None,
+        written_first: typing.Optional[bool] = None,
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
@@ -76,6 +77,9 @@ class ReviewsClient:
 
         direction : typing.Optional[ListReviewsRequestDirection]
             The sort direction.
+
+        written_first : typing.Optional[bool]
+            Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -128,6 +132,7 @@ class ReviewsClient:
             created_after=created_after,
             order=order,
             direction=direction,
+            written_first=written_first,
             first=first,
             after=after,
             last=last,
@@ -229,6 +234,7 @@ class AsyncReviewsClient:
         created_after: typing.Optional[dt.datetime] = None,
         order: typing.Optional[ListReviewsRequestOrder] = None,
         direction: typing.Optional[ListReviewsRequestDirection] = None,
+        written_first: typing.Optional[bool] = None,
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
@@ -264,6 +270,9 @@ class AsyncReviewsClient:
 
         direction : typing.Optional[ListReviewsRequestDirection]
             The sort direction.
+
+        written_first : typing.Optional[bool]
+            Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -325,6 +334,7 @@ class AsyncReviewsClient:
             created_after=created_after,
             order=order,
             direction=direction,
+            written_first=written_first,
             first=first,
             after=after,
             last=last,

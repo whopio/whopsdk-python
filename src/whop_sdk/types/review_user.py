@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .user_profile_picture import UserProfilePicture
 
 
 class ReviewUser(UniversalBaseModel):
@@ -15,6 +16,11 @@ class ReviewUser(UniversalBaseModel):
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
     The user's display name shown on their public profile.
+    """
+
+    profile_picture: UserProfilePicture = pydantic.Field()
+    """
+    The user's avatar. Its `url` is always present. It is a generated placeholder when the user set no picture.
     """
 
     username: str = pydantic.Field()

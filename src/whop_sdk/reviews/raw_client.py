@@ -41,6 +41,7 @@ class RawReviewsClient:
         created_after: typing.Optional[dt.datetime] = None,
         order: typing.Optional[ListReviewsRequestOrder] = None,
         direction: typing.Optional[ListReviewsRequestDirection] = None,
+        written_first: typing.Optional[bool] = None,
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
@@ -76,6 +77,9 @@ class RawReviewsClient:
 
         direction : typing.Optional[ListReviewsRequestDirection]
             The sort direction.
+
+        written_first : typing.Optional[bool]
+            Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -113,6 +117,7 @@ class RawReviewsClient:
                 "created_after": serialize_datetime(created_after) if created_after is not None else None,
                 "order": order,
                 "direction": direction,
+                "written_first": written_first,
                 "first": first,
                 "after": after,
                 "last": last,
@@ -145,6 +150,7 @@ class RawReviewsClient:
                         created_after=created_after,
                         order=order,
                         direction=direction,
+                        written_first=written_first,
                         first=first,
                         after=_parsed_next,
                         last=last,
@@ -330,6 +336,7 @@ class AsyncRawReviewsClient:
         created_after: typing.Optional[dt.datetime] = None,
         order: typing.Optional[ListReviewsRequestOrder] = None,
         direction: typing.Optional[ListReviewsRequestDirection] = None,
+        written_first: typing.Optional[bool] = None,
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
@@ -365,6 +372,9 @@ class AsyncRawReviewsClient:
 
         direction : typing.Optional[ListReviewsRequestDirection]
             The sort direction.
+
+        written_first : typing.Optional[bool]
+            Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -402,6 +412,7 @@ class AsyncRawReviewsClient:
                 "created_after": serialize_datetime(created_after) if created_after is not None else None,
                 "order": order,
                 "direction": direction,
+                "written_first": written_first,
                 "first": first,
                 "after": after,
                 "last": last,
@@ -436,6 +447,7 @@ class AsyncRawReviewsClient:
                             created_after=created_after,
                             order=order,
                             direction=direction,
+                            written_first=written_first,
                             first=first,
                             after=_parsed_next,
                             last=last,

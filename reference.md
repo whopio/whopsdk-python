@@ -44465,6 +44465,14 @@ client.reviews.list(
 <dl>
 <dd>
 
+**written_first:** `typing.Optional[bool]` — Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **first:** `typing.Optional[int]` — Number of results to return from the start of the range.
     
 </dd>
