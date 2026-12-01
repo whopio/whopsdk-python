@@ -36379,6 +36379,14 @@ client.payments.create(
 <dl>
 <dd>
 
+**allow_multiple_free_memberships:** `typing.Optional[bool]` — Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of `member_id` and `payment_method_id`. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **apply_surcharge:** `typing.Optional[bool]` — Adds the account's card surcharge, set in `card_surcharge` on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a `confirmation_token`, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a `card_present` `payment_method`, the surcharge is added after the reader reads the card, with `POST /payments/{id}/apply_surcharge`. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with `quote_id`. Defaults to false.
     
 </dd>

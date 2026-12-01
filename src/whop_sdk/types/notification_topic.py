@@ -20,6 +20,11 @@ class NotificationTopic(UniversalBaseModel):
     Human-readable explanation of what notifications in this topic are about. `null` when no description has been set.
     """
 
+    email_default_value: bool = pydantic.Field()
+    """
+    Whether this topic's email is on by default when the user has not set an `email` preference. Usually equals `default_preference_value`; topics that would send an email per payment default off.
+    """
+
     email_delivery: NotificationTopicEmailDelivery = pydantic.Field()
     """
     How the topic sends email. `optional` means a preference with channel `email` turns its emails on or off. `always` means its emails are sent whatever the preferences say. `unavailable` means the topic sends no email.
