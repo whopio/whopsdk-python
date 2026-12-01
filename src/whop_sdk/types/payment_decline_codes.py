@@ -69,6 +69,7 @@ PaymentDeclineCodes = typing.Union[
         "blocked_by_cardholder",
         "test_mode_test_card",
         "try_again_later",
+        "card_not_activated",
         "transaction_not_allowed",
         "bank_insufficient_funds",
         "bank_account_not_found",
