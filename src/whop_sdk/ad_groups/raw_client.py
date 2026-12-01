@@ -25,6 +25,7 @@ from .types.create_ad_groups_request_bid_type import CreateAdGroupsRequestBidTyp
 from .types.create_ad_groups_request_budget_type import CreateAdGroupsRequestBudgetType
 from .types.create_ad_groups_request_delivery_schedule import CreateAdGroupsRequestDeliverySchedule
 from .types.create_ad_groups_request_keywords_item import CreateAdGroupsRequestKeywordsItem
+from .types.create_ad_groups_request_medium import CreateAdGroupsRequestMedium
 from .types.create_ad_groups_request_status import CreateAdGroupsRequestStatus
 from .types.delete_ad_groups_response import DeleteAdGroupsResponse
 from .types.duplicate_ad_groups_response import DuplicateAdGroupsResponse
@@ -38,6 +39,7 @@ from .types.update_ad_groups_request_bid_type import UpdateAdGroupsRequestBidTyp
 from .types.update_ad_groups_request_budget_type import UpdateAdGroupsRequestBudgetType
 from .types.update_ad_groups_request_delivery_schedule import UpdateAdGroupsRequestDeliverySchedule
 from .types.update_ad_groups_request_keywords_item import UpdateAdGroupsRequestKeywordsItem
+from .types.update_ad_groups_request_medium import UpdateAdGroupsRequestMedium
 from .types.update_ad_groups_request_status import UpdateAdGroupsRequestStatus
 from pydantic import ValidationError
 
@@ -222,6 +224,7 @@ class RawAdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[CreateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[CreateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[CreateAdGroupsRequestStatus] = OMIT,
@@ -273,6 +276,9 @@ class RawAdGroupsClient:
 
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+
+        medium : typing.Optional[CreateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
 
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
@@ -327,6 +333,7 @@ class RawAdGroupsClient:
                     object_=keywords, annotation=typing.Sequence[CreateAdGroupsRequestKeywordsItem], direction="write"
                 ),
                 "languages": languages,
+                "medium": medium,
                 "regions": convert_and_respect_annotation_metadata(
                     object_=regions, annotation=AdGroupRegionsBody, direction="write"
                 ),
@@ -533,6 +540,7 @@ class RawAdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[UpdateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[UpdateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAdGroupsRequestStatus] = OMIT,
@@ -584,6 +592,9 @@ class RawAdGroupsClient:
 
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+
+        medium : typing.Optional[UpdateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
 
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
@@ -637,6 +648,7 @@ class RawAdGroupsClient:
                     object_=keywords, annotation=typing.Sequence[UpdateAdGroupsRequestKeywordsItem], direction="write"
                 ),
                 "languages": languages,
+                "medium": medium,
                 "regions": convert_and_respect_annotation_metadata(
                     object_=regions, annotation=AdGroupRegionsBody, direction="write"
                 ),
@@ -1063,6 +1075,7 @@ class AsyncRawAdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[CreateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[CreateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[CreateAdGroupsRequestStatus] = OMIT,
@@ -1114,6 +1127,9 @@ class AsyncRawAdGroupsClient:
 
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+
+        medium : typing.Optional[CreateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
 
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
@@ -1168,6 +1184,7 @@ class AsyncRawAdGroupsClient:
                     object_=keywords, annotation=typing.Sequence[CreateAdGroupsRequestKeywordsItem], direction="write"
                 ),
                 "languages": languages,
+                "medium": medium,
                 "regions": convert_and_respect_annotation_metadata(
                     object_=regions, annotation=AdGroupRegionsBody, direction="write"
                 ),
@@ -1374,6 +1391,7 @@ class AsyncRawAdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[UpdateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[UpdateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAdGroupsRequestStatus] = OMIT,
@@ -1425,6 +1443,9 @@ class AsyncRawAdGroupsClient:
 
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+
+        medium : typing.Optional[UpdateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
 
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
@@ -1478,6 +1499,7 @@ class AsyncRawAdGroupsClient:
                     object_=keywords, annotation=typing.Sequence[UpdateAdGroupsRequestKeywordsItem], direction="write"
                 ),
                 "languages": languages,
+                "medium": medium,
                 "regions": convert_and_respect_annotation_metadata(
                     object_=regions, annotation=AdGroupRegionsBody, direction="write"
                 ),

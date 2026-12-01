@@ -2198,7 +2198,7 @@ client.ad_campaigns.create(
 <dl>
 <dd>
 
-**campaign_type:** `typing.Optional[CreateAdCampaignsRequestCampaignType]` — The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.
+**campaign_type:** `typing.Optional[CreateAdCampaignsRequestCampaignType]` — The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
     
 </dd>
 </dl>
@@ -3258,6 +3258,14 @@ client.ad_groups.create(
 <dl>
 <dd>
 
+**medium:** `typing.Optional[CreateAdGroupsRequestMedium]` — The object that shows the ad group's ads. Required in a `physical` campaign.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **regions:** `typing.Optional[AdGroupRegionsBody]` — Locations to target and exclude.
     
 </dd>
@@ -3638,6 +3646,14 @@ client.ad_groups.update(
 <dd>
 
 **languages:** `typing.Optional[typing.List[str]]` — Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**medium:** `typing.Optional[UpdateAdGroupsRequestMedium]` — The object that shows the ad group's ads. Required in a `physical` campaign.
     
 </dd>
 </dl>

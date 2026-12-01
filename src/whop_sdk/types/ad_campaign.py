@@ -59,7 +59,7 @@ class AdCampaign(UniversalBaseModel):
 
     campaign_type: AdCampaignCampaignType = pydantic.Field()
     """
-    The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+    The type of campaign. It can't change after the campaign is created.
     """
 
     click_through_rate: float = pydantic.Field()

@@ -16,6 +16,7 @@ from .types.create_ad_groups_request_bid_type import CreateAdGroupsRequestBidTyp
 from .types.create_ad_groups_request_budget_type import CreateAdGroupsRequestBudgetType
 from .types.create_ad_groups_request_delivery_schedule import CreateAdGroupsRequestDeliverySchedule
 from .types.create_ad_groups_request_keywords_item import CreateAdGroupsRequestKeywordsItem
+from .types.create_ad_groups_request_medium import CreateAdGroupsRequestMedium
 from .types.create_ad_groups_request_status import CreateAdGroupsRequestStatus
 from .types.delete_ad_groups_response import DeleteAdGroupsResponse
 from .types.duplicate_ad_groups_response import DuplicateAdGroupsResponse
@@ -29,6 +30,7 @@ from .types.update_ad_groups_request_bid_type import UpdateAdGroupsRequestBidTyp
 from .types.update_ad_groups_request_budget_type import UpdateAdGroupsRequestBudgetType
 from .types.update_ad_groups_request_delivery_schedule import UpdateAdGroupsRequestDeliverySchedule
 from .types.update_ad_groups_request_keywords_item import UpdateAdGroupsRequestKeywordsItem
+from .types.update_ad_groups_request_medium import UpdateAdGroupsRequestMedium
 from .types.update_ad_groups_request_status import UpdateAdGroupsRequestStatus
 
 # this is used as the default value for optional parameters
@@ -192,6 +194,7 @@ class AdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[CreateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[CreateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[CreateAdGroupsRequestStatus] = OMIT,
@@ -244,6 +247,9 @@ class AdGroupsClient:
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
 
+        medium : typing.Optional[CreateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
+
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
 
@@ -292,6 +298,7 @@ class AdGroupsClient:
             ends_at=ends_at,
             keywords=keywords,
             languages=languages,
+            medium=medium,
             regions=regions,
             starts_at=starts_at,
             status=status,
@@ -411,6 +418,7 @@ class AdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[UpdateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[UpdateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAdGroupsRequestStatus] = OMIT,
@@ -463,6 +471,9 @@ class AdGroupsClient:
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
 
+        medium : typing.Optional[UpdateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
+
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
 
@@ -511,6 +522,7 @@ class AdGroupsClient:
             ends_at=ends_at,
             keywords=keywords,
             languages=languages,
+            medium=medium,
             regions=regions,
             starts_at=starts_at,
             status=status,
@@ -800,6 +812,7 @@ class AsyncAdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[CreateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[CreateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[CreateAdGroupsRequestStatus] = OMIT,
@@ -851,6 +864,9 @@ class AsyncAdGroupsClient:
 
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+
+        medium : typing.Optional[CreateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
 
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
@@ -908,6 +924,7 @@ class AsyncAdGroupsClient:
             ends_at=ends_at,
             keywords=keywords,
             languages=languages,
+            medium=medium,
             regions=regions,
             starts_at=starts_at,
             status=status,
@@ -1045,6 +1062,7 @@ class AsyncAdGroupsClient:
         ends_at: typing.Optional[str] = OMIT,
         keywords: typing.Optional[typing.Sequence[UpdateAdGroupsRequestKeywordsItem]] = OMIT,
         languages: typing.Optional[typing.Sequence[str]] = OMIT,
+        medium: typing.Optional[UpdateAdGroupsRequestMedium] = OMIT,
         regions: typing.Optional[AdGroupRegionsBody] = OMIT,
         starts_at: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAdGroupsRequestStatus] = OMIT,
@@ -1096,6 +1114,9 @@ class AsyncAdGroupsClient:
 
         languages : typing.Optional[typing.Sequence[str]]
             Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+
+        medium : typing.Optional[UpdateAdGroupsRequestMedium]
+            The object that shows the ad group's ads. Required in a `physical` campaign.
 
         regions : typing.Optional[AdGroupRegionsBody]
             Locations to target and exclude.
@@ -1153,6 +1174,7 @@ class AsyncAdGroupsClient:
             ends_at=ends_at,
             keywords=keywords,
             languages=languages,
+            medium=medium,
             regions=regions,
             starts_at=starts_at,
             status=status,

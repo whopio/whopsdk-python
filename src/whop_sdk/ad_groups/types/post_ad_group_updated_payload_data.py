@@ -17,6 +17,7 @@ from ...types.conversion_event import ConversionEvent
 from .post_ad_group_updated_payload_data_bid_type import PostAdGroupUpdatedPayloadDataBidType
 from .post_ad_group_updated_payload_data_budget_type import PostAdGroupUpdatedPayloadDataBudgetType
 from .post_ad_group_updated_payload_data_delivery_status import PostAdGroupUpdatedPayloadDataDeliveryStatus
+from .post_ad_group_updated_payload_data_medium import PostAdGroupUpdatedPayloadDataMedium
 from .post_ad_group_updated_payload_data_status import PostAdGroupUpdatedPayloadDataStatus
 
 
@@ -103,6 +104,11 @@ class PostAdGroupUpdatedPayloadData(UniversalBaseModel):
     learning_progress: typing.Optional[AdGroupLearningProgress] = pydantic.Field(default=None)
     """
     Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status.
+    """
+
+    medium: typing.Optional[PostAdGroupUpdatedPayloadDataMedium] = pydantic.Field(default=None)
+    """
+    The object that shows the ad group's ads. `null` outside a `physical` campaign.
     """
 
     regions: AdGroupRegions = pydantic.Field()

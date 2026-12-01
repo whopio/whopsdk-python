@@ -2,4 +2,4 @@
 
 import typing
 
-UpdateAdCampaignsRequestCampaignType = typing.Union[typing.Literal["standard", "search"], typing.Any]
+UpdateAdCampaignsRequestCampaignType = typing.Union[typing.Literal["standard", "search", "physical"], typing.Any]

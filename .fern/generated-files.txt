@@ -290,6 +290,7 @@ src/whop_sdk/ad_groups/types/create_ad_groups_request_delivery_schedule_tuesday_
 src/whop_sdk/ad_groups/types/create_ad_groups_request_delivery_schedule_wednesday_item.py
 src/whop_sdk/ad_groups/types/create_ad_groups_request_keywords_item.py
 src/whop_sdk/ad_groups/types/create_ad_groups_request_keywords_item_match_type.py
+src/whop_sdk/ad_groups/types/create_ad_groups_request_medium.py
 src/whop_sdk/ad_groups/types/create_ad_groups_request_status.py
 src/whop_sdk/ad_groups/types/delete_ad_groups_response.py
 src/whop_sdk/ad_groups/types/duplicate_ad_groups_response.py
@@ -305,6 +306,7 @@ src/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data.py
 src/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_bid_type.py
 src/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_budget_type.py
 src/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_delivery_status.py
+src/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_medium.py
 src/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_status.py
 src/whop_sdk/ad_groups/types/post_ad_group_updated_payload_type.py
 src/whop_sdk/ad_groups/types/retrieve_ad_groups_request_attribution_model.py
@@ -320,6 +322,7 @@ src/whop_sdk/ad_groups/types/update_ad_groups_request_delivery_schedule_tuesday_
 src/whop_sdk/ad_groups/types/update_ad_groups_request_delivery_schedule_wednesday_item.py
 src/whop_sdk/ad_groups/types/update_ad_groups_request_keywords_item.py
 src/whop_sdk/ad_groups/types/update_ad_groups_request_keywords_item_match_type.py
+src/whop_sdk/ad_groups/types/update_ad_groups_request_medium.py
 src/whop_sdk/ad_groups/types/update_ad_groups_request_status.py
 src/whop_sdk/ad_pixels/__init__.py
 src/whop_sdk/ad_pixels/client.py
@@ -2655,6 +2658,7 @@ src/whop_sdk/types/ad_group_geo_locations_body_zips_item_key.py
 src/whop_sdk/types/ad_group_keyword.py
 src/whop_sdk/types/ad_group_keyword_match_type.py
 src/whop_sdk/types/ad_group_learning_progress.py
+src/whop_sdk/types/ad_group_medium.py
 src/whop_sdk/types/ad_group_operating_system.py
 src/whop_sdk/types/ad_group_operating_system_os.py
 src/whop_sdk/types/ad_group_regions.py

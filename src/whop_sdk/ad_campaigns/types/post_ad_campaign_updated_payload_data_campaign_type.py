@@ -2,4 +2,6 @@
 
 import typing
 
-PostAdCampaignUpdatedPayloadDataCampaignType = typing.Union[typing.Literal["standard", "search"], typing.Any]
+PostAdCampaignUpdatedPayloadDataCampaignType = typing.Union[
+    typing.Literal["standard", "search", "physical"], typing.Any
+]

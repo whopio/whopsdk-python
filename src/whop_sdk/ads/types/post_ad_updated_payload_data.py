@@ -77,7 +77,7 @@ class PostAdUpdatedPayloadData(UniversalBaseModel):
 
     url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there.
+    The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there.
     """
 
     url_parameters: typing.Dict[str, typing.Any] = pydantic.Field()

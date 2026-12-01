@@ -14,6 +14,7 @@ from .ad_group_demographics import AdGroupDemographics
 from .ad_group_devices import AdGroupDevices
 from .ad_group_keyword import AdGroupKeyword
 from .ad_group_learning_progress import AdGroupLearningProgress
+from .ad_group_medium import AdGroupMedium
 from .ad_group_regions import AdGroupRegions
 from .ad_group_result_event import AdGroupResultEvent
 from .ad_group_status import AdGroupStatus
@@ -244,6 +245,11 @@ class AdGroup(UniversalBaseModel):
     link_clicks: float = pydantic.Field()
     """
     Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
+    """
+
+    medium: typing.Optional[AdGroupMedium] = pydantic.Field(default=None)
+    """
+    The object that shows the ad group's ads. `null` outside a `physical` campaign.
     """
 
     purchase_value: float = pydantic.Field()

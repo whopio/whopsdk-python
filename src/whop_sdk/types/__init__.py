@@ -174,6 +174,7 @@ if typing.TYPE_CHECKING:
     from .ad_group_keyword import AdGroupKeyword
     from .ad_group_keyword_match_type import AdGroupKeywordMatchType
     from .ad_group_learning_progress import AdGroupLearningProgress
+    from .ad_group_medium import AdGroupMedium
     from .ad_group_operating_system import AdGroupOperatingSystem
     from .ad_group_operating_system_os import AdGroupOperatingSystemOs
     from .ad_group_regions import AdGroupRegions
@@ -1853,6 +1854,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdGroupKeyword": ".ad_group_keyword",
     "AdGroupKeywordMatchType": ".ad_group_keyword_match_type",
     "AdGroupLearningProgress": ".ad_group_learning_progress",
+    "AdGroupMedium": ".ad_group_medium",
     "AdGroupOperatingSystem": ".ad_group_operating_system",
     "AdGroupOperatingSystemOs": ".ad_group_operating_system_os",
     "AdGroupRegions": ".ad_group_regions",
@@ -3418,6 +3420,7 @@ __all__ = [
     "AdGroupKeyword",
     "AdGroupKeywordMatchType",
     "AdGroupLearningProgress",
+    "AdGroupMedium",
     "AdGroupOperatingSystem",
     "AdGroupOperatingSystemOs",
     "AdGroupRegions",

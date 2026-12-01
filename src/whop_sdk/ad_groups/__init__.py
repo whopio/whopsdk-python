@@ -19,6 +19,7 @@ if typing.TYPE_CHECKING:
         CreateAdGroupsRequestDeliveryScheduleWednesdayItem,
         CreateAdGroupsRequestKeywordsItem,
         CreateAdGroupsRequestKeywordsItemMatchType,
+        CreateAdGroupsRequestMedium,
         CreateAdGroupsRequestStatus,
         DeleteAdGroupsResponse,
         DuplicateAdGroupsResponse,
@@ -34,6 +35,7 @@ if typing.TYPE_CHECKING:
         PostAdGroupUpdatedPayloadDataBidType,
         PostAdGroupUpdatedPayloadDataBudgetType,
         PostAdGroupUpdatedPayloadDataDeliveryStatus,
+        PostAdGroupUpdatedPayloadDataMedium,
         PostAdGroupUpdatedPayloadDataStatus,
         PostAdGroupUpdatedPayloadType,
         RetrieveAdGroupsRequestAttributionModel,
@@ -49,6 +51,7 @@ if typing.TYPE_CHECKING:
         UpdateAdGroupsRequestDeliveryScheduleWednesdayItem,
         UpdateAdGroupsRequestKeywordsItem,
         UpdateAdGroupsRequestKeywordsItemMatchType,
+        UpdateAdGroupsRequestMedium,
         UpdateAdGroupsRequestStatus,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -64,6 +67,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdGroupsRequestDeliveryScheduleWednesdayItem": ".types",
     "CreateAdGroupsRequestKeywordsItem": ".types",
     "CreateAdGroupsRequestKeywordsItemMatchType": ".types",
+    "CreateAdGroupsRequestMedium": ".types",
     "CreateAdGroupsRequestStatus": ".types",
     "DeleteAdGroupsResponse": ".types",
     "DuplicateAdGroupsResponse": ".types",
@@ -79,6 +83,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostAdGroupUpdatedPayloadDataBidType": ".types",
     "PostAdGroupUpdatedPayloadDataBudgetType": ".types",
     "PostAdGroupUpdatedPayloadDataDeliveryStatus": ".types",
+    "PostAdGroupUpdatedPayloadDataMedium": ".types",
     "PostAdGroupUpdatedPayloadDataStatus": ".types",
     "PostAdGroupUpdatedPayloadType": ".types",
     "RetrieveAdGroupsRequestAttributionModel": ".types",
@@ -94,6 +99,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAdGroupsRequestDeliveryScheduleWednesdayItem": ".types",
     "UpdateAdGroupsRequestKeywordsItem": ".types",
     "UpdateAdGroupsRequestKeywordsItemMatchType": ".types",
+    "UpdateAdGroupsRequestMedium": ".types",
     "UpdateAdGroupsRequestStatus": ".types",
 }
 
@@ -132,6 +138,7 @@ __all__ = [
     "CreateAdGroupsRequestDeliveryScheduleWednesdayItem",
     "CreateAdGroupsRequestKeywordsItem",
     "CreateAdGroupsRequestKeywordsItemMatchType",
+    "CreateAdGroupsRequestMedium",
     "CreateAdGroupsRequestStatus",
     "DeleteAdGroupsResponse",
     "DuplicateAdGroupsResponse",
@@ -147,6 +154,7 @@ __all__ = [
     "PostAdGroupUpdatedPayloadDataBidType",
     "PostAdGroupUpdatedPayloadDataBudgetType",
     "PostAdGroupUpdatedPayloadDataDeliveryStatus",
+    "PostAdGroupUpdatedPayloadDataMedium",
     "PostAdGroupUpdatedPayloadDataStatus",
     "PostAdGroupUpdatedPayloadType",
     "RetrieveAdGroupsRequestAttributionModel",
@@ -162,5 +170,6 @@ __all__ = [
     "UpdateAdGroupsRequestDeliveryScheduleWednesdayItem",
     "UpdateAdGroupsRequestKeywordsItem",
     "UpdateAdGroupsRequestKeywordsItemMatchType",
+    "UpdateAdGroupsRequestMedium",
     "UpdateAdGroupsRequestStatus",
 ]

@@ -26,6 +26,7 @@ if typing.TYPE_CHECKING:
     )
     from .create_ad_groups_request_keywords_item import CreateAdGroupsRequestKeywordsItem
     from .create_ad_groups_request_keywords_item_match_type import CreateAdGroupsRequestKeywordsItemMatchType
+    from .create_ad_groups_request_medium import CreateAdGroupsRequestMedium
     from .create_ad_groups_request_status import CreateAdGroupsRequestStatus
     from .delete_ad_groups_response import DeleteAdGroupsResponse
     from .duplicate_ad_groups_response import DuplicateAdGroupsResponse
@@ -41,6 +42,7 @@ if typing.TYPE_CHECKING:
     from .post_ad_group_updated_payload_data_bid_type import PostAdGroupUpdatedPayloadDataBidType
     from .post_ad_group_updated_payload_data_budget_type import PostAdGroupUpdatedPayloadDataBudgetType
     from .post_ad_group_updated_payload_data_delivery_status import PostAdGroupUpdatedPayloadDataDeliveryStatus
+    from .post_ad_group_updated_payload_data_medium import PostAdGroupUpdatedPayloadDataMedium
     from .post_ad_group_updated_payload_data_status import PostAdGroupUpdatedPayloadDataStatus
     from .post_ad_group_updated_payload_type import PostAdGroupUpdatedPayloadType
     from .retrieve_ad_groups_request_attribution_model import RetrieveAdGroupsRequestAttributionModel
@@ -64,6 +66,7 @@ if typing.TYPE_CHECKING:
     )
     from .update_ad_groups_request_keywords_item import UpdateAdGroupsRequestKeywordsItem
     from .update_ad_groups_request_keywords_item_match_type import UpdateAdGroupsRequestKeywordsItemMatchType
+    from .update_ad_groups_request_medium import UpdateAdGroupsRequestMedium
     from .update_ad_groups_request_status import UpdateAdGroupsRequestStatus
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdGroupsRequestBidType": ".create_ad_groups_request_bid_type",
@@ -78,6 +81,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdGroupsRequestDeliveryScheduleWednesdayItem": ".create_ad_groups_request_delivery_schedule_wednesday_item",
     "CreateAdGroupsRequestKeywordsItem": ".create_ad_groups_request_keywords_item",
     "CreateAdGroupsRequestKeywordsItemMatchType": ".create_ad_groups_request_keywords_item_match_type",
+    "CreateAdGroupsRequestMedium": ".create_ad_groups_request_medium",
     "CreateAdGroupsRequestStatus": ".create_ad_groups_request_status",
     "DeleteAdGroupsResponse": ".delete_ad_groups_response",
     "DuplicateAdGroupsResponse": ".duplicate_ad_groups_response",
@@ -93,6 +97,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostAdGroupUpdatedPayloadDataBidType": ".post_ad_group_updated_payload_data_bid_type",
     "PostAdGroupUpdatedPayloadDataBudgetType": ".post_ad_group_updated_payload_data_budget_type",
     "PostAdGroupUpdatedPayloadDataDeliveryStatus": ".post_ad_group_updated_payload_data_delivery_status",
+    "PostAdGroupUpdatedPayloadDataMedium": ".post_ad_group_updated_payload_data_medium",
     "PostAdGroupUpdatedPayloadDataStatus": ".post_ad_group_updated_payload_data_status",
     "PostAdGroupUpdatedPayloadType": ".post_ad_group_updated_payload_type",
     "RetrieveAdGroupsRequestAttributionModel": ".retrieve_ad_groups_request_attribution_model",
@@ -108,6 +113,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAdGroupsRequestDeliveryScheduleWednesdayItem": ".update_ad_groups_request_delivery_schedule_wednesday_item",
     "UpdateAdGroupsRequestKeywordsItem": ".update_ad_groups_request_keywords_item",
     "UpdateAdGroupsRequestKeywordsItemMatchType": ".update_ad_groups_request_keywords_item_match_type",
+    "UpdateAdGroupsRequestMedium": ".update_ad_groups_request_medium",
     "UpdateAdGroupsRequestStatus": ".update_ad_groups_request_status",
 }
 
@@ -146,6 +152,7 @@ __all__ = [
     "CreateAdGroupsRequestDeliveryScheduleWednesdayItem",
     "CreateAdGroupsRequestKeywordsItem",
     "CreateAdGroupsRequestKeywordsItemMatchType",
+    "CreateAdGroupsRequestMedium",
     "CreateAdGroupsRequestStatus",
     "DeleteAdGroupsResponse",
     "DuplicateAdGroupsResponse",
@@ -161,6 +168,7 @@ __all__ = [
     "PostAdGroupUpdatedPayloadDataBidType",
     "PostAdGroupUpdatedPayloadDataBudgetType",
     "PostAdGroupUpdatedPayloadDataDeliveryStatus",
+    "PostAdGroupUpdatedPayloadDataMedium",
     "PostAdGroupUpdatedPayloadDataStatus",
     "PostAdGroupUpdatedPayloadType",
     "RetrieveAdGroupsRequestAttributionModel",
@@ -176,5 +184,6 @@ __all__ = [
     "UpdateAdGroupsRequestDeliveryScheduleWednesdayItem",
     "UpdateAdGroupsRequestKeywordsItem",
     "UpdateAdGroupsRequestKeywordsItemMatchType",
+    "UpdateAdGroupsRequestMedium",
     "UpdateAdGroupsRequestStatus",
 ]
