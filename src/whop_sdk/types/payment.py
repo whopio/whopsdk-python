@@ -140,6 +140,11 @@ class Payment(UniversalBaseModel):
     Payment ID, prefixed `pay_`.
     """
 
+    insured: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.
+    """
+
     ip_address: typing.Optional[str] = pydantic.Field(default=None)
     """
     IP address that Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, for example a subscription renewal or a charge made without the buyer. Also null when you read the payment as its buyer.
