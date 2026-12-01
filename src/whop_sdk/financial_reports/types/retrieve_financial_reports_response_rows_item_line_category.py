@@ -79,6 +79,7 @@ RetrieveFinancialReportsResponseRowsItemLineCategory = typing.Union[
         "connected_account_negative_balance",
         "cross_border_percentage_fee",
         "crypto",
+        "currency_conversion",
         "currency_conversion_incoming",
         "currency_conversion_outgoing",
         "dispute_alert_fee",

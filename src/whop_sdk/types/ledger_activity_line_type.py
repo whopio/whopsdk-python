@@ -154,6 +154,7 @@ LedgerActivityLineType = typing.Union[
         "account_settlement",
         "currency_conversion_outgoing",
         "currency_conversion_incoming",
+        "currency_conversion",
         "balance_reservation",
         "balance_reservation_hold",
         "balance_reservation_reversal",
