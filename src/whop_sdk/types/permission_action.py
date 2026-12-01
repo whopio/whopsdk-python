@@ -178,6 +178,7 @@ PermissionAction = typing.Union[
         "oauth:token_exchange",
         "openid",
         "partner:basic:read",
+        "partner:business:delete",
         "partner:commission_advance:accept",
         "partner:commission_advance:update",
         "partner:create",

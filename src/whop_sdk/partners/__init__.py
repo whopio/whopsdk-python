@@ -31,6 +31,7 @@ if typing.TYPE_CHECKING:
     from .businesses import (
         AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem,
         AcceptCommissionAdvanceBusinessesResponse,
+        DeleteBusinessesResponse,
         ListBusinessesRequestAdvanceStatus,
         ListBusinessesRequestDirection,
         ListBusinessesRequestOrder,
@@ -99,6 +100,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem": ".businesses",
     "AcceptCommissionAdvanceBusinessesResponse": ".businesses",
     "CreatePartnersResponse": ".types",
+    "DeleteBusinessesResponse": ".businesses",
     "FeeOptionsPartnersResponse": ".types",
     "FeeOptionsPartnersResponseObject": ".types",
     "FeeOptionsPartnersResponseStreamsItem": ".types",
@@ -209,6 +211,7 @@ __all__ = [
     "AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem",
     "AcceptCommissionAdvanceBusinessesResponse",
     "CreatePartnersResponse",
+    "DeleteBusinessesResponse",
     "FeeOptionsPartnersResponse",
     "FeeOptionsPartnersResponseObject",
     "FeeOptionsPartnersResponseStreamsItem",

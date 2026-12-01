@@ -1505,6 +1505,7 @@ src/whop_sdk/partners/businesses/raw_client.py
 src/whop_sdk/partners/businesses/types/__init__.py
 src/whop_sdk/partners/businesses/types/accept_commission_advance_businesses_request_acknowledgments_item.py
 src/whop_sdk/partners/businesses/types/accept_commission_advance_businesses_response.py
+src/whop_sdk/partners/businesses/types/delete_businesses_response.py
 src/whop_sdk/partners/businesses/types/list_businesses_request_advance_status.py
 src/whop_sdk/partners/businesses/types/list_businesses_request_direction.py
 src/whop_sdk/partners/businesses/types/list_businesses_request_order.py

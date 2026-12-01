@@ -10,6 +10,7 @@ if typing.TYPE_CHECKING:
         AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem,
     )
     from .accept_commission_advance_businesses_response import AcceptCommissionAdvanceBusinessesResponse
+    from .delete_businesses_response import DeleteBusinessesResponse
     from .list_businesses_request_advance_status import ListBusinessesRequestAdvanceStatus
     from .list_businesses_request_direction import ListBusinessesRequestDirection
     from .list_businesses_request_order import ListBusinessesRequestOrder
@@ -104,6 +105,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem": ".accept_commission_advance_businesses_request_acknowledgments_item",
     "AcceptCommissionAdvanceBusinessesResponse": ".accept_commission_advance_businesses_response",
+    "DeleteBusinessesResponse": ".delete_businesses_response",
     "ListBusinessesRequestAdvanceStatus": ".list_businesses_request_advance_status",
     "ListBusinessesRequestDirection": ".list_businesses_request_direction",
     "ListBusinessesRequestOrder": ".list_businesses_request_order",
@@ -194,6 +196,7 @@ def __dir__():
 __all__ = [
     "AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem",
     "AcceptCommissionAdvanceBusinessesResponse",
+    "DeleteBusinessesResponse",
     "ListBusinessesRequestAdvanceStatus",
     "ListBusinessesRequestDirection",
     "ListBusinessesRequestOrder",

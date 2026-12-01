@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .types import (
         AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem,
         AcceptCommissionAdvanceBusinessesResponse,
+        DeleteBusinessesResponse,
         ListBusinessesRequestAdvanceStatus,
         ListBusinessesRequestDirection,
         ListBusinessesRequestOrder,
@@ -110,6 +111,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem": ".types",
     "AcceptCommissionAdvanceBusinessesResponse": ".types",
+    "DeleteBusinessesResponse": ".types",
     "ListBusinessesRequestAdvanceStatus": ".types",
     "ListBusinessesRequestDirection": ".types",
     "ListBusinessesRequestOrder": ".types",
@@ -232,6 +234,7 @@ def __dir__():
 __all__ = [
     "AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem",
     "AcceptCommissionAdvanceBusinessesResponse",
+    "DeleteBusinessesResponse",
     "ListBusinessesRequestAdvanceStatus",
     "ListBusinessesRequestDirection",
     "ListBusinessesRequestOrder",
