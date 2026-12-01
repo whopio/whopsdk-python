@@ -129,6 +129,11 @@ class Payment(UniversalBaseModel):
     For installment methods, how many payments the charge splits into.
     """
 
+    financing_max_qualified_amount: typing.Optional[Money] = pydantic.Field(default=None)
+    """
+    For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than `total`. Null when the lender reported no amount, or when you read the payment as its buyer.
+    """
+
     holds: typing.List[PaymentHold]
     id: str = pydantic.Field()
     """
