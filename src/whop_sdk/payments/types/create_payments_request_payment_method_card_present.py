@@ -7,6 +7,9 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .create_payments_request_payment_method_card_present_platform import (
     CreatePaymentsRequestPaymentMethodCardPresentPlatform,
 )
+from .create_payments_request_payment_method_card_present_reader import (
+    CreatePaymentsRequestPaymentMethodCardPresentReader,
+)
 
 
 class CreatePaymentsRequestPaymentMethodCardPresent(UniversalBaseModel):
@@ -17,6 +20,11 @@ class CreatePaymentsRequestPaymentMethodCardPresent(UniversalBaseModel):
     platform: CreatePaymentsRequestPaymentMethodCardPresentPlatform = pydantic.Field()
     """
     The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.
+    """
+
+    reader: typing.Optional[CreatePaymentsRequestPaymentMethodCardPresentReader] = pydantic.Field(default=None)
+    """
+    The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.
     """
 
     if IS_PYDANTIC_V2:
