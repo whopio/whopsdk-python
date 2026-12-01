@@ -12,6 +12,7 @@ ListMethodsResponseLimitsStandardErrorCode = typing.Union[
         "rmi_clear",
         "identity_rfi_clear",
         "guardian_id_clear",
+        "payout_providers_verified",
         "block_move_money_out",
         "block_move_money_out_set_by_parent",
         "no_available_balance",
