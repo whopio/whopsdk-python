@@ -56,7 +56,7 @@ class PartnerReferralRequestLead(UniversalBaseModel):
 
     website: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The business's website. `null` when the business has none.
+    The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither.
     """
 
     if IS_PYDANTIC_V2:
