@@ -8,6 +8,7 @@ from .account_summary import AccountSummary
 from .checkout_session_payment_method_configuration import CheckoutSessionPaymentMethodConfiguration
 from .invoice_line_item import InvoiceLineItem
 from .invoice_object import InvoiceObject
+from .invoice_quote import InvoiceQuote
 from .invoice_scheduled_collection_method import InvoiceScheduledCollectionMethod
 from .invoice_status import InvoiceStatus
 from .invoice_totals_status import InvoiceTotalsStatus
@@ -82,55 +83,9 @@ class Invoice(UniversalBaseModel):
     """
 
     payment_method_id: typing.Optional[str] = None
-    quote_accepted_at: typing.Optional[str] = pydantic.Field(default=None)
+    quote: typing.Optional[InvoiceQuote] = pydantic.Field(default=None)
     """
-    When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted.
-    """
-
-    quote_amount_paid: typing.Optional[Money] = pydantic.Field(default=None)
-    """
-    How much of the quote its paid invoices in `quote_invoice_ids` cover, before tax. `null` when the invoice was never sent as a quote.
-    """
-
-    quote_amount_remaining: typing.Optional[Money] = pydantic.Field(default=None)
-    """
-    How much of the quote is not yet billed: its line items before tax, minus every invoice in `quote_invoice_ids`. `null` when the invoice was never sent as a quote.
-    """
-
-    quote_deposit_amount: typing.Optional[Money] = pydantic.Field(default=None)
-    """
-    How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.
-    """
-
-    quote_deposit_percentage: typing.Optional[float] = pydantic.Field(default=None)
-    """
-    The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none.
-    """
-
-    quote_invoice_ids: typing.List[str]
-    quote_payment_url: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Where the customer pays the next unpaid invoice in `quote_invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid.
-    """
-
-    quote_sent_at: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`. `null` when the invoice was never sent as a quote.
-    """
-
-    quote_signature_url: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
-    """
-
-    quote_signer_email: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.
-    """
-
-    quote_signer_name: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
+    The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
     """
 
     recipient_emails: typing.List[str]

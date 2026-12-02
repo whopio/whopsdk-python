@@ -1327,6 +1327,7 @@ src/whop_sdk/invoices/types/post_invoice_voided_payload.py
 src/whop_sdk/invoices/types/post_invoice_voided_payload_api_version.py
 src/whop_sdk/invoices/types/post_invoice_voided_payload_type.py
 src/whop_sdk/invoices/types/send_invoices_request_collection_method.py
+src/whop_sdk/invoices/types/send_invoices_request_quote.py
 src/whop_sdk/invoices/types/send_invoices_request_send_as.py
 src/whop_sdk/invoices/types/update_invoices_request_billing_address.py
 src/whop_sdk/invoices/types/update_invoices_request_items_item.py
@@ -3187,6 +3188,7 @@ src/whop_sdk/types/invoice_legacy_user.py
 src/whop_sdk/types/invoice_line_item.py
 src/whop_sdk/types/invoice_object.py
 src/whop_sdk/types/invoice_pdf.py
+src/whop_sdk/types/invoice_quote.py
 src/whop_sdk/types/invoice_scheduled_collection_method.py
 src/whop_sdk/types/invoice_send.py
 src/whop_sdk/types/invoice_send_kind.py

@@ -49,6 +49,7 @@ if typing.TYPE_CHECKING:
     from .post_invoice_voided_payload_api_version import PostInvoiceVoidedPayloadApiVersion
     from .post_invoice_voided_payload_type import PostInvoiceVoidedPayloadType
     from .send_invoices_request_collection_method import SendInvoicesRequestCollectionMethod
+    from .send_invoices_request_quote import SendInvoicesRequestQuote
     from .send_invoices_request_send_as import SendInvoicesRequestSendAs
     from .update_invoices_request_billing_address import UpdateInvoicesRequestBillingAddress
     from .update_invoices_request_items_item import UpdateInvoicesRequestItemsItem
@@ -105,6 +106,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostInvoiceVoidedPayloadApiVersion": ".post_invoice_voided_payload_api_version",
     "PostInvoiceVoidedPayloadType": ".post_invoice_voided_payload_type",
     "SendInvoicesRequestCollectionMethod": ".send_invoices_request_collection_method",
+    "SendInvoicesRequestQuote": ".send_invoices_request_quote",
     "SendInvoicesRequestSendAs": ".send_invoices_request_send_as",
     "UpdateInvoicesRequestBillingAddress": ".update_invoices_request_billing_address",
     "UpdateInvoicesRequestItemsItem": ".update_invoices_request_items_item",
@@ -177,6 +179,7 @@ __all__ = [
     "PostInvoiceVoidedPayloadApiVersion",
     "PostInvoiceVoidedPayloadType",
     "SendInvoicesRequestCollectionMethod",
+    "SendInvoicesRequestQuote",
     "SendInvoicesRequestSendAs",
     "UpdateInvoicesRequestBillingAddress",
     "UpdateInvoicesRequestItemsItem",

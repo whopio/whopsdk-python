@@ -22,6 +22,7 @@ from .types.list_invoices_request_status import ListInvoicesRequestStatus
 from .types.list_invoices_request_statuses_item import ListInvoicesRequestStatusesItem
 from .types.list_invoices_response import ListInvoicesResponse
 from .types.send_invoices_request_collection_method import SendInvoicesRequestCollectionMethod
+from .types.send_invoices_request_quote import SendInvoicesRequestQuote
 from .types.send_invoices_request_send_as import SendInvoicesRequestSendAs
 from .types.update_invoices_request_billing_address import UpdateInvoicesRequestBillingAddress
 from .types.update_invoices_request_items_item import UpdateInvoicesRequestItemsItem
@@ -139,7 +140,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -264,7 +265,7 @@ class InvoicesClient:
         from whop_sdk.invoices import CreateInvoicesRequestItemsItem
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -317,7 +318,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -350,7 +351,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -444,7 +445,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -503,7 +504,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -545,7 +546,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -593,7 +594,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -628,7 +629,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -646,8 +647,7 @@ class InvoicesClient:
         charge_at: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[SendInvoicesRequestCollectionMethod] = OMIT,
         message: typing.Optional[str] = OMIT,
-        quote_deposit_amount: typing.Optional[float] = OMIT,
-        quote_deposit_percentage: typing.Optional[float] = OMIT,
+        quote: typing.Optional[SendInvoicesRequestQuote] = OMIT,
         send_as: typing.Optional[SendInvoicesRequestSendAs] = OMIT,
         send_at: typing.Optional[dt.datetime] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -669,11 +669,8 @@ class InvoicesClient:
         message : typing.Optional[str]
             A note to the customer in the quote email. It is not stored. Only with `send_as` set to `quote`. Defaults to "Please review and accept this quote" when it is blank or left out.
 
-        quote_deposit_amount : typing.Optional[float]
-            A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`.
-
-        quote_deposit_percentage : typing.Optional[float]
-            The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`.
+        quote : typing.Optional[SendInvoicesRequestQuote]
+            The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
 
         send_as : typing.Optional[SendInvoicesRequestSendAs]
             How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`.
@@ -694,7 +691,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -707,8 +704,7 @@ class InvoicesClient:
             charge_at=charge_at,
             collection_method=collection_method,
             message=message,
-            quote_deposit_amount=quote_deposit_amount,
-            quote_deposit_percentage=quote_deposit_percentage,
+            quote=quote,
             send_as=send_as,
             send_at=send_at,
             request_options=request_options,
@@ -737,7 +733,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -770,7 +766,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -898,7 +894,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1032,7 +1028,7 @@ class AsyncInvoicesClient:
         from whop_sdk.invoices import CreateInvoicesRequestItemsItem
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1093,7 +1089,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1136,7 +1132,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1238,7 +1234,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1305,7 +1301,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1357,7 +1353,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1413,7 +1409,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1456,7 +1452,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1480,8 +1476,7 @@ class AsyncInvoicesClient:
         charge_at: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[SendInvoicesRequestCollectionMethod] = OMIT,
         message: typing.Optional[str] = OMIT,
-        quote_deposit_amount: typing.Optional[float] = OMIT,
-        quote_deposit_percentage: typing.Optional[float] = OMIT,
+        quote: typing.Optional[SendInvoicesRequestQuote] = OMIT,
         send_as: typing.Optional[SendInvoicesRequestSendAs] = OMIT,
         send_at: typing.Optional[dt.datetime] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1503,11 +1498,8 @@ class AsyncInvoicesClient:
         message : typing.Optional[str]
             A note to the customer in the quote email. It is not stored. Only with `send_as` set to `quote`. Defaults to "Please review and accept this quote" when it is blank or left out.
 
-        quote_deposit_amount : typing.Optional[float]
-            A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`.
-
-        quote_deposit_percentage : typing.Optional[float]
-            The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`.
+        quote : typing.Optional[SendInvoicesRequestQuote]
+            The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
 
         send_as : typing.Optional[SendInvoicesRequestSendAs]
             How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`.
@@ -1530,7 +1522,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1549,8 +1541,7 @@ class AsyncInvoicesClient:
             charge_at=charge_at,
             collection_method=collection_method,
             message=message,
-            quote_deposit_amount=quote_deposit_amount,
-            quote_deposit_percentage=quote_deposit_percentage,
+            quote=quote,
             send_as=send_as,
             send_at=send_at,
             request_options=request_options,
@@ -1581,7 +1572,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1622,7 +1613,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-11-30",
+            "2026-12-01",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
