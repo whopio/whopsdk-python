@@ -4,7 +4,13 @@ import typing
 
 ListPaymentsRequestBillingReason = typing.Union[
     typing.Literal[
-        "subscription_create", "subscription_cycle", "subscription_update", "one_time", "manual", "subscription"
+        "subscription_create",
+        "subscription_cycle",
+        "subscription_update",
+        "one_time",
+        "manual",
+        "subscription",
+        "add_on",
     ],
     typing.Any,
 ]
