@@ -15,7 +15,7 @@ class AppMigratedFromWebsite(UniversalBaseModel):
 
     source_load_ms: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. `null` while `building` or when it could not be timed.
+    Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. `null` while `building` or when it could not be timed.
     """
 
     source_url: str = pydantic.Field()
