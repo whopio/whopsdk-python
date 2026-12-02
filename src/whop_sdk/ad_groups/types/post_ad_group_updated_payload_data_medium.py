@@ -2,4 +2,6 @@
 
 import typing
 
-PostAdGroupUpdatedPayloadDataMedium = typing.Union[typing.Literal["blimp", "billboard"], typing.Any]
+PostAdGroupUpdatedPayloadDataMedium = typing.Union[
+    typing.Literal["billboard", "screen", "poster", "bus", "truck", "blimp"], typing.Any
+]

@@ -2,4 +2,4 @@
 
 import typing
 
-AdGroupMedium = typing.Union[typing.Literal["blimp", "billboard"], typing.Any]
+AdGroupMedium = typing.Union[typing.Literal["billboard", "screen", "poster", "bus", "truck", "blimp"], typing.Any]

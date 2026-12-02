@@ -2,4 +2,4 @@
 
 import typing
 
-UpdateAdGroupsRequestMedium = typing.Union[typing.Literal["blimp", "billboard"], typing.Any]
+UpdateAdGroupsRequestMedium = typing.Union[typing.Literal["billboard", "screen", "poster", "bus", "truck"], typing.Any]
