@@ -2753,6 +2753,8 @@ src/whop_sdk/types/app_list_item.py
 src/whop_sdk/types/app_list_item_app_type.py
 src/whop_sdk/types/app_list_item_status.py
 src/whop_sdk/types/app_marketplace_status.py
+src/whop_sdk/types/app_migrated_from_website.py
+src/whop_sdk/types/app_migrated_from_website_status.py
 src/whop_sdk/types/app_oauth_client_type.py
 src/whop_sdk/types/app_oauth_client_types.py
 src/whop_sdk/types/app_order.py

@@ -249,6 +249,8 @@ if typing.TYPE_CHECKING:
     from .app_list_item_app_type import AppListItemAppType
     from .app_list_item_status import AppListItemStatus
     from .app_marketplace_status import AppMarketplaceStatus
+    from .app_migrated_from_website import AppMigratedFromWebsite
+    from .app_migrated_from_website_status import AppMigratedFromWebsiteStatus
     from .app_oauth_client_type import AppOauthClientType
     from .app_oauth_client_types import AppOauthClientTypes
     from .app_order import AppOrder
@@ -1939,6 +1941,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AppListItemAppType": ".app_list_item_app_type",
     "AppListItemStatus": ".app_list_item_status",
     "AppMarketplaceStatus": ".app_marketplace_status",
+    "AppMigratedFromWebsite": ".app_migrated_from_website",
+    "AppMigratedFromWebsiteStatus": ".app_migrated_from_website_status",
     "AppOauthClientType": ".app_oauth_client_type",
     "AppOauthClientTypes": ".app_oauth_client_types",
     "AppOrder": ".app_order",
@@ -3515,6 +3519,8 @@ __all__ = [
     "AppListItemAppType",
     "AppListItemStatus",
     "AppMarketplaceStatus",
+    "AppMigratedFromWebsite",
+    "AppMigratedFromWebsiteStatus",
     "AppOauthClientType",
     "AppOauthClientTypes",
     "AppOrder",

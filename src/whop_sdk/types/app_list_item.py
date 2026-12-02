@@ -12,6 +12,7 @@ from .app_domain import AppDomain
 from .app_icon import AppIcon
 from .app_list_item_app_type import AppListItemAppType
 from .app_list_item_status import AppListItemStatus
+from .app_migrated_from_website import AppMigratedFromWebsite
 
 
 class AppListItem(UniversalBaseModel):
@@ -106,6 +107,11 @@ class AppListItem(UniversalBaseModel):
     is_whop_app: bool = pydantic.Field()
     """
     Whether Whop publishes this app.
+    """
+
+    migrated_from_website: typing.Optional[AppMigratedFromWebsite] = pydantic.Field(default=None)
+    """
+    The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
     """
 
     name: str = pydantic.Field()

@@ -16,6 +16,7 @@ from .app_domain import AppDomain
 from .app_elements_used_item import AppElementsUsedItem
 from .app_icon import AppIcon
 from .app_marketplace_status import AppMarketplaceStatus
+from .app_migrated_from_website import AppMigratedFromWebsite
 from .app_oauth_client_type import AppOauthClientType
 from .app_production_build import AppProductionBuild
 from .app_requested_permission import AppRequestedPermission
@@ -151,6 +152,11 @@ class App(UniversalBaseModel):
     marketplace_status: typing.Optional[AppMarketplaceStatus] = pydantic.Field(default=None)
     """
     Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product.
+    """
+
+    migrated_from_website: typing.Optional[AppMigratedFromWebsite] = pydantic.Field(default=None)
+    """
+    The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
     """
 
     name: str = pydantic.Field()
