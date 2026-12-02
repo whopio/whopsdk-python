@@ -2692,6 +2692,9 @@ src/whop_sdk/types/ad_result_event.py
 src/whop_sdk/types/ad_stat.py
 src/whop_sdk/types/ad_status.py
 src/whop_sdk/types/ad_text.py
+src/whop_sdk/types/ads_certification.py
+src/whop_sdk/types/ads_certification_business_type.py
+src/whop_sdk/types/ads_certification_certification_type.py
 src/whop_sdk/types/affiliate.py
 src/whop_sdk/types/affiliate_applies_to_payments.py
 src/whop_sdk/types/affiliate_applies_to_products.py

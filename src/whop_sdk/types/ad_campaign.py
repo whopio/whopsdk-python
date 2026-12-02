@@ -13,6 +13,7 @@ from .ad_campaign_result_event import AdCampaignResultEvent
 from .ad_campaign_special_ad_categories_item import AdCampaignSpecialAdCategoriesItem
 from .ad_campaign_status import AdCampaignStatus
 from .ad_platform_issue import AdPlatformIssue
+from .ads_certification import AdsCertification
 from .storefront_account import StorefrontAccount
 
 
@@ -22,6 +23,7 @@ class AdCampaign(UniversalBaseModel):
     The business running this campaign, with the name and logo its ads show.
     """
 
+    account_ads_certifications: typing.List[AdsCertification]
     added_to_cart_value: float = pydantic.Field()
     """
     USD value attributed to add-to-cart events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.

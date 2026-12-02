@@ -195,6 +195,9 @@ if typing.TYPE_CHECKING:
     from .ad_stat import AdStat
     from .ad_status import AdStatus
     from .ad_text import AdText
+    from .ads_certification import AdsCertification
+    from .ads_certification_business_type import AdsCertificationBusinessType
+    from .ads_certification_certification_type import AdsCertificationCertificationType
     from .affiliate import Affiliate
     from .affiliate_applies_to_payments import AffiliateAppliesToPayments
     from .affiliate_applies_to_products import AffiliateAppliesToProducts
@@ -1875,6 +1878,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdStat": ".ad_stat",
     "AdStatus": ".ad_status",
     "AdText": ".ad_text",
+    "AdsCertification": ".ads_certification",
+    "AdsCertificationBusinessType": ".ads_certification_business_type",
+    "AdsCertificationCertificationType": ".ads_certification_certification_type",
     "Affiliate": ".affiliate",
     "AffiliateAppliesToPayments": ".affiliate_applies_to_payments",
     "AffiliateAppliesToProducts": ".affiliate_applies_to_products",
@@ -3441,6 +3447,9 @@ __all__ = [
     "AdStat",
     "AdStatus",
     "AdText",
+    "AdsCertification",
+    "AdsCertificationBusinessType",
+    "AdsCertificationCertificationType",
     "Affiliate",
     "AffiliateAppliesToPayments",
     "AffiliateAppliesToProducts",
