@@ -71,6 +71,7 @@ class BusinessesClient:
         tier: typing.Optional[ListBusinessesRequestTier] = None,
         business_prefix_query: typing.Optional[str] = None,
         earning_partner_id: typing.Optional[str] = None,
+        earning_partner_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[ListBusinessesResponseDataItem, ListBusinessesResponse]:
         """
@@ -141,6 +142,9 @@ class BusinessesClient:
         earning_partner_id : typing.Optional[str]
             Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`.
 
+        earning_partner_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -187,6 +191,7 @@ class BusinessesClient:
             tier=tier,
             business_prefix_query=business_prefix_query,
             earning_partner_id=earning_partner_id,
+            earning_partner_ids=earning_partner_ids,
             request_options=request_options,
         )
 
@@ -467,6 +472,7 @@ class AsyncBusinessesClient:
         tier: typing.Optional[ListBusinessesRequestTier] = None,
         business_prefix_query: typing.Optional[str] = None,
         earning_partner_id: typing.Optional[str] = None,
+        earning_partner_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[ListBusinessesResponseDataItem, ListBusinessesResponse]:
         """
@@ -537,6 +543,9 @@ class AsyncBusinessesClient:
         earning_partner_id : typing.Optional[str]
             Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`.
 
+        earning_partner_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -592,6 +601,7 @@ class AsyncBusinessesClient:
             tier=tier,
             business_prefix_query=business_prefix_query,
             earning_partner_id=earning_partner_id,
+            earning_partner_ids=earning_partner_ids,
             request_options=request_options,
         )
 
