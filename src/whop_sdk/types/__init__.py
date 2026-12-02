@@ -339,6 +339,13 @@ if typing.TYPE_CHECKING:
     from .card_brands import CardBrands
     from .card_funding_types import CardFundingTypes
     from .card_issuing_transaction_status import CardIssuingTransactionStatus
+    from .card_present_onboarding import CardPresentOnboarding, CardPresentOnboarding_Android, CardPresentOnboarding_Ios
+    from .card_present_onboarding_android import CardPresentOnboardingAndroid
+    from .card_present_onboarding_android_object import CardPresentOnboardingAndroidObject
+    from .card_present_onboarding_android_status import CardPresentOnboardingAndroidStatus
+    from .card_present_onboarding_ios import CardPresentOnboardingIos
+    from .card_present_onboarding_ios_object import CardPresentOnboardingIosObject
+    from .card_present_onboarding_ios_status import CardPresentOnboardingIosStatus
     from .card_surcharge_preferences import CardSurchargePreferences
     from .card_transaction import CardTransaction
     from .card_transaction_legacy import CardTransactionLegacy
@@ -383,6 +390,9 @@ if typing.TYPE_CHECKING:
     from .checkout_configuration_variant_visibility import CheckoutConfigurationVariantVisibility
     from .checkout_fonts import CheckoutFonts
     from .checkout_modes import CheckoutModes
+    from .checkout_session_branding import CheckoutSessionBranding
+    from .checkout_session_branding_border_style import CheckoutSessionBrandingBorderStyle
+    from .checkout_session_branding_font_family import CheckoutSessionBrandingFontFamily
     from .checkout_session_payment_method_configuration import CheckoutSessionPaymentMethodConfiguration
     from .checkout_shapes import CheckoutShapes
     from .company_token_transaction import CompanyTokenTransaction
@@ -1242,6 +1252,11 @@ if typing.TYPE_CHECKING:
         PaymentMethodSepaDebitPaymentMethodIconsSquareLight,
     )
     from .payment_method_sepa_debit_payment_method_sepa_debit import PaymentMethodSepaDebitPaymentMethodSepaDebit
+    from .payment_method_type_session_card_present import PaymentMethodTypeSessionCardPresent
+    from .payment_method_type_session_card_present_reader import PaymentMethodTypeSessionCardPresentReader
+    from .payment_method_type_session_card_present_reader_platform import (
+        PaymentMethodTypeSessionCardPresentReaderPlatform,
+    )
     from .payment_method_types import PaymentMethodTypes
     from .payment_method_us_bank_account_payment_method import PaymentMethodUsBankAccountPaymentMethod
     from .payment_method_us_bank_account_payment_method_icons import PaymentMethodUsBankAccountPaymentMethodIcons
@@ -1426,8 +1441,11 @@ if typing.TYPE_CHECKING:
     from .recommended_action import RecommendedAction
     from .recommended_action_changed_resource import RecommendedActionChangedResource
     from .recommended_action_changed_resource_resource_type import RecommendedActionChangedResourceResourceType
+    from .recommended_action_checkout_change_preview import RecommendedActionCheckoutChangePreview
+    from .recommended_action_checkout_preview_side import RecommendedActionCheckoutPreviewSide
     from .recommended_action_preview import (
         RecommendedActionPreview,
+        RecommendedActionPreview_CheckoutChange,
         RecommendedActionPreview_WebsiteAbTest,
         RecommendedActionPreview_WebsiteChange,
     )
@@ -2030,6 +2048,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CardBrands": ".card_brands",
     "CardFundingTypes": ".card_funding_types",
     "CardIssuingTransactionStatus": ".card_issuing_transaction_status",
+    "CardPresentOnboarding": ".card_present_onboarding",
+    "CardPresentOnboardingAndroid": ".card_present_onboarding_android",
+    "CardPresentOnboardingAndroidObject": ".card_present_onboarding_android_object",
+    "CardPresentOnboardingAndroidStatus": ".card_present_onboarding_android_status",
+    "CardPresentOnboardingIos": ".card_present_onboarding_ios",
+    "CardPresentOnboardingIosObject": ".card_present_onboarding_ios_object",
+    "CardPresentOnboardingIosStatus": ".card_present_onboarding_ios_status",
+    "CardPresentOnboarding_Android": ".card_present_onboarding",
+    "CardPresentOnboarding_Ios": ".card_present_onboarding",
     "CardSurchargePreferences": ".card_surcharge_preferences",
     "CardTransaction": ".card_transaction",
     "CardTransactionLegacy": ".card_transaction_legacy",
@@ -2072,6 +2099,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CheckoutConfigurationVariantVisibility": ".checkout_configuration_variant_visibility",
     "CheckoutFonts": ".checkout_fonts",
     "CheckoutModes": ".checkout_modes",
+    "CheckoutSessionBranding": ".checkout_session_branding",
+    "CheckoutSessionBrandingBorderStyle": ".checkout_session_branding_border_style",
+    "CheckoutSessionBrandingFontFamily": ".checkout_session_branding_font_family",
     "CheckoutSessionPaymentMethodConfiguration": ".checkout_session_payment_method_configuration",
     "CheckoutShapes": ".checkout_shapes",
     "CompanyTokenTransaction": ".company_token_transaction",
@@ -2813,6 +2843,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentMethodSepaDebitPaymentMethodIconsSquareDark": ".payment_method_sepa_debit_payment_method_icons_square_dark",
     "PaymentMethodSepaDebitPaymentMethodIconsSquareLight": ".payment_method_sepa_debit_payment_method_icons_square_light",
     "PaymentMethodSepaDebitPaymentMethodSepaDebit": ".payment_method_sepa_debit_payment_method_sepa_debit",
+    "PaymentMethodTypeSessionCardPresent": ".payment_method_type_session_card_present",
+    "PaymentMethodTypeSessionCardPresentReader": ".payment_method_type_session_card_present_reader",
+    "PaymentMethodTypeSessionCardPresentReaderPlatform": ".payment_method_type_session_card_present_reader_platform",
     "PaymentMethodTypes": ".payment_method_types",
     "PaymentMethodUsBankAccountPaymentMethod": ".payment_method_us_bank_account_payment_method",
     "PaymentMethodUsBankAccountPaymentMethodIcons": ".payment_method_us_bank_account_payment_method_icons",
@@ -2985,7 +3018,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecommendedAction": ".recommended_action",
     "RecommendedActionChangedResource": ".recommended_action_changed_resource",
     "RecommendedActionChangedResourceResourceType": ".recommended_action_changed_resource_resource_type",
+    "RecommendedActionCheckoutChangePreview": ".recommended_action_checkout_change_preview",
+    "RecommendedActionCheckoutPreviewSide": ".recommended_action_checkout_preview_side",
     "RecommendedActionPreview": ".recommended_action_preview",
+    "RecommendedActionPreview_CheckoutChange": ".recommended_action_preview",
     "RecommendedActionPreview_WebsiteAbTest": ".recommended_action_preview",
     "RecommendedActionPreview_WebsiteChange": ".recommended_action_preview",
     "RecommendedActionStat": ".recommended_action_stat",
@@ -3609,6 +3645,15 @@ __all__ = [
     "CardBrands",
     "CardFundingTypes",
     "CardIssuingTransactionStatus",
+    "CardPresentOnboarding",
+    "CardPresentOnboardingAndroid",
+    "CardPresentOnboardingAndroidObject",
+    "CardPresentOnboardingAndroidStatus",
+    "CardPresentOnboardingIos",
+    "CardPresentOnboardingIosObject",
+    "CardPresentOnboardingIosStatus",
+    "CardPresentOnboarding_Android",
+    "CardPresentOnboarding_Ios",
     "CardSurchargePreferences",
     "CardTransaction",
     "CardTransactionLegacy",
@@ -3651,6 +3696,9 @@ __all__ = [
     "CheckoutConfigurationVariantVisibility",
     "CheckoutFonts",
     "CheckoutModes",
+    "CheckoutSessionBranding",
+    "CheckoutSessionBrandingBorderStyle",
+    "CheckoutSessionBrandingFontFamily",
     "CheckoutSessionPaymentMethodConfiguration",
     "CheckoutShapes",
     "CompanyTokenTransaction",
@@ -4392,6 +4440,9 @@ __all__ = [
     "PaymentMethodSepaDebitPaymentMethodIconsSquareDark",
     "PaymentMethodSepaDebitPaymentMethodIconsSquareLight",
     "PaymentMethodSepaDebitPaymentMethodSepaDebit",
+    "PaymentMethodTypeSessionCardPresent",
+    "PaymentMethodTypeSessionCardPresentReader",
+    "PaymentMethodTypeSessionCardPresentReaderPlatform",
     "PaymentMethodTypes",
     "PaymentMethodUsBankAccountPaymentMethod",
     "PaymentMethodUsBankAccountPaymentMethodIcons",
@@ -4564,7 +4615,10 @@ __all__ = [
     "RecommendedAction",
     "RecommendedActionChangedResource",
     "RecommendedActionChangedResourceResourceType",
+    "RecommendedActionCheckoutChangePreview",
+    "RecommendedActionCheckoutPreviewSide",
     "RecommendedActionPreview",
+    "RecommendedActionPreview_CheckoutChange",
     "RecommendedActionPreview_WebsiteAbTest",
     "RecommendedActionPreview_WebsiteChange",
     "RecommendedActionStat",

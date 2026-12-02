@@ -2,4 +2,6 @@
 
 import typing
 
-ExperimentResourceReferenceObject = typing.Union[typing.Literal["app", "app_build", "product", "plan"], typing.Any]
+ExperimentResourceReferenceObject = typing.Union[
+    typing.Literal["app", "app_build", "product", "plan", "account", "checkout_configuration"], typing.Any
+]

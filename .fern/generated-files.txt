@@ -779,6 +779,8 @@ src/whop_sdk/checkout_configurations/__init__.py
 src/whop_sdk/checkout_configurations/client.py
 src/whop_sdk/checkout_configurations/raw_client.py
 src/whop_sdk/checkout_configurations/types/__init__.py
+src/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_checkout_styling.py
+src/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_checkout_styling_border_style.py
 src/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_mode.py
 src/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_payment_method_configuration.py
 src/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_three_ds_level.py
@@ -1621,6 +1623,15 @@ src/whop_sdk/payment_method_domains/types/list_payment_method_domains_request_pr
 src/whop_sdk/payment_method_domains/types/list_payment_method_domains_request_status.py
 src/whop_sdk/payment_method_domains/types/list_payment_method_domains_response.py
 src/whop_sdk/payment_method_domains/types/list_payment_method_domains_response_page_info.py
+src/whop_sdk/payment_method_types/__init__.py
+src/whop_sdk/payment_method_types/client.py
+src/whop_sdk/payment_method_types/raw_client.py
+src/whop_sdk/payment_method_types/types/__init__.py
+src/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_request_platform.py
+src/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_response.py
+src/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_response_object.py
+src/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_response_type.py
+src/whop_sdk/payment_method_types/types/retrieve_card_present_onboarding_payment_method_types_request_platform.py
 src/whop_sdk/payment_methods/__init__.py
 src/whop_sdk/payment_methods/client.py
 src/whop_sdk/payment_methods/raw_client.py
@@ -2840,6 +2851,13 @@ src/whop_sdk/types/capture_spec_video_stabilization_mode.py
 src/whop_sdk/types/card_brands.py
 src/whop_sdk/types/card_funding_types.py
 src/whop_sdk/types/card_issuing_transaction_status.py
+src/whop_sdk/types/card_present_onboarding.py
+src/whop_sdk/types/card_present_onboarding_android.py
+src/whop_sdk/types/card_present_onboarding_android_object.py
+src/whop_sdk/types/card_present_onboarding_android_status.py
+src/whop_sdk/types/card_present_onboarding_ios.py
+src/whop_sdk/types/card_present_onboarding_ios_object.py
+src/whop_sdk/types/card_present_onboarding_ios_status.py
 src/whop_sdk/types/card_surcharge_preferences.py
 src/whop_sdk/types/card_transaction.py
 src/whop_sdk/types/card_transaction_legacy.py
@@ -2882,6 +2900,9 @@ src/whop_sdk/types/checkout_configuration_variant_three_ds_level.py
 src/whop_sdk/types/checkout_configuration_variant_visibility.py
 src/whop_sdk/types/checkout_fonts.py
 src/whop_sdk/types/checkout_modes.py
+src/whop_sdk/types/checkout_session_branding.py
+src/whop_sdk/types/checkout_session_branding_border_style.py
+src/whop_sdk/types/checkout_session_branding_font_family.py
 src/whop_sdk/types/checkout_session_payment_method_configuration.py
 src/whop_sdk/types/checkout_shapes.py
 src/whop_sdk/types/company_token_transaction.py
@@ -3610,6 +3631,9 @@ src/whop_sdk/types/payment_method_sepa_debit_payment_method_icons_square.py
 src/whop_sdk/types/payment_method_sepa_debit_payment_method_icons_square_dark.py
 src/whop_sdk/types/payment_method_sepa_debit_payment_method_icons_square_light.py
 src/whop_sdk/types/payment_method_sepa_debit_payment_method_sepa_debit.py
+src/whop_sdk/types/payment_method_type_session_card_present.py
+src/whop_sdk/types/payment_method_type_session_card_present_reader.py
+src/whop_sdk/types/payment_method_type_session_card_present_reader_platform.py
 src/whop_sdk/types/payment_method_types.py
 src/whop_sdk/types/payment_method_us_bank_account_payment_method.py
 src/whop_sdk/types/payment_method_us_bank_account_payment_method_icons.py
@@ -3768,6 +3792,8 @@ src/whop_sdk/types/receipt_v2order.py
 src/whop_sdk/types/recommended_action.py
 src/whop_sdk/types/recommended_action_changed_resource.py
 src/whop_sdk/types/recommended_action_changed_resource_resource_type.py
+src/whop_sdk/types/recommended_action_checkout_change_preview.py
+src/whop_sdk/types/recommended_action_checkout_preview_side.py
 src/whop_sdk/types/recommended_action_preview.py
 src/whop_sdk/types/recommended_action_stat.py
 src/whop_sdk/types/recommended_action_stat_direction.py

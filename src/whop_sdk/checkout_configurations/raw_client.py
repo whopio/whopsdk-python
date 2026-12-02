@@ -16,6 +16,9 @@ from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
+from .types.create_checkout_configurations_request_checkout_styling import (
+    CreateCheckoutConfigurationsRequestCheckoutStyling,
+)
 from .types.create_checkout_configurations_request_mode import CreateCheckoutConfigurationsRequestMode
 from .types.create_checkout_configurations_request_payment_method_configuration import (
     CreateCheckoutConfigurationsRequestPaymentMethodConfiguration,
@@ -168,6 +171,7 @@ class RawCheckoutConfigurationsClient:
         *,
         account_id: typing.Optional[str] = OMIT,
         affiliate_code: typing.Optional[str] = OMIT,
+        checkout_styling: typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling] = OMIT,
         currency: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         mode: typing.Optional[CreateCheckoutConfigurationsRequestMode] = OMIT,
@@ -190,6 +194,9 @@ class RawCheckoutConfigurationsClient:
 
         affiliate_code : typing.Optional[str]
             Affiliate code to apply to the checkout.
+
+        checkout_styling : typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling]
+            Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
 
         currency : typing.Optional[str]
             Currency used for setup-mode payment method availability.
@@ -230,6 +237,11 @@ class RawCheckoutConfigurationsClient:
             json={
                 "account_id": account_id,
                 "affiliate_code": affiliate_code,
+                "checkout_styling": convert_and_respect_annotation_metadata(
+                    object_=checkout_styling,
+                    annotation=typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling],
+                    direction="write",
+                ),
                 "currency": currency,
                 "metadata": metadata,
                 "mode": mode,
@@ -552,6 +564,7 @@ class AsyncRawCheckoutConfigurationsClient:
         *,
         account_id: typing.Optional[str] = OMIT,
         affiliate_code: typing.Optional[str] = OMIT,
+        checkout_styling: typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling] = OMIT,
         currency: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         mode: typing.Optional[CreateCheckoutConfigurationsRequestMode] = OMIT,
@@ -574,6 +587,9 @@ class AsyncRawCheckoutConfigurationsClient:
 
         affiliate_code : typing.Optional[str]
             Affiliate code to apply to the checkout.
+
+        checkout_styling : typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling]
+            Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
 
         currency : typing.Optional[str]
             Currency used for setup-mode payment method availability.
@@ -614,6 +630,11 @@ class AsyncRawCheckoutConfigurationsClient:
             json={
                 "account_id": account_id,
                 "affiliate_code": affiliate_code,
+                "checkout_styling": convert_and_respect_annotation_metadata(
+                    object_=checkout_styling,
+                    annotation=typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling],
+                    direction="write",
+                ),
                 "currency": currency,
                 "metadata": metadata,
                 "mode": mode,

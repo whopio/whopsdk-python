@@ -9,6 +9,7 @@ RecommendedActionType = typing.Union[
         "improve_landing_page",
         "fix_broken_website",
         "clone_and_ab_test_site",
+        "optimize_checkout",
     ],
     typing.Any,
 ]

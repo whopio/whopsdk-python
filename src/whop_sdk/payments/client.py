@@ -739,6 +739,44 @@ class PaymentsClient:
         )
         return _response.data
 
+    def attach_buyer(
+        self, id: str, *, email: typing.Optional[str] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> PaymentStatus:
+        """
+        Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same `Idempotency-Key` returns the first response. A retry with a new key sends the email again.
+
+        Parameters
+        ----------
+        id : str
+            The unique identifier of the payment.
+
+        email : typing.Optional[str]
+            The buyer's email address, as the buyer gave it at the point of sale.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PaymentStatus
+            Buyer attached
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-01",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.payments.attach_buyer(
+            id="id",
+        )
+        """
+        _response = self._raw_client.attach_buyer(id, email=email, request_options=request_options)
+        return _response.data
+
     def capture(
         self,
         id: str,
@@ -1862,6 +1900,52 @@ class AsyncPaymentsClient:
             shipping_address=shipping_address,
             request_options=request_options,
         )
+        return _response.data
+
+    async def attach_buyer(
+        self, id: str, *, email: typing.Optional[str] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> PaymentStatus:
+        """
+        Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same `Idempotency-Key` returns the first response. A retry with a new key sends the email again.
+
+        Parameters
+        ----------
+        id : str
+            The unique identifier of the payment.
+
+        email : typing.Optional[str]
+            The buyer's email address, as the buyer gave it at the point of sale.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PaymentStatus
+            Buyer attached
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-01",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.payments.attach_buyer(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.attach_buyer(id, email=email, request_options=request_options)
         return _response.data
 
     async def capture(

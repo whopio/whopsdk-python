@@ -6,6 +6,9 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawCheckoutConfigurationsClient, RawCheckoutConfigurationsClient
+from .types.create_checkout_configurations_request_checkout_styling import (
+    CreateCheckoutConfigurationsRequestCheckoutStyling,
+)
 from .types.create_checkout_configurations_request_mode import CreateCheckoutConfigurationsRequestMode
 from .types.create_checkout_configurations_request_payment_method_configuration import (
     CreateCheckoutConfigurationsRequestPaymentMethodConfiguration,
@@ -124,6 +127,7 @@ class CheckoutConfigurationsClient:
         *,
         account_id: typing.Optional[str] = OMIT,
         affiliate_code: typing.Optional[str] = OMIT,
+        checkout_styling: typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling] = OMIT,
         currency: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         mode: typing.Optional[CreateCheckoutConfigurationsRequestMode] = OMIT,
@@ -146,6 +150,9 @@ class CheckoutConfigurationsClient:
 
         affiliate_code : typing.Optional[str]
             Affiliate code to apply to the checkout.
+
+        checkout_styling : typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling]
+            Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
 
         currency : typing.Optional[str]
             Currency used for setup-mode payment method availability.
@@ -196,6 +203,7 @@ class CheckoutConfigurationsClient:
         _response = self._raw_client.create(
             account_id=account_id,
             affiliate_code=affiliate_code,
+            checkout_styling=checkout_styling,
             currency=currency,
             metadata=metadata,
             mode=mode,
@@ -388,6 +396,7 @@ class AsyncCheckoutConfigurationsClient:
         *,
         account_id: typing.Optional[str] = OMIT,
         affiliate_code: typing.Optional[str] = OMIT,
+        checkout_styling: typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling] = OMIT,
         currency: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         mode: typing.Optional[CreateCheckoutConfigurationsRequestMode] = OMIT,
@@ -410,6 +419,9 @@ class AsyncCheckoutConfigurationsClient:
 
         affiliate_code : typing.Optional[str]
             Affiliate code to apply to the checkout.
+
+        checkout_styling : typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStyling]
+            Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
 
         currency : typing.Optional[str]
             Currency used for setup-mode payment method availability.
@@ -468,6 +480,7 @@ class AsyncCheckoutConfigurationsClient:
         _response = await self._raw_client.create(
             account_id=account_id,
             affiliate_code=affiliate_code,
+            checkout_styling=checkout_styling,
             currency=currency,
             metadata=metadata,
             mode=mode,

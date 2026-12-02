@@ -8,11 +8,32 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .recommended_action_changed_resource import RecommendedActionChangedResource
+from .recommended_action_checkout_preview_side import RecommendedActionCheckoutPreviewSide
+
+
+class RecommendedActionPreview_CheckoutChange(UniversalBaseModel):
+    """
+    The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
+    """
+
+    type: typing.Literal["checkout_change"] = "checkout_change"
+    control: RecommendedActionCheckoutPreviewSide
+    plan_id: str
+    treatment: RecommendedActionCheckoutPreviewSide
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
 
 
 class RecommendedActionPreview_WebsiteAbTest(UniversalBaseModel):
     """
-    The website change a recommended action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
+    The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
     """
 
     type: typing.Literal["website_ab_test"] = "website_ab_test"
@@ -35,7 +56,7 @@ class RecommendedActionPreview_WebsiteAbTest(UniversalBaseModel):
 
 class RecommendedActionPreview_WebsiteChange(UniversalBaseModel):
     """
-    The website change a recommended action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
+    The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
     """
 
     type: typing.Literal["website_change"] = "website_change"
@@ -56,6 +77,10 @@ class RecommendedActionPreview_WebsiteChange(UniversalBaseModel):
 
 
 RecommendedActionPreview = typing_extensions.Annotated[
-    typing.Union[RecommendedActionPreview_WebsiteAbTest, RecommendedActionPreview_WebsiteChange],
+    typing.Union[
+        RecommendedActionPreview_CheckoutChange,
+        RecommendedActionPreview_WebsiteAbTest,
+        RecommendedActionPreview_WebsiteChange,
+    ],
     pydantic.Field(discriminator="type"),
 ]

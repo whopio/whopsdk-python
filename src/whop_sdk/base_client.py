@@ -76,6 +76,7 @@ if typing.TYPE_CHECKING:
     from .partner_referral_requests.client import AsyncPartnerReferralRequestsClient, PartnerReferralRequestsClient
     from .partners.client import AsyncPartnersClient, PartnersClient
     from .payment_method_domains.client import AsyncPaymentMethodDomainsClient, PaymentMethodDomainsClient
+    from .payment_method_types.client import AsyncPaymentMethodTypesClient, PaymentMethodTypesClient
     from .payment_methods.client import AsyncPaymentMethodsClient, PaymentMethodsClient
     from .payment_quotes.client import AsyncPaymentQuotesClient, PaymentQuotesClient
     from .payment_rules.client import AsyncPaymentRulesClient, PaymentRulesClient
@@ -266,6 +267,7 @@ class BaseWhop:
         self._partner_referral_requests: typing.Optional[PartnerReferralRequestsClient] = None
         self._partners: typing.Optional[PartnersClient] = None
         self._payment_method_domains: typing.Optional[PaymentMethodDomainsClient] = None
+        self._payment_method_types: typing.Optional[PaymentMethodTypesClient] = None
         self._payment_methods: typing.Optional[PaymentMethodsClient] = None
         self._payment_quotes: typing.Optional[PaymentQuotesClient] = None
         self._payment_rules: typing.Optional[PaymentRulesClient] = None
@@ -830,6 +832,14 @@ class BaseWhop:
         return self._payment_method_domains
 
     @property
+    def payment_method_types(self):
+        if self._payment_method_types is None:
+            from .payment_method_types.client import PaymentMethodTypesClient  # noqa: E402
+
+            self._payment_method_types = PaymentMethodTypesClient(client_wrapper=self._client_wrapper)
+        return self._payment_method_types
+
+    @property
     def payment_methods(self):
         if self._payment_methods is None:
             from .payment_methods.client import PaymentMethodsClient  # noqa: E402
@@ -1277,6 +1287,7 @@ class AsyncBaseWhop:
         self._partner_referral_requests: typing.Optional[AsyncPartnerReferralRequestsClient] = None
         self._partners: typing.Optional[AsyncPartnersClient] = None
         self._payment_method_domains: typing.Optional[AsyncPaymentMethodDomainsClient] = None
+        self._payment_method_types: typing.Optional[AsyncPaymentMethodTypesClient] = None
         self._payment_methods: typing.Optional[AsyncPaymentMethodsClient] = None
         self._payment_quotes: typing.Optional[AsyncPaymentQuotesClient] = None
         self._payment_rules: typing.Optional[AsyncPaymentRulesClient] = None
@@ -1839,6 +1850,14 @@ class AsyncBaseWhop:
 
             self._payment_method_domains = AsyncPaymentMethodDomainsClient(client_wrapper=self._client_wrapper)
         return self._payment_method_domains
+
+    @property
+    def payment_method_types(self):
+        if self._payment_method_types is None:
+            from .payment_method_types.client import AsyncPaymentMethodTypesClient  # noqa: E402
+
+            self._payment_method_types = AsyncPaymentMethodTypesClient(client_wrapper=self._client_wrapper)
+        return self._payment_method_types
 
     @property
     def payment_methods(self):

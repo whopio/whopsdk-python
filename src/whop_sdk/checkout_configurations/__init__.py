@@ -7,6 +7,8 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CreateCheckoutConfigurationsRequestCheckoutStyling,
+        CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle,
         CreateCheckoutConfigurationsRequestMode,
         CreateCheckoutConfigurationsRequestPaymentMethodConfiguration,
         CreateCheckoutConfigurationsRequestThreeDsLevel,
@@ -53,6 +55,8 @@ if typing.TYPE_CHECKING:
         RetrieveCheckoutConfigurationsResponseVariantVisibility,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateCheckoutConfigurationsRequestCheckoutStyling": ".types",
+    "CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle": ".types",
     "CreateCheckoutConfigurationsRequestMode": ".types",
     "CreateCheckoutConfigurationsRequestPaymentMethodConfiguration": ".types",
     "CreateCheckoutConfigurationsRequestThreeDsLevel": ".types",
@@ -122,6 +126,8 @@ def __dir__():
 
 
 __all__ = [
+    "CreateCheckoutConfigurationsRequestCheckoutStyling",
+    "CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle",
     "CreateCheckoutConfigurationsRequestMode",
     "CreateCheckoutConfigurationsRequestPaymentMethodConfiguration",
     "CreateCheckoutConfigurationsRequestThreeDsLevel",
