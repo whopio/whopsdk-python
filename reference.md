@@ -41521,10 +41521,7 @@ client = Whop(
 client.promo_codes.create(
     account_id="biz_xxxxxxxxxxxxxx",
     amount_off=25,
-    base_currency="usd",
     code="AFFILIATE25",
-    new_users_only=True,
-    promo_duration_months=3,
     promo_type="percentage",
 )
 
@@ -41550,15 +41547,7 @@ client.promo_codes.create(
 <dl>
 <dd>
 
-**amount_off:** `float` — The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**base_currency:** `CreatePromoCodesRequestBaseCurrency` 
+**amount_off:** `float` — The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
     
 </dd>
 </dl>
@@ -41574,23 +41563,15 @@ client.promo_codes.create(
 <dl>
 <dd>
 
-**new_users_only:** `bool` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**promo_duration_months:** `int` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
 **promo_type:** `CreatePromoCodesRequestPromoType` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**base_currency:** `typing.Optional[CreatePromoCodesRequestBaseCurrency]` — Defaults to the currency of the account's country, or `usd`.
     
 </dd>
 </dl>
@@ -41622,6 +41603,14 @@ client.promo_codes.create(
 <dl>
 <dd>
 
+**new_users_only:** `typing.Optional[bool]` — Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **one_per_customer:** `typing.Optional[bool]` 
     
 </dd>
@@ -41631,6 +41620,14 @@ client.promo_codes.create(
 <dd>
 
 **product_id:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**promo_duration_months:** `typing.Optional[int]` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
     
 </dd>
 </dl>

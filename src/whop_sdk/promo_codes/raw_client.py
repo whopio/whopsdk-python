@@ -206,16 +206,16 @@ class RawPromoCodesClient:
         *,
         account_id: str,
         amount_off: float,
-        base_currency: CreatePromoCodesRequestBaseCurrency,
         code: str,
-        new_users_only: bool,
-        promo_duration_months: int,
         promo_type: CreatePromoCodesRequestPromoType,
+        base_currency: typing.Optional[CreatePromoCodesRequestBaseCurrency] = OMIT,
         churned_users_only: typing.Optional[bool] = OMIT,
         existing_memberships_only: typing.Optional[bool] = OMIT,
         expires_at: typing.Optional[str] = OMIT,
+        new_users_only: typing.Optional[bool] = OMIT,
         one_per_customer: typing.Optional[bool] = OMIT,
         product_id: typing.Optional[str] = OMIT,
+        promo_duration_months: typing.Optional[int] = OMIT,
         stock: typing.Optional[int] = OMIT,
         unlimited_stock: typing.Optional[bool] = OMIT,
         variant_ids: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -229,19 +229,15 @@ class RawPromoCodesClient:
         account_id : str
 
         amount_off : float
-            The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
-
-        base_currency : CreatePromoCodesRequestBaseCurrency
+            The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
 
         code : str
             The code customers enter at checkout. Stored lowercase.
 
-        new_users_only : bool
-
-        promo_duration_months : int
-            How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
-
         promo_type : CreatePromoCodesRequestPromoType
+
+        base_currency : typing.Optional[CreatePromoCodesRequestBaseCurrency]
+            Defaults to the currency of the account's country, or `usd`.
 
         churned_users_only : typing.Optional[bool]
 
@@ -249,9 +245,15 @@ class RawPromoCodesClient:
 
         expires_at : typing.Optional[str]
 
+        new_users_only : typing.Optional[bool]
+            Defaults to false.
+
         one_per_customer : typing.Optional[bool]
 
         product_id : typing.Optional[str]
+
+        promo_duration_months : typing.Optional[int]
+            How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
 
         stock : typing.Optional[int]
             How many times the code can be used. Required unless `unlimited_stock` is true.
@@ -731,16 +733,16 @@ class AsyncRawPromoCodesClient:
         *,
         account_id: str,
         amount_off: float,
-        base_currency: CreatePromoCodesRequestBaseCurrency,
         code: str,
-        new_users_only: bool,
-        promo_duration_months: int,
         promo_type: CreatePromoCodesRequestPromoType,
+        base_currency: typing.Optional[CreatePromoCodesRequestBaseCurrency] = OMIT,
         churned_users_only: typing.Optional[bool] = OMIT,
         existing_memberships_only: typing.Optional[bool] = OMIT,
         expires_at: typing.Optional[str] = OMIT,
+        new_users_only: typing.Optional[bool] = OMIT,
         one_per_customer: typing.Optional[bool] = OMIT,
         product_id: typing.Optional[str] = OMIT,
+        promo_duration_months: typing.Optional[int] = OMIT,
         stock: typing.Optional[int] = OMIT,
         unlimited_stock: typing.Optional[bool] = OMIT,
         variant_ids: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -754,19 +756,15 @@ class AsyncRawPromoCodesClient:
         account_id : str
 
         amount_off : float
-            The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
-
-        base_currency : CreatePromoCodesRequestBaseCurrency
+            The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
 
         code : str
             The code customers enter at checkout. Stored lowercase.
 
-        new_users_only : bool
-
-        promo_duration_months : int
-            How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
-
         promo_type : CreatePromoCodesRequestPromoType
+
+        base_currency : typing.Optional[CreatePromoCodesRequestBaseCurrency]
+            Defaults to the currency of the account's country, or `usd`.
 
         churned_users_only : typing.Optional[bool]
 
@@ -774,9 +772,15 @@ class AsyncRawPromoCodesClient:
 
         expires_at : typing.Optional[str]
 
+        new_users_only : typing.Optional[bool]
+            Defaults to false.
+
         one_per_customer : typing.Optional[bool]
 
         product_id : typing.Optional[str]
+
+        promo_duration_months : typing.Optional[int]
+            How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
 
         stock : typing.Optional[int]
             How many times the code can be used. Required unless `unlimited_stock` is true.
