@@ -108,6 +108,11 @@ class Account(UniversalBaseModel):
     Distinct customers with a paid receipt at the account in the last 30 days, refreshed every few hours. Computed only on `retrieve` for callers with `stats:read` on the account; `null` otherwise, and when the count is unavailable.
     """
 
+    deleted_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the account was deleted, as an ISO 8601 timestamp. `null` when the account is not deleted.
+    """
+
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
     Account promotional description.
