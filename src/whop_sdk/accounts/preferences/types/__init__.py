@@ -96,6 +96,15 @@ if typing.TYPE_CHECKING:
         UpdatePreferencesRequestFeedbackOptionsItemCategory,
     )
     from .update_preferences_request_merchant_of_record import UpdatePreferencesRequestMerchantOfRecord
+    from .update_preferences_request_pos_receipt import UpdatePreferencesRequestPosReceipt
+    from .update_preferences_request_pos_receipt_logo import UpdatePreferencesRequestPosReceiptLogo
+    from .update_preferences_request_pos_receipt_logo_size import UpdatePreferencesRequestPosReceiptLogoSize
+    from .update_preferences_request_pos_receipt_logo_style import UpdatePreferencesRequestPosReceiptLogoStyle
+    from .update_preferences_request_pos_receipt_paper_width import UpdatePreferencesRequestPosReceiptPaperWidth
+    from .update_preferences_request_pos_receipt_qr_codes_item import UpdatePreferencesRequestPosReceiptQrCodesItem
+    from .update_preferences_request_pos_receipt_qr_codes_item_type import (
+        UpdatePreferencesRequestPosReceiptQrCodesItemType,
+    )
     from .update_preferences_request_preferred_settlement_currency import (
         UpdatePreferencesRequestPreferredSettlementCurrency,
     )
@@ -199,6 +208,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePreferencesRequestFeedbackOptionsItem": ".update_preferences_request_feedback_options_item",
     "UpdatePreferencesRequestFeedbackOptionsItemCategory": ".update_preferences_request_feedback_options_item_category",
     "UpdatePreferencesRequestMerchantOfRecord": ".update_preferences_request_merchant_of_record",
+    "UpdatePreferencesRequestPosReceipt": ".update_preferences_request_pos_receipt",
+    "UpdatePreferencesRequestPosReceiptLogo": ".update_preferences_request_pos_receipt_logo",
+    "UpdatePreferencesRequestPosReceiptLogoSize": ".update_preferences_request_pos_receipt_logo_size",
+    "UpdatePreferencesRequestPosReceiptLogoStyle": ".update_preferences_request_pos_receipt_logo_style",
+    "UpdatePreferencesRequestPosReceiptPaperWidth": ".update_preferences_request_pos_receipt_paper_width",
+    "UpdatePreferencesRequestPosReceiptQrCodesItem": ".update_preferences_request_pos_receipt_qr_codes_item",
+    "UpdatePreferencesRequestPosReceiptQrCodesItemType": ".update_preferences_request_pos_receipt_qr_codes_item_type",
     "UpdatePreferencesRequestPreferredSettlementCurrency": ".update_preferences_request_preferred_settlement_currency",
     "UpdatePreferencesRequestSubscriptionFailureBehavior": ".update_preferences_request_subscription_failure_behavior",
     "UpdatePreferencesResponse": ".update_preferences_response",
@@ -292,6 +308,13 @@ __all__ = [
     "UpdatePreferencesRequestFeedbackOptionsItem",
     "UpdatePreferencesRequestFeedbackOptionsItemCategory",
     "UpdatePreferencesRequestMerchantOfRecord",
+    "UpdatePreferencesRequestPosReceipt",
+    "UpdatePreferencesRequestPosReceiptLogo",
+    "UpdatePreferencesRequestPosReceiptLogoSize",
+    "UpdatePreferencesRequestPosReceiptLogoStyle",
+    "UpdatePreferencesRequestPosReceiptPaperWidth",
+    "UpdatePreferencesRequestPosReceiptQrCodesItem",
+    "UpdatePreferencesRequestPosReceiptQrCodesItemType",
     "UpdatePreferencesRequestPreferredSettlementCurrency",
     "UpdatePreferencesRequestSubscriptionFailureBehavior",
     "UpdatePreferencesResponse",

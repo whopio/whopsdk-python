@@ -14,6 +14,7 @@ from .account_preferences_subscription_failure_behavior import AccountPreference
 from .card_surcharge_preferences import CardSurchargePreferences
 from .customer_tracking_preferences import CustomerTrackingPreferences
 from .feedback_option import FeedbackOption
+from .pos_receipt_preferences import PosReceiptPreferences
 
 
 class AccountPreferences(UniversalBaseModel):
@@ -135,6 +136,11 @@ class AccountPreferences(UniversalBaseModel):
     off_session_payment_rules: bool = pydantic.Field()
     """
     Whether all of this account's payment rules apply to off-session charges, including subscription renewals. Off by default, when renewals skip the rules and other off-session charges use only block and allow rules. Off-session payments still skip 3D Secure rule actions, and review requires an eligible card payment.
+    """
+
+    pos_receipt: PosReceiptPreferences = pydantic.Field()
+    """
+    The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
     """
 
     preferred_settlement_currency: typing.Optional[AccountPreferencesPreferredSettlementCurrency] = pydantic.Field(

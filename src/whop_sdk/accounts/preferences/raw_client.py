@@ -31,6 +31,7 @@ from .types.update_preferences_request_economic_intelligence_duration_key import
 )
 from .types.update_preferences_request_feedback_options_item import UpdatePreferencesRequestFeedbackOptionsItem
 from .types.update_preferences_request_merchant_of_record import UpdatePreferencesRequestMerchantOfRecord
+from .types.update_preferences_request_pos_receipt import UpdatePreferencesRequestPosReceipt
 from .types.update_preferences_request_preferred_settlement_currency import (
     UpdatePreferencesRequestPreferredSettlementCurrency,
 )
@@ -140,6 +141,7 @@ class RawPreferencesClient:
         feedback_options: typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]] = OMIT,
         merchant_of_record: typing.Optional[UpdatePreferencesRequestMerchantOfRecord] = OMIT,
         off_session_payment_rules: typing.Optional[bool] = OMIT,
+        pos_receipt: typing.Optional[UpdatePreferencesRequestPosReceipt] = OMIT,
         preferred_settlement_currency: typing.Optional[UpdatePreferencesRequestPreferredSettlementCurrency] = OMIT,
         renewal_reminder_emails: typing.Optional[bool] = OMIT,
         review_request_emails: typing.Optional[bool] = OMIT,
@@ -158,7 +160,7 @@ class RawPreferencesClient:
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
-        - `company:manage_checkout`: `feedback_options`, `customer_tracking`.
+        - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
 
         To update keys under more than one scope, the API key needs all of those scopes.
@@ -227,6 +229,9 @@ class RawPreferencesClient:
 
         off_session_payment_rules : typing.Optional[bool]
             Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
+
+        pos_receipt : typing.Optional[UpdatePreferencesRequestPosReceipt]
+            Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
 
         preferred_settlement_currency : typing.Optional[UpdatePreferencesRequestPreferredSettlementCurrency]
             Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.
@@ -301,6 +306,9 @@ class RawPreferencesClient:
                 ),
                 "merchant_of_record": merchant_of_record,
                 "off_session_payment_rules": off_session_payment_rules,
+                "pos_receipt": convert_and_respect_annotation_metadata(
+                    object_=pos_receipt, annotation=UpdatePreferencesRequestPosReceipt, direction="write"
+                ),
                 "preferred_settlement_currency": preferred_settlement_currency,
                 "renewal_reminder_emails": renewal_reminder_emails,
                 "review_request_emails": review_request_emails,
@@ -485,6 +493,7 @@ class AsyncRawPreferencesClient:
         feedback_options: typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]] = OMIT,
         merchant_of_record: typing.Optional[UpdatePreferencesRequestMerchantOfRecord] = OMIT,
         off_session_payment_rules: typing.Optional[bool] = OMIT,
+        pos_receipt: typing.Optional[UpdatePreferencesRequestPosReceipt] = OMIT,
         preferred_settlement_currency: typing.Optional[UpdatePreferencesRequestPreferredSettlementCurrency] = OMIT,
         renewal_reminder_emails: typing.Optional[bool] = OMIT,
         review_request_emails: typing.Optional[bool] = OMIT,
@@ -503,7 +512,7 @@ class AsyncRawPreferencesClient:
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
-        - `company:manage_checkout`: `feedback_options`, `customer_tracking`.
+        - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
 
         To update keys under more than one scope, the API key needs all of those scopes.
@@ -572,6 +581,9 @@ class AsyncRawPreferencesClient:
 
         off_session_payment_rules : typing.Optional[bool]
             Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
+
+        pos_receipt : typing.Optional[UpdatePreferencesRequestPosReceipt]
+            Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
 
         preferred_settlement_currency : typing.Optional[UpdatePreferencesRequestPreferredSettlementCurrency]
             Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.
@@ -646,6 +658,9 @@ class AsyncRawPreferencesClient:
                 ),
                 "merchant_of_record": merchant_of_record,
                 "off_session_payment_rules": off_session_payment_rules,
+                "pos_receipt": convert_and_respect_annotation_metadata(
+                    object_=pos_receipt, annotation=UpdatePreferencesRequestPosReceipt, direction="write"
+                ),
                 "preferred_settlement_currency": preferred_settlement_currency,
                 "renewal_reminder_emails": renewal_reminder_emails,
                 "review_request_emails": review_request_emails,

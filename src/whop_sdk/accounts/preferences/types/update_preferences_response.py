@@ -7,6 +7,7 @@ from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ....types.account_affiliate_program import AccountAffiliateProgram
 from ....types.card_surcharge_preferences import CardSurchargePreferences
 from ....types.customer_tracking_preferences import CustomerTrackingPreferences
+from ....types.pos_receipt_preferences import PosReceiptPreferences
 from .update_preferences_response_ads_agreement import UpdatePreferencesResponseAdsAgreement
 from .update_preferences_response_ads_certifications_item import UpdatePreferencesResponseAdsCertificationsItem
 from .update_preferences_response_ads_payment_methods import UpdatePreferencesResponseAdsPaymentMethods
@@ -161,6 +162,11 @@ class UpdatePreferencesResponse(UniversalBaseModel):
     off_session_payment_rules: bool = pydantic.Field()
     """
     Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
+    """
+
+    pos_receipt: PosReceiptPreferences = pydantic.Field()
+    """
+    The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
     """
 
     preferred_settlement_currency: typing.Optional[UpdatePreferencesResponsePreferredSettlementCurrency] = (

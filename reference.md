@@ -53946,7 +53946,7 @@ The required scope depends on which preferences you update.
 - `payment:manage`: `off_session_payment_rules`.
 - `payment:dispute`: `dispute_fighter_enabled`.
 - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
-- `company:manage_checkout`: `feedback_options`, `customer_tracking`.
+- `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
 - `affiliate:update`: `affiliate_program`.
 
 To update keys under more than one scope, the API key needs all of those scopes.
@@ -54151,6 +54151,14 @@ client.accounts.preferences.update(
 <dd>
 
 **off_session_payment_rules:** `typing.Optional[bool]` — Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pos_receipt:** `typing.Optional[UpdatePreferencesRequestPosReceipt]` — Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
     
 </dd>
 </dl>

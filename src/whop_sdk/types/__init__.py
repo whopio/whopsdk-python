@@ -1366,6 +1366,13 @@ if typing.TYPE_CHECKING:
     from .plan_three_ds_levels import PlanThreeDsLevels
     from .plan_types import PlanTypes
     from .plan_visibility import PlanVisibility
+    from .pos_receipt_logo import PosReceiptLogo
+    from .pos_receipt_logo_size import PosReceiptLogoSize
+    from .pos_receipt_logo_style import PosReceiptLogoStyle
+    from .pos_receipt_preferences import PosReceiptPreferences
+    from .pos_receipt_preferences_paper_width import PosReceiptPreferencesPaperWidth
+    from .pos_receipt_qr_code import PosReceiptQrCode
+    from .pos_receipt_qr_code_type import PosReceiptQrCodeType
     from .product import Product
     from .product_affiliate import ProductAffiliate
     from .product_affiliate_status import ProductAffiliateStatus
@@ -2915,6 +2922,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PlanThreeDsLevels": ".plan_three_ds_levels",
     "PlanTypes": ".plan_types",
     "PlanVisibility": ".plan_visibility",
+    "PosReceiptLogo": ".pos_receipt_logo",
+    "PosReceiptLogoSize": ".pos_receipt_logo_size",
+    "PosReceiptLogoStyle": ".pos_receipt_logo_style",
+    "PosReceiptPreferences": ".pos_receipt_preferences",
+    "PosReceiptPreferencesPaperWidth": ".pos_receipt_preferences_paper_width",
+    "PosReceiptQrCode": ".pos_receipt_qr_code",
+    "PosReceiptQrCodeType": ".pos_receipt_qr_code_type",
     "Product": ".product",
     "ProductAffiliate": ".product_affiliate",
     "ProductAffiliateStatus": ".product_affiliate_status",
@@ -4484,6 +4498,13 @@ __all__ = [
     "PlanThreeDsLevels",
     "PlanTypes",
     "PlanVisibility",
+    "PosReceiptLogo",
+    "PosReceiptLogoSize",
+    "PosReceiptLogoStyle",
+    "PosReceiptPreferences",
+    "PosReceiptPreferencesPaperWidth",
+    "PosReceiptQrCode",
+    "PosReceiptQrCodeType",
     "Product",
     "ProductAffiliate",
     "ProductAffiliateStatus",

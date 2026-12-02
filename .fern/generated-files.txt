@@ -156,6 +156,13 @@ src/whop_sdk/accounts/preferences/types/update_preferences_request_economic_inte
 src/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item_category.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_merchant_of_record.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo_size.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo_style.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_paper_width.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_qr_codes_item.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_qr_codes_item_type.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_preferred_settlement_currency.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_subscription_failure_behavior.py
 src/whop_sdk/accounts/preferences/types/update_preferences_response.py
@@ -3700,6 +3707,13 @@ src/whop_sdk/types/plan_three_ds_level.py
 src/whop_sdk/types/plan_three_ds_levels.py
 src/whop_sdk/types/plan_types.py
 src/whop_sdk/types/plan_visibility.py
+src/whop_sdk/types/pos_receipt_logo.py
+src/whop_sdk/types/pos_receipt_logo_size.py
+src/whop_sdk/types/pos_receipt_logo_style.py
+src/whop_sdk/types/pos_receipt_preferences.py
+src/whop_sdk/types/pos_receipt_preferences_paper_width.py
+src/whop_sdk/types/pos_receipt_qr_code.py
+src/whop_sdk/types/pos_receipt_qr_code_type.py
 src/whop_sdk/types/product.py
 src/whop_sdk/types/product_affiliate.py
 src/whop_sdk/types/product_affiliate_status.py
