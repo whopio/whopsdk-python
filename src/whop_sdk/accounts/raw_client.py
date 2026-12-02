@@ -108,7 +108,7 @@ class RawAccountsClient:
             Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         order : typing.Optional[ListAccountsRequestOrder]
-            The field to sort accounts by. `volume` requires `stats:read` on the parent account.
+            The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`.
 
         direction : typing.Optional[ListAccountsRequestDirection]
             Sort direction.
@@ -1664,7 +1664,7 @@ class AsyncRawAccountsClient:
             Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         order : typing.Optional[ListAccountsRequestOrder]
-            The field to sort accounts by. `volume` requires `stats:read` on the parent account.
+            The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`.
 
         direction : typing.Optional[ListAccountsRequestDirection]
             Sort direction.

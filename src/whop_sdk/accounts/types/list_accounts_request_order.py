@@ -2,4 +2,4 @@
 
 import typing
 
-ListAccountsRequestOrder = typing.Union[typing.Literal["created_at", "volume"], typing.Any]
+ListAccountsRequestOrder = typing.Union[typing.Literal["created_at", "volume", "dispute_rate"], typing.Any]
