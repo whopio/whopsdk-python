@@ -8205,7 +8205,7 @@ client.apps.list()
 <dl>
 <dd>
 
-**business_type:** `typing.Optional[str]` — Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. An unknown business type is rejected.
+**business_type:** `typing.Optional[str]` — Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. A blueprint whose `product_category` sits under several is returned under its account's `business_type` when that is one of them. An unknown business type is rejected.
     
 </dd>
 </dl>
