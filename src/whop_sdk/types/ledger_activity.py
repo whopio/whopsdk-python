@@ -42,7 +42,7 @@ class LedgerActivity(UniversalBaseModel):
 
     ledger_account_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The ledger account (a ldgr_ identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true); omitted otherwise. Pair it with `account` to scope drawers and dashboard links to the owning business.
+    The ledger account (a `ldgr_` identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true). Pair it with `account` to scope drawers and dashboard links to the owning business.
     """
 
     line_type: LedgerActivityLineType = pydantic.Field()
@@ -93,7 +93,7 @@ class LedgerActivity(UniversalBaseModel):
 
     source: typing.Optional[LedgerActivitySource] = pydantic.Field(default=None)
     """
-    Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
+    Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
     """
 
     usd_amount: typing.Optional[str] = pydantic.Field(default=None)

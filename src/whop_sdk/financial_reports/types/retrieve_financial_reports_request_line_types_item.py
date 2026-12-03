@@ -26,6 +26,8 @@ RetrieveFinancialReportsRequestLineTypesItem = typing.Union[
         "balance_reservation_reversal",
         "billing_percentage_fee",
         "buyer_fee",
+        "capital_funding",
+        "capital_funding_reversal",
         "capital_withholding",
         "capital_withholding_reversal",
         "card_interchange",
