@@ -1627,6 +1627,7 @@ if typing.TYPE_CHECKING:
     from .team_member_manager import TeamMemberManager
     from .team_member_role import TeamMemberRole
     from .team_member_status import TeamMemberStatus
+    from .team_reports import TeamReports
     from .too_many_requests_error_body import TooManyRequestsErrorBody
     from .too_many_requests_error_body_error import TooManyRequestsErrorBodyError
     from .trade import Trade
@@ -3213,6 +3214,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TeamMemberManager": ".team_member_manager",
     "TeamMemberRole": ".team_member_role",
     "TeamMemberStatus": ".team_member_status",
+    "TeamReports": ".team_reports",
     "TooManyRequestsErrorBody": ".too_many_requests_error_body",
     "TooManyRequestsErrorBodyError": ".too_many_requests_error_body_error",
     "Trade": ".trade",
@@ -4823,6 +4825,7 @@ __all__ = [
     "TeamMemberManager",
     "TeamMemberRole",
     "TeamMemberStatus",
+    "TeamReports",
     "TooManyRequestsErrorBody",
     "TooManyRequestsErrorBodyError",
     "Trade",

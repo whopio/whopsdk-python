@@ -9,6 +9,7 @@ from .team_member_authorized_role import TeamMemberAuthorizedRole
 from .team_member_manager import TeamMemberManager
 from .team_member_role import TeamMemberRole
 from .team_member_status import TeamMemberStatus
+from .team_reports import TeamReports
 from .user_summary import UserSummary
 
 
@@ -26,11 +27,6 @@ class TeamMember(UniversalBaseModel):
     created_at: str = pydantic.Field()
     """
     When the member joined the team or the invite was sent, as an ISO 8601 timestamp. A member who was a customer first keeps the date they were given their role.
-    """
-
-    direct_reports_count: typing.Optional[int] = pydantic.Field(default=None)
-    """
-    How many team members report directly to this member. `null` for invites.
     """
 
     email: typing.Optional[str] = pydantic.Field(default=None)
@@ -56,6 +52,11 @@ class TeamMember(UniversalBaseModel):
     legal_name: typing.Optional[str] = pydantic.Field(default=None)
     """
     The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
+    """
+
+    reports: typing.Optional[TeamReports] = pydantic.Field(default=None)
+    """
+    How many team members report to this member, directly and at every level. `null` for invites.
     """
 
     reports_to_chain: typing.Optional[typing.List[TeamMemberManager]] = None

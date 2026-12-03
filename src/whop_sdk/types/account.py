@@ -32,6 +32,7 @@ from .account_wallet import AccountWallet
 from .checkout_session_payment_method_configuration import CheckoutSessionPaymentMethodConfiguration
 from .file import File
 from .money import Money
+from .team_reports import TeamReports
 from .trading_account import TradingAccount
 from .user_summary import UserSummary
 
@@ -116,11 +117,6 @@ class Account(UniversalBaseModel):
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
     Account promotional description.
-    """
-
-    direct_reports_count: typing.Optional[int] = pydantic.Field(default=None)
-    """
-    How many team members report to the business directly, with no manager above them. Present on single-account reads.
     """
 
     dispute_fighter_enabled: bool = pydantic.Field()
@@ -270,6 +266,11 @@ class Account(UniversalBaseModel):
     recommended_actions: typing.Optional[typing.List[AccountRecommendedAction]] = pydantic.Field(default=None)
     """
     DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
+    """
+
+    reports: typing.Optional[TeamReports] = pydantic.Field(default=None)
+    """
+    How many team members report to the business, directly and at every level. Present on single-account reads.
     """
 
     require2fa: typing_extensions.Annotated[

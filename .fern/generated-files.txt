@@ -3977,6 +3977,7 @@ src/whop_sdk/types/team_member_authorized_role.py
 src/whop_sdk/types/team_member_manager.py
 src/whop_sdk/types/team_member_role.py
 src/whop_sdk/types/team_member_status.py
+src/whop_sdk/types/team_reports.py
 src/whop_sdk/types/too_many_requests_error_body.py
 src/whop_sdk/types/too_many_requests_error_body_error.py
 src/whop_sdk/types/trade.py
