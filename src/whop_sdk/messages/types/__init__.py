@@ -25,6 +25,13 @@ if typing.TYPE_CHECKING:
     from .post_chat_message_created_payload_data_channel import PostChatMessageCreatedPayloadDataChannel
     from .post_chat_message_created_payload_data_channel_type import PostChatMessageCreatedPayloadDataChannelType
     from .post_chat_message_created_payload_type import PostChatMessageCreatedPayloadType
+    from .search_messages_request_content_types_item import SearchMessagesRequestContentTypesItem
+    from .search_messages_request_direction import SearchMessagesRequestDirection
+    from .search_messages_request_kind_item import SearchMessagesRequestKindItem
+    from .search_messages_request_message_type import SearchMessagesRequestMessageType
+    from .search_messages_request_order import SearchMessagesRequestOrder
+    from .search_messages_response import SearchMessagesResponse
+    from .search_messages_response_page_info import SearchMessagesResponsePageInfo
     from .update_messages_request_attachments_item import UpdateMessagesRequestAttachmentsItem
     from .update_messages_request_gifs_item import UpdateMessagesRequestGifsItem
     from .update_messages_request_link_previews_item import UpdateMessagesRequestLinkPreviewsItem
@@ -48,6 +55,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostChatMessageCreatedPayloadDataChannel": ".post_chat_message_created_payload_data_channel",
     "PostChatMessageCreatedPayloadDataChannelType": ".post_chat_message_created_payload_data_channel_type",
     "PostChatMessageCreatedPayloadType": ".post_chat_message_created_payload_type",
+    "SearchMessagesRequestContentTypesItem": ".search_messages_request_content_types_item",
+    "SearchMessagesRequestDirection": ".search_messages_request_direction",
+    "SearchMessagesRequestKindItem": ".search_messages_request_kind_item",
+    "SearchMessagesRequestMessageType": ".search_messages_request_message_type",
+    "SearchMessagesRequestOrder": ".search_messages_request_order",
+    "SearchMessagesResponse": ".search_messages_response",
+    "SearchMessagesResponsePageInfo": ".search_messages_response_page_info",
     "UpdateMessagesRequestAttachmentsItem": ".update_messages_request_attachments_item",
     "UpdateMessagesRequestGifsItem": ".update_messages_request_gifs_item",
     "UpdateMessagesRequestLinkPreviewsItem": ".update_messages_request_link_previews_item",
@@ -95,6 +109,13 @@ __all__ = [
     "PostChatMessageCreatedPayloadDataChannel",
     "PostChatMessageCreatedPayloadDataChannelType",
     "PostChatMessageCreatedPayloadType",
+    "SearchMessagesRequestContentTypesItem",
+    "SearchMessagesRequestDirection",
+    "SearchMessagesRequestKindItem",
+    "SearchMessagesRequestMessageType",
+    "SearchMessagesRequestOrder",
+    "SearchMessagesResponse",
+    "SearchMessagesResponsePageInfo",
     "UpdateMessagesRequestAttachmentsItem",
     "UpdateMessagesRequestGifsItem",
     "UpdateMessagesRequestLinkPreviewsItem",

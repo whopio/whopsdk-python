@@ -16,6 +16,12 @@ from .types.list_messages_request_direction import ListMessagesRequestDirection
 from .types.list_messages_request_order import ListMessagesRequestOrder
 from .types.list_messages_response import ListMessagesResponse
 from .types.list_reactions_messages_response import ListReactionsMessagesResponse
+from .types.search_messages_request_content_types_item import SearchMessagesRequestContentTypesItem
+from .types.search_messages_request_direction import SearchMessagesRequestDirection
+from .types.search_messages_request_kind_item import SearchMessagesRequestKindItem
+from .types.search_messages_request_message_type import SearchMessagesRequestMessageType
+from .types.search_messages_request_order import SearchMessagesRequestOrder
+from .types.search_messages_response import SearchMessagesResponse
 from .types.update_messages_request_attachments_item import UpdateMessagesRequestAttachmentsItem
 from .types.update_messages_request_gifs_item import UpdateMessagesRequestGifsItem
 from .types.update_messages_request_link_previews_item import UpdateMessagesRequestLinkPreviewsItem
@@ -254,6 +260,128 @@ class MessagesClient:
             request_options=request_options,
         )
         return _response.data
+
+    def search(
+        self,
+        *,
+        kind: typing.Optional[
+            typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]
+        ] = None,
+        query: typing.Optional[str] = None,
+        account_id: typing.Optional[str] = None,
+        experience_id: typing.Optional[str] = None,
+        channel_id: typing.Optional[str] = None,
+        author_user_id: typing.Optional[str] = None,
+        mentioned_user_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        content_types: typing.Optional[
+            typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]
+        ] = None,
+        pinned: typing.Optional[bool] = None,
+        message_type: typing.Optional[SearchMessagesRequestMessageType] = None,
+        created_after: typing.Optional[str] = None,
+        created_before: typing.Optional[str] = None,
+        order: typing.Optional[SearchMessagesRequestOrder] = None,
+        direction: typing.Optional[SearchMessagesRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SyncPager[ChatMessage, SearchMessagesResponse]:
+        """
+        Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+
+        Parameters
+        ----------
+        kind : typing.Optional[typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]]
+            Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+
+        query : typing.Optional[str]
+            Text to search for. Omit to filter accessible messages.
+
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+
+        experience_id : typing.Optional[str]
+            Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+
+        channel_id : typing.Optional[str]
+            Channel ID. Search messages in this channel only.
+
+        author_user_id : typing.Optional[str]
+            User ID of the message author, prefixed `user_`.
+
+        mentioned_user_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Return messages that mention any of these user IDs.
+
+        content_types : typing.Optional[typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]]
+            Return messages with any of these attachment or content types.
+
+        pinned : typing.Optional[bool]
+            Filter messages by whether they are pinned.
+
+        message_type : typing.Optional[SearchMessagesRequestMessageType]
+            Message type to search. System messages are excluded from search.
+
+        created_after : typing.Optional[str]
+            Return messages created after this ISO 8601 timestamp.
+
+        created_before : typing.Optional[str]
+            Return messages created before this ISO 8601 timestamp.
+
+        order : typing.Optional[SearchMessagesRequestOrder]
+            How to sort messages.
+
+        direction : typing.Optional[SearchMessagesRequestDirection]
+            Sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SyncPager[ChatMessage, SearchMessagesResponse]
+            Matching messages
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-01",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        response = client.messages.search()
+        for item in response:
+            yield item
+        # alternatively, you can paginate page-by-page
+        for page in response.iter_pages():
+            yield page
+        """
+        return self._raw_client.search(
+            kind=kind,
+            query=query,
+            account_id=account_id,
+            experience_id=experience_id,
+            channel_id=channel_id,
+            author_user_id=author_user_id,
+            mentioned_user_ids=mentioned_user_ids,
+            content_types=content_types,
+            pinned=pinned,
+            message_type=message_type,
+            created_after=created_after,
+            created_before=created_before,
+            order=order,
+            direction=direction,
+            first=first,
+            after=after,
+            request_options=request_options,
+        )
 
     def retrieve(
         self,
@@ -883,6 +1011,137 @@ class AsyncMessagesClient:
             request_options=request_options,
         )
         return _response.data
+
+    async def search(
+        self,
+        *,
+        kind: typing.Optional[
+            typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]
+        ] = None,
+        query: typing.Optional[str] = None,
+        account_id: typing.Optional[str] = None,
+        experience_id: typing.Optional[str] = None,
+        channel_id: typing.Optional[str] = None,
+        author_user_id: typing.Optional[str] = None,
+        mentioned_user_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        content_types: typing.Optional[
+            typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]
+        ] = None,
+        pinned: typing.Optional[bool] = None,
+        message_type: typing.Optional[SearchMessagesRequestMessageType] = None,
+        created_after: typing.Optional[str] = None,
+        created_before: typing.Optional[str] = None,
+        order: typing.Optional[SearchMessagesRequestOrder] = None,
+        direction: typing.Optional[SearchMessagesRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncPager[ChatMessage, SearchMessagesResponse]:
+        """
+        Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+
+        Parameters
+        ----------
+        kind : typing.Optional[typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]]
+            Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+
+        query : typing.Optional[str]
+            Text to search for. Omit to filter accessible messages.
+
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+
+        experience_id : typing.Optional[str]
+            Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+
+        channel_id : typing.Optional[str]
+            Channel ID. Search messages in this channel only.
+
+        author_user_id : typing.Optional[str]
+            User ID of the message author, prefixed `user_`.
+
+        mentioned_user_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Return messages that mention any of these user IDs.
+
+        content_types : typing.Optional[typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]]
+            Return messages with any of these attachment or content types.
+
+        pinned : typing.Optional[bool]
+            Filter messages by whether they are pinned.
+
+        message_type : typing.Optional[SearchMessagesRequestMessageType]
+            Message type to search. System messages are excluded from search.
+
+        created_after : typing.Optional[str]
+            Return messages created after this ISO 8601 timestamp.
+
+        created_before : typing.Optional[str]
+            Return messages created before this ISO 8601 timestamp.
+
+        order : typing.Optional[SearchMessagesRequestOrder]
+            How to sort messages.
+
+        direction : typing.Optional[SearchMessagesRequestDirection]
+            Sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncPager[ChatMessage, SearchMessagesResponse]
+            Matching messages
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-01",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            response = await client.messages.search()
+            async for item in response:
+                yield item
+
+            # alternatively, you can paginate page-by-page
+            async for page in response.iter_pages():
+                yield page
+
+
+        asyncio.run(main())
+        """
+        return await self._raw_client.search(
+            kind=kind,
+            query=query,
+            account_id=account_id,
+            experience_id=experience_id,
+            channel_id=channel_id,
+            author_user_id=author_user_id,
+            mentioned_user_ids=mentioned_user_ids,
+            content_types=content_types,
+            pinned=pinned,
+            message_type=message_type,
+            created_after=created_after,
+            created_before=created_before,
+            order=order,
+            direction=direction,
+            first=first,
+            after=after,
+            request_options=request_options,
+        )
 
     async def retrieve(
         self,

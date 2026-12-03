@@ -16,9 +16,11 @@ from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
+from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.chat_message import ChatMessage
 from ..types.chat_reaction import ChatReaction
+from ..types.v1error_response import V1ErrorResponse
 from .types.create_messages_request_attachments_item import CreateMessagesRequestAttachmentsItem
 from .types.create_messages_request_gifs_item import CreateMessagesRequestGifsItem
 from .types.create_messages_request_link_previews_item import CreateMessagesRequestLinkPreviewsItem
@@ -27,6 +29,12 @@ from .types.list_messages_request_direction import ListMessagesRequestDirection
 from .types.list_messages_request_order import ListMessagesRequestOrder
 from .types.list_messages_response import ListMessagesResponse
 from .types.list_reactions_messages_response import ListReactionsMessagesResponse
+from .types.search_messages_request_content_types_item import SearchMessagesRequestContentTypesItem
+from .types.search_messages_request_direction import SearchMessagesRequestDirection
+from .types.search_messages_request_kind_item import SearchMessagesRequestKindItem
+from .types.search_messages_request_message_type import SearchMessagesRequestMessageType
+from .types.search_messages_request_order import SearchMessagesRequestOrder
+from .types.search_messages_response import SearchMessagesResponse
 from .types.update_messages_request_attachments_item import UpdateMessagesRequestAttachmentsItem
 from .types.update_messages_request_gifs_item import UpdateMessagesRequestGifsItem
 from .types.update_messages_request_link_previews_item import UpdateMessagesRequestLinkPreviewsItem
@@ -376,6 +384,215 @@ class RawMessagesClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def search(
+        self,
+        *,
+        kind: typing.Optional[
+            typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]
+        ] = None,
+        query: typing.Optional[str] = None,
+        account_id: typing.Optional[str] = None,
+        experience_id: typing.Optional[str] = None,
+        channel_id: typing.Optional[str] = None,
+        author_user_id: typing.Optional[str] = None,
+        mentioned_user_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        content_types: typing.Optional[
+            typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]
+        ] = None,
+        pinned: typing.Optional[bool] = None,
+        message_type: typing.Optional[SearchMessagesRequestMessageType] = None,
+        created_after: typing.Optional[str] = None,
+        created_before: typing.Optional[str] = None,
+        order: typing.Optional[SearchMessagesRequestOrder] = None,
+        direction: typing.Optional[SearchMessagesRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SyncPager[ChatMessage, SearchMessagesResponse]:
+        """
+        Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+
+        Parameters
+        ----------
+        kind : typing.Optional[typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]]
+            Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+
+        query : typing.Optional[str]
+            Text to search for. Omit to filter accessible messages.
+
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+
+        experience_id : typing.Optional[str]
+            Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+
+        channel_id : typing.Optional[str]
+            Channel ID. Search messages in this channel only.
+
+        author_user_id : typing.Optional[str]
+            User ID of the message author, prefixed `user_`.
+
+        mentioned_user_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Return messages that mention any of these user IDs.
+
+        content_types : typing.Optional[typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]]
+            Return messages with any of these attachment or content types.
+
+        pinned : typing.Optional[bool]
+            Filter messages by whether they are pinned.
+
+        message_type : typing.Optional[SearchMessagesRequestMessageType]
+            Message type to search. System messages are excluded from search.
+
+        created_after : typing.Optional[str]
+            Return messages created after this ISO 8601 timestamp.
+
+        created_before : typing.Optional[str]
+            Return messages created before this ISO 8601 timestamp.
+
+        order : typing.Optional[SearchMessagesRequestOrder]
+            How to sort messages.
+
+        direction : typing.Optional[SearchMessagesRequestDirection]
+            Sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SyncPager[ChatMessage, SearchMessagesResponse]
+            Matching messages
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "messages/search",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "kind": kind,
+                "query": query,
+                "account_id": account_id,
+                "experience_id": experience_id,
+                "channel_id": channel_id,
+                "author_user_id": author_user_id,
+                "mentioned_user_ids": mentioned_user_ids,
+                "content_types": content_types,
+                "pinned": pinned,
+                "message_type": message_type,
+                "created_after": created_after,
+                "created_before": created_before,
+                "order": order,
+                "direction": direction,
+                "first": first,
+                "after": after,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _parsed_response = typing.cast(
+                    SearchMessagesResponse,
+                    parse_obj_as(
+                        type_=SearchMessagesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                _items = _parsed_response.data
+                _has_next = False
+                _get_next = None
+                if _parsed_response.page_info is not None:
+                    _parsed_next = _parsed_response.page_info.end_cursor
+                    _has_next = _parsed_next is not None and _parsed_next != ""
+                    _get_next = lambda: self.search(
+                        kind=kind,
+                        query=query,
+                        account_id=account_id,
+                        experience_id=experience_id,
+                        channel_id=channel_id,
+                        author_user_id=author_user_id,
+                        mentioned_user_ids=mentioned_user_ids,
+                        content_types=content_types,
+                        pinned=pinned,
+                        message_type=message_type,
+                        created_after=created_after,
+                        created_before=created_before,
+                        order=order,
+                        direction=direction,
+                        first=first,
+                        after=_parsed_next,
+                        request_options=request_options,
+                    )
+                return SyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        V1ErrorResponse,
+                        parse_obj_as(
+                            type_=V1ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1415,6 +1632,218 @@ class AsyncRawMessagesClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def search(
+        self,
+        *,
+        kind: typing.Optional[
+            typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]
+        ] = None,
+        query: typing.Optional[str] = None,
+        account_id: typing.Optional[str] = None,
+        experience_id: typing.Optional[str] = None,
+        channel_id: typing.Optional[str] = None,
+        author_user_id: typing.Optional[str] = None,
+        mentioned_user_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        content_types: typing.Optional[
+            typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]
+        ] = None,
+        pinned: typing.Optional[bool] = None,
+        message_type: typing.Optional[SearchMessagesRequestMessageType] = None,
+        created_after: typing.Optional[str] = None,
+        created_before: typing.Optional[str] = None,
+        order: typing.Optional[SearchMessagesRequestOrder] = None,
+        direction: typing.Optional[SearchMessagesRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncPager[ChatMessage, SearchMessagesResponse]:
+        """
+        Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+
+        Parameters
+        ----------
+        kind : typing.Optional[typing.Union[SearchMessagesRequestKindItem, typing.Sequence[SearchMessagesRequestKindItem]]]
+            Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+
+        query : typing.Optional[str]
+            Text to search for. Omit to filter accessible messages.
+
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+
+        experience_id : typing.Optional[str]
+            Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+
+        channel_id : typing.Optional[str]
+            Channel ID. Search messages in this channel only.
+
+        author_user_id : typing.Optional[str]
+            User ID of the message author, prefixed `user_`.
+
+        mentioned_user_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Return messages that mention any of these user IDs.
+
+        content_types : typing.Optional[typing.Union[SearchMessagesRequestContentTypesItem, typing.Sequence[SearchMessagesRequestContentTypesItem]]]
+            Return messages with any of these attachment or content types.
+
+        pinned : typing.Optional[bool]
+            Filter messages by whether they are pinned.
+
+        message_type : typing.Optional[SearchMessagesRequestMessageType]
+            Message type to search. System messages are excluded from search.
+
+        created_after : typing.Optional[str]
+            Return messages created after this ISO 8601 timestamp.
+
+        created_before : typing.Optional[str]
+            Return messages created before this ISO 8601 timestamp.
+
+        order : typing.Optional[SearchMessagesRequestOrder]
+            How to sort messages.
+
+        direction : typing.Optional[SearchMessagesRequestDirection]
+            Sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncPager[ChatMessage, SearchMessagesResponse]
+            Matching messages
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "messages/search",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "kind": kind,
+                "query": query,
+                "account_id": account_id,
+                "experience_id": experience_id,
+                "channel_id": channel_id,
+                "author_user_id": author_user_id,
+                "mentioned_user_ids": mentioned_user_ids,
+                "content_types": content_types,
+                "pinned": pinned,
+                "message_type": message_type,
+                "created_after": created_after,
+                "created_before": created_before,
+                "order": order,
+                "direction": direction,
+                "first": first,
+                "after": after,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _parsed_response = typing.cast(
+                    SearchMessagesResponse,
+                    parse_obj_as(
+                        type_=SearchMessagesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                _items = _parsed_response.data
+                _has_next = False
+                _get_next = None
+                if _parsed_response.page_info is not None:
+                    _parsed_next = _parsed_response.page_info.end_cursor
+                    _has_next = _parsed_next is not None and _parsed_next != ""
+
+                    async def _get_next():
+                        return await self.search(
+                            kind=kind,
+                            query=query,
+                            account_id=account_id,
+                            experience_id=experience_id,
+                            channel_id=channel_id,
+                            author_user_id=author_user_id,
+                            mentioned_user_ids=mentioned_user_ids,
+                            content_types=content_types,
+                            pinned=pinned,
+                            message_type=message_type,
+                            created_after=created_after,
+                            created_before=created_before,
+                            order=order,
+                            direction=direction,
+                            first=first,
+                            after=_parsed_next,
+                            request_options=request_options,
+                        )
+
+                return AsyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        V1ErrorResponse,
+                        parse_obj_as(
+                            type_=V1ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

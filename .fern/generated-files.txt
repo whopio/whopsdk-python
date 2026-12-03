@@ -1451,6 +1451,13 @@ src/whop_sdk/messages/types/post_chat_message_created_payload_data_audience_type
 src/whop_sdk/messages/types/post_chat_message_created_payload_data_channel.py
 src/whop_sdk/messages/types/post_chat_message_created_payload_data_channel_type.py
 src/whop_sdk/messages/types/post_chat_message_created_payload_type.py
+src/whop_sdk/messages/types/search_messages_request_content_types_item.py
+src/whop_sdk/messages/types/search_messages_request_direction.py
+src/whop_sdk/messages/types/search_messages_request_kind_item.py
+src/whop_sdk/messages/types/search_messages_request_message_type.py
+src/whop_sdk/messages/types/search_messages_request_order.py
+src/whop_sdk/messages/types/search_messages_response.py
+src/whop_sdk/messages/types/search_messages_response_page_info.py
 src/whop_sdk/messages/types/update_messages_request_attachments_item.py
 src/whop_sdk/messages/types/update_messages_request_gifs_item.py
 src/whop_sdk/messages/types/update_messages_request_link_previews_item.py
