@@ -4,9 +4,11 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .product_dimensions import ProductDimensions
 from .product_experience import ProductExperience
 from .product_gallery_image import ProductGalleryImage
 from .product_public_variant import ProductPublicVariant
+from .product_weight import ProductWeight
 
 
 class ProductListItem(UniversalBaseModel):
@@ -18,6 +20,11 @@ class ProductListItem(UniversalBaseModel):
     average_review_rating: float = pydantic.Field()
     """
     Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available.
+    """
+
+    collect_shipping_address: bool = pydantic.Field()
+    """
+    Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
     """
 
     created_at: str = pydantic.Field()
@@ -33,6 +40,11 @@ class ProductListItem(UniversalBaseModel):
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
     Written description displayed on the product page. `null` if none is set.
+    """
+
+    dimensions: typing.Optional[ProductDimensions] = pydantic.Field(default=None)
+    """
+    Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set.
     """
 
     experiences: typing.List[ProductExperience]
@@ -101,6 +113,11 @@ class ProductListItem(UniversalBaseModel):
     visibility: typing.Optional[str] = pydantic.Field(default=None)
     """
     Whether the product is publicly visible, hidden, or archived.
+    """
+
+    weight: typing.Optional[ProductWeight] = pydantic.Field(default=None)
+    """
+    Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set.
     """
 
     if IS_PYDANTIC_V2:

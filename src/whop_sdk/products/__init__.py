@@ -8,9 +8,13 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         CreateProductsRequestCustomCta,
+        CreateProductsRequestDimensions,
+        CreateProductsRequestDimensionsUnit,
         CreateProductsRequestGalleryImagesItem,
         CreateProductsRequestGlobalAffiliateStatus,
         CreateProductsRequestMemberAffiliateStatus,
+        CreateProductsRequestWeight,
+        CreateProductsRequestWeightUnit,
         DeleteProductsResponse,
         ListProductsRequestBillingTypesItem,
         ListProductsRequestDirection,
@@ -33,13 +37,21 @@ if typing.TYPE_CHECKING:
         PostProductUpdatedPayloadApiVersion,
         PostProductUpdatedPayloadType,
         UpdateProductsRequestBannerImage,
+        UpdateProductsRequestDimensions,
+        UpdateProductsRequestDimensionsUnit,
         UpdateProductsRequestGalleryImagesItem,
+        UpdateProductsRequestWeight,
+        UpdateProductsRequestWeightUnit,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateProductsRequestCustomCta": ".types",
+    "CreateProductsRequestDimensions": ".types",
+    "CreateProductsRequestDimensionsUnit": ".types",
     "CreateProductsRequestGalleryImagesItem": ".types",
     "CreateProductsRequestGlobalAffiliateStatus": ".types",
     "CreateProductsRequestMemberAffiliateStatus": ".types",
+    "CreateProductsRequestWeight": ".types",
+    "CreateProductsRequestWeightUnit": ".types",
     "DeleteProductsResponse": ".types",
     "ListProductsRequestBillingTypesItem": ".types",
     "ListProductsRequestDirection": ".types",
@@ -62,7 +74,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostProductUpdatedPayloadApiVersion": ".types",
     "PostProductUpdatedPayloadType": ".types",
     "UpdateProductsRequestBannerImage": ".types",
+    "UpdateProductsRequestDimensions": ".types",
+    "UpdateProductsRequestDimensionsUnit": ".types",
     "UpdateProductsRequestGalleryImagesItem": ".types",
+    "UpdateProductsRequestWeight": ".types",
+    "UpdateProductsRequestWeightUnit": ".types",
 }
 
 
@@ -89,9 +105,13 @@ def __dir__():
 
 __all__ = [
     "CreateProductsRequestCustomCta",
+    "CreateProductsRequestDimensions",
+    "CreateProductsRequestDimensionsUnit",
     "CreateProductsRequestGalleryImagesItem",
     "CreateProductsRequestGlobalAffiliateStatus",
     "CreateProductsRequestMemberAffiliateStatus",
+    "CreateProductsRequestWeight",
+    "CreateProductsRequestWeightUnit",
     "DeleteProductsResponse",
     "ListProductsRequestBillingTypesItem",
     "ListProductsRequestDirection",
@@ -114,5 +134,9 @@ __all__ = [
     "PostProductUpdatedPayloadApiVersion",
     "PostProductUpdatedPayloadType",
     "UpdateProductsRequestBannerImage",
+    "UpdateProductsRequestDimensions",
+    "UpdateProductsRequestDimensionsUnit",
     "UpdateProductsRequestGalleryImagesItem",
+    "UpdateProductsRequestWeight",
+    "UpdateProductsRequestWeightUnit",
 ]

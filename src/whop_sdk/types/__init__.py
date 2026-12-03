@@ -1396,6 +1396,8 @@ if typing.TYPE_CHECKING:
     from .product_affiliate_status import ProductAffiliateStatus
     from .product_affiliate_user import ProductAffiliateUser
     from .product_custom_cta import ProductCustomCta
+    from .product_dimensions import ProductDimensions
+    from .product_dimensions_unit import ProductDimensionsUnit
     from .product_experience import ProductExperience
     from .product_experience_app import ProductExperienceApp
     from .product_gallery_image import ProductGalleryImage
@@ -1412,6 +1414,8 @@ if typing.TYPE_CHECKING:
     from .product_public_variant_billing_type import ProductPublicVariantBillingType
     from .product_public_variant_visibility import ProductPublicVariantVisibility
     from .product_tax_code_product_types import ProductTaxCodeProductTypes
+    from .product_weight import ProductWeight
+    from .product_weight_unit import ProductWeightUnit
     from .promo_code import PromoCode
     from .promo_code_affiliate import PromoCodeAffiliate
     from .promo_code_affiliate_user import PromoCodeAffiliateUser
@@ -2987,6 +2991,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProductAffiliateStatus": ".product_affiliate_status",
     "ProductAffiliateUser": ".product_affiliate_user",
     "ProductCustomCta": ".product_custom_cta",
+    "ProductDimensions": ".product_dimensions",
+    "ProductDimensionsUnit": ".product_dimensions_unit",
     "ProductExperience": ".product_experience",
     "ProductExperienceApp": ".product_experience_app",
     "ProductGalleryImage": ".product_gallery_image",
@@ -3003,6 +3009,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProductPublicVariantBillingType": ".product_public_variant_billing_type",
     "ProductPublicVariantVisibility": ".product_public_variant_visibility",
     "ProductTaxCodeProductTypes": ".product_tax_code_product_types",
+    "ProductWeight": ".product_weight",
+    "ProductWeightUnit": ".product_weight_unit",
     "PromoCode": ".promo_code",
     "PromoCodeAffiliate": ".promo_code_affiliate",
     "PromoCodeAffiliateUser": ".promo_code_affiliate_user",
@@ -4598,6 +4606,8 @@ __all__ = [
     "ProductAffiliateStatus",
     "ProductAffiliateUser",
     "ProductCustomCta",
+    "ProductDimensions",
+    "ProductDimensionsUnit",
     "ProductExperience",
     "ProductExperienceApp",
     "ProductGalleryImage",
@@ -4614,6 +4624,8 @@ __all__ = [
     "ProductPublicVariantBillingType",
     "ProductPublicVariantVisibility",
     "ProductTaxCodeProductTypes",
+    "ProductWeight",
+    "ProductWeightUnit",
     "PromoCode",
     "PromoCodeAffiliate",
     "PromoCodeAffiliateUser",

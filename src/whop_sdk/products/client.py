@@ -9,16 +9,20 @@ from ..types.product import Product
 from ..types.product_list_item import ProductListItem
 from .raw_client import AsyncRawProductsClient, RawProductsClient
 from .types.create_products_request_custom_cta import CreateProductsRequestCustomCta
+from .types.create_products_request_dimensions import CreateProductsRequestDimensions
 from .types.create_products_request_gallery_images_item import CreateProductsRequestGalleryImagesItem
 from .types.create_products_request_global_affiliate_status import CreateProductsRequestGlobalAffiliateStatus
 from .types.create_products_request_member_affiliate_status import CreateProductsRequestMemberAffiliateStatus
+from .types.create_products_request_weight import CreateProductsRequestWeight
 from .types.delete_products_response import DeleteProductsResponse
 from .types.list_products_request_billing_types_item import ListProductsRequestBillingTypesItem
 from .types.list_products_request_direction import ListProductsRequestDirection
 from .types.list_products_request_order import ListProductsRequestOrder
 from .types.list_products_response import ListProductsResponse
 from .types.update_products_request_banner_image import UpdateProductsRequestBannerImage
+from .types.update_products_request_dimensions import UpdateProductsRequestDimensions
 from .types.update_products_request_gallery_images_item import UpdateProductsRequestGalleryImagesItem
+from .types.update_products_request_weight import UpdateProductsRequestWeight
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -182,6 +186,7 @@ class ProductsClient:
         custom_cta_url: typing.Optional[str] = OMIT,
         custom_statement_descriptor: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[CreateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]] = OMIT,
         global_affiliate_percentage: typing.Optional[float] = OMIT,
         global_affiliate_status: typing.Optional[CreateProductsRequestGlobalAffiliateStatus] = OMIT,
@@ -195,6 +200,7 @@ class ProductsClient:
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Product:
         """
@@ -222,6 +228,9 @@ class ProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[CreateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -262,6 +271,9 @@ class ProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[CreateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -273,6 +285,10 @@ class ProductsClient:
         Examples
         --------
         from whop_sdk import Whop
+        from whop_sdk.products import (
+            CreateProductsRequestDimensions,
+            CreateProductsRequestWeight,
+        )
 
         client = Whop(
             "2026-12-03-1",
@@ -280,7 +296,17 @@ class ProductsClient:
             token="YOUR_TOKEN",
         )
         client.products.create(
-            title="Interior Deep Clean",
+            dimensions=CreateProductsRequestDimensions(
+                height=2.0,
+                length=6.5,
+                unit="in",
+                width=4.0,
+            ),
+            title="Detailing brush",
+            weight=CreateProductsRequestWeight(
+                unit="oz",
+                value=8.0,
+            ),
         )
         """
         _response = self._raw_client.create(
@@ -291,6 +317,7 @@ class ProductsClient:
             custom_cta_url=custom_cta_url,
             custom_statement_descriptor=custom_statement_descriptor,
             description=description,
+            dimensions=dimensions,
             gallery_images=gallery_images,
             global_affiliate_percentage=global_affiliate_percentage,
             global_affiliate_status=global_affiliate_status,
@@ -304,6 +331,7 @@ class ProductsClient:
             route=route,
             send_welcome_message=send_welcome_message,
             visibility=visibility,
+            weight=weight,
             request_options=request_options,
         )
         return _response.data
@@ -380,6 +408,7 @@ class ProductsClient:
         *,
         banner_image: typing.Optional[UpdateProductsRequestBannerImage] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[UpdateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]] = OMIT,
         headline: typing.Optional[str] = OMIT,
         labels: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -388,6 +417,7 @@ class ProductsClient:
         send_welcome_message: typing.Optional[bool] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Product:
         """
@@ -403,6 +433,9 @@ class ProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[UpdateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -428,6 +461,9 @@ class ProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[UpdateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -439,6 +475,7 @@ class ProductsClient:
         Examples
         --------
         from whop_sdk import Whop
+        from whop_sdk.products import UpdateProductsRequestWeight
 
         client = Whop(
             "2026-12-03-1",
@@ -447,12 +484,17 @@ class ProductsClient:
         )
         client.products.update(
             id="id",
+            weight=UpdateProductsRequestWeight(
+                unit="kg",
+                value=0.25,
+            ),
         )
         """
         _response = self._raw_client.update(
             id,
             banner_image=banner_image,
             description=description,
+            dimensions=dimensions,
             gallery_images=gallery_images,
             headline=headline,
             labels=labels,
@@ -461,6 +503,7 @@ class ProductsClient:
             send_welcome_message=send_welcome_message,
             title=title,
             visibility=visibility,
+            weight=weight,
             request_options=request_options,
         )
         return _response.data
@@ -699,6 +742,7 @@ class AsyncProductsClient:
         custom_cta_url: typing.Optional[str] = OMIT,
         custom_statement_descriptor: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[CreateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]] = OMIT,
         global_affiliate_percentage: typing.Optional[float] = OMIT,
         global_affiliate_status: typing.Optional[CreateProductsRequestGlobalAffiliateStatus] = OMIT,
@@ -712,6 +756,7 @@ class AsyncProductsClient:
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Product:
         """
@@ -739,6 +784,9 @@ class AsyncProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[CreateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -779,6 +827,9 @@ class AsyncProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[CreateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -792,6 +843,10 @@ class AsyncProductsClient:
         import asyncio
 
         from whop_sdk import AsyncWhop
+        from whop_sdk.products import (
+            CreateProductsRequestDimensions,
+            CreateProductsRequestWeight,
+        )
 
         client = AsyncWhop(
             "2026-12-03-1",
@@ -802,7 +857,17 @@ class AsyncProductsClient:
 
         async def main() -> None:
             await client.products.create(
-                title="Interior Deep Clean",
+                dimensions=CreateProductsRequestDimensions(
+                    height=2.0,
+                    length=6.5,
+                    unit="in",
+                    width=4.0,
+                ),
+                title="Detailing brush",
+                weight=CreateProductsRequestWeight(
+                    unit="oz",
+                    value=8.0,
+                ),
             )
 
 
@@ -816,6 +881,7 @@ class AsyncProductsClient:
             custom_cta_url=custom_cta_url,
             custom_statement_descriptor=custom_statement_descriptor,
             description=description,
+            dimensions=dimensions,
             gallery_images=gallery_images,
             global_affiliate_percentage=global_affiliate_percentage,
             global_affiliate_status=global_affiliate_status,
@@ -829,6 +895,7 @@ class AsyncProductsClient:
             route=route,
             send_welcome_message=send_welcome_message,
             visibility=visibility,
+            weight=weight,
             request_options=request_options,
         )
         return _response.data
@@ -923,6 +990,7 @@ class AsyncProductsClient:
         *,
         banner_image: typing.Optional[UpdateProductsRequestBannerImage] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[UpdateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]] = OMIT,
         headline: typing.Optional[str] = OMIT,
         labels: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -931,6 +999,7 @@ class AsyncProductsClient:
         send_welcome_message: typing.Optional[bool] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Product:
         """
@@ -946,6 +1015,9 @@ class AsyncProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[UpdateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -971,6 +1043,9 @@ class AsyncProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[UpdateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -984,6 +1059,7 @@ class AsyncProductsClient:
         import asyncio
 
         from whop_sdk import AsyncWhop
+        from whop_sdk.products import UpdateProductsRequestWeight
 
         client = AsyncWhop(
             "2026-12-03-1",
@@ -995,6 +1071,10 @@ class AsyncProductsClient:
         async def main() -> None:
             await client.products.update(
                 id="id",
+                weight=UpdateProductsRequestWeight(
+                    unit="kg",
+                    value=0.25,
+                ),
             )
 
 
@@ -1004,6 +1084,7 @@ class AsyncProductsClient:
             id,
             banner_image=banner_image,
             description=description,
+            dimensions=dimensions,
             gallery_images=gallery_images,
             headline=headline,
             labels=labels,
@@ -1012,6 +1093,7 @@ class AsyncProductsClient:
             send_welcome_message=send_welcome_message,
             title=title,
             visibility=visibility,
+            weight=weight,
             request_options=request_options,
         )
         return _response.data

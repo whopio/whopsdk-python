@@ -7,9 +7,13 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .create_products_request_custom_cta import CreateProductsRequestCustomCta
+    from .create_products_request_dimensions import CreateProductsRequestDimensions
+    from .create_products_request_dimensions_unit import CreateProductsRequestDimensionsUnit
     from .create_products_request_gallery_images_item import CreateProductsRequestGalleryImagesItem
     from .create_products_request_global_affiliate_status import CreateProductsRequestGlobalAffiliateStatus
     from .create_products_request_member_affiliate_status import CreateProductsRequestMemberAffiliateStatus
+    from .create_products_request_weight import CreateProductsRequestWeight
+    from .create_products_request_weight_unit import CreateProductsRequestWeightUnit
     from .delete_products_response import DeleteProductsResponse
     from .list_products_request_billing_types_item import ListProductsRequestBillingTypesItem
     from .list_products_request_direction import ListProductsRequestDirection
@@ -32,12 +36,20 @@ if typing.TYPE_CHECKING:
     from .post_product_updated_payload_api_version import PostProductUpdatedPayloadApiVersion
     from .post_product_updated_payload_type import PostProductUpdatedPayloadType
     from .update_products_request_banner_image import UpdateProductsRequestBannerImage
+    from .update_products_request_dimensions import UpdateProductsRequestDimensions
+    from .update_products_request_dimensions_unit import UpdateProductsRequestDimensionsUnit
     from .update_products_request_gallery_images_item import UpdateProductsRequestGalleryImagesItem
+    from .update_products_request_weight import UpdateProductsRequestWeight
+    from .update_products_request_weight_unit import UpdateProductsRequestWeightUnit
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateProductsRequestCustomCta": ".create_products_request_custom_cta",
+    "CreateProductsRequestDimensions": ".create_products_request_dimensions",
+    "CreateProductsRequestDimensionsUnit": ".create_products_request_dimensions_unit",
     "CreateProductsRequestGalleryImagesItem": ".create_products_request_gallery_images_item",
     "CreateProductsRequestGlobalAffiliateStatus": ".create_products_request_global_affiliate_status",
     "CreateProductsRequestMemberAffiliateStatus": ".create_products_request_member_affiliate_status",
+    "CreateProductsRequestWeight": ".create_products_request_weight",
+    "CreateProductsRequestWeightUnit": ".create_products_request_weight_unit",
     "DeleteProductsResponse": ".delete_products_response",
     "ListProductsRequestBillingTypesItem": ".list_products_request_billing_types_item",
     "ListProductsRequestDirection": ".list_products_request_direction",
@@ -60,7 +72,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostProductUpdatedPayloadApiVersion": ".post_product_updated_payload_api_version",
     "PostProductUpdatedPayloadType": ".post_product_updated_payload_type",
     "UpdateProductsRequestBannerImage": ".update_products_request_banner_image",
+    "UpdateProductsRequestDimensions": ".update_products_request_dimensions",
+    "UpdateProductsRequestDimensionsUnit": ".update_products_request_dimensions_unit",
     "UpdateProductsRequestGalleryImagesItem": ".update_products_request_gallery_images_item",
+    "UpdateProductsRequestWeight": ".update_products_request_weight",
+    "UpdateProductsRequestWeightUnit": ".update_products_request_weight_unit",
 }
 
 
@@ -87,9 +103,13 @@ def __dir__():
 
 __all__ = [
     "CreateProductsRequestCustomCta",
+    "CreateProductsRequestDimensions",
+    "CreateProductsRequestDimensionsUnit",
     "CreateProductsRequestGalleryImagesItem",
     "CreateProductsRequestGlobalAffiliateStatus",
     "CreateProductsRequestMemberAffiliateStatus",
+    "CreateProductsRequestWeight",
+    "CreateProductsRequestWeightUnit",
     "DeleteProductsResponse",
     "ListProductsRequestBillingTypesItem",
     "ListProductsRequestDirection",
@@ -112,5 +132,9 @@ __all__ = [
     "PostProductUpdatedPayloadApiVersion",
     "PostProductUpdatedPayloadType",
     "UpdateProductsRequestBannerImage",
+    "UpdateProductsRequestDimensions",
+    "UpdateProductsRequestDimensionsUnit",
     "UpdateProductsRequestGalleryImagesItem",
+    "UpdateProductsRequestWeight",
+    "UpdateProductsRequestWeightUnit",
 ]

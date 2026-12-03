@@ -20,16 +20,20 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..types.product import Product
 from ..types.product_list_item import ProductListItem
 from .types.create_products_request_custom_cta import CreateProductsRequestCustomCta
+from .types.create_products_request_dimensions import CreateProductsRequestDimensions
 from .types.create_products_request_gallery_images_item import CreateProductsRequestGalleryImagesItem
 from .types.create_products_request_global_affiliate_status import CreateProductsRequestGlobalAffiliateStatus
 from .types.create_products_request_member_affiliate_status import CreateProductsRequestMemberAffiliateStatus
+from .types.create_products_request_weight import CreateProductsRequestWeight
 from .types.delete_products_response import DeleteProductsResponse
 from .types.list_products_request_billing_types_item import ListProductsRequestBillingTypesItem
 from .types.list_products_request_direction import ListProductsRequestDirection
 from .types.list_products_request_order import ListProductsRequestOrder
 from .types.list_products_response import ListProductsResponse
 from .types.update_products_request_banner_image import UpdateProductsRequestBannerImage
+from .types.update_products_request_dimensions import UpdateProductsRequestDimensions
 from .types.update_products_request_gallery_images_item import UpdateProductsRequestGalleryImagesItem
+from .types.update_products_request_weight import UpdateProductsRequestWeight
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -258,6 +262,7 @@ class RawProductsClient:
         custom_cta_url: typing.Optional[str] = OMIT,
         custom_statement_descriptor: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[CreateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]] = OMIT,
         global_affiliate_percentage: typing.Optional[float] = OMIT,
         global_affiliate_status: typing.Optional[CreateProductsRequestGlobalAffiliateStatus] = OMIT,
@@ -271,6 +276,7 @@ class RawProductsClient:
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Product]:
         """
@@ -298,6 +304,9 @@ class RawProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[CreateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -338,6 +347,9 @@ class RawProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[CreateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -357,6 +369,9 @@ class RawProductsClient:
                 "custom_cta_url": custom_cta_url,
                 "custom_statement_descriptor": custom_statement_descriptor,
                 "description": description,
+                "dimensions": convert_and_respect_annotation_metadata(
+                    object_=dimensions, annotation=typing.Optional[CreateProductsRequestDimensions], direction="write"
+                ),
                 "gallery_images": convert_and_respect_annotation_metadata(
                     object_=gallery_images,
                     annotation=typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]],
@@ -375,6 +390,9 @@ class RawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "title": title,
                 "visibility": visibility,
+                "weight": convert_and_respect_annotation_metadata(
+                    object_=weight, annotation=typing.Optional[CreateProductsRequestWeight], direction="write"
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -548,6 +566,7 @@ class RawProductsClient:
         *,
         banner_image: typing.Optional[UpdateProductsRequestBannerImage] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[UpdateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]] = OMIT,
         headline: typing.Optional[str] = OMIT,
         labels: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -556,6 +575,7 @@ class RawProductsClient:
         send_welcome_message: typing.Optional[bool] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Product]:
         """
@@ -571,6 +591,9 @@ class RawProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[UpdateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -596,6 +619,9 @@ class RawProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[UpdateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -615,6 +641,9 @@ class RawProductsClient:
                     direction="write",
                 ),
                 "description": description,
+                "dimensions": convert_and_respect_annotation_metadata(
+                    object_=dimensions, annotation=typing.Optional[UpdateProductsRequestDimensions], direction="write"
+                ),
                 "gallery_images": convert_and_respect_annotation_metadata(
                     object_=gallery_images,
                     annotation=typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]],
@@ -627,6 +656,9 @@ class RawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "title": title,
                 "visibility": visibility,
+                "weight": convert_and_respect_annotation_metadata(
+                    object_=weight, annotation=typing.Optional[UpdateProductsRequestWeight], direction="write"
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -1051,6 +1083,7 @@ class AsyncRawProductsClient:
         custom_cta_url: typing.Optional[str] = OMIT,
         custom_statement_descriptor: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[CreateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]] = OMIT,
         global_affiliate_percentage: typing.Optional[float] = OMIT,
         global_affiliate_status: typing.Optional[CreateProductsRequestGlobalAffiliateStatus] = OMIT,
@@ -1064,6 +1097,7 @@ class AsyncRawProductsClient:
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Product]:
         """
@@ -1091,6 +1125,9 @@ class AsyncRawProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[CreateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -1131,6 +1168,9 @@ class AsyncRawProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[CreateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1150,6 +1190,9 @@ class AsyncRawProductsClient:
                 "custom_cta_url": custom_cta_url,
                 "custom_statement_descriptor": custom_statement_descriptor,
                 "description": description,
+                "dimensions": convert_and_respect_annotation_metadata(
+                    object_=dimensions, annotation=typing.Optional[CreateProductsRequestDimensions], direction="write"
+                ),
                 "gallery_images": convert_and_respect_annotation_metadata(
                     object_=gallery_images,
                     annotation=typing.Optional[typing.Sequence[CreateProductsRequestGalleryImagesItem]],
@@ -1168,6 +1211,9 @@ class AsyncRawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "title": title,
                 "visibility": visibility,
+                "weight": convert_and_respect_annotation_metadata(
+                    object_=weight, annotation=typing.Optional[CreateProductsRequestWeight], direction="write"
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -1343,6 +1389,7 @@ class AsyncRawProductsClient:
         *,
         banner_image: typing.Optional[UpdateProductsRequestBannerImage] = OMIT,
         description: typing.Optional[str] = OMIT,
+        dimensions: typing.Optional[UpdateProductsRequestDimensions] = OMIT,
         gallery_images: typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]] = OMIT,
         headline: typing.Optional[str] = OMIT,
         labels: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -1351,6 +1398,7 @@ class AsyncRawProductsClient:
         send_welcome_message: typing.Optional[bool] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
+        weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Product]:
         """
@@ -1366,6 +1414,9 @@ class AsyncRawProductsClient:
 
         description : typing.Optional[str]
             A written description displayed on the product page. Maximum 1,500 characters.
+
+        dimensions : typing.Optional[UpdateProductsRequestDimensions]
+            Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
 
         gallery_images : typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]]
             Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
@@ -1391,6 +1442,9 @@ class AsyncRawProductsClient:
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
+        weight : typing.Optional[UpdateProductsRequestWeight]
+            Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1410,6 +1464,9 @@ class AsyncRawProductsClient:
                     direction="write",
                 ),
                 "description": description,
+                "dimensions": convert_and_respect_annotation_metadata(
+                    object_=dimensions, annotation=typing.Optional[UpdateProductsRequestDimensions], direction="write"
+                ),
                 "gallery_images": convert_and_respect_annotation_metadata(
                     object_=gallery_images,
                     annotation=typing.Optional[typing.Sequence[UpdateProductsRequestGalleryImagesItem]],
@@ -1422,6 +1479,9 @@ class AsyncRawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "title": title,
                 "visibility": visibility,
+                "weight": convert_and_respect_annotation_metadata(
+                    object_=weight, annotation=typing.Optional[UpdateProductsRequestWeight], direction="write"
+                ),
             },
             headers={
                 "content-type": "application/json",

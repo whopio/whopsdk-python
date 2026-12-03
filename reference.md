@@ -41231,6 +41231,7 @@ Creates a new product for an account.
 ```python
 from whop_sdk import Whop
 from whop_sdk.environment import WhopEnvironment
+from whop_sdk.products import CreateProductsRequestDimensions, CreateProductsRequestWeight
 
 client = Whop(
     token="<token>",
@@ -41238,7 +41239,17 @@ client = Whop(
 )
 
 client.products.create(
-    title="Interior Deep Clean",
+    dimensions=CreateProductsRequestDimensions(
+        height=2,
+        length=6.5,
+        unit="in",
+        width=4,
+    ),
+    title="Detailing brush",
+    weight=CreateProductsRequestWeight(
+        unit="oz",
+        value=8,
+    ),
 )
 
 ```
@@ -41304,6 +41315,14 @@ client.products.create(
 <dd>
 
 **description:** `typing.Optional[str]` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `typing.Optional[CreateProductsRequestDimensions]` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -41408,6 +41427,14 @@ client.products.create(
 <dd>
 
 **visibility:** `typing.Optional[str]` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `typing.Optional[CreateProductsRequestWeight]` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>
@@ -41602,6 +41629,7 @@ Updates an existing product.
 ```python
 from whop_sdk import Whop
 from whop_sdk.environment import WhopEnvironment
+from whop_sdk.products import UpdateProductsRequestWeight
 
 client = Whop(
     token="<token>",
@@ -41610,6 +41638,10 @@ client = Whop(
 
 client.products.update(
     id="id",
+    weight=UpdateProductsRequestWeight(
+        unit="kg",
+        value=0.25,
+    ),
 )
 
 ```
@@ -41643,6 +41675,14 @@ client.products.update(
 <dd>
 
 **description:** `typing.Optional[str]` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `typing.Optional[UpdateProductsRequestDimensions]` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -41707,6 +41747,14 @@ client.products.update(
 <dd>
 
 **visibility:** `typing.Optional[str]` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `typing.Optional[UpdateProductsRequestWeight]` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>

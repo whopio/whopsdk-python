@@ -2099,9 +2099,13 @@ src/whop_sdk/products/client.py
 src/whop_sdk/products/raw_client.py
 src/whop_sdk/products/types/__init__.py
 src/whop_sdk/products/types/create_products_request_custom_cta.py
+src/whop_sdk/products/types/create_products_request_dimensions.py
+src/whop_sdk/products/types/create_products_request_dimensions_unit.py
 src/whop_sdk/products/types/create_products_request_gallery_images_item.py
 src/whop_sdk/products/types/create_products_request_global_affiliate_status.py
 src/whop_sdk/products/types/create_products_request_member_affiliate_status.py
+src/whop_sdk/products/types/create_products_request_weight.py
+src/whop_sdk/products/types/create_products_request_weight_unit.py
 src/whop_sdk/products/types/delete_products_response.py
 src/whop_sdk/products/types/list_products_request_billing_types_item.py
 src/whop_sdk/products/types/list_products_request_direction.py
@@ -2124,7 +2128,11 @@ src/whop_sdk/products/types/post_product_updated_payload.py
 src/whop_sdk/products/types/post_product_updated_payload_api_version.py
 src/whop_sdk/products/types/post_product_updated_payload_type.py
 src/whop_sdk/products/types/update_products_request_banner_image.py
+src/whop_sdk/products/types/update_products_request_dimensions.py
+src/whop_sdk/products/types/update_products_request_dimensions_unit.py
 src/whop_sdk/products/types/update_products_request_gallery_images_item.py
+src/whop_sdk/products/types/update_products_request_weight.py
+src/whop_sdk/products/types/update_products_request_weight_unit.py
 src/whop_sdk/promo_codes/__init__.py
 src/whop_sdk/promo_codes/client.py
 src/whop_sdk/promo_codes/raw_client.py
@@ -3761,6 +3769,8 @@ src/whop_sdk/types/product_affiliate.py
 src/whop_sdk/types/product_affiliate_status.py
 src/whop_sdk/types/product_affiliate_user.py
 src/whop_sdk/types/product_custom_cta.py
+src/whop_sdk/types/product_dimensions.py
+src/whop_sdk/types/product_dimensions_unit.py
 src/whop_sdk/types/product_experience.py
 src/whop_sdk/types/product_experience_app.py
 src/whop_sdk/types/product_gallery_image.py
@@ -3777,6 +3787,8 @@ src/whop_sdk/types/product_public_variant.py
 src/whop_sdk/types/product_public_variant_billing_type.py
 src/whop_sdk/types/product_public_variant_visibility.py
 src/whop_sdk/types/product_tax_code_product_types.py
+src/whop_sdk/types/product_weight.py
+src/whop_sdk/types/product_weight_unit.py
 src/whop_sdk/types/promo_code.py
 src/whop_sdk/types/promo_code_affiliate.py
 src/whop_sdk/types/promo_code_affiliate_user.py
