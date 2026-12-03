@@ -34550,6 +34550,87 @@ client.payment_method_types.retrieve_card_present_onboarding(
 </dl>
 </details>
 
+<details><summary><code>client.payment_method_types.<a href="src/whop_sdk/payment_method_types/client.py">request_card_present_onboarding</a>(...) -> CardPresentOnboarding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.payment_method_types.request_card_present_onboarding(
+    platform="ios",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**platform:** `RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform` — The Tap to Pay platform to answer for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `typing.Optional[str]` — The account (`biz_`) to onboard. Defaults to the caller's own account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.payment_method_types.<a href="src/whop_sdk/payment_method_types/client.py">create_card_present_session</a>(...) -> CreateCardPresentSessionPaymentMethodTypesResponse</code></summary>
 <dl>
 <dd>

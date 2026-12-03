@@ -11,6 +11,7 @@ if typing.TYPE_CHECKING:
         CreateCardPresentSessionPaymentMethodTypesResponse,
         CreateCardPresentSessionPaymentMethodTypesResponseObject,
         CreateCardPresentSessionPaymentMethodTypesResponseType,
+        RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
         RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -18,6 +19,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateCardPresentSessionPaymentMethodTypesResponse": ".types",
     "CreateCardPresentSessionPaymentMethodTypesResponseObject": ".types",
     "CreateCardPresentSessionPaymentMethodTypesResponseType": ".types",
+    "RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform": ".types",
     "RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform": ".types",
 }
 
@@ -48,5 +50,6 @@ __all__ = [
     "CreateCardPresentSessionPaymentMethodTypesResponse",
     "CreateCardPresentSessionPaymentMethodTypesResponseObject",
     "CreateCardPresentSessionPaymentMethodTypesResponseType",
+    "RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform",
     "RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform",
 ]

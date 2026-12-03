@@ -18,6 +18,9 @@ if typing.TYPE_CHECKING:
     from .create_card_present_session_payment_method_types_response_type import (
         CreateCardPresentSessionPaymentMethodTypesResponseType,
     )
+    from .request_card_present_onboarding_payment_method_types_request_platform import (
+        RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
+    )
     from .retrieve_card_present_onboarding_payment_method_types_request_platform import (
         RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform,
     )
@@ -26,6 +29,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateCardPresentSessionPaymentMethodTypesResponse": ".create_card_present_session_payment_method_types_response",
     "CreateCardPresentSessionPaymentMethodTypesResponseObject": ".create_card_present_session_payment_method_types_response_object",
     "CreateCardPresentSessionPaymentMethodTypesResponseType": ".create_card_present_session_payment_method_types_response_type",
+    "RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform": ".request_card_present_onboarding_payment_method_types_request_platform",
     "RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform": ".retrieve_card_present_onboarding_payment_method_types_request_platform",
 }
 
@@ -56,5 +60,6 @@ __all__ = [
     "CreateCardPresentSessionPaymentMethodTypesResponse",
     "CreateCardPresentSessionPaymentMethodTypesResponseObject",
     "CreateCardPresentSessionPaymentMethodTypesResponseType",
+    "RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform",
     "RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform",
 ]
