@@ -3,5 +3,5 @@
 import typing
 
 PaymentQuoteLocatedBy = typing.Union[
-    typing.Literal["shipping_address", "address", "presentment_country", "ip_address"], typing.Any
+    typing.Literal["shipping_address", "address", "presentment_country", "ip_address", "seller_address"], typing.Any
 ]

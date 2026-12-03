@@ -1648,6 +1648,8 @@ src/whop_sdk/payment_quotes/raw_client.py
 src/whop_sdk/payment_quotes/types/__init__.py
 src/whop_sdk/payment_quotes/types/create_payment_quotes_request_address.py
 src/whop_sdk/payment_quotes/types/create_payment_quotes_request_line_items_item.py
+src/whop_sdk/payment_quotes/types/create_payment_quotes_request_payment_method.py
+src/whop_sdk/payment_quotes/types/create_payment_quotes_request_payment_method_type.py
 src/whop_sdk/payment_quotes/types/create_payment_quotes_request_shipping_address.py
 src/whop_sdk/payment_quotes/types/create_payment_quotes_request_tax_ids_item.py
 src/whop_sdk/payment_quotes/types/create_payment_quotes_request_tax_ids_item_type.py

@@ -6,9 +6,11 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.payment_input_variant import PaymentInputVariant
 from ..types.payment_quote import PaymentQuote
+from ..types.payment_register_discount import PaymentRegisterDiscount
 from .raw_client import AsyncRawPaymentQuotesClient, RawPaymentQuotesClient
 from .types.create_payment_quotes_request_address import CreatePaymentQuotesRequestAddress
 from .types.create_payment_quotes_request_line_items_item import CreatePaymentQuotesRequestLineItemsItem
+from .types.create_payment_quotes_request_payment_method import CreatePaymentQuotesRequestPaymentMethod
 from .types.create_payment_quotes_request_shipping_address import CreatePaymentQuotesRequestShippingAddress
 from .types.create_payment_quotes_request_tax_ids_item import CreatePaymentQuotesRequestTaxIdsItem
 
@@ -36,8 +38,10 @@ class PaymentQuotesClient:
         *,
         account_id: str,
         address: typing.Optional[CreatePaymentQuotesRequestAddress] = OMIT,
+        discount: typing.Optional[PaymentRegisterDiscount] = OMIT,
         ip_address: typing.Optional[str] = OMIT,
         line_items: typing.Optional[typing.Sequence[CreatePaymentQuotesRequestLineItemsItem]] = OMIT,
+        payment_method: typing.Optional[CreatePaymentQuotesRequestPaymentMethod] = OMIT,
         presentment_country: typing.Optional[str] = OMIT,
         presentment_currency: typing.Optional[str] = OMIT,
         shipping_address: typing.Optional[CreatePaymentQuotesRequestShippingAddress] = OMIT,
@@ -59,11 +63,17 @@ class PaymentQuotesClient:
         address : typing.Optional[CreatePaymentQuotesRequestAddress]
             The buyer's billing address. Where tax is calculated when no shipping address is given, and the address a tax registration belongs to. A seller that collects tax on this purchase needs the buyer located by a `country` here, on `shipping_address`, a `presentment_country`, or an `ip_address`; without one the quote is refused with `quote_location_required`. Only the keys you supply are kept. The payment that consumes the quote must put the buyer in the same place, by country, state and postal code, through its own `shipping_address` or its confirmation token's billing address, or it is refused with `quote_mismatch`.
 
+        discount : typing.Optional[PaymentRegisterDiscount]
+            A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a `card_present` `payment_method`, and requires `payment:manage` on the account. Whop takes each line's discount off the line, then the promo code, then the payment's `discount`. Tax is calculated on the discounted amounts.
+
         ip_address : typing.Optional[str]
             The buyer's IP address, when your server makes the call on their behalf. Locates the buyer when neither address carries a country and no `presentment_country` is sent. A quote located this way (`located_by` is `ip_address`) is a preview: a payment refuses it with `quote_preview_only`, so quote again with the buyer's address before paying. Also where `presentment_currency` `auto` and `recommended_currencies` find the buyer's local currency, and where a payment method must be able to collect it.
 
         line_items : typing.Optional[typing.Sequence[CreatePaymentQuotesRequestLineItemsItem]]
             What the buyer is purchasing. Each entry names an existing variant by `variant_id`. Several entries form a cart, which requires every variant to be compatible, belong to this account, and use the same currency.
+
+        payment_method : typing.Optional[CreatePaymentQuotesRequestPaymentMethod]
+            Prices the purchase as an in-person sale. Send `{ "type": "card_present" }` to quote what a `card_present` payment charges: tax is calculated at the account's business address, and `discount` and `line_items[].discount` are taken off before tax. A `card_present` payment then charges the quote with `quote_id`. An in-person quote takes no `address`, `shipping_address`, `tax_ids`, `ip_address`, `presentment_currency` or `presentment_country`.
 
         presentment_country : typing.Optional[str]
             The country to price the purchase for, as an ISO 3166-1 alpha-2 code such as `JP`, when the buyer chose one: a store's country picker. Prices in the currency `auto` would pick for a buyer in that country, so send it instead of `presentment_currency`, never with it. Whether a payment method can collect that currency is still judged where the buyer is: by `ip_address`, and by this country only without one. With no address that carries a country, tax is estimated for this country (`located_by` is `presentment_country`) at the country level, and a quote located this way is a preview a payment refuses with `quote_preview_only`. Send it only once the buyer has chosen a country: without it, an `ip_address` estimates more precisely, such as for a US state. For a country Whop has no currency for, the quote is priced as `auto` for the buyer's `ip_address`, and tax is still estimated for the country.
@@ -113,8 +123,10 @@ class PaymentQuotesClient:
         _response = self._raw_client.create(
             account_id=account_id,
             address=address,
+            discount=discount,
             ip_address=ip_address,
             line_items=line_items,
+            payment_method=payment_method,
             presentment_country=presentment_country,
             presentment_currency=presentment_currency,
             shipping_address=shipping_address,
@@ -181,8 +193,10 @@ class AsyncPaymentQuotesClient:
         *,
         account_id: str,
         address: typing.Optional[CreatePaymentQuotesRequestAddress] = OMIT,
+        discount: typing.Optional[PaymentRegisterDiscount] = OMIT,
         ip_address: typing.Optional[str] = OMIT,
         line_items: typing.Optional[typing.Sequence[CreatePaymentQuotesRequestLineItemsItem]] = OMIT,
+        payment_method: typing.Optional[CreatePaymentQuotesRequestPaymentMethod] = OMIT,
         presentment_country: typing.Optional[str] = OMIT,
         presentment_currency: typing.Optional[str] = OMIT,
         shipping_address: typing.Optional[CreatePaymentQuotesRequestShippingAddress] = OMIT,
@@ -204,11 +218,17 @@ class AsyncPaymentQuotesClient:
         address : typing.Optional[CreatePaymentQuotesRequestAddress]
             The buyer's billing address. Where tax is calculated when no shipping address is given, and the address a tax registration belongs to. A seller that collects tax on this purchase needs the buyer located by a `country` here, on `shipping_address`, a `presentment_country`, or an `ip_address`; without one the quote is refused with `quote_location_required`. Only the keys you supply are kept. The payment that consumes the quote must put the buyer in the same place, by country, state and postal code, through its own `shipping_address` or its confirmation token's billing address, or it is refused with `quote_mismatch`.
 
+        discount : typing.Optional[PaymentRegisterDiscount]
+            A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a `card_present` `payment_method`, and requires `payment:manage` on the account. Whop takes each line's discount off the line, then the promo code, then the payment's `discount`. Tax is calculated on the discounted amounts.
+
         ip_address : typing.Optional[str]
             The buyer's IP address, when your server makes the call on their behalf. Locates the buyer when neither address carries a country and no `presentment_country` is sent. A quote located this way (`located_by` is `ip_address`) is a preview: a payment refuses it with `quote_preview_only`, so quote again with the buyer's address before paying. Also where `presentment_currency` `auto` and `recommended_currencies` find the buyer's local currency, and where a payment method must be able to collect it.
 
         line_items : typing.Optional[typing.Sequence[CreatePaymentQuotesRequestLineItemsItem]]
             What the buyer is purchasing. Each entry names an existing variant by `variant_id`. Several entries form a cart, which requires every variant to be compatible, belong to this account, and use the same currency.
+
+        payment_method : typing.Optional[CreatePaymentQuotesRequestPaymentMethod]
+            Prices the purchase as an in-person sale. Send `{ "type": "card_present" }` to quote what a `card_present` payment charges: tax is calculated at the account's business address, and `discount` and `line_items[].discount` are taken off before tax. A `card_present` payment then charges the quote with `quote_id`. An in-person quote takes no `address`, `shipping_address`, `tax_ids`, `ip_address`, `presentment_currency` or `presentment_country`.
 
         presentment_country : typing.Optional[str]
             The country to price the purchase for, as an ISO 3166-1 alpha-2 code such as `JP`, when the buyer chose one: a store's country picker. Prices in the currency `auto` would pick for a buyer in that country, so send it instead of `presentment_currency`, never with it. Whether a payment method can collect that currency is still judged where the buyer is: by `ip_address`, and by this country only without one. With no address that carries a country, tax is estimated for this country (`located_by` is `presentment_country`) at the country level, and a quote located this way is a preview a payment refuses with `quote_preview_only`. Send it only once the buyer has chosen a country: without it, an `ip_address` estimates more precisely, such as for a US state. For a country Whop has no currency for, the quote is priced as `auto` for the buyer's `ip_address`, and tax is still estimated for the country.
@@ -266,8 +286,10 @@ class AsyncPaymentQuotesClient:
         _response = await self._raw_client.create(
             account_id=account_id,
             address=address,
+            discount=discount,
             ip_address=ip_address,
             line_items=line_items,
+            payment_method=payment_method,
             presentment_country=presentment_country,
             presentment_currency=presentment_currency,
             shipping_address=shipping_address,

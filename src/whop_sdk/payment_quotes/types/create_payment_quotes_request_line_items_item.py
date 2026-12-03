@@ -4,9 +4,15 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...types.payment_register_discount import PaymentRegisterDiscount
 
 
 class CreatePaymentQuotesRequestLineItemsItem(UniversalBaseModel):
+    discount: typing.Optional[PaymentRegisterDiscount] = pydantic.Field(default=None)
+    """
+    A discount typed at the register for this line. It comes off the line's price for its full quantity, and can't be more than that price. Only with a `card_present` `payment_method`, and requires `payment:manage` on the account. Whop takes each line's discount off the line, then the promo code, then the payment's `discount`. Tax is calculated on the discounted amounts.
+    """
+
     quantity: typing.Optional[int] = pydantic.Field(default=None)
     """
     How many units of the variant to purchase. Defaults to 1; more than 1 requires the variant to allow multiple quantities.

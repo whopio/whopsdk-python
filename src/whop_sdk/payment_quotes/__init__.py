@@ -9,6 +9,8 @@ if typing.TYPE_CHECKING:
     from .types import (
         CreatePaymentQuotesRequestAddress,
         CreatePaymentQuotesRequestLineItemsItem,
+        CreatePaymentQuotesRequestPaymentMethod,
+        CreatePaymentQuotesRequestPaymentMethodType,
         CreatePaymentQuotesRequestShippingAddress,
         CreatePaymentQuotesRequestTaxIdsItem,
         CreatePaymentQuotesRequestTaxIdsItemType,
@@ -16,6 +18,8 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "CreatePaymentQuotesRequestAddress": ".types",
     "CreatePaymentQuotesRequestLineItemsItem": ".types",
+    "CreatePaymentQuotesRequestPaymentMethod": ".types",
+    "CreatePaymentQuotesRequestPaymentMethodType": ".types",
     "CreatePaymentQuotesRequestShippingAddress": ".types",
     "CreatePaymentQuotesRequestTaxIdsItem": ".types",
     "CreatePaymentQuotesRequestTaxIdsItemType": ".types",
@@ -46,6 +50,8 @@ def __dir__():
 __all__ = [
     "CreatePaymentQuotesRequestAddress",
     "CreatePaymentQuotesRequestLineItemsItem",
+    "CreatePaymentQuotesRequestPaymentMethod",
+    "CreatePaymentQuotesRequestPaymentMethodType",
     "CreatePaymentQuotesRequestShippingAddress",
     "CreatePaymentQuotesRequestTaxIdsItem",
     "CreatePaymentQuotesRequestTaxIdsItemType",
