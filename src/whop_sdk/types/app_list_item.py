@@ -109,6 +109,16 @@ class AppListItem(UniversalBaseModel):
     Whether Whop publishes this app.
     """
 
+    localized_description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`.
+    """
+
+    localized_name: str = pydantic.Field()
+    """
+    The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`.
+    """
+
     migrated_from_website: typing.Optional[AppMigratedFromWebsite] = pydantic.Field(default=None)
     """
     The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
