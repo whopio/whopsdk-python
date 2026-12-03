@@ -4195,9 +4195,6 @@ src/whop_sdk/verifications/types/create_verifications_response_selfie.py
 src/whop_sdk/verifications/types/create_verifications_response_selfie_capture.py
 src/whop_sdk/verifications/types/create_verifications_response_selfie_status.py
 src/whop_sdk/verifications/types/create_verifications_response_status.py
-src/whop_sdk/verifications/types/generate_document_url_verifications_request_document.py
-src/whop_sdk/verifications/types/generate_document_url_verifications_response.py
-src/whop_sdk/verifications/types/generate_document_url_verifications_response_document.py
 src/whop_sdk/verifications/types/list_verifications_request_direction.py
 src/whop_sdk/verifications/types/list_verifications_request_order.py
 src/whop_sdk/verifications/types/list_verifications_response.py
