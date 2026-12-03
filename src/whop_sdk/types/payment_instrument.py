@@ -12,7 +12,7 @@ from .payment_method_icons import PaymentMethodIcons
 class PaymentInstrument(UniversalBaseModel):
     card: typing.Optional[PaymentInstrumentCard] = pydantic.Field(default=None)
     """
-    Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
+    Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.
     """
 
     crypto: typing.Optional[PaymentInstrumentCrypto] = pydantic.Field(default=None)

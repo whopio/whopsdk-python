@@ -27,6 +27,11 @@ class PaymentInstrumentCard(UniversalBaseModel):
     The issuer identification number, also called the BIN: the card's leading six or eight digits, which identify the issuing bank. Null when the processor did not report it.
     """
 
+    issuing_country: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code, such as `US`. Null for Apple Pay and Google Pay, for a removed payment method, and when the issuing country is not known.
+    """
+
     last4: typing.Optional[str] = pydantic.Field(default=None)
     """
     The card's last four digits, when captured.
