@@ -74,6 +74,11 @@ class ChatMessage(UniversalBaseModel):
 
     poll: typing.Optional[ChatMessagePoll] = None
     reaction_counts: typing.List[MessageReactionCount]
+    reply_count: int = pydantic.Field()
+    """
+    Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message.
+    """
+
     replying_to_message: typing.Optional["ChatMessage"] = pydantic.Field(default=None)
     """
     The replied-to message. Omitted unless `include_replying_to_message=true`. Includes all message fields except `replying_to_message`. `null` when this message is deleted or no same-channel target exists.
