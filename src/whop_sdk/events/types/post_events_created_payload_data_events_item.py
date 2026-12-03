@@ -7,6 +7,7 @@ import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...types.money import Money
 from .post_events_created_payload_data_events_item_context import PostEventsCreatedPayloadDataEventsItemContext
+from .post_events_created_payload_data_events_item_related import PostEventsCreatedPayloadDataEventsItemRelated
 from .post_events_created_payload_data_events_item_user import PostEventsCreatedPayloadDataEventsItemUser
 
 
@@ -44,6 +45,11 @@ class PostEventsCreatedPayloadDataEventsItem(UniversalBaseModel):
     referrer_url: typing.Optional[str] = pydantic.Field(default=None)
     """
     The page that linked to `url`.
+    """
+
+    related: typing.Optional[PostEventsCreatedPayloadDataEventsItemRelated] = pydantic.Field(default=None)
+    """
+    Records the event relates to. Left out when the event has none.
     """
 
     title: typing.Optional[str] = pydantic.Field(default=None)

@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...types.receipt_line_item import ReceiptLineItem
 from .list_events_response_data_item_related_account import ListEventsResponseDataItemRelatedAccount
 from .list_events_response_data_item_related_ad import ListEventsResponseDataItemRelatedAd
 from .list_events_response_data_item_related_ad_campaign import ListEventsResponseDataItemRelatedAdCampaign
@@ -41,6 +42,11 @@ class ListEventsResponseDataItemRelated(UniversalBaseModel):
     audience: typing.Optional[ListEventsResponseDataItemRelatedAudience] = pydantic.Field(default=None)
     """
     The saved audience this event came from. Present on the identify events an audience ingest writes for each of its members.
+    """
+
+    line_items: typing.Optional[typing.List[ReceiptLineItem]] = pydantic.Field(default=None)
+    """
+    On a `checkout_started` event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees.
     """
 
     payment: typing.Optional[ListEventsResponseDataItemRelatedPayment] = None

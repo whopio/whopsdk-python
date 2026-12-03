@@ -43,6 +43,7 @@ if typing.TYPE_CHECKING:
     from .post_events_created_payload_data import PostEventsCreatedPayloadData
     from .post_events_created_payload_data_events_item import PostEventsCreatedPayloadDataEventsItem
     from .post_events_created_payload_data_events_item_context import PostEventsCreatedPayloadDataEventsItemContext
+    from .post_events_created_payload_data_events_item_related import PostEventsCreatedPayloadDataEventsItemRelated
     from .post_events_created_payload_data_events_item_user import PostEventsCreatedPayloadDataEventsItemUser
     from .post_events_created_payload_type import PostEventsCreatedPayloadType
     from .pulse_events_response import PulseEventsResponse
@@ -85,6 +86,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostEventsCreatedPayloadData": ".post_events_created_payload_data",
     "PostEventsCreatedPayloadDataEventsItem": ".post_events_created_payload_data_events_item",
     "PostEventsCreatedPayloadDataEventsItemContext": ".post_events_created_payload_data_events_item_context",
+    "PostEventsCreatedPayloadDataEventsItemRelated": ".post_events_created_payload_data_events_item_related",
     "PostEventsCreatedPayloadDataEventsItemUser": ".post_events_created_payload_data_events_item_user",
     "PostEventsCreatedPayloadType": ".post_events_created_payload_type",
     "PulseEventsResponse": ".pulse_events_response",
@@ -151,6 +153,7 @@ __all__ = [
     "PostEventsCreatedPayloadData",
     "PostEventsCreatedPayloadDataEventsItem",
     "PostEventsCreatedPayloadDataEventsItemContext",
+    "PostEventsCreatedPayloadDataEventsItemRelated",
     "PostEventsCreatedPayloadDataEventsItemUser",
     "PostEventsCreatedPayloadType",
     "PulseEventsResponse",

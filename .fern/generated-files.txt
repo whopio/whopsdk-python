@@ -1110,6 +1110,7 @@ src/whop_sdk/events/types/post_events_created_payload_api_version.py
 src/whop_sdk/events/types/post_events_created_payload_data.py
 src/whop_sdk/events/types/post_events_created_payload_data_events_item.py
 src/whop_sdk/events/types/post_events_created_payload_data_events_item_context.py
+src/whop_sdk/events/types/post_events_created_payload_data_events_item_related.py
 src/whop_sdk/events/types/post_events_created_payload_data_events_item_user.py
 src/whop_sdk/events/types/post_events_created_payload_type.py
 src/whop_sdk/events/types/pulse_events_response.py
