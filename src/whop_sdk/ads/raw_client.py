@@ -1067,7 +1067,7 @@ class RawAdsClient:
 
     def pause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[Ad]:
         """
-        Pauses an active ad.
+        Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
 
         Parameters
         ----------
@@ -1120,7 +1120,7 @@ class RawAdsClient:
 
     def unpause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[Ad]:
         """
-        Resumes a paused ad.
+        Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
 
         Parameters
         ----------
@@ -2192,7 +2192,7 @@ class AsyncRawAdsClient:
 
     async def pause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AsyncHttpResponse[Ad]:
         """
-        Pauses an active ad.
+        Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
 
         Parameters
         ----------
@@ -2247,7 +2247,7 @@ class AsyncRawAdsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[Ad]:
         """
-        Resumes a paused ad.
+        Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
 
         Parameters
         ----------

@@ -561,7 +561,7 @@ class AdCampaignsClient:
 
     def unpause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AdCampaign:
         """
-        Resumes a paused ad campaign. Requires an ads payment method on the account.
+        Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
 
         Parameters
         ----------
@@ -1186,7 +1186,7 @@ class AsyncAdCampaignsClient:
 
     async def unpause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AdCampaign:
         """
-        Resumes a paused ad campaign. Requires an ads payment method on the account.
+        Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
 
         Parameters
         ----------

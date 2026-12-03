@@ -581,7 +581,7 @@ class AdGroupsClient:
 
     def pause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AdGroup:
         """
-        Pauses delivery of an ad group.
+        Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
 
         Parameters
         ----------
@@ -614,7 +614,7 @@ class AdGroupsClient:
 
     def unpause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AdGroup:
         """
-        Resumes delivery of a paused ad group.
+        Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
 
         Parameters
         ----------
@@ -1241,7 +1241,7 @@ class AsyncAdGroupsClient:
 
     async def pause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AdGroup:
         """
-        Pauses delivery of an ad group.
+        Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
 
         Parameters
         ----------
@@ -1282,7 +1282,7 @@ class AsyncAdGroupsClient:
 
     async def unpause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AdGroup:
         """
-        Resumes delivery of a paused ad group.
+        Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
 
         Parameters
         ----------
