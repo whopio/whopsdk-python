@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .retrieve_financial_reports_response_balances_item import RetrieveFinancialReportsResponseBalancesItem
 from .retrieve_financial_reports_response_payment_fee_breakdown_item import (
     RetrieveFinancialReportsResponsePaymentFeeBreakdownItem,
 )
@@ -13,6 +14,11 @@ from .retrieve_financial_reports_response_savings import RetrieveFinancialReport
 
 
 class RetrieveFinancialReportsResponse(UniversalBaseModel):
+    balances: typing.Optional[typing.List[RetrieveFinancialReportsResponseBalancesItem]] = pydantic.Field(default=None)
+    """
+    Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on `balance_activity` reports in USD with no `line_types` or `direction` filter. The opening and closing values add up to `beginning_balance` and `ending_balance`. A balance with no value and no movement in the report is left out.
+    """
+
     beginning_balance: typing.Optional[float] = None
     currencies: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """

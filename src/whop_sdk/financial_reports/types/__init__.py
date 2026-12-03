@@ -11,6 +11,16 @@ if typing.TYPE_CHECKING:
     from .retrieve_financial_reports_request_line_types_item import RetrieveFinancialReportsRequestLineTypesItem
     from .retrieve_financial_reports_request_report_type import RetrieveFinancialReportsRequestReportType
     from .retrieve_financial_reports_response import RetrieveFinancialReportsResponse
+    from .retrieve_financial_reports_response_balances_item import RetrieveFinancialReportsResponseBalancesItem
+    from .retrieve_financial_reports_response_balances_item_balance import (
+        RetrieveFinancialReportsResponseBalancesItemBalance,
+    )
+    from .retrieve_financial_reports_response_balances_item_movements_item import (
+        RetrieveFinancialReportsResponseBalancesItemMovementsItem,
+    )
+    from .retrieve_financial_reports_response_balances_item_movements_item_counterpart_balance import (
+        RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance,
+    )
     from .retrieve_financial_reports_response_payment_fee_breakdown_item import (
         RetrieveFinancialReportsResponsePaymentFeeBreakdownItem,
     )
@@ -33,6 +43,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveFinancialReportsRequestLineTypesItem": ".retrieve_financial_reports_request_line_types_item",
     "RetrieveFinancialReportsRequestReportType": ".retrieve_financial_reports_request_report_type",
     "RetrieveFinancialReportsResponse": ".retrieve_financial_reports_response",
+    "RetrieveFinancialReportsResponseBalancesItem": ".retrieve_financial_reports_response_balances_item",
+    "RetrieveFinancialReportsResponseBalancesItemBalance": ".retrieve_financial_reports_response_balances_item_balance",
+    "RetrieveFinancialReportsResponseBalancesItemMovementsItem": ".retrieve_financial_reports_response_balances_item_movements_item",
+    "RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance": ".retrieve_financial_reports_response_balances_item_movements_item_counterpart_balance",
     "RetrieveFinancialReportsResponsePaymentFeeBreakdownItem": ".retrieve_financial_reports_response_payment_fee_breakdown_item",
     "RetrieveFinancialReportsResponsePaymentFeeBreakdownItemCategory": ".retrieve_financial_reports_response_payment_fee_breakdown_item_category",
     "RetrieveFinancialReportsResponseReportType": ".retrieve_financial_reports_response_report_type",
@@ -71,6 +85,10 @@ __all__ = [
     "RetrieveFinancialReportsRequestLineTypesItem",
     "RetrieveFinancialReportsRequestReportType",
     "RetrieveFinancialReportsResponse",
+    "RetrieveFinancialReportsResponseBalancesItem",
+    "RetrieveFinancialReportsResponseBalancesItemBalance",
+    "RetrieveFinancialReportsResponseBalancesItemMovementsItem",
+    "RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance",
     "RetrieveFinancialReportsResponsePaymentFeeBreakdownItem",
     "RetrieveFinancialReportsResponsePaymentFeeBreakdownItemCategory",
     "RetrieveFinancialReportsResponseReportType",
