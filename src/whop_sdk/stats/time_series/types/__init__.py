@@ -6,9 +6,10 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .list_time_series_response import ListTimeSeriesResponse
-    from .list_time_series_response_data_item import ListTimeSeriesResponseDataItem
-    from .list_time_series_response_data_item_unit import ListTimeSeriesResponseDataItemUnit
+    from .build_time_series_request_compare_to import BuildTimeSeriesRequestCompareTo
+    from .build_time_series_request_interval import BuildTimeSeriesRequestInterval
+    from .build_time_series_request_mode import BuildTimeSeriesRequestMode
+    from .build_time_series_response import BuildTimeSeriesResponse
     from .retrieve_time_series_request_activity import RetrieveTimeSeriesRequestActivity
     from .retrieve_time_series_request_event_type import RetrieveTimeSeriesRequestEventType
     from .retrieve_time_series_request_interval import RetrieveTimeSeriesRequestInterval
@@ -22,9 +23,10 @@ if typing.TYPE_CHECKING:
     )
     from .retrieve_time_series_response_data_totals_item import RetrieveTimeSeriesResponseDataTotalsItem
 _dynamic_imports: typing.Dict[str, str] = {
-    "ListTimeSeriesResponse": ".list_time_series_response",
-    "ListTimeSeriesResponseDataItem": ".list_time_series_response_data_item",
-    "ListTimeSeriesResponseDataItemUnit": ".list_time_series_response_data_item_unit",
+    "BuildTimeSeriesRequestCompareTo": ".build_time_series_request_compare_to",
+    "BuildTimeSeriesRequestInterval": ".build_time_series_request_interval",
+    "BuildTimeSeriesRequestMode": ".build_time_series_request_mode",
+    "BuildTimeSeriesResponse": ".build_time_series_response",
     "RetrieveTimeSeriesRequestActivity": ".retrieve_time_series_request_activity",
     "RetrieveTimeSeriesRequestEventType": ".retrieve_time_series_request_event_type",
     "RetrieveTimeSeriesRequestInterval": ".retrieve_time_series_request_interval",
@@ -60,9 +62,10 @@ def __dir__():
 
 
 __all__ = [
-    "ListTimeSeriesResponse",
-    "ListTimeSeriesResponseDataItem",
-    "ListTimeSeriesResponseDataItemUnit",
+    "BuildTimeSeriesRequestCompareTo",
+    "BuildTimeSeriesRequestInterval",
+    "BuildTimeSeriesRequestMode",
+    "BuildTimeSeriesResponse",
     "RetrieveTimeSeriesRequestActivity",
     "RetrieveTimeSeriesRequestEventType",
     "RetrieveTimeSeriesRequestInterval",

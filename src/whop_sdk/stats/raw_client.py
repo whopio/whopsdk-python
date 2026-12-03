@@ -13,6 +13,7 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
+from ..errors.unauthorized_error import UnauthorizedError
 from ..types.retrieve_stats_request_steps import RetrieveStatsRequestSteps
 from .types.list_stats_response import ListStatsResponse
 from .types.retrieve_stats_request_activity import RetrieveStatsRequestActivity
@@ -30,7 +31,7 @@ class RawStatsClient:
 
     def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[ListStatsResponse]:
         """
-        Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+        Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 
         Parameters
         ----------
@@ -40,7 +41,7 @@ class RawStatsClient:
         Returns
         -------
         HttpResponse[ListStatsResponse]
-            the metric catalog served through the deprecated path
+            The metrics.
         """
         _response = self._client_wrapper.httpx_client.request(
             "stats",
@@ -58,6 +59,17 @@ class RawStatsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -542,7 +554,7 @@ class AsyncRawStatsClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[ListStatsResponse]:
         """
-        Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+        Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 
         Parameters
         ----------
@@ -552,7 +564,7 @@ class AsyncRawStatsClient:
         Returns
         -------
         AsyncHttpResponse[ListStatsResponse]
-            the metric catalog served through the deprecated path
+            The metrics.
         """
         _response = await self._client_wrapper.httpx_client.request(
             "stats",
@@ -570,6 +582,17 @@ class AsyncRawStatsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)

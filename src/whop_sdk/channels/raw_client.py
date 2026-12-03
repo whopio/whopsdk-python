@@ -55,6 +55,7 @@ class RawChannelsClient:
         ] = None,
         support_role: typing.Optional[ListChannelsRequestSupportRole] = None,
         account_id: typing.Optional[str] = None,
+        external_id: typing.Optional[str] = None,
         query: typing.Optional[str] = None,
         status: typing.Optional[ListChannelsRequestStatus] = None,
         awaiting_reply: typing.Optional[bool] = None,
@@ -100,6 +101,9 @@ class RawChannelsClient:
 
         account_id : typing.Optional[str]
             Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
+
+        external_id : typing.Optional[str]
+            Return only the channel with this `external_id`. Requires `account_id`.
 
         query : typing.Optional[str]
             Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally.
@@ -167,6 +171,7 @@ class RawChannelsClient:
                 "kind": kind,
                 "support_role": support_role,
                 "account_id": account_id,
+                "external_id": external_id,
                 "query": query,
                 "status": status,
                 "awaiting_reply": awaiting_reply,
@@ -209,6 +214,7 @@ class RawChannelsClient:
                         kind=kind,
                         support_role=support_role,
                         account_id=account_id,
+                        external_id=external_id,
                         query=query,
                         status=status,
                         awaiting_reply=awaiting_reply,
@@ -253,6 +259,7 @@ class RawChannelsClient:
         kind: CreateChannelsRequestKind,
         account_id: typing.Optional[str] = OMIT,
         customer_user_id: typing.Optional[str] = OMIT,
+        external_id: typing.Optional[str] = OMIT,
         icon: typing.Optional[CreateChannelsRequestIcon] = OMIT,
         name: typing.Optional[str] = OMIT,
         notifications_enabled: typing.Optional[bool] = OMIT,
@@ -274,6 +281,9 @@ class RawChannelsClient:
 
         customer_user_id : typing.Optional[str]
             Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
+
+        external_id : typing.Optional[str]
+            Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
 
         icon : typing.Optional[CreateChannelsRequestIcon]
             Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
@@ -308,6 +318,7 @@ class RawChannelsClient:
             json={
                 "account_id": account_id,
                 "customer_user_id": customer_user_id,
+                "external_id": external_id,
                 "icon": convert_and_respect_annotation_metadata(
                     object_=icon, annotation=CreateChannelsRequestIcon, direction="write"
                 ),
@@ -511,6 +522,7 @@ class RawChannelsClient:
         self,
         id: str,
         *,
+        external_id: typing.Optional[str] = OMIT,
         icon: typing.Optional[UpdateChannelsRequestIcon] = OMIT,
         moderation: typing.Optional[UpdateChannelsRequestModeration] = OMIT,
         name: typing.Optional[str] = OMIT,
@@ -524,6 +536,9 @@ class RawChannelsClient:
         ----------
         id : str
             Public resource ID.
+
+        external_id : typing.Optional[str]
+            Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
 
         icon : typing.Optional[UpdateChannelsRequestIcon]
             Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
@@ -550,6 +565,7 @@ class RawChannelsClient:
             base_url=self._client_wrapper.get_environment().api,
             method="PATCH",
             json={
+                "external_id": external_id,
                 "icon": convert_and_respect_annotation_metadata(
                     object_=icon, annotation=typing.Optional[UpdateChannelsRequestIcon], direction="write"
                 ),
@@ -1259,6 +1275,7 @@ class AsyncRawChannelsClient:
         ] = None,
         support_role: typing.Optional[ListChannelsRequestSupportRole] = None,
         account_id: typing.Optional[str] = None,
+        external_id: typing.Optional[str] = None,
         query: typing.Optional[str] = None,
         status: typing.Optional[ListChannelsRequestStatus] = None,
         awaiting_reply: typing.Optional[bool] = None,
@@ -1304,6 +1321,9 @@ class AsyncRawChannelsClient:
 
         account_id : typing.Optional[str]
             Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
+
+        external_id : typing.Optional[str]
+            Return only the channel with this `external_id`. Requires `account_id`.
 
         query : typing.Optional[str]
             Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally.
@@ -1371,6 +1391,7 @@ class AsyncRawChannelsClient:
                 "kind": kind,
                 "support_role": support_role,
                 "account_id": account_id,
+                "external_id": external_id,
                 "query": query,
                 "status": status,
                 "awaiting_reply": awaiting_reply,
@@ -1415,6 +1436,7 @@ class AsyncRawChannelsClient:
                             kind=kind,
                             support_role=support_role,
                             account_id=account_id,
+                            external_id=external_id,
                             query=query,
                             status=status,
                             awaiting_reply=awaiting_reply,
@@ -1460,6 +1482,7 @@ class AsyncRawChannelsClient:
         kind: CreateChannelsRequestKind,
         account_id: typing.Optional[str] = OMIT,
         customer_user_id: typing.Optional[str] = OMIT,
+        external_id: typing.Optional[str] = OMIT,
         icon: typing.Optional[CreateChannelsRequestIcon] = OMIT,
         name: typing.Optional[str] = OMIT,
         notifications_enabled: typing.Optional[bool] = OMIT,
@@ -1481,6 +1504,9 @@ class AsyncRawChannelsClient:
 
         customer_user_id : typing.Optional[str]
             Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
+
+        external_id : typing.Optional[str]
+            Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
 
         icon : typing.Optional[CreateChannelsRequestIcon]
             Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
@@ -1515,6 +1541,7 @@ class AsyncRawChannelsClient:
             json={
                 "account_id": account_id,
                 "customer_user_id": customer_user_id,
+                "external_id": external_id,
                 "icon": convert_and_respect_annotation_metadata(
                     object_=icon, annotation=CreateChannelsRequestIcon, direction="write"
                 ),
@@ -1722,6 +1749,7 @@ class AsyncRawChannelsClient:
         self,
         id: str,
         *,
+        external_id: typing.Optional[str] = OMIT,
         icon: typing.Optional[UpdateChannelsRequestIcon] = OMIT,
         moderation: typing.Optional[UpdateChannelsRequestModeration] = OMIT,
         name: typing.Optional[str] = OMIT,
@@ -1735,6 +1763,9 @@ class AsyncRawChannelsClient:
         ----------
         id : str
             Public resource ID.
+
+        external_id : typing.Optional[str]
+            Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
 
         icon : typing.Optional[UpdateChannelsRequestIcon]
             Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
@@ -1761,6 +1792,7 @@ class AsyncRawChannelsClient:
             base_url=self._client_wrapper.get_environment().api,
             method="PATCH",
             json={
+                "external_id": external_id,
                 "icon": convert_and_respect_annotation_metadata(
                     object_=icon, annotation=typing.Optional[UpdateChannelsRequestIcon], direction="write"
                 ),

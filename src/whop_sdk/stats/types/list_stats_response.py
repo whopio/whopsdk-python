@@ -10,7 +10,7 @@ from .list_stats_response_data_item import ListStatsResponseDataItem
 class ListStatsResponse(UniversalBaseModel):
     data: typing.List[ListStatsResponseDataItem] = pydantic.Field()
     """
-    The available metrics.
+    The metrics, sorted by key.
     """
 
     if IS_PYDANTIC_V2:

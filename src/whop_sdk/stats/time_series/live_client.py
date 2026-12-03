@@ -6,6 +6,10 @@ import typing
 import whop_sdk.stats.time_series.client as generated
 from whop_sdk.core.request_options import RequestOptions
 from whop_sdk.lib import live as _live
+from whop_sdk.stats.time_series.types.build_time_series_request_compare_to import BuildTimeSeriesRequestCompareTo
+from whop_sdk.stats.time_series.types.build_time_series_request_interval import BuildTimeSeriesRequestInterval
+from whop_sdk.stats.time_series.types.build_time_series_request_mode import BuildTimeSeriesRequestMode
+from whop_sdk.stats.time_series.types.build_time_series_response import BuildTimeSeriesResponse
 from whop_sdk.stats.time_series.types.retrieve_time_series_request_activity import RetrieveTimeSeriesRequestActivity
 from whop_sdk.stats.time_series.types.retrieve_time_series_request_event_type import RetrieveTimeSeriesRequestEventType
 from whop_sdk.stats.time_series.types.retrieve_time_series_request_interval import RetrieveTimeSeriesRequestInterval
@@ -18,6 +22,94 @@ from whop_sdk.types.retrieve_time_series_request_steps import RetrieveTimeSeries
 
 
 class TimeSeriesClient(generated.TimeSeriesClient):
+    def watch_build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> _live.LiveStream[BuildTimeSeriesResponse]:
+        """``build``'s answer now and each time it changes, until the stream closes for good."""
+        return _live.watch(
+            self.build,
+            {
+                "metrics": metrics,
+                "interval": interval,
+                "mode": mode,
+                "account_id": account_id,
+                "account_ids": account_ids,
+                "user_id": user_id,
+                "period": period,
+                "from_": from_,
+                "to": to,
+                "compare_to": compare_to,
+                "breakdown_by": breakdown_by,
+                "window": window,
+                "request_options": request_options,
+            },
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
+    def wait_for_build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        until: typing.Callable[[BuildTimeSeriesResponse], bool],
+        fail_when: typing.Optional[typing.Callable[[BuildTimeSeriesResponse], bool]] = None,
+        timeout: typing.Optional[float] = _live.DEFAULT_WAIT_FOR_TIMEOUT,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> BuildTimeSeriesResponse:
+        """The first of ``build``'s answers that ``until`` accepts, the current one included."""
+        return _live.wait_for(
+            self.build,
+            {
+                "metrics": metrics,
+                "interval": interval,
+                "mode": mode,
+                "account_id": account_id,
+                "account_ids": account_ids,
+                "user_id": user_id,
+                "period": period,
+                "from_": from_,
+                "to": to,
+                "compare_to": compare_to,
+                "breakdown_by": breakdown_by,
+                "window": window,
+                "request_options": request_options,
+            },
+            until=until,
+            fail_when=fail_when,
+            timeout=timeout,
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
     def watch(
         self,
         metric: str,
@@ -396,6 +488,94 @@ class TimeSeriesClient(generated.TimeSeriesClient):
 
 
 class AsyncTimeSeriesClient(generated.AsyncTimeSeriesClient):
+    def watch_build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> _live.AsyncLiveStream[BuildTimeSeriesResponse]:
+        """``build``'s answer now and each time it changes, until the stream closes for good."""
+        return _live.async_watch(
+            self.build,
+            {
+                "metrics": metrics,
+                "interval": interval,
+                "mode": mode,
+                "account_id": account_id,
+                "account_ids": account_ids,
+                "user_id": user_id,
+                "period": period,
+                "from_": from_,
+                "to": to,
+                "compare_to": compare_to,
+                "breakdown_by": breakdown_by,
+                "window": window,
+                "request_options": request_options,
+            },
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
+    async def wait_for_build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        until: typing.Callable[[BuildTimeSeriesResponse], bool],
+        fail_when: typing.Optional[typing.Callable[[BuildTimeSeriesResponse], bool]] = None,
+        timeout: typing.Optional[float] = _live.DEFAULT_WAIT_FOR_TIMEOUT,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> BuildTimeSeriesResponse:
+        """The first of ``build``'s answers that ``until`` accepts, the current one included."""
+        return await _live.async_wait_for(
+            self.build,
+            {
+                "metrics": metrics,
+                "interval": interval,
+                "mode": mode,
+                "account_id": account_id,
+                "account_ids": account_ids,
+                "user_id": user_id,
+                "period": period,
+                "from_": from_,
+                "to": to,
+                "compare_to": compare_to,
+                "breakdown_by": breakdown_by,
+                "window": window,
+                "request_options": request_options,
+            },
+            until=until,
+            fail_when=fail_when,
+            timeout=timeout,
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
     def watch(
         self,
         metric: str,

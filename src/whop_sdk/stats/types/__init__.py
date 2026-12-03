@@ -8,6 +8,8 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .list_stats_response import ListStatsResponse
     from .list_stats_response_data_item import ListStatsResponseDataItem
+    from .list_stats_response_data_item_aggregations_item import ListStatsResponseDataItemAggregationsItem
+    from .list_stats_response_data_item_properties_item import ListStatsResponseDataItemPropertiesItem
     from .list_stats_response_data_item_unit import ListStatsResponseDataItemUnit
     from .retrieve_stats_request_activity import RetrieveStatsRequestActivity
     from .retrieve_stats_request_event_type import RetrieveStatsRequestEventType
@@ -24,6 +26,8 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "ListStatsResponse": ".list_stats_response",
     "ListStatsResponseDataItem": ".list_stats_response_data_item",
+    "ListStatsResponseDataItemAggregationsItem": ".list_stats_response_data_item_aggregations_item",
+    "ListStatsResponseDataItemPropertiesItem": ".list_stats_response_data_item_properties_item",
     "ListStatsResponseDataItemUnit": ".list_stats_response_data_item_unit",
     "RetrieveStatsRequestActivity": ".retrieve_stats_request_activity",
     "RetrieveStatsRequestEventType": ".retrieve_stats_request_event_type",
@@ -62,6 +66,8 @@ def __dir__():
 __all__ = [
     "ListStatsResponse",
     "ListStatsResponseDataItem",
+    "ListStatsResponseDataItemAggregationsItem",
+    "ListStatsResponseDataItemPropertiesItem",
     "ListStatsResponseDataItemUnit",
     "RetrieveStatsRequestActivity",
     "RetrieveStatsRequestEventType",

@@ -5,7 +5,11 @@ import typing
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
 from .raw_client import AsyncRawReportsClient, RawReportsClient
-from .types.list_reports_response import ListReportsResponse
+from .types.build_reports_request_aggregation import BuildReportsRequestAggregation
+from .types.build_reports_request_compare_to import BuildReportsRequestCompareTo
+from .types.build_reports_request_direction import BuildReportsRequestDirection
+from .types.build_reports_request_mode import BuildReportsRequestMode
+from .types.build_reports_response import BuildReportsResponse
 from .types.partner_revenue_lines_reports_request_breakdown_by import PartnerRevenueLinesReportsRequestBreakdownBy
 from .types.partner_revenue_lines_reports_request_direction import PartnerRevenueLinesReportsRequestDirection
 from .types.partner_revenue_lines_reports_request_mode import PartnerRevenueLinesReportsRequestMode
@@ -33,32 +37,140 @@ class ReportsClient:
         """
         return self._raw_client
 
-    def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListReportsResponse:
+    def build(
+        self,
+        *,
+        metrics: str,
+        mode: typing.Optional[BuildReportsRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildReportsRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        aggregation: typing.Optional[BuildReportsRequestAggregation] = None,
+        interval: typing.Optional[str] = None,
+        order: typing.Optional[str] = None,
+        direction: typing.Optional[BuildReportsRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BuildReportsResponse:
         """
-        Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+        Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
 
         Parameters
         ----------
+        metrics : str
+            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+            | Metric | Description |
+            | --- | --- |
+            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+
+        mode : typing.Optional[BuildReportsRequestMode]
+            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+
+        account_id : typing.Optional[str]
+            Account to read, prefixed `biz_`. Defaults to the account of your credential.
+
+        account_ids : typing.Optional[str]
+            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+
+        user_id : typing.Optional[str]
+            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+
+        period : typing.Optional[str]
+            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+
+        from_ : typing.Optional[str]
+            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+
+        to : typing.Optional[str]
+            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+
+        compare_to : typing.Optional[BuildReportsRequestCompareTo]
+            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+
+        breakdown_by : typing.Optional[str]
+            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+            | Property | Description |
+            | --- | --- |
+            | `account_country` | Country of the account. |
+            | `business_type` | Business type of the account, such as `education`. |
+            | `customer_country` | Country of the customer who paid. |
+            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+            | `product_category` | Category of the product that was sold. |
+            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+
+        window : typing.Optional[str]
+            Trailing span that each value includes, such as `30d`. Each metric must have the window.
+
+        aggregation : typing.Optional[BuildReportsRequestAggregation]
+            How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+
+        interval : typing.Optional[str]
+            Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+
+        order : typing.Optional[str]
+            Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+
+        direction : typing.Optional[BuildReportsRequestDirection]
+            Direction of the ranking. Defaults to `desc`.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        ListReportsResponse
-            Every report you can retrieve.
+        BuildReportsResponse
+            The report, with one entry for each period.
 
         Examples
         --------
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
-        client.stats.reports.list()
+        client.stats.reports.build(
+            metrics="metrics",
+        )
         """
-        _response = self._raw_client.list(request_options=request_options)
+        _response = self._raw_client.build(
+            metrics=metrics,
+            mode=mode,
+            account_id=account_id,
+            account_ids=account_ids,
+            user_id=user_id,
+            period=period,
+            from_=from_,
+            to=to,
+            compare_to=compare_to,
+            breakdown_by=breakdown_by,
+            window=window,
+            aggregation=aggregation,
+            interval=interval,
+            order=order,
+            direction=direction,
+            first=first,
+            after=after,
+            request_options=request_options,
+        )
         return _response.data
 
     def partner_revenue_lines(
@@ -136,7 +248,7 @@ class ReportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -249,7 +361,7 @@ class ReportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -292,19 +404,106 @@ class AsyncReportsClient:
         """
         return self._raw_client
 
-    async def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListReportsResponse:
+    async def build(
+        self,
+        *,
+        metrics: str,
+        mode: typing.Optional[BuildReportsRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildReportsRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        aggregation: typing.Optional[BuildReportsRequestAggregation] = None,
+        interval: typing.Optional[str] = None,
+        order: typing.Optional[str] = None,
+        direction: typing.Optional[BuildReportsRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BuildReportsResponse:
         """
-        Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+        Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
 
         Parameters
         ----------
+        metrics : str
+            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+            | Metric | Description |
+            | --- | --- |
+            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+
+        mode : typing.Optional[BuildReportsRequestMode]
+            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+
+        account_id : typing.Optional[str]
+            Account to read, prefixed `biz_`. Defaults to the account of your credential.
+
+        account_ids : typing.Optional[str]
+            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+
+        user_id : typing.Optional[str]
+            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+
+        period : typing.Optional[str]
+            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+
+        from_ : typing.Optional[str]
+            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+
+        to : typing.Optional[str]
+            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+
+        compare_to : typing.Optional[BuildReportsRequestCompareTo]
+            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+
+        breakdown_by : typing.Optional[str]
+            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+            | Property | Description |
+            | --- | --- |
+            | `account_country` | Country of the account. |
+            | `business_type` | Business type of the account, such as `education`. |
+            | `customer_country` | Country of the customer who paid. |
+            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+            | `product_category` | Category of the product that was sold. |
+            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+
+        window : typing.Optional[str]
+            Trailing span that each value includes, such as `30d`. Each metric must have the window.
+
+        aggregation : typing.Optional[BuildReportsRequestAggregation]
+            How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+
+        interval : typing.Optional[str]
+            Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+
+        order : typing.Optional[str]
+            Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+
+        direction : typing.Optional[BuildReportsRequestDirection]
+            Direction of the ranking. Defaults to `desc`.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        ListReportsResponse
-            Every report you can retrieve.
+        BuildReportsResponse
+            The report, with one entry for each period.
 
         Examples
         --------
@@ -313,19 +512,40 @@ class AsyncReportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
 
 
         async def main() -> None:
-            await client.stats.reports.list()
+            await client.stats.reports.build(
+                metrics="metrics",
+            )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.list(request_options=request_options)
+        _response = await self._raw_client.build(
+            metrics=metrics,
+            mode=mode,
+            account_id=account_id,
+            account_ids=account_ids,
+            user_id=user_id,
+            period=period,
+            from_=from_,
+            to=to,
+            compare_to=compare_to,
+            breakdown_by=breakdown_by,
+            window=window,
+            aggregation=aggregation,
+            interval=interval,
+            order=order,
+            direction=direction,
+            first=first,
+            after=after,
+            request_options=request_options,
+        )
         return _response.data
 
     async def partner_revenue_lines(
@@ -405,7 +625,7 @@ class AsyncReportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -526,7 +746,7 @@ class AsyncReportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

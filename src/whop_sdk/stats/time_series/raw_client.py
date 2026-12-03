@@ -18,7 +18,10 @@ from ...errors.forbidden_error import ForbiddenError
 from ...errors.not_found_error import NotFoundError
 from ...errors.unauthorized_error import UnauthorizedError
 from ...types.retrieve_time_series_request_steps import RetrieveTimeSeriesRequestSteps
-from .types.list_time_series_response import ListTimeSeriesResponse
+from .types.build_time_series_request_compare_to import BuildTimeSeriesRequestCompareTo
+from .types.build_time_series_request_interval import BuildTimeSeriesRequestInterval
+from .types.build_time_series_request_mode import BuildTimeSeriesRequestMode
+from .types.build_time_series_response import BuildTimeSeriesResponse
 from .types.retrieve_time_series_request_activity import RetrieveTimeSeriesRequestActivity
 from .types.retrieve_time_series_request_event_type import RetrieveTimeSeriesRequestEventType
 from .types.retrieve_time_series_request_interval import RetrieveTimeSeriesRequestInterval
@@ -32,38 +35,141 @@ class RawTimeSeriesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[ListTimeSeriesResponse]:
+    def build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[BuildTimeSeriesResponse]:
         """
-        Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+        Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 
         Parameters
         ----------
+        metrics : str
+            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+            | Metric | Description |
+            | --- | --- |
+            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+
+        interval : BuildTimeSeriesRequestInterval
+            Length of each row of the series. Each metric must have the interval.
+
+        mode : typing.Optional[BuildTimeSeriesRequestMode]
+            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+
+        account_id : typing.Optional[str]
+            Account to read, prefixed `biz_`. Defaults to the account of your credential.
+
+        account_ids : typing.Optional[str]
+            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+
+        user_id : typing.Optional[str]
+            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+
+        period : typing.Optional[str]
+            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+
+        from_ : typing.Optional[str]
+            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+
+        to : typing.Optional[str]
+            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+
+        compare_to : typing.Optional[BuildTimeSeriesRequestCompareTo]
+            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+
+        breakdown_by : typing.Optional[str]
+            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+            | Property | Description |
+            | --- | --- |
+            | `account_country` | Country of the account. |
+            | `business_type` | Business type of the account, such as `education`. |
+            | `customer_country` | Country of the customer who paid. |
+            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+            | `product_category` | Category of the product that was sold. |
+            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+
+        window : typing.Optional[str]
+            Trailing span that each value includes, such as `30d`. Each metric must have the window.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[ListTimeSeriesResponse]
-            metric catalog
+        HttpResponse[BuildTimeSeriesResponse]
+            The time series, with one entry for each period.
         """
         _response = self._client_wrapper.httpx_client.request(
             "stats/time_series",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
+            params={
+                "metrics": metrics,
+                "mode": mode,
+                "account_id": account_id,
+                "account_ids": account_ids,
+                "user_id": user_id,
+                "period": period,
+                "from": from_,
+                "to": to,
+                "compare_to": compare_to,
+                "breakdown_by": breakdown_by,
+                "window": window,
+                "interval": interval,
+            },
             request_options=request_options,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    ListTimeSeriesResponse,
+                    BuildTimeSeriesResponse,
                     parse_obj_as(
-                        type_=ListTimeSeriesResponse,  # type: ignore
+                        type_=BuildTimeSeriesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -177,7 +283,7 @@ class RawTimeSeriesClient:
         Parameters
         ----------
         metric : str
-            The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+            The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
 
         from_ : str
             Start of the range — a date (YYYY-MM-DD), expanded to the start of that day, or an ISO 8601 timestamp (for example 2026-07-16T16:37:00Z), used exactly.
@@ -597,40 +703,141 @@ class AsyncRawTimeSeriesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    async def list(
-        self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[ListTimeSeriesResponse]:
+    async def build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[BuildTimeSeriesResponse]:
         """
-        Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+        Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 
         Parameters
         ----------
+        metrics : str
+            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+            | Metric | Description |
+            | --- | --- |
+            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+
+        interval : BuildTimeSeriesRequestInterval
+            Length of each row of the series. Each metric must have the interval.
+
+        mode : typing.Optional[BuildTimeSeriesRequestMode]
+            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+
+        account_id : typing.Optional[str]
+            Account to read, prefixed `biz_`. Defaults to the account of your credential.
+
+        account_ids : typing.Optional[str]
+            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+
+        user_id : typing.Optional[str]
+            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+
+        period : typing.Optional[str]
+            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+
+        from_ : typing.Optional[str]
+            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+
+        to : typing.Optional[str]
+            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+
+        compare_to : typing.Optional[BuildTimeSeriesRequestCompareTo]
+            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+
+        breakdown_by : typing.Optional[str]
+            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+            | Property | Description |
+            | --- | --- |
+            | `account_country` | Country of the account. |
+            | `business_type` | Business type of the account, such as `education`. |
+            | `customer_country` | Country of the customer who paid. |
+            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+            | `product_category` | Category of the product that was sold. |
+            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+
+        window : typing.Optional[str]
+            Trailing span that each value includes, such as `30d`. Each metric must have the window.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[ListTimeSeriesResponse]
-            metric catalog
+        AsyncHttpResponse[BuildTimeSeriesResponse]
+            The time series, with one entry for each period.
         """
         _response = await self._client_wrapper.httpx_client.request(
             "stats/time_series",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
+            params={
+                "metrics": metrics,
+                "mode": mode,
+                "account_id": account_id,
+                "account_ids": account_ids,
+                "user_id": user_id,
+                "period": period,
+                "from": from_,
+                "to": to,
+                "compare_to": compare_to,
+                "breakdown_by": breakdown_by,
+                "window": window,
+                "interval": interval,
+            },
             request_options=request_options,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    ListTimeSeriesResponse,
+                    BuildTimeSeriesResponse,
                     parse_obj_as(
-                        type_=ListTimeSeriesResponse,  # type: ignore
+                        type_=BuildTimeSeriesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -744,7 +951,7 @@ class AsyncRawTimeSeriesClient:
         Parameters
         ----------
         metric : str
-            The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+            The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
 
         from_ : str
             Start of the range — a date (YYYY-MM-DD), expanded to the start of that day, or an ISO 8601 timestamp (for example 2026-07-16T16:37:00Z), used exactly.

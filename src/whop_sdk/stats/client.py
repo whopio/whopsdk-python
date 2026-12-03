@@ -42,7 +42,7 @@ class StatsClient:
 
     def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListStatsResponse:
         """
-        Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+        Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 
         Parameters
         ----------
@@ -52,14 +52,14 @@ class StatsClient:
         Returns
         -------
         ListStatsResponse
-            the metric catalog served through the deprecated path
+            The metrics.
 
         Examples
         --------
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -427,7 +427,7 @@ class StatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -568,7 +568,7 @@ class AsyncStatsClient:
 
     async def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListStatsResponse:
         """
-        Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+        Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 
         Parameters
         ----------
@@ -578,7 +578,7 @@ class AsyncStatsClient:
         Returns
         -------
         ListStatsResponse
-            the metric catalog served through the deprecated path
+            The metrics.
 
         Examples
         --------
@@ -587,7 +587,7 @@ class AsyncStatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -963,7 +963,7 @@ class AsyncStatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

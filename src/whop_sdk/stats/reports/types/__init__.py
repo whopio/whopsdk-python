@@ -6,14 +6,11 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .list_reports_response import ListReportsResponse
-    from .list_reports_response_data_item import ListReportsResponseDataItem
-    from .list_reports_response_data_item_columns_item import ListReportsResponseDataItemColumnsItem
-    from .list_reports_response_data_item_columns_item_aggregate import ListReportsResponseDataItemColumnsItemAggregate
-    from .list_reports_response_data_item_columns_item_set import ListReportsResponseDataItemColumnsItemSet
-    from .list_reports_response_data_item_columns_item_type import ListReportsResponseDataItemColumnsItemType
-    from .list_reports_response_data_item_columns_item_unit import ListReportsResponseDataItemColumnsItemUnit
-    from .list_reports_response_data_item_window_kind import ListReportsResponseDataItemWindowKind
+    from .build_reports_request_aggregation import BuildReportsRequestAggregation
+    from .build_reports_request_compare_to import BuildReportsRequestCompareTo
+    from .build_reports_request_direction import BuildReportsRequestDirection
+    from .build_reports_request_mode import BuildReportsRequestMode
+    from .build_reports_response import BuildReportsResponse
     from .partner_revenue_lines_reports_request_breakdown_by import PartnerRevenueLinesReportsRequestBreakdownBy
     from .partner_revenue_lines_reports_request_direction import PartnerRevenueLinesReportsRequestDirection
     from .partner_revenue_lines_reports_request_mode import PartnerRevenueLinesReportsRequestMode
@@ -97,14 +94,11 @@ if typing.TYPE_CHECKING:
     )
     from .platform_trends_reports_response_page_info import PlatformTrendsReportsResponsePageInfo
 _dynamic_imports: typing.Dict[str, str] = {
-    "ListReportsResponse": ".list_reports_response",
-    "ListReportsResponseDataItem": ".list_reports_response_data_item",
-    "ListReportsResponseDataItemColumnsItem": ".list_reports_response_data_item_columns_item",
-    "ListReportsResponseDataItemColumnsItemAggregate": ".list_reports_response_data_item_columns_item_aggregate",
-    "ListReportsResponseDataItemColumnsItemSet": ".list_reports_response_data_item_columns_item_set",
-    "ListReportsResponseDataItemColumnsItemType": ".list_reports_response_data_item_columns_item_type",
-    "ListReportsResponseDataItemColumnsItemUnit": ".list_reports_response_data_item_columns_item_unit",
-    "ListReportsResponseDataItemWindowKind": ".list_reports_response_data_item_window_kind",
+    "BuildReportsRequestAggregation": ".build_reports_request_aggregation",
+    "BuildReportsRequestCompareTo": ".build_reports_request_compare_to",
+    "BuildReportsRequestDirection": ".build_reports_request_direction",
+    "BuildReportsRequestMode": ".build_reports_request_mode",
+    "BuildReportsResponse": ".build_reports_response",
     "PartnerRevenueLinesReportsRequestBreakdownBy": ".partner_revenue_lines_reports_request_breakdown_by",
     "PartnerRevenueLinesReportsRequestDirection": ".partner_revenue_lines_reports_request_direction",
     "PartnerRevenueLinesReportsRequestMode": ".partner_revenue_lines_reports_request_mode",
@@ -168,14 +162,11 @@ def __dir__():
 
 
 __all__ = [
-    "ListReportsResponse",
-    "ListReportsResponseDataItem",
-    "ListReportsResponseDataItemColumnsItem",
-    "ListReportsResponseDataItemColumnsItemAggregate",
-    "ListReportsResponseDataItemColumnsItemSet",
-    "ListReportsResponseDataItemColumnsItemType",
-    "ListReportsResponseDataItemColumnsItemUnit",
-    "ListReportsResponseDataItemWindowKind",
+    "BuildReportsRequestAggregation",
+    "BuildReportsRequestCompareTo",
+    "BuildReportsRequestDirection",
+    "BuildReportsRequestMode",
+    "BuildReportsResponse",
     "PartnerRevenueLinesReportsRequestBreakdownBy",
     "PartnerRevenueLinesReportsRequestDirection",
     "PartnerRevenueLinesReportsRequestMode",

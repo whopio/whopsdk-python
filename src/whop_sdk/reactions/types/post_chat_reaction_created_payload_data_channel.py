@@ -9,6 +9,7 @@ from .post_chat_reaction_created_payload_data_channel_type import PostChatReacti
 
 class PostChatReactionCreatedPayloadDataChannel(UniversalBaseModel):
     experience_id: typing.Optional[str] = None
+    external_id: typing.Optional[str] = None
     id: str
     type: PostChatReactionCreatedPayloadDataChannelType
 

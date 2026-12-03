@@ -30,6 +30,11 @@ class Channel(UniversalBaseModel):
     """
 
     experience_id: typing.Optional[str] = None
+    external_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
+    """
+
     icon: typing.Optional[File] = pydantic.Field(default=None)
     """
     The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.

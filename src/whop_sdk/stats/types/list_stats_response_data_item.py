@@ -4,48 +4,50 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .list_stats_response_data_item_aggregations_item import ListStatsResponseDataItemAggregationsItem
+from .list_stats_response_data_item_properties_item import ListStatsResponseDataItemPropertiesItem
 from .list_stats_response_data_item_unit import ListStatsResponseDataItemUnit
 
 
 class ListStatsResponseDataItem(UniversalBaseModel):
-    breakdowns: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    aggregations: typing.List[ListStatsResponseDataItemAggregationsItem] = pydantic.Field()
     """
-    Supported breakdown_by values when they differ from the filter properties.
+    Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
     """
 
-    description: str = pydantic.Field()
+    cumulative_windows: typing.List[str] = pydantic.Field()
     """
-    A short description of what the metric measures.
+    Values of `window` that the metric takes. Empty when it takes none.
+    """
+
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What the metric measures.
+    """
+
+    intervals: typing.List[str] = pydantic.Field()
+    """
+    Intervals of a time series of the metric. Empty when the metric has no time series.
     """
 
     key: str = pydantic.Field()
     """
-    The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.
+    Key of the metric. Pass it in `metrics`.
     """
 
-    modes: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    modes: typing.List[str] = pydantic.Field()
     """
-    The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.
-    """
-
-    name: str = pydantic.Field()
-    """
-    Human-readable display name for the metric.
+    Values of `mode` that the metric takes.
     """
 
-    properties: typing.List[str] = pydantic.Field()
+    properties: typing.List[ListStatsResponseDataItemPropertiesItem] = pydantic.Field()
     """
-    The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.
+    Properties that filter the metric or break it down.
     """
 
     unit: ListStatsResponseDataItemUnit = pydantic.Field()
     """
-    How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
-    """
-
-    windows: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
-    """
-    Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.
+    Unit of the values of the metric.
     """
 
     if IS_PYDANTIC_V2:

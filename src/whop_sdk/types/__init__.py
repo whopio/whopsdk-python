@@ -1592,6 +1592,19 @@ if typing.TYPE_CHECKING:
     from .social_account_parent_platform import SocialAccountParentPlatform
     from .social_account_platform import SocialAccountPlatform
     from .specific_fee_origins import SpecificFeeOrigins
+    from .stats_column import StatsColumn
+    from .stats_column_aggregation import StatsColumnAggregation
+    from .stats_column_type import StatsColumnType
+    from .stats_column_unit import StatsColumnUnit
+    from .stats_page_info import StatsPageInfo
+    from .stats_period import StatsPeriod
+    from .stats_property_value import StatsPropertyValue
+    from .stats_report import StatsReport
+    from .stats_report_periods_item import StatsReportPeriodsItem
+    from .stats_report_value import StatsReportValue
+    from .stats_time_series import StatsTimeSeries
+    from .stats_time_series_periods_item import StatsTimeSeriesPeriodsItem
+    from .stats_time_series_periods_item_rows_item import StatsTimeSeriesPeriodsItemRowsItem
     from .status import Status
     from .statuses import Statuses
     from .storefront_account import StorefrontAccount
@@ -3165,6 +3178,19 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SocialAccountParentPlatform": ".social_account_parent_platform",
     "SocialAccountPlatform": ".social_account_platform",
     "SpecificFeeOrigins": ".specific_fee_origins",
+    "StatsColumn": ".stats_column",
+    "StatsColumnAggregation": ".stats_column_aggregation",
+    "StatsColumnType": ".stats_column_type",
+    "StatsColumnUnit": ".stats_column_unit",
+    "StatsPageInfo": ".stats_page_info",
+    "StatsPeriod": ".stats_period",
+    "StatsPropertyValue": ".stats_property_value",
+    "StatsReport": ".stats_report",
+    "StatsReportPeriodsItem": ".stats_report_periods_item",
+    "StatsReportValue": ".stats_report_value",
+    "StatsTimeSeries": ".stats_time_series",
+    "StatsTimeSeriesPeriodsItem": ".stats_time_series_periods_item",
+    "StatsTimeSeriesPeriodsItemRowsItem": ".stats_time_series_periods_item_rows_item",
     "Status": ".status",
     "Statuses": ".statuses",
     "StorefrontAccount": ".storefront_account",
@@ -4762,6 +4788,19 @@ __all__ = [
     "SocialAccountParentPlatform",
     "SocialAccountPlatform",
     "SpecificFeeOrigins",
+    "StatsColumn",
+    "StatsColumnAggregation",
+    "StatsColumnType",
+    "StatsColumnUnit",
+    "StatsPageInfo",
+    "StatsPeriod",
+    "StatsPropertyValue",
+    "StatsReport",
+    "StatsReportPeriodsItem",
+    "StatsReportValue",
+    "StatsTimeSeries",
+    "StatsTimeSeriesPeriodsItem",
+    "StatsTimeSeriesPeriodsItemRowsItem",
     "Status",
     "Statuses",
     "StorefrontAccount",

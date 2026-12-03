@@ -3,14 +3,18 @@
 import typing
 
 import pydantic
-from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .list_time_series_response_data_item import ListTimeSeriesResponseDataItem
+from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class ListTimeSeriesResponse(UniversalBaseModel):
-    data: typing.List[ListTimeSeriesResponseDataItem] = pydantic.Field()
+class ListStatsResponseDataItemPropertiesItem(UniversalBaseModel):
+    description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The available metrics.
+    What the property is.
+    """
+
+    key: str = pydantic.Field()
+    """
+    Key of the property. Pass it as `breakdown_by`, or as a filter with a comma-separated list of values.
     """
 
     if IS_PYDANTIC_V2:

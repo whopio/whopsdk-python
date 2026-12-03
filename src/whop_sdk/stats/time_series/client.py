@@ -7,7 +7,10 @@ from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
 from ...types.retrieve_time_series_request_steps import RetrieveTimeSeriesRequestSteps
 from .raw_client import AsyncRawTimeSeriesClient, RawTimeSeriesClient
-from .types.list_time_series_response import ListTimeSeriesResponse
+from .types.build_time_series_request_compare_to import BuildTimeSeriesRequestCompareTo
+from .types.build_time_series_request_interval import BuildTimeSeriesRequestInterval
+from .types.build_time_series_request_mode import BuildTimeSeriesRequestMode
+from .types.build_time_series_response import BuildTimeSeriesResponse
 from .types.retrieve_time_series_request_activity import RetrieveTimeSeriesRequestActivity
 from .types.retrieve_time_series_request_event_type import RetrieveTimeSeriesRequestEventType
 from .types.retrieve_time_series_request_interval import RetrieveTimeSeriesRequestInterval
@@ -31,32 +34,116 @@ class TimeSeriesClient:
         """
         return self._raw_client
 
-    def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListTimeSeriesResponse:
+    def build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BuildTimeSeriesResponse:
         """
-        Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+        Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 
         Parameters
         ----------
+        metrics : str
+            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+            | Metric | Description |
+            | --- | --- |
+            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+
+        interval : BuildTimeSeriesRequestInterval
+            Length of each row of the series. Each metric must have the interval.
+
+        mode : typing.Optional[BuildTimeSeriesRequestMode]
+            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+
+        account_id : typing.Optional[str]
+            Account to read, prefixed `biz_`. Defaults to the account of your credential.
+
+        account_ids : typing.Optional[str]
+            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+
+        user_id : typing.Optional[str]
+            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+
+        period : typing.Optional[str]
+            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+
+        from_ : typing.Optional[str]
+            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+
+        to : typing.Optional[str]
+            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+
+        compare_to : typing.Optional[BuildTimeSeriesRequestCompareTo]
+            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+
+        breakdown_by : typing.Optional[str]
+            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+            | Property | Description |
+            | --- | --- |
+            | `account_country` | Country of the account. |
+            | `business_type` | Business type of the account, such as `education`. |
+            | `customer_country` | Country of the customer who paid. |
+            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+            | `product_category` | Category of the product that was sold. |
+            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+
+        window : typing.Optional[str]
+            Trailing span that each value includes, such as `30d`. Each metric must have the window.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        ListTimeSeriesResponse
-            metric catalog
+        BuildTimeSeriesResponse
+            The time series, with one entry for each period.
 
         Examples
         --------
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
-        client.stats.time_series.list()
+        client.stats.time_series.build(
+            metrics="metrics",
+            interval="hour",
+        )
         """
-        _response = self._raw_client.list(request_options=request_options)
+        _response = self._raw_client.build(
+            metrics=metrics,
+            interval=interval,
+            mode=mode,
+            account_id=account_id,
+            account_ids=account_ids,
+            user_id=user_id,
+            period=period,
+            from_=from_,
+            to=to,
+            compare_to=compare_to,
+            breakdown_by=breakdown_by,
+            window=window,
+            request_options=request_options,
+        )
         return _response.data
 
     def retrieve(
@@ -154,7 +241,7 @@ class TimeSeriesClient:
         Parameters
         ----------
         metric : str
-            The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+            The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
 
         from_ : str
             Start of the range — a date (YYYY-MM-DD), expanded to the start of that day, or an ISO 8601 timestamp (for example 2026-07-16T16:37:00Z), used exactly.
@@ -418,7 +505,7 @@ class TimeSeriesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -538,19 +625,86 @@ class AsyncTimeSeriesClient:
         """
         return self._raw_client
 
-    async def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListTimeSeriesResponse:
+    async def build(
+        self,
+        *,
+        metrics: str,
+        interval: BuildTimeSeriesRequestInterval,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BuildTimeSeriesResponse:
         """
-        Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+        Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 
         Parameters
         ----------
+        metrics : str
+            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+            | Metric | Description |
+            | --- | --- |
+            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+
+        interval : BuildTimeSeriesRequestInterval
+            Length of each row of the series. Each metric must have the interval.
+
+        mode : typing.Optional[BuildTimeSeriesRequestMode]
+            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+
+        account_id : typing.Optional[str]
+            Account to read, prefixed `biz_`. Defaults to the account of your credential.
+
+        account_ids : typing.Optional[str]
+            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+
+        user_id : typing.Optional[str]
+            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+
+        period : typing.Optional[str]
+            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+
+        from_ : typing.Optional[str]
+            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+
+        to : typing.Optional[str]
+            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+
+        compare_to : typing.Optional[BuildTimeSeriesRequestCompareTo]
+            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+
+        breakdown_by : typing.Optional[str]
+            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+            | Property | Description |
+            | --- | --- |
+            | `account_country` | Country of the account. |
+            | `business_type` | Business type of the account, such as `education`. |
+            | `customer_country` | Country of the customer who paid. |
+            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+            | `product_category` | Category of the product that was sold. |
+            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+
+        window : typing.Optional[str]
+            Trailing span that each value includes, such as `30d`. Each metric must have the window.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        ListTimeSeriesResponse
-            metric catalog
+        BuildTimeSeriesResponse
+            The time series, with one entry for each period.
 
         Examples
         --------
@@ -559,19 +713,36 @@ class AsyncTimeSeriesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
 
 
         async def main() -> None:
-            await client.stats.time_series.list()
+            await client.stats.time_series.build(
+                metrics="metrics",
+                interval="hour",
+            )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.list(request_options=request_options)
+        _response = await self._raw_client.build(
+            metrics=metrics,
+            interval=interval,
+            mode=mode,
+            account_id=account_id,
+            account_ids=account_ids,
+            user_id=user_id,
+            period=period,
+            from_=from_,
+            to=to,
+            compare_to=compare_to,
+            breakdown_by=breakdown_by,
+            window=window,
+            request_options=request_options,
+        )
         return _response.data
 
     async def retrieve(
@@ -669,7 +840,7 @@ class AsyncTimeSeriesClient:
         Parameters
         ----------
         metric : str
-            The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+            The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
 
         from_ : str
             Start of the range — a date (YYYY-MM-DD), expanded to the start of that day, or an ISO 8601 timestamp (for example 2026-07-16T16:37:00Z), used exactly.
@@ -935,7 +1106,7 @@ class AsyncTimeSeriesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-01",
+            "2026-12-03",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

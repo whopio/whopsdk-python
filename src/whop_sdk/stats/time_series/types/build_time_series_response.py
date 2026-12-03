@@ -4,11 +4,11 @@ import typing
 
 import pydantic
 from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .list_reports_response_data_item import ListReportsResponseDataItem
+from ....types.stats_time_series import StatsTimeSeries
 
 
-class ListReportsResponse(UniversalBaseModel):
-    data: typing.List[ListReportsResponseDataItem]
+class BuildTimeSeriesResponse(UniversalBaseModel):
+    data: StatsTimeSeries
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
