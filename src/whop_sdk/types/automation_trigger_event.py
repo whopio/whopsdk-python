@@ -18,6 +18,7 @@ AutomationTriggerEvent = typing.Union[
         "resolution_center_case.created",
         "resolution_center_case.decided",
         "course_lesson_interaction.completed",
+        "events.created",
     ],
     typing.Any,
 ]
