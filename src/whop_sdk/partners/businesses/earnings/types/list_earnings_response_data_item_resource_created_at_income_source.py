@@ -14,6 +14,7 @@ ListEarningsResponseDataItemResourceCreatedAtIncomeSource = typing.Union[
         "partner_reward",
         "verified_partner_referral_payback",
         "commission_advance",
+        "invest",
     ],
     typing.Any,
 ]
