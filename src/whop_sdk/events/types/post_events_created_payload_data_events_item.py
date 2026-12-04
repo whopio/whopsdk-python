@@ -59,7 +59,7 @@ class PostEventsCreatedPayloadDataEventsItem(UniversalBaseModel):
 
     url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The page the event happened on.
+    The page the event happened on. On `checkout_started`, a link that reopens the cart on any device.
     """
 
     user: PostEventsCreatedPayloadDataEventsItemUser = pydantic.Field()
