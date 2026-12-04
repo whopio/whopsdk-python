@@ -328,6 +328,8 @@ RetrieveFinancialReportsResponseRowsItemLineCategory = typing.Union[
         "software_rental_transaction",
         "stripe_domestic_processing_fee",
         "stripe_international_processing_fee",
+        "subaccount_negative_balance_settlement_incoming",
+        "subaccount_negative_balance_settlement_outgoing",
         "swap_fee",
         "tax_filing_fee",
         "three_ds_fixed_fee",

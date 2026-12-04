@@ -179,6 +179,8 @@ LedgerActivityLineType = typing.Union[
         "levels_rebate",
         "marketing_expense",
         "platform_balance_transfer_outgoing",
+        "subaccount_negative_balance_settlement_outgoing",
+        "subaccount_negative_balance_settlement_incoming",
         "platform_balance_transfer_incoming",
         "internal_balance_transfer_outgoing",
         "internal_balance_transfer_incoming",
