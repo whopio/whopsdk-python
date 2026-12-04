@@ -23,12 +23,15 @@ from whop_sdk.errors.not_found_error import NotFoundError
 from whop_sdk.errors.unauthorized_error import UnauthorizedError
 from whop_sdk.lib import live
 from whop_sdk.lib.live import (
+    PATCH_PREFERENCE,
     StreamClosedError,
     StreamEndedError,
+    StreamOutOfSyncError,
     WaitForFailedError,
     WaitForTimeoutError,
     backoff_seconds,
 )
+from whop_sdk.lib.live_patch import PatchError
 from whop_sdk.stats.time_series.types.retrieve_time_series_response import RetrieveTimeSeriesResponse
 
 API_VERSION = "2026-01-01"
@@ -42,6 +45,10 @@ def answer(timestamp: int) -> typing.Dict[str, typing.Any]:
 
 def snapshot(timestamp: int) -> bytes:
     return f"id: {timestamp}\nevent: stream.snapshot\ndata: {json.dumps(answer(timestamp))}\n\n".encode()
+
+
+def patch(event_id: int, operations: typing.Any) -> bytes:
+    return f"id: {event_id}\nevent: stream.patch\ndata: {json.dumps(operations)}\n\n".encode()
 
 
 def closed(reason: str, status: typing.Optional[int] = None) -> bytes:
@@ -106,6 +113,14 @@ def stream_of(frames: Frames) -> httpx.Response:
     return httpx.Response(200, headers={"content-type": "text/event-stream"}, stream=frames)
 
 
+def negotiated(frames: Frames) -> httpx.Response:
+    """``frames``, answered as a server that honors the patch preference answers."""
+    response = stream_of(frames)
+    response.headers["preference-applied"] = PATCH_PREFERENCE
+    response.headers["vary"] = "Prefer"
+    return response
+
+
 def status(code: int) -> httpx.Response:
     return httpx.Response(code, json={"error": {"message": f"HTTP {code}"}})
 
@@ -164,6 +179,7 @@ def test_sends_the_reads_request_asking_for_the_event_stream() -> None:
     assert request.url.path == "/api/v1/stats/time_series/gmv"
     assert dict(request.url.params) == {"from": "2026-11-01", "to": "2026-11-30", "account_id": "biz_1"}
     assert request.headers["accept"] == "text/event-stream"
+    assert request.headers["prefer"] == PATCH_PREFERENCE
     assert request.headers["authorization"] == "Bearer sk_test"
     assert request.headers["api-version-date"] == API_VERSION
 
@@ -623,6 +639,7 @@ async def test_async_watch_yields_snapshots_and_reconnects() -> None:
     assert timestamps(answers) == [1, 2, 3]
     assert [type(drop) for drop in drops] == [httpx.ReadError]
     assert {request.headers["accept"] for request in server.requests} == {"text/event-stream"}
+    assert {request.headers["prefer"] for request in server.requests} == {PATCH_PREFERENCE}
     assert {request.headers["authorization"] for request in server.requests} == {"Bearer sk_test"}
     assert {request.headers["api-version-date"] for request in server.requests} == {API_VERSION}
 
@@ -1063,3 +1080,249 @@ async def test_aclose_from_another_task_ends_a_loop_reading_through_httpx_aiohtt
                 token="sk_test", api_version_date=API_VERSION, environment=server.environment, httpx_client=http_client
             )
             await aclose_from_another_task_ends_the_loop(client, server)
+
+
+def valued(timestamp: int, value: float) -> typing.Dict[str, typing.Any]:
+    return {"data": {"points": [{"timestamp": timestamp, "value": value}]}}
+
+
+def plain(answers: typing.Iterable[RetrieveTimeSeriesResponse]) -> typing.List[typing.Dict[str, typing.Any]]:
+    return [item.dict() for item in answers]
+
+
+def test_asks_every_connection_for_patches_and_keeps_any_preference_the_read_sends() -> None:
+    server = Server(events(snapshot(1), closed("reconnect")), events(snapshot(2), closed("not_live")))
+    options: RequestOptions = {"additional_headers": {"Prefer": "respond-async"}}
+
+    list(server.client().stats.time_series.watch("gmv", from_=FROM, to=TO, request_options=options, max_backoff=0))
+
+    assert [request.headers["prefer"] for request in server.requests] == [
+        f"respond-async, {PATCH_PREFERENCE}",
+        f"respond-async, {PATCH_PREFERENCE}",
+    ]
+
+
+def test_yields_each_patchs_whole_answer_as_a_snapshot_would() -> None:
+    server = Server(
+        negotiated(
+            Frames(
+                [
+                    snapshot(1),
+                    patch(2, [{"op": "replace", "path": "/data/points/0/value", "value": 2.5}]),
+                    KEEP_ALIVE,
+                    patch(3, [{"op": "add", "path": "/data/points/-", "value": {"timestamp": 3, "value": 4}}]),
+                    closed("not_live", 200),
+                ]
+            )
+        )
+    )
+
+    answers = list(server.client().stats.time_series.watch("gmv", from_=FROM, to=TO))
+
+    assert plain(answers) == [
+        answer(1),
+        valued(1, 2.5),
+        {"data": {"points": [{"timestamp": 1, "value": 2.5}, {"timestamp": 3, "value": 4}]}},
+    ]
+    assert all(isinstance(item, RetrieveTimeSeriesResponse) for item in answers)
+
+
+def test_applies_every_operation_add_remove_replace_move_copy_and_test() -> None:
+    server = Server(
+        negotiated(
+            Frames(
+                [
+                    snapshot(1),
+                    patch(
+                        2,
+                        [
+                            {"op": "test", "path": "/data/points/0/timestamp", "value": 1},
+                            {"op": "copy", "from": "/data/points/0", "path": "/data/points/-"},
+                            {"op": "replace", "path": "/data/points/1/timestamp", "value": 2},
+                            {"op": "add", "path": "/data/total", "value": 3},
+                            {"op": "move", "from": "/data/total", "path": "/data/sum"},
+                            {"op": "remove", "path": "/data/points/0"},
+                        ],
+                    ),
+                    closed("not_live", 200),
+                ]
+            )
+        )
+    )
+
+    answers = list(server.client().stats.time_series.watch("gmv", from_=FROM, to=TO))
+
+    assert plain(answers)[-1] == {"data": {"points": [{"timestamp": 2, "value": 1.5}], "sum": 3}}
+
+
+def test_takes_a_snapshot_mid_stream_as_the_whole_answer_and_applies_the_patches_after_it_to_it() -> None:
+    server = Server(
+        negotiated(
+            Frames(
+                [
+                    snapshot(1),
+                    patch(2, [{"op": "replace", "path": "/data/points/0/value", "value": 2}]),
+                    snapshot(3),
+                    patch(4, [{"op": "replace", "path": "/data/points/0/value", "value": 9}]),
+                    closed("not_live", 200),
+                ]
+            )
+        )
+    )
+
+    answers = list(server.client().stats.time_series.watch("gmv", from_=FROM, to=TO))
+
+    assert plain(answers) == [answer(1), valued(1, 2), answer(3), valued(3, 9)]
+
+
+def test_an_answer_changed_in_place_leaves_the_answer_the_next_patch_applies_to() -> None:
+    labeled = {**answer(1), "labels": {"currency": "usd"}}
+    server = Server(
+        negotiated(
+            Frames(
+                [
+                    f"id: 1\nevent: stream.snapshot\ndata: {json.dumps(labeled)}\n\n".encode(),
+                    patch(2, [{"op": "test", "path": "/labels", "value": {"currency": "usd"}}]),
+                    closed("not_live", 200),
+                ]
+            )
+        )
+    )
+    drops: typing.List[Exception] = []
+    stream = server.client().stats.time_series.watch("gmv", from_=FROM, to=TO, on_disconnect=drops.append)
+
+    first = next(stream)
+    getattr(first, "labels")["currency"] = "eur"
+
+    assert plain(stream) == [labeled]
+    assert drops == []
+
+
+@pytest.mark.parametrize(
+    "frames",
+    [
+        pytest.param(
+            [snapshot(1), patch(3, [{"op": "replace", "path": "/data/points/0/value", "value": 2}])], id="skips an id"
+        ),
+        pytest.param(
+            [snapshot(1), patch(1, [{"op": "replace", "path": "/data/points/0/value", "value": 2}])],
+            id="repeats an id",
+        ),
+        pytest.param(
+            [snapshot(1), f"event: stream.patch\ndata: {json.dumps([{'op': 'remove', 'path': '/data'}])}\n\n".encode()],
+            id="has no id",
+        ),
+        pytest.param(
+            [patch(1, [{"op": "replace", "path": "/data/points/0/value", "value": 2}])], id="comes before any snapshot"
+        ),
+        pytest.param([snapshot(1), b"id: 2\nevent: stream.patch\ndata: [{\n\n"], id="is not JSON"),
+    ],
+)
+def test_reconnects_for_a_fresh_snapshot_when_a_patch_is_out_of_sync(frames: typing.List[bytes]) -> None:
+    first = Frames([*frames, closed("not_live", 200)])
+    server = Server(negotiated(first), negotiated(Frames([snapshot(5), closed("not_live", 200)])))
+    drops: typing.List[Exception] = []
+
+    answers = plain(
+        server.client().stats.time_series.watch("gmv", from_=FROM, to=TO, max_backoff=0, on_disconnect=drops.append)
+    )
+
+    assert answers[-1] == answer(5)
+    assert valued(1, 2) not in answers
+    assert [type(drop) for drop in drops] == [StreamOutOfSyncError]
+    assert len(server.requests) == 2
+    assert first.closed
+
+
+@pytest.mark.parametrize(
+    "operations",
+    [
+        pytest.param([{"op": "remove", "path": "/data/missing"}], id="a path that does not exist"),
+        pytest.param([{"op": "test", "path": "/data/points/0/timestamp", "value": 2}], id="a test that fails"),
+        pytest.param({"op": "remove", "path": "/data"}, id="data that is not an array of operations"),
+    ],
+)
+def test_reconnects_for_a_fresh_snapshot_when_a_patch_does_not_apply(operations: typing.Any) -> None:
+    server = Server(
+        negotiated(Frames([snapshot(1), patch(2, operations), closed("not_live", 200)])),
+        negotiated(Frames([snapshot(5), closed("not_live", 200)])),
+    )
+    drops: typing.List[Exception] = []
+
+    answers = plain(
+        server.client().stats.time_series.watch("gmv", from_=FROM, to=TO, max_backoff=0, on_disconnect=drops.append)
+    )
+
+    assert answers == [answer(1), answer(5)]
+    assert [type(drop) for drop in drops] == [StreamOutOfSyncError]
+    assert isinstance(typing.cast(StreamOutOfSyncError, drops[0]).error, PatchError)
+
+
+def test_keeps_working_with_a_server_that_never_honors_the_preference_whatever_its_snapshots_ids() -> None:
+    server = Server(events(snapshot(100), snapshot(250), KEEP_ALIVE, snapshot(240), closed("not_live", 200)))
+    drops: typing.List[Exception] = []
+
+    answers = server.client().stats.time_series.watch("gmv", from_=FROM, to=TO, on_disconnect=drops.append)
+
+    assert timestamps(answers) == [100, 250, 240]
+    assert drops == []
+    assert len(server.requests) == 1
+
+
+def test_wait_for_matches_a_patched_answer() -> None:
+    frames = held(snapshot(1), patch(2, [{"op": "replace", "path": "/data/points/0/value", "value": 7}]))
+    server = Server(negotiated(frames))
+
+    found = server.client().stats.time_series.wait_for(
+        "gmv", from_=FROM, to=TO, until=lambda item: item.data.points[0].value == 7, timeout=5
+    )
+
+    assert found.dict() == valued(1, 7)
+
+
+async def test_async_watch_applies_patches_and_reconnects_when_one_is_out_of_sync() -> None:
+    server = Server(
+        negotiated(
+            Frames(
+                [
+                    snapshot(1),
+                    patch(2, [{"op": "replace", "path": "/data/points/0/value", "value": 2}]),
+                    patch(4, [{"op": "replace", "path": "/data/points/0/value", "value": 3}]),
+                    closed("not_live", 200),
+                ]
+            )
+        ),
+        negotiated(
+            Frames(
+                [
+                    snapshot(5),
+                    patch(6, [{"op": "replace", "path": "/data/points/0/value", "value": 6}]),
+                    closed("not_live"),
+                ]
+            )
+        ),
+    )
+    drops: typing.List[Exception] = []
+
+    answers = [
+        item
+        async for item in server.async_client().stats.time_series.watch(
+            "gmv", from_=FROM, to=TO, max_backoff=0, on_disconnect=drops.append
+        )
+    ]
+
+    assert plain(answers) == [answer(1), valued(1, 2), answer(5), valued(5, 6)]
+    assert [type(drop) for drop in drops] == [StreamOutOfSyncError]
+    assert {request.headers["prefer"] for request in server.requests} == {PATCH_PREFERENCE}
+
+
+async def test_async_wait_for_matches_a_patched_answer() -> None:
+    server = Server(
+        negotiated(held(snapshot(1), patch(2, [{"op": "replace", "path": "/data/points/0/value", "value": 7}])))
+    )
+
+    found = await server.async_client().stats.time_series.wait_for(
+        "gmv", from_=FROM, to=TO, until=lambda item: item.data.points[0].value == 7, timeout=5
+    )
+
+    assert found.dict() == valued(1, 7)

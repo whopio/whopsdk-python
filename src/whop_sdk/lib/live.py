@@ -33,9 +33,10 @@ same::
 
 Each connection sends the request the read itself builds: ``watch`` runs the generated read method against a
 stand-in for the HTTP client that records the request instead of sending it, then sends that request asking for
-the event stream. The read's ``request_options`` therefore apply to every connection: its headers, query
-parameters and timeout. Its ``max_retries`` does not, since each connection is sent once and ``watch`` reconnects
-itself. A timeout below 15 seconds, the server's keep-alive interval, drops and reconnects an idle stream.
+the event stream and for changes as JSON Patch. The read's ``request_options`` therefore apply to every connection:
+its headers, query parameters and timeout. Its ``max_retries`` does not, since each connection is sent once and
+``watch`` reconnects itself. A timeout below 15 seconds, the server's keep-alive interval, drops and reconnects an idle
+stream.
 
 ``watch`` yields each answer as the read's own answer type, reconnects after a drop (each connection starts with
 a fresh answer, so nothing is replayed), and ends when the stream closes for good:
@@ -47,6 +48,15 @@ a fresh answer, so nothing is replayed), and ends when the stream closes for goo
 - a client error raises the error the read raises for it, as the server ends a read on one; 408, 429, a server
   error, a network error or a timeout is a drop.
 - a success that is not an event stream is the read's one answer: it is yielded, then the iteration ends.
+
+Each connection asks for changes as JSON Patch: ``Prefer: stream-patch="application/json-patch+json"``, after any
+``Prefer`` the read sends. A server that honors it sends the answer as a ``stream.snapshot``, then each change as a
+``stream.patch``: an RFC 6902 operations array that applies to the answer the event before it built, its SSE ``id``
+one past that event's. ``watch`` applies each one (``live_patch.py``) and yields the whole patched answer, parsed as
+the read's answer type as a snapshot is; a snapshot may still come at any time and replaces the answer. A server
+that does not honor the preference sends snapshots alone. A patch whose id does not follow the event before it,
+whose data is not JSON, or that cannot be applied is a drop: ``on_disconnect`` gets a ``StreamOutOfSyncError``, then
+it reconnects for a fresh snapshot.
 
 Reconnects back off: the first waits a random 0 to 1 second (at most ``max_backoff``), each after it 1 second doubling
 up to ``max_backoff``, plus up to 25% jitter. The count starts over only after a connection that stayed open at least
@@ -65,6 +75,7 @@ import functools
 import json
 import queue
 import random
+import re
 import socket
 import ssl
 import threading
@@ -77,6 +88,7 @@ import pydantic
 from ..core.api_error import ApiError
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
+from .live_patch import Json, apply_patch
 
 __all__ = [
     "AsyncLiveStream",
@@ -86,9 +98,12 @@ __all__ = [
     "EVENT_STREAM",
     "LiveStream",
     "OnDisconnect",
+    "PATCH_EVENT",
+    "PATCH_PREFERENCE",
     "SNAPSHOT_EVENT",
     "StreamClosedError",
     "StreamEndedError",
+    "StreamOutOfSyncError",
     "WaitForFailedError",
     "WaitForTimeoutError",
     "async_wait_for",
@@ -104,6 +119,8 @@ C = typing.TypeVar("C")
 
 SNAPSHOT_EVENT = "stream.snapshot"
 CLOSED_EVENT = "stream.closed"
+PATCH_EVENT = "stream.patch"
+PATCH_PREFERENCE = 'stream-patch="application/json-patch+json"'
 EVENT_STREAM = "text/event-stream"
 DEFAULT_MAX_BACKOFF = 30.0
 DEFAULT_WAIT_FOR_TIMEOUT = 30.0
@@ -113,6 +130,7 @@ _RETRIED_CLIENT_ERRORS = frozenset({408, 429})
 _DROPS = (httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError)
 _SOCKET_PER_RESPONSE = frozenset({"HTTP/1.0", "HTTP/1.1"})
 _STEADY_CONNECTION_SECONDS = 30.0
+_EVENT_ID = re.compile(r"[0-9]+")
 _clock = time.monotonic
 
 OnDisconnect = typing.Callable[[Exception], None]
@@ -134,6 +152,16 @@ class StreamEndedError(Exception):
 
     def __init__(self) -> None:
         super().__init__("The stream ended without a stream.closed event")
+
+
+class StreamOutOfSyncError(Exception):
+    """A ``stream.patch`` event did not follow the event before it or could not be applied to its answer: ``watch``
+    passes it to ``on_disconnect`` and reconnects for a fresh snapshot. ``error`` is what made it unusable, if
+    anything did."""
+
+    def __init__(self, message: str, error: typing.Optional[Exception] = None) -> None:
+        super().__init__(message)
+        self.error = error
 
 
 class WaitForTimeoutError(TimeoutError):
@@ -367,7 +395,20 @@ class _Closed:
     status: typing.Optional[int]
 
 
+@dataclasses.dataclass(frozen=True)
+class _Snapshot:
+    document: Json
+    id: typing.Optional[str]
+
+
+@dataclasses.dataclass(frozen=True)
+class _Patch:
+    operations: object
+    id: typing.Optional[str]
+
+
 _Event = typing.Union[_Answer, _Closed]
+_Received = typing.Union[_Snapshot, _Patch, _Closed]
 
 
 class _Captured(Exception):
@@ -432,6 +473,8 @@ def _captured(request: typing.Optional[httpx.Request]) -> httpx.Request:
     if request is None:
         raise RuntimeError("The read returned without building a request")
     request.headers["Accept"] = EVENT_STREAM
+    prefer = request.headers.get("Prefer")
+    request.headers["Prefer"] = f"{prefer}, {PATCH_PREFERENCE}" if prefer else PATCH_PREFERENCE
     return request
 
 
@@ -443,12 +486,14 @@ class _EventParser:
     def __init__(self) -> None:
         self._name = ""
         self._data: typing.List[str] = []
+        # The SSE last event id: an event without an id field keeps the one before it.
+        self._id: typing.Optional[str] = None
 
-    def feed(self, line: str) -> typing.Optional[typing.Tuple[str, str]]:
+    def feed(self, line: str) -> typing.Optional[typing.Tuple[str, str, typing.Optional[str]]]:
         if line == "":
             name, data = self._name or "message", self._data
             self._name, self._data = "", []
-            return (name, "\n".join(data)) if data else None
+            return (name, "\n".join(data), self._id) if data else None
         if line.startswith(":"):
             return None
         field, _, value = line.partition(":")
@@ -457,10 +502,12 @@ class _EventParser:
             self._name = value
         elif field == "data":
             self._data.append(value)
+        elif field == "id" and "\0" not in value:
+            self._id = value
         return None
 
 
-def _event(name: str, data: str, answer: typing.Any, response: httpx.Response) -> typing.Optional[_Event]:
+def _event(name: str, data: str, last_id: typing.Optional[str], response: httpx.Response) -> typing.Optional[_Received]:
     if name == CLOSED_EVENT:
         try:
             closed: object = json.loads(data)
@@ -469,15 +516,56 @@ def _event(name: str, data: str, answer: typing.Any, response: httpx.Response) -
         fields = typing.cast(typing.Dict[str, object], closed) if isinstance(closed, dict) else {}
         reason, status = fields.get("reason"), fields.get("status")
         return _Closed(reason if isinstance(reason, str) else "unknown", status if isinstance(status, int) else None)
+    if name == PATCH_EVENT:
+        try:
+            return _Patch(json.loads(data), last_id)
+        except ValueError as error:
+            raise StreamOutOfSyncError("The stream sent a stream.patch whose data is not JSON", error) from error
     if name != SNAPSHOT_EVENT:
         return None
-    body: object = data
     try:
-        body = json.loads(data)
-        return _Answer(parse_obj_as(answer, body))
+        return _Snapshot(json.loads(data), last_id)
+    except ValueError as error:
+        raise ParsingError(
+            status_code=response.status_code, headers=dict(response.headers), body=data, cause=error
+        ) from error
+
+
+def _built(held: typing.Optional[_Snapshot], event: typing.Union[_Snapshot, _Patch]) -> _Snapshot:
+    """The answer ``event`` builds, as JSON: a snapshot's own, or a patch applied to ``held``, the answer the event
+    before it built, whose id it must follow by one."""
+    if isinstance(event, _Snapshot):
+        return event
+    if held is None:
+        raise StreamOutOfSyncError("The stream sent a stream.patch before any answer")
+    if not _follows(event.id, held.id):
+        raise StreamOutOfSyncError(
+            f"The stream sent a stream.patch with id {'(none)' if event.id is None else event.id}"
+            f" after the event with id {'(none)' if held.id is None else held.id}"
+        )
+    try:
+        return _Snapshot(apply_patch(held.document, event.operations), event.id)
+    except Exception as error:
+        raise StreamOutOfSyncError("The stream sent a stream.patch that does not apply to its answer", error) from error
+
+
+def _follows(event_id: typing.Optional[str], previous: typing.Optional[str]) -> bool:
+    if event_id is None or previous is None or not _EVENT_ID.fullmatch(event_id) or not _EVENT_ID.fullmatch(previous):
+        return False
+    # An id too long for int() to read is no id this stream numbers.
+    with contextlib.suppress(ValueError):
+        return int(event_id) == int(previous) + 1
+    return False
+
+
+def _parsed(document: Json, answer: typing.Any, response: httpx.Response) -> _Answer:
+    """``document`` as the read's answer, parsed from a copy: a model keeps a field its type leaves untyped as the dict
+    or list it was given, and a caller changing that in place must not change the answer the next patch applies to."""
+    try:
+        return _Answer(parse_obj_as(answer, copy.deepcopy(document)))
     except (ValueError, pydantic.ValidationError) as error:
         raise ParsingError(
-            status_code=response.status_code, headers=dict(response.headers), body=body, cause=error
+            status_code=response.status_code, headers=dict(response.headers), body=document, cause=error
         ) from error
 
 
@@ -526,7 +614,7 @@ def _interrupt(response: httpx.Response) -> None:
 
 
 def _is_drop(error: Exception) -> bool:
-    if isinstance(error, StreamEndedError):
+    if isinstance(error, (StreamEndedError, StreamOutOfSyncError)):
         return True
     if isinstance(error, _DROPS):
         return not _fails_verification(error)
@@ -682,15 +770,18 @@ class _LiveRead:
                 return
             self._connected = _clock()
             parser = _EventParser()
+            held: typing.Optional[_Snapshot] = None
             for line in response.iter_lines():
                 if self._stopped.is_set():
                     return
                 parsed = parser.feed(line)
-                event = None if parsed is None else _event(*parsed, self._answer, response)
-                if event is not None:
+                event = None if parsed is None else _event(*parsed, response)
+                if isinstance(event, _Closed):
                     yield event
-                    if isinstance(event, _Closed):
-                        return
+                    return
+                if event is not None:
+                    held = _built(held, event)
+                    yield _parsed(held.document, self._answer, response)
             raise StreamEndedError()
         finally:
             with self._lock:
@@ -837,15 +928,18 @@ class _AsyncLiveRead:
                 return
             self._connected = _clock()
             parser = _EventParser()
+            held: typing.Optional[_Snapshot] = None
             async for line in response.aiter_lines():
                 if self._stopped.is_set():
                     return
                 parsed = parser.feed(line)
-                event = None if parsed is None else _event(*parsed, self._answer, response)
-                if event is not None:
+                event = None if parsed is None else _event(*parsed, response)
+                if isinstance(event, _Closed):
                     yield event
-                    if isinstance(event, _Closed):
-                        return
+                    return
+                if event is not None:
+                    held = _built(held, event)
+                    yield _parsed(held.document, self._answer, response)
             raise StreamEndedError()
         finally:
             self._response = None

@@ -1,5 +1,5 @@
 """Each live read's ``watch`` and ``wait_for`` take exactly the read's parameters, then their own options, and
-``watch`` sends exactly the request the read sends, with ``Accept: text/event-stream``.
+``watch`` sends exactly the request the read sends, with ``Accept: text/event-stream`` and the JSON Patch preference.
 
 ``live_reads.json`` lists the live reads; the pipeline writes it from the spec. Each read and its ``watch`` are
 called through one recording transport with a sample for every parameter the read takes.
@@ -18,7 +18,7 @@ import pytest
 
 from whop_sdk import AsyncWhop, Whop
 from whop_sdk.core.api_error import ApiError
-from whop_sdk.lib.live import AsyncLiveStream, LiveStream
+from whop_sdk.lib.live import PATCH_PREFERENCE, AsyncLiveStream, LiveStream
 
 LIVE_READS: typing.List[typing.Dict[str, typing.Any]] = json.loads(
     (pathlib.Path(__file__).parent / "live_reads.json").read_text()
@@ -74,12 +74,14 @@ def _recording() -> typing.Tuple[typing.List[httpx.Request], httpx.MockTransport
 def _assert_streams_the_read(requests: typing.List[httpx.Request]) -> None:
     read, watched = requests
     assert (watched.method, str(watched.url), watched.content) == (read.method, str(read.url), read.content)
-    assert _without_accept(watched) == _without_accept(read)
+    assert _without_stream_headers(watched) == _without_stream_headers(read)
     assert watched.headers["accept"] == "text/event-stream"
+    assert watched.headers["prefer"] == PATCH_PREFERENCE
+    assert "prefer" not in read.headers
 
 
-def _without_accept(request: httpx.Request) -> typing.List[typing.Tuple[str, str]]:
-    return [(name, value) for name, value in request.headers.multi_items() if name != "accept"]
+def _without_stream_headers(request: httpx.Request) -> typing.List[typing.Tuple[str, str]]:
+    return [(name, value) for name, value in request.headers.multi_items() if name not in ("accept", "prefer")]
 
 
 WATCH_OPTIONS = ["max_backoff", "on_disconnect"]
