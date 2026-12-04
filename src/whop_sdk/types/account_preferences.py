@@ -84,6 +84,21 @@ class AccountPreferences(UniversalBaseModel):
     Customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`.
     """
 
+    dispute_alert_auto_refund_locked: bool = pydantic.Field()
+    """
+    Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it.
+    """
+
+    dispute_alert_auto_refund_minimum_usd: int = pydantic.Field()
+    """
+    The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old.
+    """
+
+    dispute_alert_auto_refund_threshold_usd: int = pydantic.Field()
+    """
+    Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+    """
+
     dispute_fighter_enabled: bool = pydantic.Field()
     """
     Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
