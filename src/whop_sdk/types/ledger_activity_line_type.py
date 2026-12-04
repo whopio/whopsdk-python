@@ -34,6 +34,7 @@ LedgerActivityLineType = typing.Union[
         "whop_processing_fee",
         "economic_intelligence_percentage_fee",
         "high_risk_merchant_fee",
+        "dispute_insurance_fee",
         "fraud_prevention_fee",
         "buyer_fee",
         "sales_tax_fee",

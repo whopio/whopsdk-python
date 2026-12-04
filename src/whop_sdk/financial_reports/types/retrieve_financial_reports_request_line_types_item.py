@@ -47,6 +47,7 @@ RetrieveFinancialReportsRequestLineTypesItem = typing.Union[
         "currency_conversion_outgoing",
         "dispute_alert_fee",
         "dispute_hold_adjustment",
+        "dispute_insurance_fee",
         "dispute_representment_fee",
         "economic_intelligence_percentage_fee",
         "external_card_load_deposit",

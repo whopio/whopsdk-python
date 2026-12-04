@@ -90,6 +90,7 @@ RetrieveFinancialReportsResponseRowsItemLineCategory = typing.Union[
         "dispute_hold",
         "dispute_hold_adjustment",
         "dispute_hold_blocked",
+        "dispute_insurance_fee",
         "dispute_management_fee",
         "dispute_payable_clearing",
         "dispute_payable_reversal",
