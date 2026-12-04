@@ -37,14 +37,14 @@ class ListStatsResponseDataItem(UniversalBaseModel):
     Intervals of a time series of the metric. Empty when the metric has no time series.
     """
 
+    is_live: bool = pydantic.Field()
+    """
+    Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
+    """
+
     key: str = pydantic.Field()
     """
     Key of the metric. Pass it in `metrics`.
-    """
-
-    live: bool = pydantic.Field()
-    """
-    Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
     """
 
     mode_params: typing.List[ListStatsResponseDataItemModeParamsItem] = pydantic.Field()
