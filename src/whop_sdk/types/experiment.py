@@ -12,6 +12,7 @@ from .experiment_kind import ExperimentKind
 from .experiment_resource_reference import ExperimentResourceReference
 from .experiment_stat import ExperimentStat
 from .experiment_status import ExperimentStatus
+from .experiment_targeting_rules_item import ExperimentTargetingRulesItem
 from .experiment_variants_item import ExperimentVariantsItem
 
 
@@ -110,6 +111,11 @@ class Experiment(UniversalBaseModel):
     target_stats: typing.Optional[typing.List[ExperimentStat]] = pydantic.Field(default=None)
     """
     The measures the experiment sets out to move, as the stats API reads them. `null` when there are none.
+    """
+
+    targeting_rules: typing.List[ExperimentTargetingRulesItem] = pydantic.Field()
+    """
+    Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies.
     """
 
     updated_at: typing.Optional[dt.datetime] = None

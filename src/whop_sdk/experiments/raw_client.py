@@ -23,6 +23,7 @@ from .types.create_experiments_request_bucket_by import CreateExperimentsRequest
 from .types.create_experiments_request_control import CreateExperimentsRequestControl
 from .types.create_experiments_request_decision_mode import CreateExperimentsRequestDecisionMode
 from .types.create_experiments_request_kind import CreateExperimentsRequestKind
+from .types.create_experiments_request_targeting_rules_item import CreateExperimentsRequestTargetingRulesItem
 from .types.create_experiments_request_variants_item import CreateExperimentsRequestVariantsItem
 from .types.exposures_experiments_response import ExposuresExperimentsResponse
 from .types.list_experiments_request_direction import ListExperimentsRequestDirection
@@ -32,6 +33,7 @@ from .types.list_experiments_response import ListExperimentsResponse
 from .types.results_experiments_response import ResultsExperimentsResponse
 from .types.update_experiments_request_control import UpdateExperimentsRequestControl
 from .types.update_experiments_request_decision_mode import UpdateExperimentsRequestDecisionMode
+from .types.update_experiments_request_targeting_rules_item import UpdateExperimentsRequestTargetingRulesItem
 from .types.update_experiments_request_variants_item import UpdateExperimentsRequestVariantsItem
 from pydantic import ValidationError
 
@@ -178,6 +180,7 @@ class RawExperimentsClient:
         name: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
         target_stats: typing.Optional[typing.Sequence[ExperimentStat]] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Experiment]:
@@ -218,6 +221,9 @@ class RawExperimentsClient:
         target_stats : typing.Optional[typing.Sequence[ExperimentStat]]
             The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
 
+        targeting_rules : typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+
         variants : typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]]
             Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
 
@@ -250,6 +256,11 @@ class RawExperimentsClient:
                 ),
                 "target_stats": convert_and_respect_annotation_metadata(
                     object_=target_stats, annotation=typing.Sequence[ExperimentStat], direction="write"
+                ),
+                "targeting_rules": convert_and_respect_annotation_metadata(
+                    object_=targeting_rules,
+                    annotation=typing.Sequence[CreateExperimentsRequestTargetingRulesItem],
+                    direction="write",
                 ),
                 "variants": convert_and_respect_annotation_metadata(
                     object_=variants,
@@ -446,6 +457,7 @@ class RawExperimentsClient:
         decision_mode: typing.Optional[UpdateExperimentsRequestDecisionMode] = OMIT,
         hypothesis: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Experiment]:
@@ -470,6 +482,9 @@ class RawExperimentsClient:
 
         related_resource : typing.Optional[ExperimentResourceReference]
             Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
+
+        targeting_rules : typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
 
         variants : typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]]
             Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
@@ -497,6 +512,11 @@ class RawExperimentsClient:
                 "hypothesis": hypothesis,
                 "related_resource": convert_and_respect_annotation_metadata(
                     object_=related_resource, annotation=ExperimentResourceReference, direction="write"
+                ),
+                "targeting_rules": convert_and_respect_annotation_metadata(
+                    object_=targeting_rules,
+                    annotation=typing.Sequence[UpdateExperimentsRequestTargetingRulesItem],
+                    direction="write",
                 ),
                 "variants": convert_and_respect_annotation_metadata(
                     object_=variants,
@@ -1002,6 +1022,7 @@ class AsyncRawExperimentsClient:
         name: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
         target_stats: typing.Optional[typing.Sequence[ExperimentStat]] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Experiment]:
@@ -1042,6 +1063,9 @@ class AsyncRawExperimentsClient:
         target_stats : typing.Optional[typing.Sequence[ExperimentStat]]
             The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
 
+        targeting_rules : typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+
         variants : typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]]
             Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
 
@@ -1074,6 +1098,11 @@ class AsyncRawExperimentsClient:
                 ),
                 "target_stats": convert_and_respect_annotation_metadata(
                     object_=target_stats, annotation=typing.Sequence[ExperimentStat], direction="write"
+                ),
+                "targeting_rules": convert_and_respect_annotation_metadata(
+                    object_=targeting_rules,
+                    annotation=typing.Sequence[CreateExperimentsRequestTargetingRulesItem],
+                    direction="write",
                 ),
                 "variants": convert_and_respect_annotation_metadata(
                     object_=variants,
@@ -1270,6 +1299,7 @@ class AsyncRawExperimentsClient:
         decision_mode: typing.Optional[UpdateExperimentsRequestDecisionMode] = OMIT,
         hypothesis: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Experiment]:
@@ -1294,6 +1324,9 @@ class AsyncRawExperimentsClient:
 
         related_resource : typing.Optional[ExperimentResourceReference]
             Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
+
+        targeting_rules : typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
 
         variants : typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]]
             Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
@@ -1321,6 +1354,11 @@ class AsyncRawExperimentsClient:
                 "hypothesis": hypothesis,
                 "related_resource": convert_and_respect_annotation_metadata(
                     object_=related_resource, annotation=ExperimentResourceReference, direction="write"
+                ),
+                "targeting_rules": convert_and_respect_annotation_metadata(
+                    object_=targeting_rules,
+                    annotation=typing.Sequence[UpdateExperimentsRequestTargetingRulesItem],
+                    direction="write",
                 ),
                 "variants": convert_and_respect_annotation_metadata(
                     object_=variants,

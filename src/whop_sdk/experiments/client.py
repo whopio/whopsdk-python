@@ -14,6 +14,7 @@ from .types.create_experiments_request_bucket_by import CreateExperimentsRequest
 from .types.create_experiments_request_control import CreateExperimentsRequestControl
 from .types.create_experiments_request_decision_mode import CreateExperimentsRequestDecisionMode
 from .types.create_experiments_request_kind import CreateExperimentsRequestKind
+from .types.create_experiments_request_targeting_rules_item import CreateExperimentsRequestTargetingRulesItem
 from .types.create_experiments_request_variants_item import CreateExperimentsRequestVariantsItem
 from .types.exposures_experiments_response import ExposuresExperimentsResponse
 from .types.list_experiments_request_direction import ListExperimentsRequestDirection
@@ -23,6 +24,7 @@ from .types.list_experiments_response import ListExperimentsResponse
 from .types.results_experiments_response import ResultsExperimentsResponse
 from .types.update_experiments_request_control import UpdateExperimentsRequestControl
 from .types.update_experiments_request_decision_mode import UpdateExperimentsRequestDecisionMode
+from .types.update_experiments_request_targeting_rules_item import UpdateExperimentsRequestTargetingRulesItem
 from .types.update_experiments_request_variants_item import UpdateExperimentsRequestVariantsItem
 
 # this is used as the default value for optional parameters
@@ -141,6 +143,7 @@ class ExperimentsClient:
         name: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
         target_stats: typing.Optional[typing.Sequence[ExperimentStat]] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Experiment:
@@ -181,6 +184,9 @@ class ExperimentsClient:
         target_stats : typing.Optional[typing.Sequence[ExperimentStat]]
             The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
 
+        targeting_rules : typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+
         variants : typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]]
             Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
 
@@ -218,6 +224,7 @@ class ExperimentsClient:
             name=name,
             related_resource=related_resource,
             target_stats=target_stats,
+            targeting_rules=targeting_rules,
             variants=variants,
             request_options=request_options,
         )
@@ -338,6 +345,7 @@ class ExperimentsClient:
         decision_mode: typing.Optional[UpdateExperimentsRequestDecisionMode] = OMIT,
         hypothesis: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Experiment:
@@ -362,6 +370,9 @@ class ExperimentsClient:
 
         related_resource : typing.Optional[ExperimentResourceReference]
             Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
+
+        targeting_rules : typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
 
         variants : typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]]
             Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
@@ -394,6 +405,7 @@ class ExperimentsClient:
             decision_mode=decision_mode,
             hypothesis=hypothesis,
             related_resource=related_resource,
+            targeting_rules=targeting_rules,
             variants=variants,
             request_options=request_options,
         )
@@ -716,6 +728,7 @@ class AsyncExperimentsClient:
         name: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
         target_stats: typing.Optional[typing.Sequence[ExperimentStat]] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Experiment:
@@ -755,6 +768,9 @@ class AsyncExperimentsClient:
 
         target_stats : typing.Optional[typing.Sequence[ExperimentStat]]
             The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
+
+        targeting_rules : typing.Optional[typing.Sequence[CreateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
 
         variants : typing.Optional[typing.Sequence[CreateExperimentsRequestVariantsItem]]
             Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
@@ -801,6 +817,7 @@ class AsyncExperimentsClient:
             name=name,
             related_resource=related_resource,
             target_stats=target_stats,
+            targeting_rules=targeting_rules,
             variants=variants,
             request_options=request_options,
         )
@@ -937,6 +954,7 @@ class AsyncExperimentsClient:
         decision_mode: typing.Optional[UpdateExperimentsRequestDecisionMode] = OMIT,
         hypothesis: typing.Optional[str] = OMIT,
         related_resource: typing.Optional[ExperimentResourceReference] = OMIT,
+        targeting_rules: typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]] = OMIT,
         variants: typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Experiment:
@@ -961,6 +979,9 @@ class AsyncExperimentsClient:
 
         related_resource : typing.Optional[ExperimentResourceReference]
             Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
+
+        targeting_rules : typing.Optional[typing.Sequence[UpdateExperimentsRequestTargetingRulesItem]]
+            Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
 
         variants : typing.Optional[typing.Sequence[UpdateExperimentsRequestVariantsItem]]
             Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
@@ -1001,6 +1022,7 @@ class AsyncExperimentsClient:
             decision_mode=decision_mode,
             hypothesis=hypothesis,
             related_resource=related_resource,
+            targeting_rules=targeting_rules,
             variants=variants,
             request_options=request_options,
         )

@@ -142,7 +142,7 @@ class ShipmentsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Attaches a carrier tracking number to a payment and begins tracking it.
+        Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 
         Parameters
         ----------
@@ -279,7 +279,7 @@ class ShipmentsClient:
         self, id: str, *, tracking_number: str, request_options: typing.Optional[RequestOptions] = None
     ) -> Shipment:
         """
-        Updates a shipment's tracking number and re-tracks it with the carrier.
+        Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 
         Parameters
         ----------
@@ -449,7 +449,7 @@ class AsyncShipmentsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Attaches a carrier tracking number to a payment and begins tracking it.
+        Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 
         Parameters
         ----------
@@ -610,7 +610,7 @@ class AsyncShipmentsClient:
         self, id: str, *, tracking_number: str, request_options: typing.Optional[RequestOptions] = None
     ) -> Shipment:
         """
-        Updates a shipment's tracking number and re-tracks it with the carrier.
+        Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 
         Parameters
         ----------

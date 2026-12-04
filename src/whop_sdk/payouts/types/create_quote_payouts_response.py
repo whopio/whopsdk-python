@@ -63,6 +63,11 @@ class CreateQuotePayoutsResponse(UniversalBaseModel):
     """
 
     object: CreateQuotePayoutsResponseObject
+    payout_method_id: str = pydantic.Field()
+    """
+    The payout method the quote is for: the one you passed, or the account's default when you omit it.
+    """
+
     quote_token: str = pydantic.Field()
     """
     Server-signed quote token to submit to POST /payouts.

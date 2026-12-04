@@ -10,6 +10,13 @@ from whop_sdk.stats.reports.types.build_reports_request_compare_to import BuildR
 from whop_sdk.stats.reports.types.build_reports_request_direction import BuildReportsRequestDirection
 from whop_sdk.stats.reports.types.build_reports_request_mode import BuildReportsRequestMode
 from whop_sdk.stats.reports.types.build_reports_response import BuildReportsResponse
+from whop_sdk.stats.reports.types.platform_trends_reports_request_breakdown_by import (
+    PlatformTrendsReportsRequestBreakdownBy,
+)
+from whop_sdk.stats.reports.types.platform_trends_reports_request_direction import PlatformTrendsReportsRequestDirection
+from whop_sdk.stats.reports.types.platform_trends_reports_request_mode import PlatformTrendsReportsRequestMode
+from whop_sdk.stats.reports.types.platform_trends_reports_request_order import PlatformTrendsReportsRequestOrder
+from whop_sdk.stats.reports.types.platform_trends_reports_response import PlatformTrendsReportsResponse
 
 
 class ReportsClient(generated.ReportsClient):
@@ -121,6 +128,110 @@ class ReportsClient(generated.ReportsClient):
             on_disconnect=on_disconnect,
         )
 
+    def watch_platform_trends(
+        self,
+        *,
+        breakdown_by: typing.Optional[PlatformTrendsReportsRequestBreakdownBy] = None,
+        columns: typing.Optional[str] = None,
+        windows: typing.Optional[str] = None,
+        time_zone: typing.Optional[str] = None,
+        order: typing.Optional[PlatformTrendsReportsRequestOrder] = None,
+        direction: typing.Optional[PlatformTrendsReportsRequestDirection] = None,
+        convert_to: typing.Optional[str] = None,
+        business_type: typing.Optional[str] = None,
+        industry_type: typing.Optional[str] = None,
+        product_category: typing.Optional[str] = None,
+        account_country: typing.Optional[str] = None,
+        customer_country: typing.Optional[str] = None,
+        blueprint: typing.Optional[str] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        mode: typing.Optional[PlatformTrendsReportsRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> _live.LiveStream[PlatformTrendsReportsResponse]:
+        """``platform_trends``'s answer now and each time it changes, until the stream closes for good."""
+        return _live.watch(
+            self.platform_trends,
+            {
+                "breakdown_by": breakdown_by,
+                "columns": columns,
+                "windows": windows,
+                "time_zone": time_zone,
+                "order": order,
+                "direction": direction,
+                "convert_to": convert_to,
+                "business_type": business_type,
+                "industry_type": industry_type,
+                "product_category": product_category,
+                "account_country": account_country,
+                "customer_country": customer_country,
+                "blueprint": blueprint,
+                "first": first,
+                "after": after,
+                "mode": mode,
+                "request_options": request_options,
+            },
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
+    def wait_for_platform_trends(
+        self,
+        *,
+        breakdown_by: typing.Optional[PlatformTrendsReportsRequestBreakdownBy] = None,
+        columns: typing.Optional[str] = None,
+        windows: typing.Optional[str] = None,
+        time_zone: typing.Optional[str] = None,
+        order: typing.Optional[PlatformTrendsReportsRequestOrder] = None,
+        direction: typing.Optional[PlatformTrendsReportsRequestDirection] = None,
+        convert_to: typing.Optional[str] = None,
+        business_type: typing.Optional[str] = None,
+        industry_type: typing.Optional[str] = None,
+        product_category: typing.Optional[str] = None,
+        account_country: typing.Optional[str] = None,
+        customer_country: typing.Optional[str] = None,
+        blueprint: typing.Optional[str] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        mode: typing.Optional[PlatformTrendsReportsRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        until: typing.Callable[[PlatformTrendsReportsResponse], bool],
+        fail_when: typing.Optional[typing.Callable[[PlatformTrendsReportsResponse], bool]] = None,
+        timeout: typing.Optional[float] = _live.DEFAULT_WAIT_FOR_TIMEOUT,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> PlatformTrendsReportsResponse:
+        """The first of ``platform_trends``'s answers that ``until`` accepts, the current one included."""
+        return _live.wait_for(
+            self.platform_trends,
+            {
+                "breakdown_by": breakdown_by,
+                "columns": columns,
+                "windows": windows,
+                "time_zone": time_zone,
+                "order": order,
+                "direction": direction,
+                "convert_to": convert_to,
+                "business_type": business_type,
+                "industry_type": industry_type,
+                "product_category": product_category,
+                "account_country": account_country,
+                "customer_country": customer_country,
+                "blueprint": blueprint,
+                "first": first,
+                "after": after,
+                "mode": mode,
+                "request_options": request_options,
+            },
+            until=until,
+            fail_when=fail_when,
+            timeout=timeout,
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
 
 class AsyncReportsClient(generated.AsyncReportsClient):
     def watch_build(
@@ -222,6 +333,110 @@ class AsyncReportsClient(generated.AsyncReportsClient):
                 "direction": direction,
                 "first": first,
                 "after": after,
+                "request_options": request_options,
+            },
+            until=until,
+            fail_when=fail_when,
+            timeout=timeout,
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
+    def watch_platform_trends(
+        self,
+        *,
+        breakdown_by: typing.Optional[PlatformTrendsReportsRequestBreakdownBy] = None,
+        columns: typing.Optional[str] = None,
+        windows: typing.Optional[str] = None,
+        time_zone: typing.Optional[str] = None,
+        order: typing.Optional[PlatformTrendsReportsRequestOrder] = None,
+        direction: typing.Optional[PlatformTrendsReportsRequestDirection] = None,
+        convert_to: typing.Optional[str] = None,
+        business_type: typing.Optional[str] = None,
+        industry_type: typing.Optional[str] = None,
+        product_category: typing.Optional[str] = None,
+        account_country: typing.Optional[str] = None,
+        customer_country: typing.Optional[str] = None,
+        blueprint: typing.Optional[str] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        mode: typing.Optional[PlatformTrendsReportsRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> _live.AsyncLiveStream[PlatformTrendsReportsResponse]:
+        """``platform_trends``'s answer now and each time it changes, until the stream closes for good."""
+        return _live.async_watch(
+            self.platform_trends,
+            {
+                "breakdown_by": breakdown_by,
+                "columns": columns,
+                "windows": windows,
+                "time_zone": time_zone,
+                "order": order,
+                "direction": direction,
+                "convert_to": convert_to,
+                "business_type": business_type,
+                "industry_type": industry_type,
+                "product_category": product_category,
+                "account_country": account_country,
+                "customer_country": customer_country,
+                "blueprint": blueprint,
+                "first": first,
+                "after": after,
+                "mode": mode,
+                "request_options": request_options,
+            },
+            max_backoff=max_backoff,
+            on_disconnect=on_disconnect,
+        )
+
+    async def wait_for_platform_trends(
+        self,
+        *,
+        breakdown_by: typing.Optional[PlatformTrendsReportsRequestBreakdownBy] = None,
+        columns: typing.Optional[str] = None,
+        windows: typing.Optional[str] = None,
+        time_zone: typing.Optional[str] = None,
+        order: typing.Optional[PlatformTrendsReportsRequestOrder] = None,
+        direction: typing.Optional[PlatformTrendsReportsRequestDirection] = None,
+        convert_to: typing.Optional[str] = None,
+        business_type: typing.Optional[str] = None,
+        industry_type: typing.Optional[str] = None,
+        product_category: typing.Optional[str] = None,
+        account_country: typing.Optional[str] = None,
+        customer_country: typing.Optional[str] = None,
+        blueprint: typing.Optional[str] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        mode: typing.Optional[PlatformTrendsReportsRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+        until: typing.Callable[[PlatformTrendsReportsResponse], bool],
+        fail_when: typing.Optional[typing.Callable[[PlatformTrendsReportsResponse], bool]] = None,
+        timeout: typing.Optional[float] = _live.DEFAULT_WAIT_FOR_TIMEOUT,
+        max_backoff: float = _live.DEFAULT_MAX_BACKOFF,
+        on_disconnect: typing.Optional[_live.OnDisconnect] = None,
+    ) -> PlatformTrendsReportsResponse:
+        """The first of ``platform_trends``'s answers that ``until`` accepts, the current one included."""
+        return await _live.async_wait_for(
+            self.platform_trends,
+            {
+                "breakdown_by": breakdown_by,
+                "columns": columns,
+                "windows": windows,
+                "time_zone": time_zone,
+                "order": order,
+                "direction": direction,
+                "convert_to": convert_to,
+                "business_type": business_type,
+                "industry_type": industry_type,
+                "product_category": product_category,
+                "account_country": account_country,
+                "customer_country": customer_country,
+                "blueprint": blueprint,
+                "first": first,
+                "after": after,
+                "mode": mode,
                 "request_options": request_options,
             },
             until=until,

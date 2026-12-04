@@ -20,6 +20,15 @@
   {
     "resource": [
       "stats",
+      "reports"
+    ],
+    "read": "platform_trends",
+    "watch": "watch_platform_trends",
+    "wait_for": "wait_for_platform_trends"
+  },
+  {
+    "resource": [
+      "stats",
       "time_series"
     ],
     "read": "build",

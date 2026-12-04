@@ -235,7 +235,7 @@ class RawPayoutsClient:
             The amount to pay out in the specified currency.
 
         payout_method_id : str
-            The saved payout method to deliver to (a potk_ identifier).
+            The saved payout method to deliver to (a potk_ identifier), or `default`. Pass `default` to use the account's default payout method. It must match the method the `quote_token` was quoted for.
 
         quote_token : str
             Required server-signed token from POST /payouts/quotes, matching this payout's owner, method, amount, currency and speed. Submit before expiry. For an uncertain payout, retry with the original token and Idempotency-Key to recover the existing payout.
@@ -398,7 +398,7 @@ class RawPayoutsClient:
         Parameters
         ----------
         payout_method_id : str
-            The saved payout method to quote (a potk_ identifier).
+            The saved payout method to quote (a potk_ identifier), or `default` for the account's default payout method. The request fails with 400 when the account has no default.
 
         account_id : typing.Optional[str]
             Account to pay out from, prefixed `biz_`. Provide exactly one of `account_id` or `user_id`.
@@ -909,7 +909,7 @@ class AsyncRawPayoutsClient:
             The amount to pay out in the specified currency.
 
         payout_method_id : str
-            The saved payout method to deliver to (a potk_ identifier).
+            The saved payout method to deliver to (a potk_ identifier), or `default`. Pass `default` to use the account's default payout method. It must match the method the `quote_token` was quoted for.
 
         quote_token : str
             Required server-signed token from POST /payouts/quotes, matching this payout's owner, method, amount, currency and speed. Submit before expiry. For an uncertain payout, retry with the original token and Idempotency-Key to recover the existing payout.
@@ -1072,7 +1072,7 @@ class AsyncRawPayoutsClient:
         Parameters
         ----------
         payout_method_id : str
-            The saved payout method to quote (a potk_ identifier).
+            The saved payout method to quote (a potk_ identifier), or `default` for the account's default payout method. The request fails with 400 when the account has no default.
 
         account_id : typing.Optional[str]
             Account to pay out from, prefixed `biz_`. Provide exactly one of `account_id` or `user_id`.

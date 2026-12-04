@@ -823,7 +823,7 @@ class RawAdCampaignsClient:
 
     def unpause(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[AdCampaign]:
         """
-        Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+        Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
 
         Parameters
         ----------
@@ -1658,7 +1658,7 @@ class AsyncRawAdCampaignsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[AdCampaign]:
         """
-        Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+        Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
 
         Parameters
         ----------

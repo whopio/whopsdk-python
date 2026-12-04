@@ -1150,6 +1150,11 @@ src/whop_sdk/experiments/types/create_experiments_request_bucket_by.py
 src/whop_sdk/experiments/types/create_experiments_request_control.py
 src/whop_sdk/experiments/types/create_experiments_request_decision_mode.py
 src/whop_sdk/experiments/types/create_experiments_request_kind.py
+src/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item.py
+src/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_conditions_item.py
+src/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_conditions_item_operator.py
+src/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_conditions_item_type.py
+src/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_type.py
 src/whop_sdk/experiments/types/create_experiments_request_variants_item.py
 src/whop_sdk/experiments/types/exposures_experiments_response.py
 src/whop_sdk/experiments/types/list_experiments_request_direction.py
@@ -1161,6 +1166,11 @@ src/whop_sdk/experiments/types/results_experiments_response.py
 src/whop_sdk/experiments/types/results_experiments_response_status.py
 src/whop_sdk/experiments/types/update_experiments_request_control.py
 src/whop_sdk/experiments/types/update_experiments_request_decision_mode.py
+src/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item.py
+src/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_conditions_item.py
+src/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_conditions_item_operator.py
+src/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_conditions_item_type.py
+src/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_type.py
 src/whop_sdk/experiments/types/update_experiments_request_variants_item.py
 src/whop_sdk/exports/__init__.py
 src/whop_sdk/exports/client.py
@@ -3162,6 +3172,11 @@ src/whop_sdk/types/experiment_resource_reference_object.py
 src/whop_sdk/types/experiment_stat.py
 src/whop_sdk/types/experiment_stat_direction.py
 src/whop_sdk/types/experiment_status.py
+src/whop_sdk/types/experiment_targeting_rules_item.py
+src/whop_sdk/types/experiment_targeting_rules_item_conditions_item.py
+src/whop_sdk/types/experiment_targeting_rules_item_conditions_item_operator.py
+src/whop_sdk/types/experiment_targeting_rules_item_conditions_item_type.py
+src/whop_sdk/types/experiment_targeting_rules_item_type.py
 src/whop_sdk/types/experiment_variants_item.py
 src/whop_sdk/types/export.py
 src/whop_sdk/types/export_resource.py

@@ -610,6 +610,13 @@ if typing.TYPE_CHECKING:
     from .experiment_stat import ExperimentStat
     from .experiment_stat_direction import ExperimentStatDirection
     from .experiment_status import ExperimentStatus
+    from .experiment_targeting_rules_item import ExperimentTargetingRulesItem
+    from .experiment_targeting_rules_item_conditions_item import ExperimentTargetingRulesItemConditionsItem
+    from .experiment_targeting_rules_item_conditions_item_operator import (
+        ExperimentTargetingRulesItemConditionsItemOperator,
+    )
+    from .experiment_targeting_rules_item_conditions_item_type import ExperimentTargetingRulesItemConditionsItemType
+    from .experiment_targeting_rules_item_type import ExperimentTargetingRulesItemType
     from .experiment_variants_item import ExperimentVariantsItem
     from .export import Export
     from .export_resource import ExportResource
@@ -2330,6 +2337,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExperimentStat": ".experiment_stat",
     "ExperimentStatDirection": ".experiment_stat_direction",
     "ExperimentStatus": ".experiment_status",
+    "ExperimentTargetingRulesItem": ".experiment_targeting_rules_item",
+    "ExperimentTargetingRulesItemConditionsItem": ".experiment_targeting_rules_item_conditions_item",
+    "ExperimentTargetingRulesItemConditionsItemOperator": ".experiment_targeting_rules_item_conditions_item_operator",
+    "ExperimentTargetingRulesItemConditionsItemType": ".experiment_targeting_rules_item_conditions_item_type",
+    "ExperimentTargetingRulesItemType": ".experiment_targeting_rules_item_type",
     "ExperimentVariantsItem": ".experiment_variants_item",
     "Export": ".export",
     "ExportResource": ".export_resource",
@@ -3948,6 +3960,11 @@ __all__ = [
     "ExperimentStat",
     "ExperimentStatDirection",
     "ExperimentStatus",
+    "ExperimentTargetingRulesItem",
+    "ExperimentTargetingRulesItemConditionsItem",
+    "ExperimentTargetingRulesItemConditionsItemOperator",
+    "ExperimentTargetingRulesItemConditionsItemType",
+    "ExperimentTargetingRulesItemType",
     "ExperimentVariantsItem",
     "Export",
     "ExportResource",
