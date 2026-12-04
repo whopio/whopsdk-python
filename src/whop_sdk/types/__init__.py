@@ -1596,6 +1596,9 @@ if typing.TYPE_CHECKING:
     from .social_account_parent_platform import SocialAccountParentPlatform
     from .social_account_platform import SocialAccountPlatform
     from .specific_fee_origins import SpecificFeeOrigins
+    from .stats_cohorts import StatsCohorts
+    from .stats_cohorts_cohorts_item import StatsCohortsCohortsItem
+    from .stats_cohorts_cohorts_item_points_item import StatsCohortsCohortsItemPointsItem
     from .stats_column import StatsColumn
     from .stats_column_aggregation import StatsColumnAggregation
     from .stats_column_type import StatsColumnType
@@ -3187,6 +3190,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SocialAccountParentPlatform": ".social_account_parent_platform",
     "SocialAccountPlatform": ".social_account_platform",
     "SpecificFeeOrigins": ".specific_fee_origins",
+    "StatsCohorts": ".stats_cohorts",
+    "StatsCohortsCohortsItem": ".stats_cohorts_cohorts_item",
+    "StatsCohortsCohortsItemPointsItem": ".stats_cohorts_cohorts_item_points_item",
     "StatsColumn": ".stats_column",
     "StatsColumnAggregation": ".stats_column_aggregation",
     "StatsColumnType": ".stats_column_type",
@@ -4802,6 +4808,9 @@ __all__ = [
     "SocialAccountParentPlatform",
     "SocialAccountPlatform",
     "SpecificFeeOrigins",
+    "StatsCohorts",
+    "StatsCohortsCohortsItem",
+    "StatsCohortsCohortsItemPointsItem",
     "StatsColumn",
     "StatsColumnAggregation",
     "StatsColumnType",

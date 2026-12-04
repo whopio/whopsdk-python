@@ -2,6 +2,15 @@
   {
     "resource": [
       "stats",
+      "cohorts"
+    ],
+    "read": "build",
+    "watch": "watch_build",
+    "wait_for": "wait_for_build"
+  },
+  {
+    "resource": [
+      "stats",
       "reports"
     ],
     "read": "build",

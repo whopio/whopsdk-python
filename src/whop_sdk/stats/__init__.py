@@ -10,6 +10,8 @@ if typing.TYPE_CHECKING:
         ListStatsResponse,
         ListStatsResponseDataItem,
         ListStatsResponseDataItemAggregationsItem,
+        ListStatsResponseDataItemCohortAnchorsItem,
+        ListStatsResponseDataItemCohortAnchorsItemMode,
         ListStatsResponseDataItemPropertiesItem,
         ListStatsResponseDataItemUnit,
         RetrieveStatsRequestActivity,
@@ -23,7 +25,8 @@ if typing.TYPE_CHECKING:
         RetrieveStatsResponseDataPointsItemBreakdownItem,
         RetrieveStatsResponseDataTotalsItem,
     )
-    from . import reports, time_series
+    from . import cohorts, reports, time_series
+    from .cohorts import BuildCohortsRequestInterval, BuildCohortsRequestMode, BuildCohortsResponse
     from .reports import (
         BuildReportsRequestAggregation,
         BuildReportsRequestCompareTo,
@@ -86,6 +89,9 @@ if typing.TYPE_CHECKING:
         RetrieveTimeSeriesResponseDataTotalsItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "BuildCohortsRequestInterval": ".cohorts",
+    "BuildCohortsRequestMode": ".cohorts",
+    "BuildCohortsResponse": ".cohorts",
     "BuildReportsRequestAggregation": ".reports",
     "BuildReportsRequestCompareTo": ".reports",
     "BuildReportsRequestDirection": ".reports",
@@ -98,6 +104,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListStatsResponse": ".types",
     "ListStatsResponseDataItem": ".types",
     "ListStatsResponseDataItemAggregationsItem": ".types",
+    "ListStatsResponseDataItemCohortAnchorsItem": ".types",
+    "ListStatsResponseDataItemCohortAnchorsItemMode": ".types",
     "ListStatsResponseDataItemPropertiesItem": ".types",
     "ListStatsResponseDataItemUnit": ".types",
     "PartnerRevenueLinesReportsRequestBreakdownBy": ".reports",
@@ -158,6 +166,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveTimeSeriesResponseDataPointsItem": ".time_series",
     "RetrieveTimeSeriesResponseDataPointsItemBreakdownItem": ".time_series",
     "RetrieveTimeSeriesResponseDataTotalsItem": ".time_series",
+    "cohorts": ".cohorts",
     "reports": ".reports",
     "time_series": ".time_series",
 }
@@ -185,6 +194,9 @@ def __dir__():
 
 
 __all__ = [
+    "BuildCohortsRequestInterval",
+    "BuildCohortsRequestMode",
+    "BuildCohortsResponse",
     "BuildReportsRequestAggregation",
     "BuildReportsRequestCompareTo",
     "BuildReportsRequestDirection",
@@ -197,6 +209,8 @@ __all__ = [
     "ListStatsResponse",
     "ListStatsResponseDataItem",
     "ListStatsResponseDataItemAggregationsItem",
+    "ListStatsResponseDataItemCohortAnchorsItem",
+    "ListStatsResponseDataItemCohortAnchorsItemMode",
     "ListStatsResponseDataItemPropertiesItem",
     "ListStatsResponseDataItemUnit",
     "PartnerRevenueLinesReportsRequestBreakdownBy",
@@ -257,6 +271,7 @@ __all__ = [
     "RetrieveTimeSeriesResponseDataPointsItem",
     "RetrieveTimeSeriesResponseDataPointsItemBreakdownItem",
     "RetrieveTimeSeriesResponseDataTotalsItem",
+    "cohorts",
     "reports",
     "time_series",
 ]

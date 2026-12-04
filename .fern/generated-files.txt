@@ -1397,6 +1397,7 @@ src/whop_sdk/members/types/list_members_request_membership_status.py
 src/whop_sdk/members/types/list_members_request_most_recent_actions_item.py
 src/whop_sdk/members/types/list_members_request_order.py
 src/whop_sdk/members/types/list_members_request_status.py
+src/whop_sdk/members/types/list_members_request_support_status.py
 src/whop_sdk/members/types/list_members_response.py
 src/whop_sdk/members/types/list_members_response_page_info.py
 src/whop_sdk/members/types/post_member_created_payload.py
@@ -2315,6 +2316,13 @@ src/whop_sdk/social_accounts/types/list_social_accounts_response.py
 src/whop_sdk/social_accounts/types/list_social_accounts_response_page_info.py
 src/whop_sdk/stats/__init__.py
 src/whop_sdk/stats/client.py
+src/whop_sdk/stats/cohorts/__init__.py
+src/whop_sdk/stats/cohorts/client.py
+src/whop_sdk/stats/cohorts/raw_client.py
+src/whop_sdk/stats/cohorts/types/__init__.py
+src/whop_sdk/stats/cohorts/types/build_cohorts_request_interval.py
+src/whop_sdk/stats/cohorts/types/build_cohorts_request_mode.py
+src/whop_sdk/stats/cohorts/types/build_cohorts_response.py
 src/whop_sdk/stats/raw_client.py
 src/whop_sdk/stats/reports/__init__.py
 src/whop_sdk/stats/reports/client.py
@@ -2385,6 +2393,8 @@ src/whop_sdk/stats/types/__init__.py
 src/whop_sdk/stats/types/list_stats_response.py
 src/whop_sdk/stats/types/list_stats_response_data_item.py
 src/whop_sdk/stats/types/list_stats_response_data_item_aggregations_item.py
+src/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item.py
+src/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item_mode.py
 src/whop_sdk/stats/types/list_stats_response_data_item_properties_item.py
 src/whop_sdk/stats/types/list_stats_response_data_item_unit.py
 src/whop_sdk/stats/types/retrieve_stats_request_activity.py
@@ -3955,6 +3965,9 @@ src/whop_sdk/types/social_account_parent.py
 src/whop_sdk/types/social_account_parent_platform.py
 src/whop_sdk/types/social_account_platform.py
 src/whop_sdk/types/specific_fee_origins.py
+src/whop_sdk/types/stats_cohorts.py
+src/whop_sdk/types/stats_cohorts_cohorts_item.py
+src/whop_sdk/types/stats_cohorts_cohorts_item_points_item.py
 src/whop_sdk/types/stats_column.py
 src/whop_sdk/types/stats_column_aggregation.py
 src/whop_sdk/types/stats_column_type.py

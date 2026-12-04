@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .list_stats_response_data_item_aggregations_item import ListStatsResponseDataItemAggregationsItem
+from .list_stats_response_data_item_cohort_anchors_item import ListStatsResponseDataItemCohortAnchorsItem
 from .list_stats_response_data_item_properties_item import ListStatsResponseDataItemPropertiesItem
 from .list_stats_response_data_item_unit import ListStatsResponseDataItemUnit
 
@@ -13,6 +14,11 @@ class ListStatsResponseDataItem(UniversalBaseModel):
     aggregations: typing.List[ListStatsResponseDataItemAggregationsItem] = pydantic.Field()
     """
     Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
+    """
+
+    cohort_anchors: typing.List[ListStatsResponseDataItemCohortAnchorsItem] = pydantic.Field()
+    """
+    Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none.
     """
 
     cumulative_windows: typing.List[str] = pydantic.Field()

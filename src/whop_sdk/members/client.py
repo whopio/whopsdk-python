@@ -15,6 +15,7 @@ from .types.list_members_request_membership_status import ListMembersRequestMemb
 from .types.list_members_request_most_recent_actions_item import ListMembersRequestMostRecentActionsItem
 from .types.list_members_request_order import ListMembersRequestOrder
 from .types.list_members_request_status import ListMembersRequestStatus
+from .types.list_members_request_support_status import ListMembersRequestSupportStatus
 from .types.list_members_response import ListMembersResponse
 from .types.update_members_request_metadata_value import UpdateMembersRequestMetadataValue
 from .types.update_members_request_unsubscribe_status import UpdateMembersRequestUnsubscribeStatus
@@ -63,6 +64,7 @@ class MembersClient:
         affiliate_id: typing.Optional[str] = None,
         buyer_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         metadata: typing.Optional[str] = None,
+        support_status: typing.Optional[ListMembersRequestSupportStatus] = None,
         query: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
@@ -116,6 +118,9 @@ class MembersClient:
         metadata : typing.Optional[str]
             JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
 
+        support_status : typing.Optional[ListMembersRequestSupportStatus]
+            Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+
         query : typing.Optional[str]
             Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
 
@@ -159,7 +164,7 @@ class MembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -190,6 +195,7 @@ class MembersClient:
             affiliate_id=affiliate_id,
             buyer_account_ids=buyer_account_ids,
             metadata=metadata,
+            support_status=support_status,
             query=query,
             created_after=created_after,
             created_before=created_before,
@@ -238,7 +244,7 @@ class MembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -273,7 +279,7 @@ class MembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -323,7 +329,7 @@ class MembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -360,7 +366,7 @@ class MembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -426,6 +432,7 @@ class AsyncMembersClient:
         affiliate_id: typing.Optional[str] = None,
         buyer_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         metadata: typing.Optional[str] = None,
+        support_status: typing.Optional[ListMembersRequestSupportStatus] = None,
         query: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
@@ -479,6 +486,9 @@ class AsyncMembersClient:
         metadata : typing.Optional[str]
             JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
 
+        support_status : typing.Optional[ListMembersRequestSupportStatus]
+            Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+
         query : typing.Optional[str]
             Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
 
@@ -524,7 +534,7 @@ class AsyncMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -562,6 +572,7 @@ class AsyncMembersClient:
             affiliate_id=affiliate_id,
             buyer_account_ids=buyer_account_ids,
             metadata=metadata,
+            support_status=support_status,
             query=query,
             created_after=created_after,
             created_before=created_before,
@@ -612,7 +623,7 @@ class AsyncMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -655,7 +666,7 @@ class AsyncMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -713,7 +724,7 @@ class AsyncMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -760,7 +771,7 @@ class AsyncMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-03-2",
+            "2026-12-03-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

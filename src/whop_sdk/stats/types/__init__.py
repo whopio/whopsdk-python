@@ -9,6 +9,8 @@ if typing.TYPE_CHECKING:
     from .list_stats_response import ListStatsResponse
     from .list_stats_response_data_item import ListStatsResponseDataItem
     from .list_stats_response_data_item_aggregations_item import ListStatsResponseDataItemAggregationsItem
+    from .list_stats_response_data_item_cohort_anchors_item import ListStatsResponseDataItemCohortAnchorsItem
+    from .list_stats_response_data_item_cohort_anchors_item_mode import ListStatsResponseDataItemCohortAnchorsItemMode
     from .list_stats_response_data_item_properties_item import ListStatsResponseDataItemPropertiesItem
     from .list_stats_response_data_item_unit import ListStatsResponseDataItemUnit
     from .retrieve_stats_request_activity import RetrieveStatsRequestActivity
@@ -27,6 +29,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListStatsResponse": ".list_stats_response",
     "ListStatsResponseDataItem": ".list_stats_response_data_item",
     "ListStatsResponseDataItemAggregationsItem": ".list_stats_response_data_item_aggregations_item",
+    "ListStatsResponseDataItemCohortAnchorsItem": ".list_stats_response_data_item_cohort_anchors_item",
+    "ListStatsResponseDataItemCohortAnchorsItemMode": ".list_stats_response_data_item_cohort_anchors_item_mode",
     "ListStatsResponseDataItemPropertiesItem": ".list_stats_response_data_item_properties_item",
     "ListStatsResponseDataItemUnit": ".list_stats_response_data_item_unit",
     "RetrieveStatsRequestActivity": ".retrieve_stats_request_activity",
@@ -67,6 +71,8 @@ __all__ = [
     "ListStatsResponse",
     "ListStatsResponseDataItem",
     "ListStatsResponseDataItemAggregationsItem",
+    "ListStatsResponseDataItemCohortAnchorsItem",
+    "ListStatsResponseDataItemCohortAnchorsItemMode",
     "ListStatsResponseDataItemPropertiesItem",
     "ListStatsResponseDataItemUnit",
     "RetrieveStatsRequestActivity",
