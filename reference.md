@@ -57686,7 +57686,7 @@ client.payouts.methods.list()
 <dl>
 <dd>
 
-Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by `GET /payouts/supported_methods`. Sensitive details are vaulted in transit and never stored raw.
+Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by `GET /payouts/supported_methods`. Sensitive details are vaulted in transit and never stored raw. Without `recipient`, the destination must belong to the verified payout account holder. Withdrawing to a third-party account can trigger a compliance hold. Pass `recipient` to save a bank method for a third party.
 </dd>
 </dl>
 </dd>
@@ -57751,7 +57751,7 @@ client.payouts.methods.create(
 <dl>
 <dd>
 
-**fields:** `typing.Optional[typing.Dict[str, str]]` — The supported payout method's required field values, keyed by field id. List them with `GET /payouts/supported_methods?supported_payout_method_id=...`. Field ids are stable `fld_` identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly.
+**fields:** `typing.Optional[typing.Dict[str, str]]` — The supported payout method's required field values, keyed by field id. List them with `GET /payouts/supported_methods?supported_payout_method_id=...`. Field ids are stable `fld_` identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. For bank accounts without `recipient`, `fld_bank_account_name` must match the verified account holder or business name.
     
 </dd>
 </dl>
