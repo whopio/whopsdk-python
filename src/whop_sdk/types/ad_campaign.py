@@ -12,6 +12,7 @@ from .ad_campaign_objective import AdCampaignObjective
 from .ad_campaign_result_event import AdCampaignResultEvent
 from .ad_campaign_special_ad_categories_item import AdCampaignSpecialAdCategoriesItem
 from .ad_campaign_status import AdCampaignStatus
+from .ad_group_delivery_schedule import AdGroupDeliverySchedule
 from .ad_platform_issue import AdPlatformIssue
 from .ads_certification import AdsCertification
 from .storefront_account import StorefrontAccount
@@ -174,6 +175,11 @@ class AdCampaign(UniversalBaseModel):
     Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     """
 
+    delivery_schedule: typing.Optional[AdGroupDeliverySchedule] = pydantic.Field(default=None)
+    """
+    Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+    """
+
     delivery_status: AdCampaignDeliveryStatus = pydantic.Field()
     """
     Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
@@ -218,6 +224,11 @@ class AdCampaign(UniversalBaseModel):
     link_clicks: float = pydantic.Field()
     """
     Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
+    """
+
+    next_schedule_change_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
     """
 
     objective: typing.Optional[AdCampaignObjective] = pydantic.Field(default=None)

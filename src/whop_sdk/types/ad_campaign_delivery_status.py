@@ -15,6 +15,7 @@ AdCampaignDeliveryStatus = typing.Union[
         "issues",
         "scheduled",
         "completed",
+        "off_schedule",
         "active",
     ],
     typing.Any,

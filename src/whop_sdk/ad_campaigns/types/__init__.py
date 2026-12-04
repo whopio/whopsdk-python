@@ -9,6 +9,28 @@ if typing.TYPE_CHECKING:
     from .create_ad_campaigns_request_budget_optimization import CreateAdCampaignsRequestBudgetOptimization
     from .create_ad_campaigns_request_budget_type import CreateAdCampaignsRequestBudgetType
     from .create_ad_campaigns_request_campaign_type import CreateAdCampaignsRequestCampaignType
+    from .create_ad_campaigns_request_delivery_schedule import CreateAdCampaignsRequestDeliverySchedule
+    from .create_ad_campaigns_request_delivery_schedule_friday_item import (
+        CreateAdCampaignsRequestDeliveryScheduleFridayItem,
+    )
+    from .create_ad_campaigns_request_delivery_schedule_monday_item import (
+        CreateAdCampaignsRequestDeliveryScheduleMondayItem,
+    )
+    from .create_ad_campaigns_request_delivery_schedule_saturday_item import (
+        CreateAdCampaignsRequestDeliveryScheduleSaturdayItem,
+    )
+    from .create_ad_campaigns_request_delivery_schedule_sunday_item import (
+        CreateAdCampaignsRequestDeliveryScheduleSundayItem,
+    )
+    from .create_ad_campaigns_request_delivery_schedule_thursday_item import (
+        CreateAdCampaignsRequestDeliveryScheduleThursdayItem,
+    )
+    from .create_ad_campaigns_request_delivery_schedule_tuesday_item import (
+        CreateAdCampaignsRequestDeliveryScheduleTuesdayItem,
+    )
+    from .create_ad_campaigns_request_delivery_schedule_wednesday_item import (
+        CreateAdCampaignsRequestDeliveryScheduleWednesdayItem,
+    )
     from .create_ad_campaigns_request_objective import CreateAdCampaignsRequestObjective
     from .create_ad_campaigns_request_special_ad_categories_item import CreateAdCampaignsRequestSpecialAdCategoriesItem
     from .delete_ad_campaigns_response import DeleteAdCampaignsResponse
@@ -60,12 +82,42 @@ if typing.TYPE_CHECKING:
     from .update_ad_campaigns_request_budget_optimization import UpdateAdCampaignsRequestBudgetOptimization
     from .update_ad_campaigns_request_budget_type import UpdateAdCampaignsRequestBudgetType
     from .update_ad_campaigns_request_campaign_type import UpdateAdCampaignsRequestCampaignType
+    from .update_ad_campaigns_request_delivery_schedule import UpdateAdCampaignsRequestDeliverySchedule
+    from .update_ad_campaigns_request_delivery_schedule_friday_item import (
+        UpdateAdCampaignsRequestDeliveryScheduleFridayItem,
+    )
+    from .update_ad_campaigns_request_delivery_schedule_monday_item import (
+        UpdateAdCampaignsRequestDeliveryScheduleMondayItem,
+    )
+    from .update_ad_campaigns_request_delivery_schedule_saturday_item import (
+        UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem,
+    )
+    from .update_ad_campaigns_request_delivery_schedule_sunday_item import (
+        UpdateAdCampaignsRequestDeliveryScheduleSundayItem,
+    )
+    from .update_ad_campaigns_request_delivery_schedule_thursday_item import (
+        UpdateAdCampaignsRequestDeliveryScheduleThursdayItem,
+    )
+    from .update_ad_campaigns_request_delivery_schedule_tuesday_item import (
+        UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem,
+    )
+    from .update_ad_campaigns_request_delivery_schedule_wednesday_item import (
+        UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem,
+    )
     from .update_ad_campaigns_request_special_ad_categories_item import UpdateAdCampaignsRequestSpecialAdCategoriesItem
     from .update_ad_campaigns_request_status import UpdateAdCampaignsRequestStatus
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdCampaignsRequestBudgetOptimization": ".create_ad_campaigns_request_budget_optimization",
     "CreateAdCampaignsRequestBudgetType": ".create_ad_campaigns_request_budget_type",
     "CreateAdCampaignsRequestCampaignType": ".create_ad_campaigns_request_campaign_type",
+    "CreateAdCampaignsRequestDeliverySchedule": ".create_ad_campaigns_request_delivery_schedule",
+    "CreateAdCampaignsRequestDeliveryScheduleFridayItem": ".create_ad_campaigns_request_delivery_schedule_friday_item",
+    "CreateAdCampaignsRequestDeliveryScheduleMondayItem": ".create_ad_campaigns_request_delivery_schedule_monday_item",
+    "CreateAdCampaignsRequestDeliveryScheduleSaturdayItem": ".create_ad_campaigns_request_delivery_schedule_saturday_item",
+    "CreateAdCampaignsRequestDeliveryScheduleSundayItem": ".create_ad_campaigns_request_delivery_schedule_sunday_item",
+    "CreateAdCampaignsRequestDeliveryScheduleThursdayItem": ".create_ad_campaigns_request_delivery_schedule_thursday_item",
+    "CreateAdCampaignsRequestDeliveryScheduleTuesdayItem": ".create_ad_campaigns_request_delivery_schedule_tuesday_item",
+    "CreateAdCampaignsRequestDeliveryScheduleWednesdayItem": ".create_ad_campaigns_request_delivery_schedule_wednesday_item",
     "CreateAdCampaignsRequestObjective": ".create_ad_campaigns_request_objective",
     "CreateAdCampaignsRequestSpecialAdCategoriesItem": ".create_ad_campaigns_request_special_ad_categories_item",
     "DeleteAdCampaignsResponse": ".delete_ad_campaigns_response",
@@ -103,6 +155,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAdCampaignsRequestBudgetOptimization": ".update_ad_campaigns_request_budget_optimization",
     "UpdateAdCampaignsRequestBudgetType": ".update_ad_campaigns_request_budget_type",
     "UpdateAdCampaignsRequestCampaignType": ".update_ad_campaigns_request_campaign_type",
+    "UpdateAdCampaignsRequestDeliverySchedule": ".update_ad_campaigns_request_delivery_schedule",
+    "UpdateAdCampaignsRequestDeliveryScheduleFridayItem": ".update_ad_campaigns_request_delivery_schedule_friday_item",
+    "UpdateAdCampaignsRequestDeliveryScheduleMondayItem": ".update_ad_campaigns_request_delivery_schedule_monday_item",
+    "UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem": ".update_ad_campaigns_request_delivery_schedule_saturday_item",
+    "UpdateAdCampaignsRequestDeliveryScheduleSundayItem": ".update_ad_campaigns_request_delivery_schedule_sunday_item",
+    "UpdateAdCampaignsRequestDeliveryScheduleThursdayItem": ".update_ad_campaigns_request_delivery_schedule_thursday_item",
+    "UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem": ".update_ad_campaigns_request_delivery_schedule_tuesday_item",
+    "UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem": ".update_ad_campaigns_request_delivery_schedule_wednesday_item",
     "UpdateAdCampaignsRequestSpecialAdCategoriesItem": ".update_ad_campaigns_request_special_ad_categories_item",
     "UpdateAdCampaignsRequestStatus": ".update_ad_campaigns_request_status",
 }
@@ -133,6 +193,14 @@ __all__ = [
     "CreateAdCampaignsRequestBudgetOptimization",
     "CreateAdCampaignsRequestBudgetType",
     "CreateAdCampaignsRequestCampaignType",
+    "CreateAdCampaignsRequestDeliverySchedule",
+    "CreateAdCampaignsRequestDeliveryScheduleFridayItem",
+    "CreateAdCampaignsRequestDeliveryScheduleMondayItem",
+    "CreateAdCampaignsRequestDeliveryScheduleSaturdayItem",
+    "CreateAdCampaignsRequestDeliveryScheduleSundayItem",
+    "CreateAdCampaignsRequestDeliveryScheduleThursdayItem",
+    "CreateAdCampaignsRequestDeliveryScheduleTuesdayItem",
+    "CreateAdCampaignsRequestDeliveryScheduleWednesdayItem",
     "CreateAdCampaignsRequestObjective",
     "CreateAdCampaignsRequestSpecialAdCategoriesItem",
     "DeleteAdCampaignsResponse",
@@ -170,6 +238,14 @@ __all__ = [
     "UpdateAdCampaignsRequestBudgetOptimization",
     "UpdateAdCampaignsRequestBudgetType",
     "UpdateAdCampaignsRequestCampaignType",
+    "UpdateAdCampaignsRequestDeliverySchedule",
+    "UpdateAdCampaignsRequestDeliveryScheduleFridayItem",
+    "UpdateAdCampaignsRequestDeliveryScheduleMondayItem",
+    "UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem",
+    "UpdateAdCampaignsRequestDeliveryScheduleSundayItem",
+    "UpdateAdCampaignsRequestDeliveryScheduleThursdayItem",
+    "UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem",
+    "UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem",
     "UpdateAdCampaignsRequestSpecialAdCategoriesItem",
     "UpdateAdCampaignsRequestStatus",
 ]

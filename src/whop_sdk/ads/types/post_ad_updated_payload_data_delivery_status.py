@@ -12,6 +12,7 @@ PostAdUpdatedPayloadDataDeliveryStatus = typing.Union[
         "revise_content",
         "issues",
         "scheduled",
+        "off_schedule",
         "learning",
         "active",
     ],

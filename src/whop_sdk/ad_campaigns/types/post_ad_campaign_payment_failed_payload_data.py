@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...types.ad_group_delivery_schedule import AdGroupDeliverySchedule
 from ...types.ad_platform_issue import AdPlatformIssue
 from ...types.ads_certification import AdsCertification
 from ...types.storefront_account import StorefrontAccount
@@ -68,6 +69,11 @@ class PostAdCampaignPaymentFailedPayloadData(UniversalBaseModel):
     When the campaign was created, as an ISO 8601 timestamp.
     """
 
+    delivery_schedule: typing.Optional[AdGroupDeliverySchedule] = pydantic.Field(default=None)
+    """
+    Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+    """
+
     delivery_status: PostAdCampaignPaymentFailedPayloadDataDeliveryStatus = pydantic.Field()
     """
     Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
@@ -89,6 +95,11 @@ class PostAdCampaignPaymentFailedPayloadData(UniversalBaseModel):
     """
 
     issues: typing.List[AdPlatformIssue]
+    next_schedule_change_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+    """
+
     objective: typing.Optional[PostAdCampaignPaymentFailedPayloadDataObjective] = pydantic.Field(default=None)
     """
     The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.

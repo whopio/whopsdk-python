@@ -13,6 +13,7 @@ AdGroupDeliveryStatus = typing.Union[
         "issues",
         "scheduled",
         "completed",
+        "off_schedule",
         "learning",
         "active",
     ],

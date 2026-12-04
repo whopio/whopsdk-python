@@ -10,6 +10,7 @@ from .raw_client import AsyncRawAdCampaignsClient, RawAdCampaignsClient
 from .types.create_ad_campaigns_request_budget_optimization import CreateAdCampaignsRequestBudgetOptimization
 from .types.create_ad_campaigns_request_budget_type import CreateAdCampaignsRequestBudgetType
 from .types.create_ad_campaigns_request_campaign_type import CreateAdCampaignsRequestCampaignType
+from .types.create_ad_campaigns_request_delivery_schedule import CreateAdCampaignsRequestDeliverySchedule
 from .types.create_ad_campaigns_request_objective import CreateAdCampaignsRequestObjective
 from .types.create_ad_campaigns_request_special_ad_categories_item import (
     CreateAdCampaignsRequestSpecialAdCategoriesItem,
@@ -26,6 +27,7 @@ from .types.retrieve_ad_campaigns_request_attribution_model import RetrieveAdCam
 from .types.update_ad_campaigns_request_budget_optimization import UpdateAdCampaignsRequestBudgetOptimization
 from .types.update_ad_campaigns_request_budget_type import UpdateAdCampaignsRequestBudgetType
 from .types.update_ad_campaigns_request_campaign_type import UpdateAdCampaignsRequestCampaignType
+from .types.update_ad_campaigns_request_delivery_schedule import UpdateAdCampaignsRequestDeliverySchedule
 from .types.update_ad_campaigns_request_special_ad_categories_item import (
     UpdateAdCampaignsRequestSpecialAdCategoriesItem,
 )
@@ -137,7 +139,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -179,6 +181,7 @@ class AdCampaignsClient:
         budget_optimization: typing.Optional[CreateAdCampaignsRequestBudgetOptimization] = OMIT,
         budget_type: typing.Optional[CreateAdCampaignsRequestBudgetType] = OMIT,
         campaign_type: typing.Optional[CreateAdCampaignsRequestCampaignType] = OMIT,
+        delivery_schedule: typing.Optional[CreateAdCampaignsRequestDeliverySchedule] = OMIT,
         desired_cost_per_result: typing.Optional[float] = OMIT,
         ends_at: typing.Optional[str] = OMIT,
         special_ad_categories: typing.Optional[typing.Sequence[CreateAdCampaignsRequestSpecialAdCategoriesItem]] = OMIT,
@@ -214,6 +217,9 @@ class AdCampaignsClient:
         campaign_type : typing.Optional[CreateAdCampaignsRequestCampaignType]
             The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
 
+        delivery_schedule : typing.Optional[CreateAdCampaignsRequestDeliverySchedule]
+            Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+
         desired_cost_per_result : typing.Optional[float]
             The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
 
@@ -239,7 +245,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -257,6 +263,7 @@ class AdCampaignsClient:
             budget_optimization=budget_optimization,
             budget_type=budget_type,
             campaign_type=campaign_type,
+            delivery_schedule=delivery_schedule,
             desired_cost_per_result=desired_cost_per_result,
             ends_at=ends_at,
             special_ad_categories=special_ad_categories,
@@ -308,7 +315,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -348,7 +355,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -368,6 +375,7 @@ class AdCampaignsClient:
         budget_optimization: typing.Optional[UpdateAdCampaignsRequestBudgetOptimization] = OMIT,
         budget_type: typing.Optional[UpdateAdCampaignsRequestBudgetType] = OMIT,
         campaign_type: typing.Optional[UpdateAdCampaignsRequestCampaignType] = OMIT,
+        delivery_schedule: typing.Optional[UpdateAdCampaignsRequestDeliverySchedule] = OMIT,
         desired_cost_per_result: typing.Optional[float] = OMIT,
         ends_at: typing.Optional[str] = OMIT,
         special_ad_categories: typing.Optional[typing.Sequence[UpdateAdCampaignsRequestSpecialAdCategoriesItem]] = OMIT,
@@ -398,6 +406,9 @@ class AdCampaignsClient:
 
         campaign_type : typing.Optional[UpdateAdCampaignsRequestCampaignType]
             Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
+
+        delivery_schedule : typing.Optional[UpdateAdCampaignsRequestDeliverySchedule]
+            Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 
         desired_cost_per_result : typing.Optional[float]
             The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
@@ -430,7 +441,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -445,6 +456,7 @@ class AdCampaignsClient:
             budget_optimization=budget_optimization,
             budget_type=budget_type,
             campaign_type=campaign_type,
+            delivery_schedule=delivery_schedule,
             desired_cost_per_result=desired_cost_per_result,
             ends_at=ends_at,
             special_ad_categories=special_ad_categories,
@@ -477,7 +489,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -515,7 +527,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -548,7 +560,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -581,7 +593,7 @@ class AdCampaignsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -697,7 +709,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -746,6 +758,7 @@ class AsyncAdCampaignsClient:
         budget_optimization: typing.Optional[CreateAdCampaignsRequestBudgetOptimization] = OMIT,
         budget_type: typing.Optional[CreateAdCampaignsRequestBudgetType] = OMIT,
         campaign_type: typing.Optional[CreateAdCampaignsRequestCampaignType] = OMIT,
+        delivery_schedule: typing.Optional[CreateAdCampaignsRequestDeliverySchedule] = OMIT,
         desired_cost_per_result: typing.Optional[float] = OMIT,
         ends_at: typing.Optional[str] = OMIT,
         special_ad_categories: typing.Optional[typing.Sequence[CreateAdCampaignsRequestSpecialAdCategoriesItem]] = OMIT,
@@ -781,6 +794,9 @@ class AsyncAdCampaignsClient:
         campaign_type : typing.Optional[CreateAdCampaignsRequestCampaignType]
             The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
 
+        delivery_schedule : typing.Optional[CreateAdCampaignsRequestDeliverySchedule]
+            Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+
         desired_cost_per_result : typing.Optional[float]
             The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
 
@@ -808,7 +824,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -832,6 +848,7 @@ class AsyncAdCampaignsClient:
             budget_optimization=budget_optimization,
             budget_type=budget_type,
             campaign_type=campaign_type,
+            delivery_schedule=delivery_schedule,
             desired_cost_per_result=desired_cost_per_result,
             ends_at=ends_at,
             special_ad_categories=special_ad_categories,
@@ -885,7 +902,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -935,7 +952,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -961,6 +978,7 @@ class AsyncAdCampaignsClient:
         budget_optimization: typing.Optional[UpdateAdCampaignsRequestBudgetOptimization] = OMIT,
         budget_type: typing.Optional[UpdateAdCampaignsRequestBudgetType] = OMIT,
         campaign_type: typing.Optional[UpdateAdCampaignsRequestCampaignType] = OMIT,
+        delivery_schedule: typing.Optional[UpdateAdCampaignsRequestDeliverySchedule] = OMIT,
         desired_cost_per_result: typing.Optional[float] = OMIT,
         ends_at: typing.Optional[str] = OMIT,
         special_ad_categories: typing.Optional[typing.Sequence[UpdateAdCampaignsRequestSpecialAdCategoriesItem]] = OMIT,
@@ -991,6 +1009,9 @@ class AsyncAdCampaignsClient:
 
         campaign_type : typing.Optional[UpdateAdCampaignsRequestCampaignType]
             Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
+
+        delivery_schedule : typing.Optional[UpdateAdCampaignsRequestDeliverySchedule]
+            Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 
         desired_cost_per_result : typing.Optional[float]
             The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
@@ -1025,7 +1046,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1046,6 +1067,7 @@ class AsyncAdCampaignsClient:
             budget_optimization=budget_optimization,
             budget_type=budget_type,
             campaign_type=campaign_type,
+            delivery_schedule=delivery_schedule,
             desired_cost_per_result=desired_cost_per_result,
             ends_at=ends_at,
             special_ad_categories=special_ad_categories,
@@ -1080,7 +1102,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1126,7 +1148,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1167,7 +1189,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1208,7 +1230,7 @@ class AsyncAdCampaignsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-04",
+            "2026-12-04-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
