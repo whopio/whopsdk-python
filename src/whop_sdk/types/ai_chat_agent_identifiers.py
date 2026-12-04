@@ -2,4 +2,6 @@
 
 import typing
 
-AiChatAgentIdentifiers = typing.Union[typing.Literal["general", "support", "automation_editor"], typing.Any]
+AiChatAgentIdentifiers = typing.Union[
+    typing.Literal["general", "support", "automation_editor", "customer_agent"], typing.Any
+]
