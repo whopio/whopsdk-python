@@ -3,6 +3,14 @@
 import typing
 
 AccountReserveTypeType = typing.Union[
-    typing.Literal["regular", "bnpl", "sequra", "fraud_hold", "preshipment_hold", "subaccount_negative_balances"],
+    typing.Literal[
+        "regular",
+        "bnpl",
+        "sequra",
+        "fraud_hold",
+        "preshipment_hold",
+        "subaccount_negative_balances",
+        "platform_collateral",
+    ],
     typing.Any,
 ]
