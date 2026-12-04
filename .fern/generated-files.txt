@@ -2411,6 +2411,9 @@ src/whop_sdk/stats/types/list_stats_response_data_item.py
 src/whop_sdk/stats/types/list_stats_response_data_item_aggregations_item.py
 src/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item.py
 src/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item_mode.py
+src/whop_sdk/stats/types/list_stats_response_data_item_mode_params_item.py
+src/whop_sdk/stats/types/list_stats_response_data_item_mode_params_item_mode.py
+src/whop_sdk/stats/types/list_stats_response_data_item_mode_params_item_params_item.py
 src/whop_sdk/stats/types/list_stats_response_data_item_properties_item.py
 src/whop_sdk/stats/types/list_stats_response_data_item_unit.py
 src/whop_sdk/stats/types/retrieve_stats_request_activity.py

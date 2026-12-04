@@ -7,6 +7,11 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ListStatsResponseDataItemPropertiesItem(UniversalBaseModel):
+    breakdown_modes: typing.List[str] = pydantic.Field()
+    """
+    Values of `mode` in which `breakdown_by` takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.
+    """
+
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
     What the property is.
@@ -15,6 +20,11 @@ class ListStatsResponseDataItemPropertiesItem(UniversalBaseModel):
     key: str = pydantic.Field()
     """
     Key of the property. Pass it as `breakdown_by`, or as a filter with a comma-separated list of values.
+    """
+
+    modes: typing.List[str] = pydantic.Field()
+    """
+    Values of `mode` in which the property filters the metric. A read in another mode that filters by it returns a 400 error.
     """
 
     if IS_PYDANTIC_V2:

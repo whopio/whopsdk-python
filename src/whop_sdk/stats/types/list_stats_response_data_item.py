@@ -6,6 +6,7 @@ import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .list_stats_response_data_item_aggregations_item import ListStatsResponseDataItemAggregationsItem
 from .list_stats_response_data_item_cohort_anchors_item import ListStatsResponseDataItemCohortAnchorsItem
+from .list_stats_response_data_item_mode_params_item import ListStatsResponseDataItemModeParamsItem
 from .list_stats_response_data_item_properties_item import ListStatsResponseDataItemPropertiesItem
 from .list_stats_response_data_item_unit import ListStatsResponseDataItemUnit
 
@@ -41,6 +42,16 @@ class ListStatsResponseDataItem(UniversalBaseModel):
     Key of the metric. Pass it in `metrics`.
     """
 
+    live: bool = pydantic.Field()
+    """
+    Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
+    """
+
+    mode_params: typing.List[ListStatsResponseDataItemModeParamsItem] = pydantic.Field()
+    """
+    Params that each value of `mode` takes to name whose figures a read covers.
+    """
+
     modes: typing.List[str] = pydantic.Field()
     """
     Values of `mode` that the metric takes.
@@ -48,7 +59,7 @@ class ListStatsResponseDataItem(UniversalBaseModel):
 
     properties: typing.List[ListStatsResponseDataItemPropertiesItem] = pydantic.Field()
     """
-    Properties that filter the metric or break it down.
+    Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.
     """
 
     unit: ListStatsResponseDataItemUnit = pydantic.Field()
