@@ -114,6 +114,47 @@ class RecommendedActionsClient:
             request_options=request_options,
         )
 
+    def generate(
+        self,
+        *,
+        account_id: str,
+        prompt: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+
+        Parameters
+        ----------
+        account_id : str
+            The account to generate new actions for, prefixed `biz_`.
+
+        prompt : typing.Optional[str]
+            Why the account wants new actions, at most 500 characters. The new ones are generated considering it.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-04-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.recommended_actions.generate(
+            account_id="biz_xxxxxxxxxxxxxx",
+        )
+        """
+        _response = self._raw_client.generate(account_id=account_id, prompt=prompt, request_options=request_options)
+        return _response.data
+
     def retrieve(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> RecommendedAction:
         """
         Retrieves one recommended action.
@@ -368,6 +409,57 @@ class AsyncRecommendedActionsClient:
             before=before,
             request_options=request_options,
         )
+
+    async def generate(
+        self,
+        *,
+        account_id: str,
+        prompt: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+
+        Parameters
+        ----------
+        account_id : str
+            The account to generate new actions for, prefixed `biz_`.
+
+        prompt : typing.Optional[str]
+            Why the account wants new actions, at most 500 characters. The new ones are generated considering it.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-04-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.recommended_actions.generate(
+                account_id="biz_xxxxxxxxxxxxxx",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.generate(
+            account_id=account_id, prompt=prompt, request_options=request_options
+        )
+        return _response.data
 
     async def retrieve(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> RecommendedAction:
         """
