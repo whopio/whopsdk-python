@@ -65,6 +65,7 @@ if typing.TYPE_CHECKING:
     from .forum_posts.client import AsyncForumPostsClient, ForumPostsClient
     from .forums.client import AsyncForumsClient, ForumsClient
     from .identity_profiles.client import AsyncIdentityProfilesClient, IdentityProfilesClient
+    from .imports.client import AsyncImportsClient, ImportsClient
     from .invoices.client import AsyncInvoicesClient, InvoicesClient
     from .ledger_accounts.client import AsyncLedgerAccountsClient, LedgerAccountsClient
     from .livestreams.client import AsyncLivestreamsClient, LivestreamsClient
@@ -256,6 +257,7 @@ class BaseWhop:
         self._forum_posts: typing.Optional[ForumPostsClient] = None
         self._forums: typing.Optional[ForumsClient] = None
         self._identity_profiles: typing.Optional[IdentityProfilesClient] = None
+        self._imports: typing.Optional[ImportsClient] = None
         self._invoices: typing.Optional[InvoicesClient] = None
         self._ledger_accounts: typing.Optional[LedgerAccountsClient] = None
         self._livestreams: typing.Optional[LivestreamsClient] = None
@@ -742,6 +744,14 @@ class BaseWhop:
 
             self._identity_profiles = IdentityProfilesClient(client_wrapper=self._client_wrapper)
         return self._identity_profiles
+
+    @property
+    def imports(self):
+        if self._imports is None:
+            from .imports.client import ImportsClient  # noqa: E402
+
+            self._imports = ImportsClient(client_wrapper=self._client_wrapper)
+        return self._imports
 
     @property
     def invoices(self):
@@ -1276,6 +1286,7 @@ class AsyncBaseWhop:
         self._forum_posts: typing.Optional[AsyncForumPostsClient] = None
         self._forums: typing.Optional[AsyncForumsClient] = None
         self._identity_profiles: typing.Optional[AsyncIdentityProfilesClient] = None
+        self._imports: typing.Optional[AsyncImportsClient] = None
         self._invoices: typing.Optional[AsyncInvoicesClient] = None
         self._ledger_accounts: typing.Optional[AsyncLedgerAccountsClient] = None
         self._livestreams: typing.Optional[AsyncLivestreamsClient] = None
@@ -1762,6 +1773,14 @@ class AsyncBaseWhop:
 
             self._identity_profiles = AsyncIdentityProfilesClient(client_wrapper=self._client_wrapper)
         return self._identity_profiles
+
+    @property
+    def imports(self):
+        if self._imports is None:
+            from .imports.client import AsyncImportsClient  # noqa: E402
+
+            self._imports = AsyncImportsClient(client_wrapper=self._client_wrapper)
+        return self._imports
 
     @property
     def invoices(self):

@@ -698,6 +698,16 @@ if typing.TYPE_CHECKING:
     from .identity_profile_personal_address import IdentityProfilePersonalAddress
     from .identity_profile_statuses import IdentityProfileStatuses
     from .identity_profile_verifications_item import IdentityProfileVerificationsItem
+    from .import_ import Import
+    from .import_count import ImportCount
+    from .import_count_type import ImportCountType
+    from .import_failure import ImportFailure
+    from .import_failure_type import ImportFailureType
+    from .import_preview import ImportPreview
+    from .import_preview_type import ImportPreviewType
+    from .import_source import ImportSource
+    from .import_status import ImportStatus
+    from .import_types_item import ImportTypesItem
     from .industry_type_reference import IndustryTypeReference
     from .internal_server_error_body import InternalServerErrorBody
     from .internal_server_error_body_error import InternalServerErrorBodyError
@@ -2423,6 +2433,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdentityProfilePersonalAddress": ".identity_profile_personal_address",
     "IdentityProfileStatuses": ".identity_profile_statuses",
     "IdentityProfileVerificationsItem": ".identity_profile_verifications_item",
+    "Import": ".import_",
+    "ImportCount": ".import_count",
+    "ImportCountType": ".import_count_type",
+    "ImportFailure": ".import_failure",
+    "ImportFailureType": ".import_failure_type",
+    "ImportPreview": ".import_preview",
+    "ImportPreviewType": ".import_preview_type",
+    "ImportSource": ".import_source",
+    "ImportStatus": ".import_status",
+    "ImportTypesItem": ".import_types_item",
     "IndustryTypeReference": ".industry_type_reference",
     "InternalServerErrorBody": ".internal_server_error_body",
     "InternalServerErrorBodyError": ".internal_server_error_body_error",
@@ -4046,6 +4066,16 @@ __all__ = [
     "IdentityProfilePersonalAddress",
     "IdentityProfileStatuses",
     "IdentityProfileVerificationsItem",
+    "Import",
+    "ImportCount",
+    "ImportCountType",
+    "ImportFailure",
+    "ImportFailureType",
+    "ImportPreview",
+    "ImportPreviewType",
+    "ImportSource",
+    "ImportStatus",
+    "ImportTypesItem",
     "IndustryTypeReference",
     "InternalServerErrorBody",
     "InternalServerErrorBodyError",
