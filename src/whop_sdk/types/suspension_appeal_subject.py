@@ -67,7 +67,7 @@ class SuspensionAppealSubject(UniversalBaseModel):
 
     suspension_country: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. `UA` means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is `sanctions` and that location is sanctioned.
+    Always `null`. Whop no longer shares the location behind a suspension.
     """
 
     suspension_explanation: typing.Optional[str] = pydantic.Field(default=None)
