@@ -7,7 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .recommended_action_changed_resource import RecommendedActionChangedResource
 
 
-class RecommendedActionWebsiteChangePreview(UniversalBaseModel):
+class RecommendedActionWebsitePreview(UniversalBaseModel):
     app_id: str = pydantic.Field()
     """
     App ID of the website, prefixed `app_`.
@@ -25,6 +25,10 @@ class RecommendedActionWebsiteChangePreview(UniversalBaseModel):
     """
 
     page_paths: typing.List[str]
+    traffic_percent: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

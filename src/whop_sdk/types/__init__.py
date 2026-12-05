@@ -1464,18 +1464,12 @@ if typing.TYPE_CHECKING:
     from .recommended_action_changed_resource_resource_type import RecommendedActionChangedResourceResourceType
     from .recommended_action_checkout_change_preview import RecommendedActionCheckoutChangePreview
     from .recommended_action_checkout_preview_side import RecommendedActionCheckoutPreviewSide
-    from .recommended_action_preview import (
-        RecommendedActionPreview,
-        RecommendedActionPreview_CheckoutChange,
-        RecommendedActionPreview_WebsiteAbTest,
-        RecommendedActionPreview_WebsiteChange,
-    )
+    from .recommended_action_preview import RecommendedActionPreview
     from .recommended_action_stat import RecommendedActionStat
     from .recommended_action_stat_direction import RecommendedActionStatDirection
     from .recommended_action_status import RecommendedActionStatus
     from .recommended_action_type import RecommendedActionType
-    from .recommended_action_website_ab_test_preview import RecommendedActionWebsiteAbTestPreview
-    from .recommended_action_website_change_preview import RecommendedActionWebsiteChangePreview
+    from .recommended_action_website_preview import RecommendedActionWebsitePreview
     from .recommended_action_workflow import RecommendedActionWorkflow
     from .recommended_action_workflow_step import RecommendedActionWorkflowStep
     from .recommended_action_workflow_step_status import RecommendedActionWorkflowStepStatus
@@ -3078,15 +3072,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecommendedActionCheckoutChangePreview": ".recommended_action_checkout_change_preview",
     "RecommendedActionCheckoutPreviewSide": ".recommended_action_checkout_preview_side",
     "RecommendedActionPreview": ".recommended_action_preview",
-    "RecommendedActionPreview_CheckoutChange": ".recommended_action_preview",
-    "RecommendedActionPreview_WebsiteAbTest": ".recommended_action_preview",
-    "RecommendedActionPreview_WebsiteChange": ".recommended_action_preview",
     "RecommendedActionStat": ".recommended_action_stat",
     "RecommendedActionStatDirection": ".recommended_action_stat_direction",
     "RecommendedActionStatus": ".recommended_action_status",
     "RecommendedActionType": ".recommended_action_type",
-    "RecommendedActionWebsiteAbTestPreview": ".recommended_action_website_ab_test_preview",
-    "RecommendedActionWebsiteChangePreview": ".recommended_action_website_change_preview",
+    "RecommendedActionWebsitePreview": ".recommended_action_website_preview",
     "RecommendedActionWorkflow": ".recommended_action_workflow",
     "RecommendedActionWorkflowStep": ".recommended_action_workflow_step",
     "RecommendedActionWorkflowStepStatus": ".recommended_action_workflow_step_status",
@@ -4711,15 +4701,11 @@ __all__ = [
     "RecommendedActionCheckoutChangePreview",
     "RecommendedActionCheckoutPreviewSide",
     "RecommendedActionPreview",
-    "RecommendedActionPreview_CheckoutChange",
-    "RecommendedActionPreview_WebsiteAbTest",
-    "RecommendedActionPreview_WebsiteChange",
     "RecommendedActionStat",
     "RecommendedActionStatDirection",
     "RecommendedActionStatus",
     "RecommendedActionType",
-    "RecommendedActionWebsiteAbTestPreview",
-    "RecommendedActionWebsiteChangePreview",
+    "RecommendedActionWebsitePreview",
     "RecommendedActionWorkflow",
     "RecommendedActionWorkflowStep",
     "RecommendedActionWorkflowStepStatus",
