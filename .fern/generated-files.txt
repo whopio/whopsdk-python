@@ -1870,6 +1870,8 @@ src/whop_sdk/payouts/methods/types/list_methods_response_data_item_supported_pay
 src/whop_sdk/payouts/methods/types/list_methods_response_data_item_type.py
 src/whop_sdk/payouts/methods/types/list_methods_response_data_item_unavailable_reason.py
 src/whop_sdk/payouts/methods/types/list_methods_response_limits.py
+src/whop_sdk/payouts/methods/types/list_methods_response_limits_card_deposit.py
+src/whop_sdk/payouts/methods/types/list_methods_response_limits_card_deposit_error_code.py
 src/whop_sdk/payouts/methods/types/list_methods_response_limits_instant.py
 src/whop_sdk/payouts/methods/types/list_methods_response_limits_instant_error_code.py
 src/whop_sdk/payouts/methods/types/list_methods_response_limits_object.py

@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .list_methods_response_limits_card_deposit import ListMethodsResponseLimitsCardDeposit
 from .list_methods_response_limits_instant import ListMethodsResponseLimitsInstant
 from .list_methods_response_limits_object import ListMethodsResponseLimitsObject
 from .list_methods_response_limits_standard import ListMethodsResponseLimitsStandard
@@ -12,6 +13,11 @@ from .list_methods_response_limits_standard import ListMethodsResponseLimitsStan
 class ListMethodsResponseLimits(UniversalBaseModel):
     """
     The live per-speed payout caps for the account in the requested currency — the numbers a payout request is validated against at submit time, so clients can cap an amount input at a value the request will accept. Only present when include_limits is true.
+    """
+
+    card_deposit: typing.Optional[ListMethodsResponseLimitsCardDeposit] = pydantic.Field(default=None)
+    """
+    Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.
     """
 
     currency: str = pydantic.Field()

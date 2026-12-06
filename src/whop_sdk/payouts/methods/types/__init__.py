@@ -50,6 +50,8 @@ if typing.TYPE_CHECKING:
     from .list_methods_response_data_item_type import ListMethodsResponseDataItemType
     from .list_methods_response_data_item_unavailable_reason import ListMethodsResponseDataItemUnavailableReason
     from .list_methods_response_limits import ListMethodsResponseLimits
+    from .list_methods_response_limits_card_deposit import ListMethodsResponseLimitsCardDeposit
+    from .list_methods_response_limits_card_deposit_error_code import ListMethodsResponseLimitsCardDepositErrorCode
     from .list_methods_response_limits_instant import ListMethodsResponseLimitsInstant
     from .list_methods_response_limits_instant_error_code import ListMethodsResponseLimitsInstantErrorCode
     from .list_methods_response_limits_object import ListMethodsResponseLimitsObject
@@ -102,6 +104,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListMethodsResponseDataItemType": ".list_methods_response_data_item_type",
     "ListMethodsResponseDataItemUnavailableReason": ".list_methods_response_data_item_unavailable_reason",
     "ListMethodsResponseLimits": ".list_methods_response_limits",
+    "ListMethodsResponseLimitsCardDeposit": ".list_methods_response_limits_card_deposit",
+    "ListMethodsResponseLimitsCardDepositErrorCode": ".list_methods_response_limits_card_deposit_error_code",
     "ListMethodsResponseLimitsInstant": ".list_methods_response_limits_instant",
     "ListMethodsResponseLimitsInstantErrorCode": ".list_methods_response_limits_instant_error_code",
     "ListMethodsResponseLimitsObject": ".list_methods_response_limits_object",
@@ -176,6 +180,8 @@ __all__ = [
     "ListMethodsResponseDataItemType",
     "ListMethodsResponseDataItemUnavailableReason",
     "ListMethodsResponseLimits",
+    "ListMethodsResponseLimitsCardDeposit",
+    "ListMethodsResponseLimitsCardDepositErrorCode",
     "ListMethodsResponseLimitsInstant",
     "ListMethodsResponseLimitsInstantErrorCode",
     "ListMethodsResponseLimitsObject",
