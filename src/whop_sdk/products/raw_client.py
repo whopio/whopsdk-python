@@ -342,7 +342,7 @@ class RawProductsClient:
             The URL slug for the product's public link.
 
         send_welcome_message : typing.Optional[bool]
-            Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.
+            Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
@@ -611,7 +611,7 @@ class RawProductsClient:
             The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
 
         send_welcome_message : typing.Optional[bool]
-            Whether to send an automated welcome message via support chat when a user joins this product.
+            Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
@@ -1163,7 +1163,7 @@ class AsyncRawProductsClient:
             The URL slug for the product's public link.
 
         send_welcome_message : typing.Optional[bool]
-            Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.
+            Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
@@ -1434,7 +1434,7 @@ class AsyncRawProductsClient:
             The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
 
         send_welcome_message : typing.Optional[bool]
-            Whether to send an automated welcome message via support chat when a user joins this product.
+            Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
