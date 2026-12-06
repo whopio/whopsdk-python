@@ -7,6 +7,10 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .create_automations_request_trigger_event import CreateAutomationsRequestTriggerEvent
+    from .create_automations_request_trigger_filter_value import CreateAutomationsRequestTriggerFilterValue
+    from .create_automations_request_trigger_filter_value_three_item import (
+        CreateAutomationsRequestTriggerFilterValueThreeItem,
+    )
     from .list_automations_request_direction import ListAutomationsRequestDirection
     from .list_automations_request_order import ListAutomationsRequestOrder
     from .list_automations_request_status import ListAutomationsRequestStatus
@@ -16,8 +20,14 @@ if typing.TYPE_CHECKING:
     from .trigger_automations_request_members import TriggerAutomationsRequestMembers
     from .update_automations_request_status import UpdateAutomationsRequestStatus
     from .update_automations_request_trigger_event import UpdateAutomationsRequestTriggerEvent
+    from .update_automations_request_trigger_filter_value import UpdateAutomationsRequestTriggerFilterValue
+    from .update_automations_request_trigger_filter_value_three_item import (
+        UpdateAutomationsRequestTriggerFilterValueThreeItem,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateAutomationsRequestTriggerEvent": ".create_automations_request_trigger_event",
+    "CreateAutomationsRequestTriggerFilterValue": ".create_automations_request_trigger_filter_value",
+    "CreateAutomationsRequestTriggerFilterValueThreeItem": ".create_automations_request_trigger_filter_value_three_item",
     "ListAutomationsRequestDirection": ".list_automations_request_direction",
     "ListAutomationsRequestOrder": ".list_automations_request_order",
     "ListAutomationsRequestStatus": ".list_automations_request_status",
@@ -27,6 +37,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TriggerAutomationsRequestMembers": ".trigger_automations_request_members",
     "UpdateAutomationsRequestStatus": ".update_automations_request_status",
     "UpdateAutomationsRequestTriggerEvent": ".update_automations_request_trigger_event",
+    "UpdateAutomationsRequestTriggerFilterValue": ".update_automations_request_trigger_filter_value",
+    "UpdateAutomationsRequestTriggerFilterValueThreeItem": ".update_automations_request_trigger_filter_value_three_item",
 }
 
 
@@ -53,6 +65,8 @@ def __dir__():
 
 __all__ = [
     "CreateAutomationsRequestTriggerEvent",
+    "CreateAutomationsRequestTriggerFilterValue",
+    "CreateAutomationsRequestTriggerFilterValueThreeItem",
     "ListAutomationsRequestDirection",
     "ListAutomationsRequestOrder",
     "ListAutomationsRequestStatus",
@@ -62,4 +76,6 @@ __all__ = [
     "TriggerAutomationsRequestMembers",
     "UpdateAutomationsRequestStatus",
     "UpdateAutomationsRequestTriggerEvent",
+    "UpdateAutomationsRequestTriggerFilterValue",
+    "UpdateAutomationsRequestTriggerFilterValueThreeItem",
 ]

@@ -19,6 +19,7 @@ from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.automation import Automation
 from .types.create_automations_request_trigger_event import CreateAutomationsRequestTriggerEvent
+from .types.create_automations_request_trigger_filter_value import CreateAutomationsRequestTriggerFilterValue
 from .types.list_automations_request_direction import ListAutomationsRequestDirection
 from .types.list_automations_request_order import ListAutomationsRequestOrder
 from .types.list_automations_request_status import ListAutomationsRequestStatus
@@ -27,6 +28,7 @@ from .types.list_automations_response import ListAutomationsResponse
 from .types.trigger_automations_request_members import TriggerAutomationsRequestMembers
 from .types.update_automations_request_status import UpdateAutomationsRequestStatus
 from .types.update_automations_request_trigger_event import UpdateAutomationsRequestTriggerEvent
+from .types.update_automations_request_trigger_filter_value import UpdateAutomationsRequestTriggerFilterValue
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -184,6 +186,9 @@ class RawAutomationsClient:
         name: str,
         account_id: typing.Optional[str] = OMIT,
         trigger_event: typing.Optional[CreateAutomationsRequestTriggerEvent] = OMIT,
+        trigger_filter: typing.Optional[
+            typing.Dict[str, typing.Optional[CreateAutomationsRequestTriggerFilterValue]]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Automation]:
         """
@@ -199,6 +204,9 @@ class RawAutomationsClient:
 
         trigger_event : typing.Optional[CreateAutomationsRequestTriggerEvent]
             The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
+
+        trigger_filter : typing.Optional[typing.Dict[str, typing.Optional[CreateAutomationsRequestTriggerFilterValue]]]
+            Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -216,6 +224,13 @@ class RawAutomationsClient:
                 "account_id": account_id,
                 "name": name,
                 "trigger_event": trigger_event,
+                "trigger_filter": convert_and_respect_annotation_metadata(
+                    object_=trigger_filter,
+                    annotation=typing.Optional[
+                        typing.Dict[str, typing.Optional[CreateAutomationsRequestTriggerFilterValue]]
+                    ],
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -389,6 +404,9 @@ class RawAutomationsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Optional[str]]] = OMIT,
         status: typing.Optional[UpdateAutomationsRequestStatus] = OMIT,
         trigger_event: typing.Optional[UpdateAutomationsRequestTriggerEvent] = OMIT,
+        trigger_filter: typing.Optional[
+            typing.Dict[str, typing.Optional[UpdateAutomationsRequestTriggerFilterValue]]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Automation]:
         """
@@ -411,6 +429,9 @@ class RawAutomationsClient:
         trigger_event : typing.Optional[UpdateAutomationsRequestTriggerEvent]
             The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
 
+        trigger_filter : typing.Optional[typing.Dict[str, typing.Optional[UpdateAutomationsRequestTriggerFilterValue]]]
+            Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -428,6 +449,13 @@ class RawAutomationsClient:
                 "secrets": secrets,
                 "status": status,
                 "trigger_event": trigger_event,
+                "trigger_filter": convert_and_respect_annotation_metadata(
+                    object_=trigger_filter,
+                    annotation=typing.Optional[
+                        typing.Dict[str, typing.Optional[UpdateAutomationsRequestTriggerFilterValue]]
+                    ],
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -799,6 +827,9 @@ class AsyncRawAutomationsClient:
         name: str,
         account_id: typing.Optional[str] = OMIT,
         trigger_event: typing.Optional[CreateAutomationsRequestTriggerEvent] = OMIT,
+        trigger_filter: typing.Optional[
+            typing.Dict[str, typing.Optional[CreateAutomationsRequestTriggerFilterValue]]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Automation]:
         """
@@ -814,6 +845,9 @@ class AsyncRawAutomationsClient:
 
         trigger_event : typing.Optional[CreateAutomationsRequestTriggerEvent]
             The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
+
+        trigger_filter : typing.Optional[typing.Dict[str, typing.Optional[CreateAutomationsRequestTriggerFilterValue]]]
+            Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -831,6 +865,13 @@ class AsyncRawAutomationsClient:
                 "account_id": account_id,
                 "name": name,
                 "trigger_event": trigger_event,
+                "trigger_filter": convert_and_respect_annotation_metadata(
+                    object_=trigger_filter,
+                    annotation=typing.Optional[
+                        typing.Dict[str, typing.Optional[CreateAutomationsRequestTriggerFilterValue]]
+                    ],
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -1008,6 +1049,9 @@ class AsyncRawAutomationsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Optional[str]]] = OMIT,
         status: typing.Optional[UpdateAutomationsRequestStatus] = OMIT,
         trigger_event: typing.Optional[UpdateAutomationsRequestTriggerEvent] = OMIT,
+        trigger_filter: typing.Optional[
+            typing.Dict[str, typing.Optional[UpdateAutomationsRequestTriggerFilterValue]]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Automation]:
         """
@@ -1030,6 +1074,9 @@ class AsyncRawAutomationsClient:
         trigger_event : typing.Optional[UpdateAutomationsRequestTriggerEvent]
             The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
 
+        trigger_filter : typing.Optional[typing.Dict[str, typing.Optional[UpdateAutomationsRequestTriggerFilterValue]]]
+            Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1047,6 +1094,13 @@ class AsyncRawAutomationsClient:
                 "secrets": secrets,
                 "status": status,
                 "trigger_event": trigger_event,
+                "trigger_filter": convert_and_respect_annotation_metadata(
+                    object_=trigger_filter,
+                    annotation=typing.Optional[
+                        typing.Dict[str, typing.Optional[UpdateAutomationsRequestTriggerFilterValue]]
+                    ],
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",

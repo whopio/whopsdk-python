@@ -565,6 +565,8 @@ src/whop_sdk/automations/client.py
 src/whop_sdk/automations/raw_client.py
 src/whop_sdk/automations/types/__init__.py
 src/whop_sdk/automations/types/create_automations_request_trigger_event.py
+src/whop_sdk/automations/types/create_automations_request_trigger_filter_value.py
+src/whop_sdk/automations/types/create_automations_request_trigger_filter_value_three_item.py
 src/whop_sdk/automations/types/list_automations_request_direction.py
 src/whop_sdk/automations/types/list_automations_request_order.py
 src/whop_sdk/automations/types/list_automations_request_status.py
@@ -574,6 +576,8 @@ src/whop_sdk/automations/types/list_automations_response_page_info.py
 src/whop_sdk/automations/types/trigger_automations_request_members.py
 src/whop_sdk/automations/types/update_automations_request_status.py
 src/whop_sdk/automations/types/update_automations_request_trigger_event.py
+src/whop_sdk/automations/types/update_automations_request_trigger_filter_value.py
+src/whop_sdk/automations/types/update_automations_request_trigger_filter_value_three_item.py
 src/whop_sdk/base_client.py
 src/whop_sdk/bounties/__init__.py
 src/whop_sdk/bounties/client.py

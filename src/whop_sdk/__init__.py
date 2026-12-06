@@ -2044,6 +2044,8 @@ if typing.TYPE_CHECKING:
     )
     from .automations import (
         CreateAutomationsRequestTriggerEvent,
+        CreateAutomationsRequestTriggerFilterValue,
+        CreateAutomationsRequestTriggerFilterValueThreeItem,
         ListAutomationsRequestDirection,
         ListAutomationsRequestOrder,
         ListAutomationsRequestStatus,
@@ -2053,6 +2055,8 @@ if typing.TYPE_CHECKING:
         TriggerAutomationsRequestMembers,
         UpdateAutomationsRequestStatus,
         UpdateAutomationsRequestTriggerEvent,
+        UpdateAutomationsRequestTriggerFilterValue,
+        UpdateAutomationsRequestTriggerFilterValueThreeItem,
     )
     from .bounties import (
         CreateBountiesRequestBusinessGoalType,
@@ -4286,6 +4290,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAuthorizedUsersRequestElevation": ".authorized_users",
     "CreateAutomationStepsRequestActionType": ".automation_steps",
     "CreateAutomationsRequestTriggerEvent": ".automations",
+    "CreateAutomationsRequestTriggerFilterValue": ".automations",
+    "CreateAutomationsRequestTriggerFilterValueThreeItem": ".automations",
     "CreateBountiesRequestBusinessGoalType": ".bounties",
     "CreateBountiesRequestCaptureSpec": ".bounties",
     "CreateBountiesRequestCaptureSpecStabilizationMode": ".bounties",
@@ -6979,6 +6985,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAutomationStepsRequestActionType": ".automation_steps",
     "UpdateAutomationsRequestStatus": ".automations",
     "UpdateAutomationsRequestTriggerEvent": ".automations",
+    "UpdateAutomationsRequestTriggerFilterValue": ".automations",
+    "UpdateAutomationsRequestTriggerFilterValueThreeItem": ".automations",
     "UpdateBountiesRequestBusinessGoalType": ".bounties",
     "UpdateBountiesRequestFrequency": ".bounties",
     "UpdateCardsRequestBilling": ".cards",
@@ -7876,6 +7884,8 @@ __all__ = [
     "CreateAuthorizedUsersRequestElevation",
     "CreateAutomationStepsRequestActionType",
     "CreateAutomationsRequestTriggerEvent",
+    "CreateAutomationsRequestTriggerFilterValue",
+    "CreateAutomationsRequestTriggerFilterValueThreeItem",
     "CreateBountiesRequestBusinessGoalType",
     "CreateBountiesRequestCaptureSpec",
     "CreateBountiesRequestCaptureSpecStabilizationMode",
@@ -10569,6 +10579,8 @@ __all__ = [
     "UpdateAutomationStepsRequestActionType",
     "UpdateAutomationsRequestStatus",
     "UpdateAutomationsRequestTriggerEvent",
+    "UpdateAutomationsRequestTriggerFilterValue",
+    "UpdateAutomationsRequestTriggerFilterValueThreeItem",
     "UpdateBountiesRequestBusinessGoalType",
     "UpdateBountiesRequestFrequency",
     "UpdateCardsRequestBilling",

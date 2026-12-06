@@ -8,6 +8,8 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         CreateAutomationsRequestTriggerEvent,
+        CreateAutomationsRequestTriggerFilterValue,
+        CreateAutomationsRequestTriggerFilterValueThreeItem,
         ListAutomationsRequestDirection,
         ListAutomationsRequestOrder,
         ListAutomationsRequestStatus,
@@ -17,9 +19,13 @@ if typing.TYPE_CHECKING:
         TriggerAutomationsRequestMembers,
         UpdateAutomationsRequestStatus,
         UpdateAutomationsRequestTriggerEvent,
+        UpdateAutomationsRequestTriggerFilterValue,
+        UpdateAutomationsRequestTriggerFilterValueThreeItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateAutomationsRequestTriggerEvent": ".types",
+    "CreateAutomationsRequestTriggerFilterValue": ".types",
+    "CreateAutomationsRequestTriggerFilterValueThreeItem": ".types",
     "ListAutomationsRequestDirection": ".types",
     "ListAutomationsRequestOrder": ".types",
     "ListAutomationsRequestStatus": ".types",
@@ -29,6 +35,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TriggerAutomationsRequestMembers": ".types",
     "UpdateAutomationsRequestStatus": ".types",
     "UpdateAutomationsRequestTriggerEvent": ".types",
+    "UpdateAutomationsRequestTriggerFilterValue": ".types",
+    "UpdateAutomationsRequestTriggerFilterValueThreeItem": ".types",
 }
 
 
@@ -55,6 +63,8 @@ def __dir__():
 
 __all__ = [
     "CreateAutomationsRequestTriggerEvent",
+    "CreateAutomationsRequestTriggerFilterValue",
+    "CreateAutomationsRequestTriggerFilterValueThreeItem",
     "ListAutomationsRequestDirection",
     "ListAutomationsRequestOrder",
     "ListAutomationsRequestStatus",
@@ -64,4 +74,6 @@ __all__ = [
     "TriggerAutomationsRequestMembers",
     "UpdateAutomationsRequestStatus",
     "UpdateAutomationsRequestTriggerEvent",
+    "UpdateAutomationsRequestTriggerFilterValue",
+    "UpdateAutomationsRequestTriggerFilterValueThreeItem",
 ]

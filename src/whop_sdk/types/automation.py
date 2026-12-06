@@ -81,6 +81,11 @@ class Automation(UniversalBaseModel):
     The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
     """
 
+    trigger_filter: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Webhook body fields the triggering event must match to enroll its member. `null` for every event.
+    """
+
     updated_at: str = pydantic.Field()
     """
     When the automation was last updated, as an ISO 8601 timestamp.
