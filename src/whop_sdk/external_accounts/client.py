@@ -68,7 +68,7 @@ class ExternalAccountsClient:
             The User that the external accounts are connected to. Provide either this or account_id.
 
         platform : typing.Optional[ListExternalAccountsRequestPlatform]
-            Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+            Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
 
         trust_level : typing.Optional[ListExternalAccountsRequestTrustLevel]
             Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth.
@@ -358,7 +358,7 @@ class AsyncExternalAccountsClient:
             The User that the external accounts are connected to. Provide either this or account_id.
 
         platform : typing.Optional[ListExternalAccountsRequestPlatform]
-            Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+            Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
 
         trust_level : typing.Optional[ListExternalAccountsRequestTrustLevel]
             Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth.

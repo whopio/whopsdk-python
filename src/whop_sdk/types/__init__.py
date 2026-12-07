@@ -456,6 +456,7 @@ if typing.TYPE_CHECKING:
     from .create_aimerce_external_account import CreateAimerceExternalAccount
     from .create_facebook_external_account import CreateFacebookExternalAccount
     from .create_klaviyo_external_account import CreateKlaviyoExternalAccount
+    from .create_shopify_external_account import CreateShopifyExternalAccount
     from .create_tiktok_external_account import CreateTiktokExternalAccount
     from .currencies import Currencies
     from .custom_ctas import CustomCtas
@@ -2198,6 +2199,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAimerceExternalAccount": ".create_aimerce_external_account",
     "CreateFacebookExternalAccount": ".create_facebook_external_account",
     "CreateKlaviyoExternalAccount": ".create_klaviyo_external_account",
+    "CreateShopifyExternalAccount": ".create_shopify_external_account",
     "CreateTiktokExternalAccount": ".create_tiktok_external_account",
     "Currencies": ".currencies",
     "CustomCtas": ".custom_ctas",
@@ -3828,6 +3830,7 @@ __all__ = [
     "CreateAimerceExternalAccount",
     "CreateFacebookExternalAccount",
     "CreateKlaviyoExternalAccount",
+    "CreateShopifyExternalAccount",
     "CreateTiktokExternalAccount",
     "Currencies",
     "CustomCtas",

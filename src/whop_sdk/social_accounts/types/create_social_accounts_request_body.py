@@ -53,6 +53,23 @@ class CreateSocialAccountsRequestBody_Klaviyo(UniversalBaseModel):
             extra = pydantic.Extra.allow
 
 
+class CreateSocialAccountsRequestBody_Shopify(UniversalBaseModel):
+    platform: typing.Literal["shopify"] = "shopify"
+    account_id: typing.Optional[str] = None
+    client_id: str
+    client_secret: str
+    store_url: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class CreateSocialAccountsRequestBody_Tiktok(UniversalBaseModel):
     platform: typing.Literal["tiktok"] = "tiktok"
     account_id: typing.Optional[str] = None
@@ -72,6 +89,7 @@ CreateSocialAccountsRequestBody = typing_extensions.Annotated[
         CreateSocialAccountsRequestBody_Aimerce,
         CreateSocialAccountsRequestBody_Facebook,
         CreateSocialAccountsRequestBody_Klaviyo,
+        CreateSocialAccountsRequestBody_Shopify,
         CreateSocialAccountsRequestBody_Tiktok,
     ],
     pydantic.Field(discriminator="platform"),

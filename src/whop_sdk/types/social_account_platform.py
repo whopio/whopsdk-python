@@ -17,6 +17,7 @@ SocialAccountPlatform = typing.Union[
         "quickbooks",
         "aimerce",
         "stripe",
+        "shopify",
     ],
     typing.Any,
 ]

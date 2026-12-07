@@ -13,6 +13,7 @@ if typing.TYPE_CHECKING:
         CreateExternalAccountsRequestBody_Aimerce,
         CreateExternalAccountsRequestBody_Facebook,
         CreateExternalAccountsRequestBody_Klaviyo,
+        CreateExternalAccountsRequestBody_Shopify,
         CreateExternalAccountsRequestBody_Tiktok,
     )
     from .delete_external_accounts_response import DeleteExternalAccountsResponse
@@ -30,6 +31,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateExternalAccountsRequestBody_Aimerce": ".create_external_accounts_request_body",
     "CreateExternalAccountsRequestBody_Facebook": ".create_external_accounts_request_body",
     "CreateExternalAccountsRequestBody_Klaviyo": ".create_external_accounts_request_body",
+    "CreateExternalAccountsRequestBody_Shopify": ".create_external_accounts_request_body",
     "CreateExternalAccountsRequestBody_Tiktok": ".create_external_accounts_request_body",
     "DeleteExternalAccountsResponse": ".delete_external_accounts_response",
     "ListExternalAccountsRequestDirection": ".list_external_accounts_request_direction",
@@ -70,6 +72,7 @@ __all__ = [
     "CreateExternalAccountsRequestBody_Aimerce",
     "CreateExternalAccountsRequestBody_Facebook",
     "CreateExternalAccountsRequestBody_Klaviyo",
+    "CreateExternalAccountsRequestBody_Shopify",
     "CreateExternalAccountsRequestBody_Tiktok",
     "DeleteExternalAccountsResponse",
     "ListExternalAccountsRequestDirection",

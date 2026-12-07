@@ -13,6 +13,7 @@ if typing.TYPE_CHECKING:
         CreateSocialAccountsRequestBody_Aimerce,
         CreateSocialAccountsRequestBody_Facebook,
         CreateSocialAccountsRequestBody_Klaviyo,
+        CreateSocialAccountsRequestBody_Shopify,
         CreateSocialAccountsRequestBody_Tiktok,
     )
     from .delete_social_accounts_response import DeleteSocialAccountsResponse
@@ -30,6 +31,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateSocialAccountsRequestBody_Aimerce": ".create_social_accounts_request_body",
     "CreateSocialAccountsRequestBody_Facebook": ".create_social_accounts_request_body",
     "CreateSocialAccountsRequestBody_Klaviyo": ".create_social_accounts_request_body",
+    "CreateSocialAccountsRequestBody_Shopify": ".create_social_accounts_request_body",
     "CreateSocialAccountsRequestBody_Tiktok": ".create_social_accounts_request_body",
     "DeleteSocialAccountsResponse": ".delete_social_accounts_response",
     "ListSocialAccountsRequestDirection": ".list_social_accounts_request_direction",
@@ -70,6 +72,7 @@ __all__ = [
     "CreateSocialAccountsRequestBody_Aimerce",
     "CreateSocialAccountsRequestBody_Facebook",
     "CreateSocialAccountsRequestBody_Klaviyo",
+    "CreateSocialAccountsRequestBody_Shopify",
     "CreateSocialAccountsRequestBody_Tiktok",
     "DeleteSocialAccountsResponse",
     "ListSocialAccountsRequestDirection",

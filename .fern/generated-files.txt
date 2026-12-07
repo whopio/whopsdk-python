@@ -3045,6 +3045,7 @@ src/whop_sdk/types/courses_assessment_question_types.py
 src/whop_sdk/types/create_aimerce_external_account.py
 src/whop_sdk/types/create_facebook_external_account.py
 src/whop_sdk/types/create_klaviyo_external_account.py
+src/whop_sdk/types/create_shopify_external_account.py
 src/whop_sdk/types/create_tiktok_external_account.py
 src/whop_sdk/types/currencies.py
 src/whop_sdk/types/custom_ctas.py

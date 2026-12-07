@@ -24307,7 +24307,7 @@ client.external_accounts.list()
 <dl>
 <dd>
 
-**platform:** `typing.Optional[ListExternalAccountsRequestPlatform]` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+**platform:** `typing.Optional[ListExternalAccountsRequestPlatform]` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
     
 </dd>
 </dl>
@@ -47046,7 +47046,7 @@ client.social_accounts.list()
 <dl>
 <dd>
 
-**platform:** `typing.Optional[ListSocialAccountsRequestPlatform]` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+**platform:** `typing.Optional[ListSocialAccountsRequestPlatform]` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
     
 </dd>
 </dl>
