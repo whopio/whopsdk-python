@@ -39,6 +39,9 @@ if typing.TYPE_CHECKING:
         RetrievePreferencesResponseAdsTripleWhaleIntegrationStatus,
     )
     from .retrieve_preferences_response_apple_iap_fee_payer import RetrievePreferencesResponseAppleIapFeePayer
+    from .retrieve_preferences_response_dispute_insurance_status import (
+        RetrievePreferencesResponseDisputeInsuranceStatus,
+    )
     from .retrieve_preferences_response_economic_intelligence_offers_item import (
         RetrievePreferencesResponseEconomicIntelligenceOffersItem,
     )
@@ -88,6 +91,7 @@ if typing.TYPE_CHECKING:
     from .update_preferences_request_apple_iap_fee_payer import UpdatePreferencesRequestAppleIapFeePayer
     from .update_preferences_request_card_surcharge import UpdatePreferencesRequestCardSurcharge
     from .update_preferences_request_customer_tracking import UpdatePreferencesRequestCustomerTracking
+    from .update_preferences_request_dispute_insurance_status import UpdatePreferencesRequestDisputeInsuranceStatus
     from .update_preferences_request_economic_intelligence_duration_key import (
         UpdatePreferencesRequestEconomicIntelligenceDurationKey,
     )
@@ -142,6 +146,7 @@ if typing.TYPE_CHECKING:
         UpdatePreferencesResponseAdsTripleWhaleIntegrationStatus,
     )
     from .update_preferences_response_apple_iap_fee_payer import UpdatePreferencesResponseAppleIapFeePayer
+    from .update_preferences_response_dispute_insurance_status import UpdatePreferencesResponseDisputeInsuranceStatus
     from .update_preferences_response_economic_intelligence_offers_item import (
         UpdatePreferencesResponseEconomicIntelligenceOffersItem,
     )
@@ -181,6 +186,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrievePreferencesResponseAdsTripleWhaleIntegration": ".retrieve_preferences_response_ads_triple_whale_integration",
     "RetrievePreferencesResponseAdsTripleWhaleIntegrationStatus": ".retrieve_preferences_response_ads_triple_whale_integration_status",
     "RetrievePreferencesResponseAppleIapFeePayer": ".retrieve_preferences_response_apple_iap_fee_payer",
+    "RetrievePreferencesResponseDisputeInsuranceStatus": ".retrieve_preferences_response_dispute_insurance_status",
     "RetrievePreferencesResponseEconomicIntelligenceOffersItem": ".retrieve_preferences_response_economic_intelligence_offers_item",
     "RetrievePreferencesResponseEconomicIntelligenceOffersItemDurationUnit": ".retrieve_preferences_response_economic_intelligence_offers_item_duration_unit",
     "RetrievePreferencesResponseEconomicIntelligenceOffersItemKey": ".retrieve_preferences_response_economic_intelligence_offers_item_key",
@@ -204,6 +210,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePreferencesRequestAppleIapFeePayer": ".update_preferences_request_apple_iap_fee_payer",
     "UpdatePreferencesRequestCardSurcharge": ".update_preferences_request_card_surcharge",
     "UpdatePreferencesRequestCustomerTracking": ".update_preferences_request_customer_tracking",
+    "UpdatePreferencesRequestDisputeInsuranceStatus": ".update_preferences_request_dispute_insurance_status",
     "UpdatePreferencesRequestEconomicIntelligenceDurationKey": ".update_preferences_request_economic_intelligence_duration_key",
     "UpdatePreferencesRequestFeedbackOptionsItem": ".update_preferences_request_feedback_options_item",
     "UpdatePreferencesRequestFeedbackOptionsItemCategory": ".update_preferences_request_feedback_options_item_category",
@@ -232,6 +239,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePreferencesResponseAdsTripleWhaleIntegration": ".update_preferences_response_ads_triple_whale_integration",
     "UpdatePreferencesResponseAdsTripleWhaleIntegrationStatus": ".update_preferences_response_ads_triple_whale_integration_status",
     "UpdatePreferencesResponseAppleIapFeePayer": ".update_preferences_response_apple_iap_fee_payer",
+    "UpdatePreferencesResponseDisputeInsuranceStatus": ".update_preferences_response_dispute_insurance_status",
     "UpdatePreferencesResponseEconomicIntelligenceOffersItem": ".update_preferences_response_economic_intelligence_offers_item",
     "UpdatePreferencesResponseEconomicIntelligenceOffersItemDurationUnit": ".update_preferences_response_economic_intelligence_offers_item_duration_unit",
     "UpdatePreferencesResponseEconomicIntelligenceOffersItemKey": ".update_preferences_response_economic_intelligence_offers_item_key",
@@ -281,6 +289,7 @@ __all__ = [
     "RetrievePreferencesResponseAdsTripleWhaleIntegration",
     "RetrievePreferencesResponseAdsTripleWhaleIntegrationStatus",
     "RetrievePreferencesResponseAppleIapFeePayer",
+    "RetrievePreferencesResponseDisputeInsuranceStatus",
     "RetrievePreferencesResponseEconomicIntelligenceOffersItem",
     "RetrievePreferencesResponseEconomicIntelligenceOffersItemDurationUnit",
     "RetrievePreferencesResponseEconomicIntelligenceOffersItemKey",
@@ -304,6 +313,7 @@ __all__ = [
     "UpdatePreferencesRequestAppleIapFeePayer",
     "UpdatePreferencesRequestCardSurcharge",
     "UpdatePreferencesRequestCustomerTracking",
+    "UpdatePreferencesRequestDisputeInsuranceStatus",
     "UpdatePreferencesRequestEconomicIntelligenceDurationKey",
     "UpdatePreferencesRequestFeedbackOptionsItem",
     "UpdatePreferencesRequestFeedbackOptionsItemCategory",
@@ -332,6 +342,7 @@ __all__ = [
     "UpdatePreferencesResponseAdsTripleWhaleIntegration",
     "UpdatePreferencesResponseAdsTripleWhaleIntegrationStatus",
     "UpdatePreferencesResponseAppleIapFeePayer",
+    "UpdatePreferencesResponseDisputeInsuranceStatus",
     "UpdatePreferencesResponseEconomicIntelligenceOffersItem",
     "UpdatePreferencesResponseEconomicIntelligenceOffersItemDurationUnit",
     "UpdatePreferencesResponseEconomicIntelligenceOffersItemKey",

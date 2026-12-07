@@ -15,6 +15,7 @@ from .types.update_preferences_request_affiliate_program import UpdatePreference
 from .types.update_preferences_request_apple_iap_fee_payer import UpdatePreferencesRequestAppleIapFeePayer
 from .types.update_preferences_request_card_surcharge import UpdatePreferencesRequestCardSurcharge
 from .types.update_preferences_request_customer_tracking import UpdatePreferencesRequestCustomerTracking
+from .types.update_preferences_request_dispute_insurance_status import UpdatePreferencesRequestDisputeInsuranceStatus
 from .types.update_preferences_request_economic_intelligence_duration_key import (
     UpdatePreferencesRequestEconomicIntelligenceDurationKey,
 )
@@ -101,6 +102,7 @@ class PreferencesClient:
         covers_subaccount_negative_balances: typing.Optional[bool] = OMIT,
         customer_tracking: typing.Optional[UpdatePreferencesRequestCustomerTracking] = OMIT,
         dispute_fighter_enabled: typing.Optional[bool] = OMIT,
+        dispute_insurance_status: typing.Optional[UpdatePreferencesRequestDisputeInsuranceStatus] = OMIT,
         economic_intelligence_auto_renew: typing.Optional[bool] = OMIT,
         economic_intelligence_duration_key: typing.Optional[
             UpdatePreferencesRequestEconomicIntelligenceDurationKey
@@ -126,7 +128,7 @@ class PreferencesClient:
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.
         - `payment:manage`: `off_session_payment_rules`.
-        - `payment:dispute`: `dispute_fighter_enabled`.
+        - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance_status`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
@@ -179,6 +181,9 @@ class PreferencesClient:
 
         dispute_fighter_enabled : typing.Optional[bool]
             Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
+
+        dispute_insurance_status : typing.Optional[UpdatePreferencesRequestDisputeInsuranceStatus]
+            Set it to `training` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the `payment:dispute` scope on your API key.
 
         economic_intelligence_auto_renew : typing.Optional[bool]
             `false` stops renewing: Economic Intelligence stays on until the end of the current period, and the fee is charged until then. `true` keeps it renewing again before then, or turns it on like the `3_days` offer. Can't be combined with `economic_intelligence_duration_key`. Requires the `company:update` scope on your API key.
@@ -256,6 +261,7 @@ class PreferencesClient:
             covers_subaccount_negative_balances=covers_subaccount_negative_balances,
             customer_tracking=customer_tracking,
             dispute_fighter_enabled=dispute_fighter_enabled,
+            dispute_insurance_status=dispute_insurance_status,
             economic_intelligence_auto_renew=economic_intelligence_auto_renew,
             economic_intelligence_duration_key=economic_intelligence_duration_key,
             failed_payment_emails=failed_payment_emails,
@@ -350,6 +356,7 @@ class AsyncPreferencesClient:
         covers_subaccount_negative_balances: typing.Optional[bool] = OMIT,
         customer_tracking: typing.Optional[UpdatePreferencesRequestCustomerTracking] = OMIT,
         dispute_fighter_enabled: typing.Optional[bool] = OMIT,
+        dispute_insurance_status: typing.Optional[UpdatePreferencesRequestDisputeInsuranceStatus] = OMIT,
         economic_intelligence_auto_renew: typing.Optional[bool] = OMIT,
         economic_intelligence_duration_key: typing.Optional[
             UpdatePreferencesRequestEconomicIntelligenceDurationKey
@@ -375,7 +382,7 @@ class AsyncPreferencesClient:
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.
         - `payment:manage`: `off_session_payment_rules`.
-        - `payment:dispute`: `dispute_fighter_enabled`.
+        - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance_status`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
@@ -428,6 +435,9 @@ class AsyncPreferencesClient:
 
         dispute_fighter_enabled : typing.Optional[bool]
             Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
+
+        dispute_insurance_status : typing.Optional[UpdatePreferencesRequestDisputeInsuranceStatus]
+            Set it to `training` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the `payment:dispute` scope on your API key.
 
         economic_intelligence_auto_renew : typing.Optional[bool]
             `false` stops renewing: Economic Intelligence stays on until the end of the current period, and the fee is charged until then. `true` keeps it renewing again before then, or turns it on like the `3_days` offer. Can't be combined with `economic_intelligence_duration_key`. Requires the `company:update` scope on your API key.
@@ -513,6 +523,7 @@ class AsyncPreferencesClient:
             covers_subaccount_negative_balances=covers_subaccount_negative_balances,
             customer_tracking=customer_tracking,
             dispute_fighter_enabled=dispute_fighter_enabled,
+            dispute_insurance_status=dispute_insurance_status,
             economic_intelligence_auto_renew=economic_intelligence_auto_renew,
             economic_intelligence_duration_key=economic_intelligence_duration_key,
             failed_payment_emails=failed_payment_emails,

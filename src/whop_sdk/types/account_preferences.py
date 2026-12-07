@@ -8,6 +8,7 @@ from .account_affiliate_program import AccountAffiliateProgram
 from .account_economic_intelligence_offer import AccountEconomicIntelligenceOffer
 from .account_economic_intelligence_previous_period import AccountEconomicIntelligencePreviousPeriod
 from .account_preferences_apple_iap_fee_payer import AccountPreferencesAppleIapFeePayer
+from .account_preferences_dispute_insurance_status import AccountPreferencesDisputeInsuranceStatus
 from .account_preferences_merchant_of_record import AccountPreferencesMerchantOfRecord
 from .account_preferences_preferred_settlement_currency import AccountPreferencesPreferredSettlementCurrency
 from .account_preferences_subscription_failure_behavior import AccountPreferencesSubscriptionFailureBehavior
@@ -102,6 +103,11 @@ class AccountPreferences(UniversalBaseModel):
     dispute_fighter_enabled: bool = pydantic.Field()
     """
     Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
+    """
+
+    dispute_insurance_status: typing.Optional[AccountPreferencesDisputeInsuranceStatus] = pydantic.Field(default=None)
+    """
+    Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
     """
 
     economic_intelligence: bool = pydantic.Field()
