@@ -2,4 +2,6 @@
 
 import typing
 
-CreateAdPixelsRequestPlatform = typing.Union[typing.Literal["meta", "tiktok", "google", "thrad"], typing.Any]
+CreateAdPixelsRequestPlatform = typing.Union[
+    typing.Literal["meta", "tiktok", "google", "thrad", "applovin", "taboola", "newsbreak"], typing.Any
+]

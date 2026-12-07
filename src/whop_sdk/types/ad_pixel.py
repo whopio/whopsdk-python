@@ -32,7 +32,7 @@ class AdPixel(UniversalBaseModel):
 
     external_id: str = pydantic.Field()
     """
-    The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+    The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
     """
 
     id: str = pydantic.Field()

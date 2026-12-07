@@ -221,6 +221,44 @@ class PartnerReferralRequestsClient:
         _response = self._raw_client.retrieve(id, request_options=request_options)
         return _response.data
 
+    def update(
+        self, id: str, *, name: typing.Optional[str] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> PartnerReferralRequest:
+        """
+        Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.
+
+        Parameters
+        ----------
+        id : str
+            Partner referral request ID, prefixed `prfr_`.
+
+        name : typing.Optional[str]
+            Name of the referral link, up to 255 characters. Spaces at the start and end are removed. Send `null` to remove the name. An empty string does the same.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PartnerReferralRequest
+            Link updated.
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-04-3",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.partner_referral_requests.update(
+            id="id",
+        )
+        """
+        _response = self._raw_client.update(id, name=name, request_options=request_options)
+        return _response.data
+
     def accept(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> PartnerReferralRequest:
         """
         Accepts a pending attribution request as the receiving user or business owner, assigning the requesting partner as that user's or business's referrer.
@@ -549,6 +587,52 @@ class AsyncPartnerReferralRequestsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.retrieve(id, request_options=request_options)
+        return _response.data
+
+    async def update(
+        self, id: str, *, name: typing.Optional[str] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> PartnerReferralRequest:
+        """
+        Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.
+
+        Parameters
+        ----------
+        id : str
+            Partner referral request ID, prefixed `prfr_`.
+
+        name : typing.Optional[str]
+            Name of the referral link, up to 255 characters. Spaces at the start and end are removed. Send `null` to remove the name. An empty string does the same.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PartnerReferralRequest
+            Link updated.
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-04-3",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.partner_referral_requests.update(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update(id, name=name, request_options=request_options)
         return _response.data
 
     async def accept(

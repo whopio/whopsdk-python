@@ -11,7 +11,7 @@ from .create_partner_referral_requests_request_body_code_request_type import (
 
 class CreatePartnerReferralRequestsRequestBodyCode(UniversalBaseModel):
     """
-    Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists.
+    Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created.
     """
 
     authorized_user_id: typing.Optional[str] = pydantic.Field(default=None)
@@ -34,9 +34,14 @@ class CreatePartnerReferralRequestsRequestBodyCode(UniversalBaseModel):
     The partner's member record on the business this link is made for, prefixed `mber_`, when their role there is held on their member record. Send this or `authorized_user_id`, not both.
     """
 
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.
+    """
+
     partner_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Optional. Your own partner ID, prefixed `user_`; you cannot create a link for another partner.
+    Optional. Your own partner ID, prefixed `user_`. You cannot create a link for another partner.
     """
 
     request_type: CreatePartnerReferralRequestsRequestBodyCodeRequestType = pydantic.Field()

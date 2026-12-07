@@ -191,6 +191,7 @@ PermissionAction = typing.Union[
         "partner:referral_request:create",
         "partner:referral_request:decline",
         "partner:referral_request:read",
+        "partner:referral_request:update",
         "payment:basic:export",
         "payment:basic:read",
         "payment:charge",
