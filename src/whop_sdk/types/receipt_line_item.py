@@ -15,7 +15,7 @@ class ReceiptLineItem(UniversalBaseModel):
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant.
+    Line item ID, prefixed `li_`. `null` on an older payment whose line is read from the payment's variant. A line item whose `id` is `null` can't be shipped.
     """
 
     label: typing.Optional[str] = pydantic.Field(default=None)
@@ -25,7 +25,7 @@ class ReceiptLineItem(UniversalBaseModel):
 
     product_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The product the variant belongs to, prefixed `prod_`. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product.
+    The product the variant belongs to, prefixed `prod_`. When the line item's `id` is `null`, this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product.
     """
 
     product_title: typing.Optional[str] = pydantic.Field(default=None)
@@ -38,9 +38,24 @@ class ReceiptLineItem(UniversalBaseModel):
     How many units were bought.
     """
 
+    refunded_quantity: float = pydantic.Field()
+    """
+    How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing.
+    """
+
+    shippable_quantity: float = pydantic.Field()
+    """
+    How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default `quantity` when you create a shipment. 0 when the line item's `id` is `null`.
+    """
+
+    shipped_quantity: float = pydantic.Field()
+    """
+    How many units of this item have shipped. Only units on shipments that the carrier has reported on count.
+    """
+
     sku: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The variant's stock keeping unit, free text set by the seller (e.g. `TSHIRT-LARGE-BLUE`). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: `-S` for a first subscription charge, `-R` for a renewal, `-C` for a one-time purchase, `-U` when the payment's own metadata carries `upsell: true`, `-F` when nothing was charged. Other billing reasons carry the bare SKU. `null` when the variant has no SKU or has been deleted.
+    The variant's stock keeping unit, such as `TSHIRT-LARGE-BLUE`. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. `-S` is a first subscription charge, `-R` is a renewal, and `-C` is a one-time purchase. `-U` means the payment's own metadata has `upsell: true`, and `-F` means nothing was charged. Other billing reasons get the bare SKU. `null` when the variant has no SKU or was deleted.
     """
 
     subtotal: typing.Optional[Money] = pydantic.Field(default=None)

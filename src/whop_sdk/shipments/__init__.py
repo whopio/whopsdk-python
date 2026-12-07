@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CreateShipmentsRequestLineItemsItem,
         ListShipmentsRequestDirection,
         ListShipmentsRequestOrder,
         ListShipmentsRequestStatus,
@@ -18,8 +19,10 @@ if typing.TYPE_CHECKING:
         PostShipmentUpdatedPayload,
         PostShipmentUpdatedPayloadApiVersion,
         PostShipmentUpdatedPayloadType,
+        UpdateShipmentsRequestLineItemsItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateShipmentsRequestLineItemsItem": ".types",
     "ListShipmentsRequestDirection": ".types",
     "ListShipmentsRequestOrder": ".types",
     "ListShipmentsRequestStatus": ".types",
@@ -31,6 +34,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostShipmentUpdatedPayload": ".types",
     "PostShipmentUpdatedPayloadApiVersion": ".types",
     "PostShipmentUpdatedPayloadType": ".types",
+    "UpdateShipmentsRequestLineItemsItem": ".types",
 }
 
 
@@ -56,6 +60,7 @@ def __dir__():
 
 
 __all__ = [
+    "CreateShipmentsRequestLineItemsItem",
     "ListShipmentsRequestDirection",
     "ListShipmentsRequestOrder",
     "ListShipmentsRequestStatus",
@@ -67,4 +72,5 @@ __all__ = [
     "PostShipmentUpdatedPayload",
     "PostShipmentUpdatedPayloadApiVersion",
     "PostShipmentUpdatedPayloadType",
+    "UpdateShipmentsRequestLineItemsItem",
 ]
