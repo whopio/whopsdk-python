@@ -10,12 +10,12 @@ from .payment_method_type_session_card_present_reader_platform import PaymentMet
 class PaymentMethodTypeSessionCardPresentReader(UniversalBaseModel):
     location_id: str = pydantic.Field()
     """
-    The location the reader registers against. Pass it with `secret` when the reader connects.
+    The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque.
     """
 
     on_behalf_of_account: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country.
+    The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.
     """
 
     platform: PaymentMethodTypeSessionCardPresentReaderPlatform = pydantic.Field()
@@ -25,7 +25,7 @@ class PaymentMethodTypeSessionCardPresentReader(UniversalBaseModel):
 
     secret: str = pydantic.Field()
     """
-    The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.
+    The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque.
     """
 
     if IS_PYDANTIC_V2:

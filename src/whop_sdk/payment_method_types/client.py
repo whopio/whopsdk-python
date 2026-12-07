@@ -150,7 +150,7 @@ class PaymentMethodTypesClient:
         Returns
         -------
         CreateCardPresentSessionPaymentMethodTypesResponse
-            card present connection token for Android
+            card present session for Android
 
         Examples
         --------
@@ -315,7 +315,7 @@ class AsyncPaymentMethodTypesClient:
         Returns
         -------
         CreateCardPresentSessionPaymentMethodTypesResponse
-            card present connection token for Android
+            card present session for Android
 
         Examples
         --------

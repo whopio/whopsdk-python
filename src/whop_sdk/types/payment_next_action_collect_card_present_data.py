@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class PaymentNextActionCollectCardPresentData(UniversalBaseModel):
     client_secret: str = pydantic.Field()
     """
-    The client secret the reader collects and confirms this payment with. Treat it as a secret.
+    The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque.
     """
 
     if IS_PYDANTIC_V2:

@@ -195,7 +195,7 @@ class RawPaymentMethodTypesClient:
         Returns
         -------
         HttpResponse[CreateCardPresentSessionPaymentMethodTypesResponse]
-            card present connection token for Android
+            card present session for Android
         """
         _response = self._client_wrapper.httpx_client.request(
             "payment_method_types/card_present/session",
@@ -417,7 +417,7 @@ class AsyncRawPaymentMethodTypesClient:
         Returns
         -------
         AsyncHttpResponse[CreateCardPresentSessionPaymentMethodTypesResponse]
-            card present connection token for Android
+            card present session for Android
         """
         _response = await self._client_wrapper.httpx_client.request(
             "payment_method_types/card_present/session",
