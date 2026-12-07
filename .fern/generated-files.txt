@@ -3892,6 +3892,7 @@ src/whop_sdk/types/recommended_action_changed_resource.py
 src/whop_sdk/types/recommended_action_changed_resource_resource_type.py
 src/whop_sdk/types/recommended_action_checkout_change_preview.py
 src/whop_sdk/types/recommended_action_checkout_preview_side.py
+src/whop_sdk/types/recommended_action_email_preview.py
 src/whop_sdk/types/recommended_action_preview.py
 src/whop_sdk/types/recommended_action_stat.py
 src/whop_sdk/types/recommended_action_stat_direction.py

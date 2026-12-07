@@ -1464,6 +1464,7 @@ if typing.TYPE_CHECKING:
     from .recommended_action_changed_resource_resource_type import RecommendedActionChangedResourceResourceType
     from .recommended_action_checkout_change_preview import RecommendedActionCheckoutChangePreview
     from .recommended_action_checkout_preview_side import RecommendedActionCheckoutPreviewSide
+    from .recommended_action_email_preview import RecommendedActionEmailPreview
     from .recommended_action_preview import RecommendedActionPreview
     from .recommended_action_stat import RecommendedActionStat
     from .recommended_action_stat_direction import RecommendedActionStatDirection
@@ -3071,6 +3072,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecommendedActionChangedResourceResourceType": ".recommended_action_changed_resource_resource_type",
     "RecommendedActionCheckoutChangePreview": ".recommended_action_checkout_change_preview",
     "RecommendedActionCheckoutPreviewSide": ".recommended_action_checkout_preview_side",
+    "RecommendedActionEmailPreview": ".recommended_action_email_preview",
     "RecommendedActionPreview": ".recommended_action_preview",
     "RecommendedActionStat": ".recommended_action_stat",
     "RecommendedActionStatDirection": ".recommended_action_stat_direction",
@@ -4700,6 +4702,7 @@ __all__ = [
     "RecommendedActionChangedResourceResourceType",
     "RecommendedActionCheckoutChangePreview",
     "RecommendedActionCheckoutPreviewSide",
+    "RecommendedActionEmailPreview",
     "RecommendedActionPreview",
     "RecommendedActionStat",
     "RecommendedActionStatDirection",
