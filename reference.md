@@ -59337,6 +59337,7 @@ Property that splits the answer into one row for each value, such as `source`. E
 
 | Property | Description |
 | --- | --- |
+| `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |
 | `account_country` | Country of the account. |
 | `business_type` | Business type of the account, such as `education`. |
 | `category` | Category of the ledger line, such as `application_fee`. |
@@ -59937,6 +59938,7 @@ Property that splits the answer into one row for each value, such as `source`. E
 
 | Property | Description |
 | --- | --- |
+| `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |
 | `account_country` | Country of the account. |
 | `business_type` | Business type of the account, such as `education`. |
 | `category` | Category of the ledger line, such as `application_fee`. |
