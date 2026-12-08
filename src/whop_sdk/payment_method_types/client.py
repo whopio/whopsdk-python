@@ -12,9 +12,6 @@ from .types.create_card_present_session_payment_method_types_request_platform im
 from .types.create_card_present_session_payment_method_types_response import (
     CreateCardPresentSessionPaymentMethodTypesResponse,
 )
-from .types.request_card_present_onboarding_payment_method_types_request_platform import (
-    RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
-)
 from .types.retrieve_card_present_onboarding_payment_method_types_request_platform import (
     RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform,
 )
@@ -69,7 +66,7 @@ class PaymentMethodTypesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -78,50 +75,6 @@ class PaymentMethodTypesClient:
         )
         """
         _response = self._raw_client.retrieve_card_present_onboarding(
-            platform=platform, account_id=account_id, request_options=request_options
-        )
-        return _response.data
-
-    def request_card_present_onboarding(
-        self,
-        *,
-        platform: RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
-        account_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> CardPresentOnboarding:
-        """
-        Deprecated. Set `card_present_enabled` to `true` with `PATCH /accounts/{account_id}/preferences` instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
-
-        Parameters
-        ----------
-        platform : RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform
-            The Tap to Pay platform to answer for.
-
-        account_id : typing.Optional[str]
-            The account (`biz_`) to onboard. Defaults to the caller's own account.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        CardPresentOnboarding
-            Request recorded
-
-        Examples
-        --------
-        from whop_sdk import Whop
-
-        client = Whop(
-            "2026-12-08-2",
-            idempotency_key="YOUR_IDEMPOTENCY_KEY",
-            token="YOUR_TOKEN",
-        )
-        client.payment_method_types.request_card_present_onboarding(
-            platform="ios",
-        )
-        """
-        _response = self._raw_client.request_card_present_onboarding(
             platform=platform, account_id=account_id, request_options=request_options
         )
         return _response.data
@@ -157,7 +110,7 @@ class PaymentMethodTypesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -220,7 +173,7 @@ class AsyncPaymentMethodTypesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -235,58 +188,6 @@ class AsyncPaymentMethodTypesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.retrieve_card_present_onboarding(
-            platform=platform, account_id=account_id, request_options=request_options
-        )
-        return _response.data
-
-    async def request_card_present_onboarding(
-        self,
-        *,
-        platform: RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
-        account_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> CardPresentOnboarding:
-        """
-        Deprecated. Set `card_present_enabled` to `true` with `PATCH /accounts/{account_id}/preferences` instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
-
-        Parameters
-        ----------
-        platform : RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform
-            The Tap to Pay platform to answer for.
-
-        account_id : typing.Optional[str]
-            The account (`biz_`) to onboard. Defaults to the caller's own account.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        CardPresentOnboarding
-            Request recorded
-
-        Examples
-        --------
-        import asyncio
-
-        from whop_sdk import AsyncWhop
-
-        client = AsyncWhop(
-            "2026-12-08-2",
-            idempotency_key="YOUR_IDEMPOTENCY_KEY",
-            token="YOUR_TOKEN",
-        )
-
-
-        async def main() -> None:
-            await client.payment_method_types.request_card_present_onboarding(
-                platform="ios",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.request_card_present_onboarding(
             platform=platform, account_id=account_id, request_options=request_options
         )
         return _response.data
@@ -324,7 +225,7 @@ class AsyncPaymentMethodTypesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

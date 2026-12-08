@@ -19,9 +19,6 @@ from .types.create_card_present_session_payment_method_types_request_platform im
 from .types.create_card_present_session_payment_method_types_response import (
     CreateCardPresentSessionPaymentMethodTypesResponse,
 )
-from .types.request_card_present_onboarding_payment_method_types_request_platform import (
-    RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
-)
 from .types.retrieve_card_present_onboarding_payment_method_types_request_platform import (
     RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform,
 )
@@ -83,76 +80,6 @@ class RawPaymentMethodTypesClient:
                 return HttpResponse(response=_response, data=_data)
             if _response.status_code == 401:
                 raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        except ValidationError as e:
-            raise ParsingError(
-                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
-            )
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
-
-    def request_card_present_onboarding(
-        self,
-        *,
-        platform: RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
-        account_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[CardPresentOnboarding]:
-        """
-        Deprecated. Set `card_present_enabled` to `true` with `PATCH /accounts/{account_id}/preferences` instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
-
-        Parameters
-        ----------
-        platform : RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform
-            The Tap to Pay platform to answer for.
-
-        account_id : typing.Optional[str]
-            The account (`biz_`) to onboard. Defaults to the caller's own account.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        HttpResponse[CardPresentOnboarding]
-            Request recorded
-        """
-        _response = self._client_wrapper.httpx_client.request(
-            "payment_method_types/card_present/onboarding",
-            base_url=self._client_wrapper.get_environment().api,
-            method="POST",
-            json={
-                "account_id": account_id,
-                "platform": platform,
-            },
-            headers={
-                "content-type": "application/json",
-            },
-            request_options=request_options,
-            omit=OMIT,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                _data = typing.cast(
-                    CardPresentOnboarding,
-                    parse_obj_as(
-                        type_=CardPresentOnboarding,  # type: ignore
-                        object_=_response.json(),
-                    ),
-                )
-                return HttpResponse(response=_response, data=_data)
-            if _response.status_code == 409:
-                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -305,76 +232,6 @@ class AsyncRawPaymentMethodTypesClient:
                 return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 401:
                 raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        except ValidationError as e:
-            raise ParsingError(
-                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
-            )
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
-
-    async def request_card_present_onboarding(
-        self,
-        *,
-        platform: RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
-        account_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[CardPresentOnboarding]:
-        """
-        Deprecated. Set `card_present_enabled` to `true` with `PATCH /accounts/{account_id}/preferences` instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
-
-        Parameters
-        ----------
-        platform : RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform
-            The Tap to Pay platform to answer for.
-
-        account_id : typing.Optional[str]
-            The account (`biz_`) to onboard. Defaults to the caller's own account.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        AsyncHttpResponse[CardPresentOnboarding]
-            Request recorded
-        """
-        _response = await self._client_wrapper.httpx_client.request(
-            "payment_method_types/card_present/onboarding",
-            base_url=self._client_wrapper.get_environment().api,
-            method="POST",
-            json={
-                "account_id": account_id,
-                "platform": platform,
-            },
-            headers={
-                "content-type": "application/json",
-            },
-            request_options=request_options,
-            omit=OMIT,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                _data = typing.cast(
-                    CardPresentOnboarding,
-                    parse_obj_as(
-                        type_=CardPresentOnboarding,  # type: ignore
-                        object_=_response.json(),
-                    ),
-                )
-                return AsyncHttpResponse(response=_response, data=_data)
-            if _response.status_code == 409:
-                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

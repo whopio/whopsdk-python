@@ -2881,7 +2881,6 @@ if typing.TYPE_CHECKING:
         CreateCardPresentSessionPaymentMethodTypesResponse,
         CreateCardPresentSessionPaymentMethodTypesResponseObject,
         CreateCardPresentSessionPaymentMethodTypesResponseType,
-        RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform,
         RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform,
     )
     from .payment_methods import ListPaymentMethodsResponse
@@ -6574,7 +6573,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReportStatsAdsRequestBreakdownsItemSpend": ".ads",
     "ReportStatsAdsRequestImpressions": ".ads",
     "ReportStatsAdsRequestSpend": ".ads",
-    "RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform": ".payment_method_types",
     "RequestInfoResolutionCenterCasesRequestAttachmentsItem": ".resolution_center_cases",
     "ResolutionAttachment": ".types",
     "ResolutionBuyer": ".types",
@@ -10194,7 +10192,6 @@ __all__ = [
     "ReportStatsAdsRequestBreakdownsItemSpend",
     "ReportStatsAdsRequestImpressions",
     "ReportStatsAdsRequestSpend",
-    "RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform",
     "RequestInfoResolutionCenterCasesRequestAttachmentsItem",
     "ResolutionAttachment",
     "ResolutionBuyer",

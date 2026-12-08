@@ -158,7 +158,7 @@ class ReportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -264,7 +264,7 @@ class ReportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -377,7 +377,7 @@ class ReportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -543,7 +543,7 @@ class AsyncReportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -657,7 +657,7 @@ class AsyncReportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -778,7 +778,7 @@ class AsyncReportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-2",
+            "2026-12-08-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
