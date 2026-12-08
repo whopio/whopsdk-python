@@ -33,6 +33,10 @@ if typing.TYPE_CHECKING:
     from .report_issues_ads_request_issues_item_policy import ReportIssuesAdsRequestIssuesItemPolicy
     from .report_issues_ads_request_issues_item_reason import ReportIssuesAdsRequestIssuesItemReason
     from .report_issues_ads_response import ReportIssuesAdsResponse
+    from .report_stats_ads_request_breakdowns_item import ReportStatsAdsRequestBreakdownsItem
+    from .report_stats_ads_request_breakdowns_item_dimension import ReportStatsAdsRequestBreakdownsItemDimension
+    from .report_stats_ads_request_breakdowns_item_impressions import ReportStatsAdsRequestBreakdownsItemImpressions
+    from .report_stats_ads_request_breakdowns_item_spend import ReportStatsAdsRequestBreakdownsItemSpend
     from .report_stats_ads_request_impressions import ReportStatsAdsRequestImpressions
     from .report_stats_ads_request_spend import ReportStatsAdsRequestSpend
     from .retrieve_ads_request_attribution_model import RetrieveAdsRequestAttributionModel
@@ -71,6 +75,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReportIssuesAdsRequestIssuesItemPolicy": ".report_issues_ads_request_issues_item_policy",
     "ReportIssuesAdsRequestIssuesItemReason": ".report_issues_ads_request_issues_item_reason",
     "ReportIssuesAdsResponse": ".report_issues_ads_response",
+    "ReportStatsAdsRequestBreakdownsItem": ".report_stats_ads_request_breakdowns_item",
+    "ReportStatsAdsRequestBreakdownsItemDimension": ".report_stats_ads_request_breakdowns_item_dimension",
+    "ReportStatsAdsRequestBreakdownsItemImpressions": ".report_stats_ads_request_breakdowns_item_impressions",
+    "ReportStatsAdsRequestBreakdownsItemSpend": ".report_stats_ads_request_breakdowns_item_spend",
     "ReportStatsAdsRequestImpressions": ".report_stats_ads_request_impressions",
     "ReportStatsAdsRequestSpend": ".report_stats_ads_request_spend",
     "RetrieveAdsRequestAttributionModel": ".retrieve_ads_request_attribution_model",
@@ -133,6 +141,10 @@ __all__ = [
     "ReportIssuesAdsRequestIssuesItemPolicy",
     "ReportIssuesAdsRequestIssuesItemReason",
     "ReportIssuesAdsResponse",
+    "ReportStatsAdsRequestBreakdownsItem",
+    "ReportStatsAdsRequestBreakdownsItemDimension",
+    "ReportStatsAdsRequestBreakdownsItemImpressions",
+    "ReportStatsAdsRequestBreakdownsItemSpend",
     "ReportStatsAdsRequestImpressions",
     "ReportStatsAdsRequestSpend",
     "RetrieveAdsRequestAttributionModel",

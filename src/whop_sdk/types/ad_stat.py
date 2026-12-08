@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .ad_stat_breakdown import AdStatBreakdown
 from .money import Money
 
 
@@ -23,6 +24,7 @@ class AdStat(UniversalBaseModel):
     The ad's ID, prefixed `ad_`, as sent.
     """
 
+    breakdowns: typing.List[AdStatBreakdown]
     clicks: int = pydantic.Field()
     """
     Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.

@@ -401,6 +401,10 @@ src/whop_sdk/ads/types/report_issues_ads_request_issues_item.py
 src/whop_sdk/ads/types/report_issues_ads_request_issues_item_policy.py
 src/whop_sdk/ads/types/report_issues_ads_request_issues_item_reason.py
 src/whop_sdk/ads/types/report_issues_ads_response.py
+src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item.py
+src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_dimension.py
+src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_impressions.py
+src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_spend.py
 src/whop_sdk/ads/types/report_stats_ads_request_impressions.py
 src/whop_sdk/ads/types/report_stats_ads_request_spend.py
 src/whop_sdk/ads/types/retrieve_ads_request_attribution_model.py
@@ -2792,6 +2796,8 @@ src/whop_sdk/types/ad_platform_issue_category.py
 src/whop_sdk/types/ad_platform_issue_resource_type.py
 src/whop_sdk/types/ad_result_event.py
 src/whop_sdk/types/ad_stat.py
+src/whop_sdk/types/ad_stat_breakdown.py
+src/whop_sdk/types/ad_stat_breakdown_dimension.py
 src/whop_sdk/types/ad_status.py
 src/whop_sdk/types/ad_text.py
 src/whop_sdk/types/ads_certification.py

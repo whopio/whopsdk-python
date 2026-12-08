@@ -24,6 +24,7 @@ from .types.list_ads_request_status import ListAdsRequestStatus
 from .types.list_ads_response import ListAdsResponse
 from .types.report_issues_ads_request_issues_item import ReportIssuesAdsRequestIssuesItem
 from .types.report_issues_ads_response import ReportIssuesAdsResponse
+from .types.report_stats_ads_request_breakdowns_item import ReportStatsAdsRequestBreakdownsItem
 from .types.report_stats_ads_request_impressions import ReportStatsAdsRequestImpressions
 from .types.report_stats_ads_request_spend import ReportStatsAdsRequestSpend
 from .types.retrieve_ads_request_attribution_model import RetrieveAdsRequestAttributionModel
@@ -111,11 +112,12 @@ class AdsClient:
         ad_id: str,
         hour_started_at: dt.datetime,
         spend: ReportStatsAdsRequestSpend,
+        breakdowns: typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]] = OMIT,
         impressions: typing.Optional[ReportStatsAdsRequestImpressions] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdStat:
         """
-        Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.
+        Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. breakdowns can split the hour by audience or placement. They show how the hour spent and are never paid on their own. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.
 
         Parameters
         ----------
@@ -127,6 +129,9 @@ class AdsClient:
 
         spend : ReportStatsAdsRequestSpend
             The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+
+        breakdowns : typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]]
+            The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
 
         impressions : typing.Optional[ReportStatsAdsRequestImpressions]
             The ad's impressions in the hour so far. Zero when left out.
@@ -162,6 +167,7 @@ class AdsClient:
             ad_id=ad_id,
             hour_started_at=hour_started_at,
             spend=spend,
+            breakdowns=breakdowns,
             impressions=impressions,
             request_options=request_options,
         )
@@ -803,11 +809,12 @@ class AsyncAdsClient:
         ad_id: str,
         hour_started_at: dt.datetime,
         spend: ReportStatsAdsRequestSpend,
+        breakdowns: typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]] = OMIT,
         impressions: typing.Optional[ReportStatsAdsRequestImpressions] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdStat:
         """
-        Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.
+        Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. breakdowns can split the hour by audience or placement. They show how the hour spent and are never paid on their own. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.
 
         Parameters
         ----------
@@ -819,6 +826,9 @@ class AsyncAdsClient:
 
         spend : ReportStatsAdsRequestSpend
             The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+
+        breakdowns : typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]]
+            The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
 
         impressions : typing.Optional[ReportStatsAdsRequestImpressions]
             The ad's impressions in the hour so far. Zero when left out.
@@ -861,6 +871,7 @@ class AsyncAdsClient:
             ad_id=ad_id,
             hour_started_at=hour_started_at,
             spend=spend,
+            breakdowns=breakdowns,
             impressions=impressions,
             request_options=request_options,
         )

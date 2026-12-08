@@ -194,6 +194,8 @@ if typing.TYPE_CHECKING:
     from .ad_platform_issue_resource_type import AdPlatformIssueResourceType
     from .ad_result_event import AdResultEvent
     from .ad_stat import AdStat
+    from .ad_stat_breakdown import AdStatBreakdown
+    from .ad_stat_breakdown_dimension import AdStatBreakdownDimension
     from .ad_status import AdStatus
     from .ad_text import AdText
     from .ads_certification import AdsCertification
@@ -1940,6 +1942,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdPlatformIssueResourceType": ".ad_platform_issue_resource_type",
     "AdResultEvent": ".ad_result_event",
     "AdStat": ".ad_stat",
+    "AdStatBreakdown": ".ad_stat_breakdown",
+    "AdStatBreakdownDimension": ".ad_stat_breakdown_dimension",
     "AdStatus": ".ad_status",
     "AdText": ".ad_text",
     "AdsCertification": ".ads_certification",
@@ -3572,6 +3576,8 @@ __all__ = [
     "AdPlatformIssueResourceType",
     "AdResultEvent",
     "AdStat",
+    "AdStatBreakdown",
+    "AdStatBreakdownDimension",
     "AdStatus",
     "AdText",
     "AdsCertification",
