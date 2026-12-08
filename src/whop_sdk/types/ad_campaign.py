@@ -35,6 +35,11 @@ class AdCampaign(UniversalBaseModel):
     Whop pixel-attributed add-to-cart events, last-click.
     """
 
+    allows_optimizations: bool = pydantic.Field()
+    """
+    Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    """
+
     budget_amount: typing.Optional[float] = pydantic.Field(default=None)
     """
     The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.

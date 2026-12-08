@@ -176,6 +176,7 @@ class AdCampaignsClient:
         objective: CreateAdCampaignsRequestObjective,
         title: str,
         account_id: typing.Optional[str] = OMIT,
+        allows_optimizations: typing.Optional[bool] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[CreateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -201,6 +202,9 @@ class AdCampaignsClient:
 
         account_id : typing.Optional[str]
             The account to create the campaign under. Defaults to the account-scoped key's own account.
+
+        allows_optimizations : typing.Optional[bool]
+            Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
 
         budget_amount : typing.Optional[float]
             The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
@@ -258,6 +262,7 @@ class AdCampaignsClient:
             objective=objective,
             title=title,
             account_id=account_id,
+            allows_optimizations=allows_optimizations,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,
@@ -370,6 +375,7 @@ class AdCampaignsClient:
         self,
         id: str,
         *,
+        allows_optimizations: typing.Optional[bool] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[UpdateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -391,6 +397,9 @@ class AdCampaignsClient:
         ----------
         id : str
             The ad campaign ID.
+
+        allows_optimizations : typing.Optional[bool]
+            Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
 
         budget_amount : typing.Optional[float]
             The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
@@ -451,6 +460,7 @@ class AdCampaignsClient:
         """
         _response = self._raw_client.update(
             id,
+            allows_optimizations=allows_optimizations,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,
@@ -753,6 +763,7 @@ class AsyncAdCampaignsClient:
         objective: CreateAdCampaignsRequestObjective,
         title: str,
         account_id: typing.Optional[str] = OMIT,
+        allows_optimizations: typing.Optional[bool] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[CreateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -778,6 +789,9 @@ class AsyncAdCampaignsClient:
 
         account_id : typing.Optional[str]
             The account to create the campaign under. Defaults to the account-scoped key's own account.
+
+        allows_optimizations : typing.Optional[bool]
+            Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
 
         budget_amount : typing.Optional[float]
             The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
@@ -843,6 +857,7 @@ class AsyncAdCampaignsClient:
             objective=objective,
             title=title,
             account_id=account_id,
+            allows_optimizations=allows_optimizations,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,
@@ -973,6 +988,7 @@ class AsyncAdCampaignsClient:
         self,
         id: str,
         *,
+        allows_optimizations: typing.Optional[bool] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[UpdateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -994,6 +1010,9 @@ class AsyncAdCampaignsClient:
         ----------
         id : str
             The ad campaign ID.
+
+        allows_optimizations : typing.Optional[bool]
+            Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
 
         budget_amount : typing.Optional[float]
             The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
@@ -1062,6 +1081,7 @@ class AsyncAdCampaignsClient:
         """
         _response = await self._raw_client.update(
             id,
+            allows_optimizations=allows_optimizations,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,
