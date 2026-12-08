@@ -3,5 +3,5 @@
 import typing
 
 PostCardUpdatedPayloadDataStatus = typing.Union[
-    typing.Literal["active", "frozen", "canceled", "invited", "denied"], typing.Any
+    typing.Literal["active", "frozen", "canceled", "invited", "pending", "manual_review", "denied"], typing.Any
 ]

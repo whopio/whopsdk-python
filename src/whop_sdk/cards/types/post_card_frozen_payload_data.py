@@ -85,7 +85,7 @@ class PostCardFrozenPayloadData(UniversalBaseModel):
 
     status: typing.Optional[PostCardFrozenPayloadDataStatus] = pydantic.Field(default=None)
     """
-    The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+    The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
     """
 
     type: typing.Optional[PostCardFrozenPayloadDataType] = pydantic.Field(default=None)
