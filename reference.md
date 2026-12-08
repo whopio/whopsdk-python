@@ -35284,7 +35284,7 @@ client.payment_method_domains.verify(
 </dl>
 </details>
 
-## Payment Method Types
+## PaymentMethodTypes
 <details><summary><code>client.payment_method_types.<a href="src/whop_sdk/payment_method_types/client.py">retrieve_card_present_onboarding</a>(...) -> CardPresentOnboarding</code></summary>
 <dl>
 <dd>
