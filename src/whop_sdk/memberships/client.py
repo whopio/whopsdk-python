@@ -268,6 +268,7 @@ class MembershipsClient:
         *,
         billing_period_days: typing.Optional[int] = OMIT,
         cancel_at_period_end: typing.Optional[bool] = OMIT,
+        cancels_at: typing.Optional[dt.datetime] = OMIT,
         current_period_end: typing.Optional[dt.datetime] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
@@ -287,6 +288,9 @@ class MembershipsClient:
 
         cancel_at_period_end : typing.Optional[bool]
             `true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation.
+
+        cancels_at : typing.Optional[dt.datetime]
+            The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. It must be in the future. Pass `null` to remove the date. Only for active, trialing, or past-due renewing memberships billed by Whop that are not already canceling at period end. Canceling at period end later ends the membership sooner and keeps the date, which applies again if that cancellation is reversed. Requires the `member:manage` permission. Cannot be combined with `cancel_at_period_end`.
 
         current_period_end : typing.Optional[dt.datetime]
             When the next renewal charges, as an ISO 8601 timestamp. A date without a time means midnight UTC. It must fall after today in UTC. Later renewals follow on from this date. Automatic renewals on a variant billed every 30, 60, 90 … 360 or 365 days stay on this day of the month, in UTC. When a month is shorter, they fall on its last day. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `renewal_price`.
@@ -326,6 +330,7 @@ class MembershipsClient:
             id,
             billing_period_days=billing_period_days,
             cancel_at_period_end=cancel_at_period_end,
+            cancels_at=cancels_at,
             current_period_end=current_period_end,
             metadata=metadata,
             payment_method_id=payment_method_id,
@@ -985,6 +990,7 @@ class AsyncMembershipsClient:
         *,
         billing_period_days: typing.Optional[int] = OMIT,
         cancel_at_period_end: typing.Optional[bool] = OMIT,
+        cancels_at: typing.Optional[dt.datetime] = OMIT,
         current_period_end: typing.Optional[dt.datetime] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
@@ -1004,6 +1010,9 @@ class AsyncMembershipsClient:
 
         cancel_at_period_end : typing.Optional[bool]
             `true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation.
+
+        cancels_at : typing.Optional[dt.datetime]
+            The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. It must be in the future. Pass `null` to remove the date. Only for active, trialing, or past-due renewing memberships billed by Whop that are not already canceling at period end. Canceling at period end later ends the membership sooner and keeps the date, which applies again if that cancellation is reversed. Requires the `member:manage` permission. Cannot be combined with `cancel_at_period_end`.
 
         current_period_end : typing.Optional[dt.datetime]
             When the next renewal charges, as an ISO 8601 timestamp. A date without a time means midnight UTC. It must fall after today in UTC. Later renewals follow on from this date. Automatic renewals on a variant billed every 30, 60, 90 … 360 or 365 days stay on this day of the month, in UTC. When a month is shorter, they fall on its last day. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `renewal_price`.
@@ -1051,6 +1060,7 @@ class AsyncMembershipsClient:
             id,
             billing_period_days=billing_period_days,
             cancel_at_period_end=cancel_at_period_end,
+            cancels_at=cancels_at,
             current_period_end=current_period_end,
             metadata=metadata,
             payment_method_id=payment_method_id,
