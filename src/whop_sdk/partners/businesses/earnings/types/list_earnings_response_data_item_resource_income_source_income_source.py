@@ -2,7 +2,7 @@
 
 import typing
 
-ListEarningsResponseDataItemResourceCreatedAtIncomeSource = typing.Union[
+ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = typing.Union[
     typing.Literal[
         "sales",
         "ad_spend",

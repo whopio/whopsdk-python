@@ -12,6 +12,7 @@ if typing.TYPE_CHECKING:
     from .create_products_request_gallery_images_item import CreateProductsRequestGalleryImagesItem
     from .create_products_request_global_affiliate_status import CreateProductsRequestGlobalAffiliateStatus
     from .create_products_request_member_affiliate_status import CreateProductsRequestMemberAffiliateStatus
+    from .create_products_request_tax_category import CreateProductsRequestTaxCategory
     from .create_products_request_weight import CreateProductsRequestWeight
     from .create_products_request_weight_unit import CreateProductsRequestWeightUnit
     from .delete_products_response import DeleteProductsResponse
@@ -39,6 +40,7 @@ if typing.TYPE_CHECKING:
     from .update_products_request_dimensions import UpdateProductsRequestDimensions
     from .update_products_request_dimensions_unit import UpdateProductsRequestDimensionsUnit
     from .update_products_request_gallery_images_item import UpdateProductsRequestGalleryImagesItem
+    from .update_products_request_tax_category import UpdateProductsRequestTaxCategory
     from .update_products_request_weight import UpdateProductsRequestWeight
     from .update_products_request_weight_unit import UpdateProductsRequestWeightUnit
 _dynamic_imports: typing.Dict[str, str] = {
@@ -48,6 +50,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateProductsRequestGalleryImagesItem": ".create_products_request_gallery_images_item",
     "CreateProductsRequestGlobalAffiliateStatus": ".create_products_request_global_affiliate_status",
     "CreateProductsRequestMemberAffiliateStatus": ".create_products_request_member_affiliate_status",
+    "CreateProductsRequestTaxCategory": ".create_products_request_tax_category",
     "CreateProductsRequestWeight": ".create_products_request_weight",
     "CreateProductsRequestWeightUnit": ".create_products_request_weight_unit",
     "DeleteProductsResponse": ".delete_products_response",
@@ -75,6 +78,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateProductsRequestDimensions": ".update_products_request_dimensions",
     "UpdateProductsRequestDimensionsUnit": ".update_products_request_dimensions_unit",
     "UpdateProductsRequestGalleryImagesItem": ".update_products_request_gallery_images_item",
+    "UpdateProductsRequestTaxCategory": ".update_products_request_tax_category",
     "UpdateProductsRequestWeight": ".update_products_request_weight",
     "UpdateProductsRequestWeightUnit": ".update_products_request_weight_unit",
 }
@@ -108,6 +112,7 @@ __all__ = [
     "CreateProductsRequestGalleryImagesItem",
     "CreateProductsRequestGlobalAffiliateStatus",
     "CreateProductsRequestMemberAffiliateStatus",
+    "CreateProductsRequestTaxCategory",
     "CreateProductsRequestWeight",
     "CreateProductsRequestWeightUnit",
     "DeleteProductsResponse",
@@ -135,6 +140,7 @@ __all__ = [
     "UpdateProductsRequestDimensions",
     "UpdateProductsRequestDimensionsUnit",
     "UpdateProductsRequestGalleryImagesItem",
+    "UpdateProductsRequestTaxCategory",
     "UpdateProductsRequestWeight",
     "UpdateProductsRequestWeightUnit",
 ]

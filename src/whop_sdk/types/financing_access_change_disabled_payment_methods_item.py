@@ -13,6 +13,7 @@ FinancingAccessChangeDisabledPaymentMethodsItem = typing.Union[
         "claritypay",
         "flex_pay",
         "klarna",
+        "klarna_pay_later",
         "kriya",
         "kueski",
         "mondu",

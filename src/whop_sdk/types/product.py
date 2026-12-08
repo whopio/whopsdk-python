@@ -12,6 +12,8 @@ from .product_global_affiliate_status import ProductGlobalAffiliateStatus
 from .product_marketplace_status import ProductMarketplaceStatus
 from .product_member_affiliate_status import ProductMemberAffiliateStatus
 from .product_public_variant import ProductPublicVariant
+from .product_tax_category import ProductTaxCategory
+from .product_tax_category_set_by import ProductTaxCategorySetBy
 from .product_weight import ProductWeight
 from .variant_list_item import VariantListItem
 
@@ -132,7 +134,7 @@ class Product(UniversalBaseModel):
 
     product_tax_code: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
-    Tax classification code for this product, or `null` if no tax code is set.
+    Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories).
     """
 
     published_reviews_count: float = pydantic.Field()
@@ -143,6 +145,16 @@ class Product(UniversalBaseModel):
     route: str = pydantic.Field()
     """
     URL slug for the product's public link.
+    """
+
+    tax_category: typing.Optional[ProductTaxCategory] = pydantic.Field(default=None)
+    """
+    What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+    """
+
+    tax_category_set_by: typing.Optional[ProductTaxCategorySetBy] = pydantic.Field(default=None)
+    """
+    Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
     """
 
     title: str = pydantic.Field()

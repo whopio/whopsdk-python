@@ -1568,15 +1568,17 @@ src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_alternative_payment_method.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_alternative_payment_method_alternative_payment_method.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_alternative_payment_method_object.py
-src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_created_at.py
-src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_created_at_income_source.py
-src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_created_at_object.py
-src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_five.py
-src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_five_object.py
+src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_four.py
+src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_four_object.py
+src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_income_source.py
+src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_income_source_income_source.py
+src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_income_source_object.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_merchant_name.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_merchant_name_object.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_one.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_one_object.py
+src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_six.py
+src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_six_object.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_slug.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_slug_object.py
 src/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_two.py
@@ -2156,6 +2158,7 @@ src/whop_sdk/products/types/create_products_request_dimensions_unit.py
 src/whop_sdk/products/types/create_products_request_gallery_images_item.py
 src/whop_sdk/products/types/create_products_request_global_affiliate_status.py
 src/whop_sdk/products/types/create_products_request_member_affiliate_status.py
+src/whop_sdk/products/types/create_products_request_tax_category.py
 src/whop_sdk/products/types/create_products_request_weight.py
 src/whop_sdk/products/types/create_products_request_weight_unit.py
 src/whop_sdk/products/types/delete_products_response.py
@@ -2183,6 +2186,7 @@ src/whop_sdk/products/types/update_products_request_banner_image.py
 src/whop_sdk/products/types/update_products_request_dimensions.py
 src/whop_sdk/products/types/update_products_request_dimensions_unit.py
 src/whop_sdk/products/types/update_products_request_gallery_images_item.py
+src/whop_sdk/products/types/update_products_request_tax_category.py
 src/whop_sdk/products/types/update_products_request_weight.py
 src/whop_sdk/products/types/update_products_request_weight_unit.py
 src/whop_sdk/promo_codes/__init__.py
@@ -2639,6 +2643,9 @@ src/whop_sdk/types/account_capabilities_instant_payout.py
 src/whop_sdk/types/account_capabilities_run_ads.py
 src/whop_sdk/types/account_capabilities_standard_payout.py
 src/whop_sdk/types/account_capabilities_transfer.py
+src/whop_sdk/types/account_card_present_readiness.py
+src/whop_sdk/types/account_card_present_readiness_platform.py
+src/whop_sdk/types/account_card_present_readiness_status.py
 src/whop_sdk/types/account_cards.py
 src/whop_sdk/types/account_cards_decline_reason.py
 src/whop_sdk/types/account_cards_kind.py
@@ -3874,6 +3881,8 @@ src/whop_sdk/types/product_member_affiliate_status.py
 src/whop_sdk/types/product_public_variant.py
 src/whop_sdk/types/product_public_variant_billing_type.py
 src/whop_sdk/types/product_public_variant_visibility.py
+src/whop_sdk/types/product_tax_category.py
+src/whop_sdk/types/product_tax_category_set_by.py
 src/whop_sdk/types/product_tax_code_product_types.py
 src/whop_sdk/types/product_weight.py
 src/whop_sdk/types/product_weight_unit.py

@@ -58,6 +58,7 @@ PaymentMethodTypes = typing.Union[
         "international_bank_wire",
         "kakao_pay",
         "klarna",
+        "klarna_pay_later",
         "klarna_pay_now",
         "konbini",
         "kr_card",

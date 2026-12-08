@@ -18,6 +18,11 @@ class UpdatePaymentsRequestLineItemsItem(UniversalBaseModel):
     A line to add. Each product holds one added line, so a new line for the same product replaces it.
     """
 
+    variant_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Variant ID, prefixed `plan_`, to move the line with this `id` to. Only on a paid payment that isn't `card_present`.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

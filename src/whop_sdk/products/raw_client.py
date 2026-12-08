@@ -24,6 +24,7 @@ from .types.create_products_request_dimensions import CreateProductsRequestDimen
 from .types.create_products_request_gallery_images_item import CreateProductsRequestGalleryImagesItem
 from .types.create_products_request_global_affiliate_status import CreateProductsRequestGlobalAffiliateStatus
 from .types.create_products_request_member_affiliate_status import CreateProductsRequestMemberAffiliateStatus
+from .types.create_products_request_tax_category import CreateProductsRequestTaxCategory
 from .types.create_products_request_weight import CreateProductsRequestWeight
 from .types.delete_products_response import DeleteProductsResponse
 from .types.list_products_request_billing_types_item import ListProductsRequestBillingTypesItem
@@ -33,6 +34,7 @@ from .types.list_products_response import ListProductsResponse
 from .types.update_products_request_banner_image import UpdateProductsRequestBannerImage
 from .types.update_products_request_dimensions import UpdateProductsRequestDimensions
 from .types.update_products_request_gallery_images_item import UpdateProductsRequestGalleryImagesItem
+from .types.update_products_request_tax_category import UpdateProductsRequestTaxCategory
 from .types.update_products_request_weight import UpdateProductsRequestWeight
 from pydantic import ValidationError
 
@@ -275,6 +277,7 @@ class RawProductsClient:
         redirect_purchase_url: typing.Optional[str] = OMIT,
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[CreateProductsRequestTaxCategory] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -333,7 +336,7 @@ class RawProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         redirect_purchase_url : typing.Optional[str]
             A URL to redirect the customer to after purchase.
@@ -343,6 +346,9 @@ class RawProductsClient:
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[CreateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
 
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
@@ -388,6 +394,7 @@ class RawProductsClient:
                 "redirect_purchase_url": redirect_purchase_url,
                 "route": route,
                 "send_welcome_message": send_welcome_message,
+                "tax_category": tax_category,
                 "title": title,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
@@ -410,6 +417,17 @@ class RawProductsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -573,6 +591,7 @@ class RawProductsClient:
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         product_tax_code_id: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[UpdateProductsRequestTaxCategory] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
@@ -608,10 +627,13 @@ class RawProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[UpdateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
 
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
@@ -654,6 +676,7 @@ class RawProductsClient:
                 "metadata": metadata,
                 "product_tax_code_id": product_tax_code_id,
                 "send_welcome_message": send_welcome_message,
+                "tax_category": tax_category,
                 "title": title,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
@@ -676,6 +699,17 @@ class RawProductsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -689,6 +723,17 @@ class RawProductsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1096,6 +1141,7 @@ class AsyncRawProductsClient:
         redirect_purchase_url: typing.Optional[str] = OMIT,
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[CreateProductsRequestTaxCategory] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1154,7 +1200,7 @@ class AsyncRawProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         redirect_purchase_url : typing.Optional[str]
             A URL to redirect the customer to after purchase.
@@ -1164,6 +1210,9 @@ class AsyncRawProductsClient:
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[CreateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
 
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
@@ -1209,6 +1258,7 @@ class AsyncRawProductsClient:
                 "redirect_purchase_url": redirect_purchase_url,
                 "route": route,
                 "send_welcome_message": send_welcome_message,
+                "tax_category": tax_category,
                 "title": title,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
@@ -1231,6 +1281,17 @@ class AsyncRawProductsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -1396,6 +1457,7 @@ class AsyncRawProductsClient:
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         product_tax_code_id: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[UpdateProductsRequestTaxCategory] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
@@ -1431,10 +1493,13 @@ class AsyncRawProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[UpdateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
 
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
@@ -1477,6 +1542,7 @@ class AsyncRawProductsClient:
                 "metadata": metadata,
                 "product_tax_code_id": product_tax_code_id,
                 "send_welcome_message": send_welcome_message,
+                "tax_category": tax_category,
                 "title": title,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
@@ -1499,6 +1565,17 @@ class AsyncRawProductsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -1512,6 +1589,17 @@ class AsyncRawProductsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

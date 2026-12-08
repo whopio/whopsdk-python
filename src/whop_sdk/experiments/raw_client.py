@@ -310,13 +310,14 @@ class RawExperimentsClient:
         subject: typing.Optional[ExposuresExperimentsRequestSubject] = None,
         related_resource: typing.Optional[ExperimentResourceReference] = None,
         flag_key: typing.Optional[str] = None,
+        flag_keys: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         account_id: typing.Optional[str] = None,
         properties: typing.Optional[str] = None,
         log_exposure: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ExposuresExperimentsResponse]:
         """
-        Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+        Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
 
         Parameters
         ----------
@@ -328,6 +329,9 @@ class RawExperimentsClient:
 
         flag_key : typing.Optional[str]
             Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
+
+        flag_keys : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
 
         account_id : typing.Optional[str]
             Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID.
@@ -358,6 +362,7 @@ class RawExperimentsClient:
                     object_=related_resource, annotation=ExperimentResourceReference, direction="write"
                 ),
                 "flag_key": flag_key,
+                "flag_keys": flag_keys,
                 "account_id": account_id,
                 "properties": properties,
                 "log_exposure": log_exposure,
@@ -1152,13 +1157,14 @@ class AsyncRawExperimentsClient:
         subject: typing.Optional[ExposuresExperimentsRequestSubject] = None,
         related_resource: typing.Optional[ExperimentResourceReference] = None,
         flag_key: typing.Optional[str] = None,
+        flag_keys: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         account_id: typing.Optional[str] = None,
         properties: typing.Optional[str] = None,
         log_exposure: typing.Optional[bool] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ExposuresExperimentsResponse]:
         """
-        Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+        Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
 
         Parameters
         ----------
@@ -1170,6 +1176,9 @@ class AsyncRawExperimentsClient:
 
         flag_key : typing.Optional[str]
             Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
+
+        flag_keys : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
 
         account_id : typing.Optional[str]
             Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID.
@@ -1200,6 +1209,7 @@ class AsyncRawExperimentsClient:
                     object_=related_resource, annotation=ExperimentResourceReference, direction="write"
                 ),
                 "flag_key": flag_key,
+                "flag_keys": flag_keys,
                 "account_id": account_id,
                 "properties": properties,
                 "log_exposure": log_exposure,

@@ -89,6 +89,7 @@ WebhookListItemEventsItem = typing.Union[
         "ad_campaign.deleted",
         "ad_campaign.claim_ended",
         "ad_campaign.claim_ending",
+        "ad_campaign.changes_suggested",
         "ad_group.created",
         "ad_group.updated",
         "ad_group.deleted",

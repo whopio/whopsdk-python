@@ -83,7 +83,7 @@ class ExportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -108,6 +108,7 @@ class ExportsClient:
         account_id: typing.Optional[str] = OMIT,
         columns: typing.Optional[typing.Sequence[str]] = OMIT,
         filters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         timezone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Export:
@@ -128,6 +129,9 @@ class ExportsClient:
         filters : typing.Optional[typing.Dict[str, typing.Any]]
             Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
 
+        send_email : typing.Optional[bool]
+            Whether to send an email when the export is ready. Defaults to `true`.
+
         timezone : typing.Optional[str]
             IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
 
@@ -144,7 +148,7 @@ class ExportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -157,6 +161,7 @@ class ExportsClient:
             account_id=account_id,
             columns=columns,
             filters=filters,
+            send_email=send_email,
             timezone=timezone,
             request_options=request_options,
         )
@@ -184,7 +189,7 @@ class ExportsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -264,7 +269,7 @@ class AsyncExportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -295,6 +300,7 @@ class AsyncExportsClient:
         account_id: typing.Optional[str] = OMIT,
         columns: typing.Optional[typing.Sequence[str]] = OMIT,
         filters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         timezone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Export:
@@ -315,6 +321,9 @@ class AsyncExportsClient:
         filters : typing.Optional[typing.Dict[str, typing.Any]]
             Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
 
+        send_email : typing.Optional[bool]
+            Whether to send an email when the export is ready. Defaults to `true`.
+
         timezone : typing.Optional[str]
             IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
 
@@ -333,7 +342,7 @@ class AsyncExportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -352,6 +361,7 @@ class AsyncExportsClient:
             account_id=account_id,
             columns=columns,
             filters=filters,
+            send_email=send_email,
             timezone=timezone,
             request_options=request_options,
         )
@@ -381,7 +391,7 @@ class AsyncExportsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

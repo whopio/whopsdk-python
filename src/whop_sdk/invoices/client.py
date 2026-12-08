@@ -140,7 +140,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -265,7 +265,7 @@ class InvoicesClient:
         from whop_sdk.invoices import CreateInvoicesRequestItemsItem
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -318,7 +318,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -351,7 +351,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -445,7 +445,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -504,7 +504,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -546,7 +546,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -594,7 +594,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -629,7 +629,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -691,7 +691,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -733,7 +733,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -766,7 +766,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -894,7 +894,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1028,7 +1028,7 @@ class AsyncInvoicesClient:
         from whop_sdk.invoices import CreateInvoicesRequestItemsItem
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1089,7 +1089,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1132,7 +1132,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1234,7 +1234,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1301,7 +1301,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1353,7 +1353,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1409,7 +1409,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1452,7 +1452,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1522,7 +1522,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1572,7 +1572,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1613,7 +1613,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

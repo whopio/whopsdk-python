@@ -5,10 +5,10 @@ import typing
 
 import pydantic
 from .....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .list_earnings_response_data_item_resource_five_object import ListEarningsResponseDataItemResourceFiveObject
+from .list_earnings_response_data_item_resource_six_object import ListEarningsResponseDataItemResourceSixObject
 
 
-class ListEarningsResponseDataItemResourceFive(UniversalBaseModel):
+class ListEarningsResponseDataItemResourceSix(UniversalBaseModel):
     business_id: str = pydantic.Field()
     """
     The referred business that qualified.
@@ -20,7 +20,7 @@ class ListEarningsResponseDataItemResourceFive(UniversalBaseModel):
     The referral link reward the business qualified for, prefixed `prwd_`.
     """
 
-    object: ListEarningsResponseDataItemResourceFiveObject
+    object: ListEarningsResponseDataItemResourceSixObject
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

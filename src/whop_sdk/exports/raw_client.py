@@ -152,6 +152,7 @@ class RawExportsClient:
         account_id: typing.Optional[str] = OMIT,
         columns: typing.Optional[typing.Sequence[str]] = OMIT,
         filters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         timezone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Export]:
@@ -171,6 +172,9 @@ class RawExportsClient:
 
         filters : typing.Optional[typing.Dict[str, typing.Any]]
             Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
+
+        send_email : typing.Optional[bool]
+            Whether to send an email when the export is ready. Defaults to `true`.
 
         timezone : typing.Optional[str]
             IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
@@ -192,6 +196,7 @@ class RawExportsClient:
                 "columns": columns,
                 "filters": filters,
                 "resource": resource,
+                "send_email": send_email,
                 "timezone": timezone,
             },
             headers={
@@ -463,6 +468,7 @@ class AsyncRawExportsClient:
         account_id: typing.Optional[str] = OMIT,
         columns: typing.Optional[typing.Sequence[str]] = OMIT,
         filters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         timezone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Export]:
@@ -482,6 +488,9 @@ class AsyncRawExportsClient:
 
         filters : typing.Optional[typing.Dict[str, typing.Any]]
             Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
+
+        send_email : typing.Optional[bool]
+            Whether to send an email when the export is ready. Defaults to `true`.
 
         timezone : typing.Optional[str]
             IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
@@ -503,6 +512,7 @@ class AsyncRawExportsClient:
                 "columns": columns,
                 "filters": filters,
                 "resource": resource,
+                "send_email": send_email,
                 "timezone": timezone,
             },
             headers={

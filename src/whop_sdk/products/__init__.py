@@ -13,6 +13,7 @@ if typing.TYPE_CHECKING:
         CreateProductsRequestGalleryImagesItem,
         CreateProductsRequestGlobalAffiliateStatus,
         CreateProductsRequestMemberAffiliateStatus,
+        CreateProductsRequestTaxCategory,
         CreateProductsRequestWeight,
         CreateProductsRequestWeightUnit,
         DeleteProductsResponse,
@@ -40,6 +41,7 @@ if typing.TYPE_CHECKING:
         UpdateProductsRequestDimensions,
         UpdateProductsRequestDimensionsUnit,
         UpdateProductsRequestGalleryImagesItem,
+        UpdateProductsRequestTaxCategory,
         UpdateProductsRequestWeight,
         UpdateProductsRequestWeightUnit,
     )
@@ -50,6 +52,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateProductsRequestGalleryImagesItem": ".types",
     "CreateProductsRequestGlobalAffiliateStatus": ".types",
     "CreateProductsRequestMemberAffiliateStatus": ".types",
+    "CreateProductsRequestTaxCategory": ".types",
     "CreateProductsRequestWeight": ".types",
     "CreateProductsRequestWeightUnit": ".types",
     "DeleteProductsResponse": ".types",
@@ -77,6 +80,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateProductsRequestDimensions": ".types",
     "UpdateProductsRequestDimensionsUnit": ".types",
     "UpdateProductsRequestGalleryImagesItem": ".types",
+    "UpdateProductsRequestTaxCategory": ".types",
     "UpdateProductsRequestWeight": ".types",
     "UpdateProductsRequestWeightUnit": ".types",
 }
@@ -110,6 +114,7 @@ __all__ = [
     "CreateProductsRequestGalleryImagesItem",
     "CreateProductsRequestGlobalAffiliateStatus",
     "CreateProductsRequestMemberAffiliateStatus",
+    "CreateProductsRequestTaxCategory",
     "CreateProductsRequestWeight",
     "CreateProductsRequestWeightUnit",
     "DeleteProductsResponse",
@@ -137,6 +142,7 @@ __all__ = [
     "UpdateProductsRequestDimensions",
     "UpdateProductsRequestDimensionsUnit",
     "UpdateProductsRequestGalleryImagesItem",
+    "UpdateProductsRequestTaxCategory",
     "UpdateProductsRequestWeight",
     "UpdateProductsRequestWeightUnit",
 ]

@@ -5,27 +5,27 @@ import typing
 
 import pydantic
 from .....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .list_earnings_response_data_item_resource_created_at_income_source import (
-    ListEarningsResponseDataItemResourceCreatedAtIncomeSource,
+from .list_earnings_response_data_item_resource_income_source_income_source import (
+    ListEarningsResponseDataItemResourceIncomeSourceIncomeSource,
 )
-from .list_earnings_response_data_item_resource_created_at_object import (
-    ListEarningsResponseDataItemResourceCreatedAtObject,
+from .list_earnings_response_data_item_resource_income_source_object import (
+    ListEarningsResponseDataItemResourceIncomeSourceObject,
 )
 
 
-class ListEarningsResponseDataItemResourceCreatedAt(UniversalBaseModel):
+class ListEarningsResponseDataItemResourceIncomeSource(UniversalBaseModel):
     created_at: dt.datetime
     id: str = pydantic.Field()
     """
     The referred partner business's own commission the share was paid on, prefixed `afpy_`.
     """
 
-    income_source: ListEarningsResponseDataItemResourceCreatedAtIncomeSource = pydantic.Field()
+    income_source: ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = pydantic.Field()
     """
     Which income source that commission is on.
     """
 
-    object: ListEarningsResponseDataItemResourceCreatedAtObject
+    object: ListEarningsResponseDataItemResourceIncomeSourceObject
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

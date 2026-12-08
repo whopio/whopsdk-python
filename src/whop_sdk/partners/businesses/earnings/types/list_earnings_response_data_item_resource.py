@@ -5,10 +5,11 @@ import typing
 from .list_earnings_response_data_item_resource_alternative_payment_method import (
     ListEarningsResponseDataItemResourceAlternativePaymentMethod,
 )
-from .list_earnings_response_data_item_resource_created_at import ListEarningsResponseDataItemResourceCreatedAt
-from .list_earnings_response_data_item_resource_five import ListEarningsResponseDataItemResourceFive
+from .list_earnings_response_data_item_resource_four import ListEarningsResponseDataItemResourceFour
+from .list_earnings_response_data_item_resource_income_source import ListEarningsResponseDataItemResourceIncomeSource
 from .list_earnings_response_data_item_resource_merchant_name import ListEarningsResponseDataItemResourceMerchantName
 from .list_earnings_response_data_item_resource_one import ListEarningsResponseDataItemResourceOne
+from .list_earnings_response_data_item_resource_six import ListEarningsResponseDataItemResourceSix
 from .list_earnings_response_data_item_resource_slug import ListEarningsResponseDataItemResourceSlug
 from .list_earnings_response_data_item_resource_two import ListEarningsResponseDataItemResourceTwo
 
@@ -17,7 +18,8 @@ ListEarningsResponseDataItemResource = typing.Union[
     ListEarningsResponseDataItemResourceOne,
     ListEarningsResponseDataItemResourceTwo,
     ListEarningsResponseDataItemResourceMerchantName,
+    ListEarningsResponseDataItemResourceFour,
     ListEarningsResponseDataItemResourceSlug,
-    ListEarningsResponseDataItemResourceFive,
-    ListEarningsResponseDataItemResourceCreatedAt,
+    ListEarningsResponseDataItemResourceSix,
+    ListEarningsResponseDataItemResourceIncomeSource,
 ]

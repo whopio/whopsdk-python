@@ -13,6 +13,7 @@ from .types.create_products_request_dimensions import CreateProductsRequestDimen
 from .types.create_products_request_gallery_images_item import CreateProductsRequestGalleryImagesItem
 from .types.create_products_request_global_affiliate_status import CreateProductsRequestGlobalAffiliateStatus
 from .types.create_products_request_member_affiliate_status import CreateProductsRequestMemberAffiliateStatus
+from .types.create_products_request_tax_category import CreateProductsRequestTaxCategory
 from .types.create_products_request_weight import CreateProductsRequestWeight
 from .types.delete_products_response import DeleteProductsResponse
 from .types.list_products_request_billing_types_item import ListProductsRequestBillingTypesItem
@@ -22,6 +23,7 @@ from .types.list_products_response import ListProductsResponse
 from .types.update_products_request_banner_image import UpdateProductsRequestBannerImage
 from .types.update_products_request_dimensions import UpdateProductsRequestDimensions
 from .types.update_products_request_gallery_images_item import UpdateProductsRequestGalleryImagesItem
+from .types.update_products_request_tax_category import UpdateProductsRequestTaxCategory
 from .types.update_products_request_weight import UpdateProductsRequestWeight
 
 # this is used as the default value for optional parameters
@@ -140,7 +142,7 @@ class ProductsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -199,6 +201,7 @@ class ProductsClient:
         redirect_purchase_url: typing.Optional[str] = OMIT,
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[CreateProductsRequestTaxCategory] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -257,7 +260,7 @@ class ProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         redirect_purchase_url : typing.Optional[str]
             A URL to redirect the customer to after purchase.
@@ -267,6 +270,9 @@ class ProductsClient:
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[CreateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
 
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
@@ -291,7 +297,7 @@ class ProductsClient:
         )
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -330,6 +336,7 @@ class ProductsClient:
             redirect_purchase_url=redirect_purchase_url,
             route=route,
             send_welcome_message=send_welcome_message,
+            tax_category=tax_category,
             visibility=visibility,
             weight=weight,
             request_options=request_options,
@@ -358,7 +365,7 @@ class ProductsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -391,7 +398,7 @@ class ProductsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -415,6 +422,7 @@ class ProductsClient:
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         product_tax_code_id: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[UpdateProductsRequestTaxCategory] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
@@ -450,10 +458,13 @@ class ProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[UpdateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
 
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
@@ -478,7 +489,7 @@ class ProductsClient:
         from whop_sdk.products import UpdateProductsRequestWeight
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -501,6 +512,7 @@ class ProductsClient:
             metadata=metadata,
             product_tax_code_id=product_tax_code_id,
             send_welcome_message=send_welcome_message,
+            tax_category=tax_category,
             title=title,
             visibility=visibility,
             weight=weight,
@@ -530,7 +542,7 @@ class ProductsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -563,7 +575,7 @@ class ProductsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -689,7 +701,7 @@ class AsyncProductsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -755,6 +767,7 @@ class AsyncProductsClient:
         redirect_purchase_url: typing.Optional[str] = OMIT,
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[CreateProductsRequestTaxCategory] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -813,7 +826,7 @@ class AsyncProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         redirect_purchase_url : typing.Optional[str]
             A URL to redirect the customer to after purchase.
@@ -823,6 +836,9 @@ class AsyncProductsClient:
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[CreateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
 
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
@@ -849,7 +865,7 @@ class AsyncProductsClient:
         )
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -894,6 +910,7 @@ class AsyncProductsClient:
             redirect_purchase_url=redirect_purchase_url,
             route=route,
             send_welcome_message=send_welcome_message,
+            tax_category=tax_category,
             visibility=visibility,
             weight=weight,
             request_options=request_options,
@@ -924,7 +941,7 @@ class AsyncProductsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -967,7 +984,7 @@ class AsyncProductsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -997,6 +1014,7 @@ class AsyncProductsClient:
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         product_tax_code_id: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
+        tax_category: typing.Optional[UpdateProductsRequestTaxCategory] = OMIT,
         title: typing.Optional[str] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
@@ -1032,10 +1050,13 @@ class AsyncProductsClient:
             Custom key-value pairs to store on the product.
 
         product_tax_code_id : typing.Optional[str]
-            The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+            The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 
         send_welcome_message : typing.Optional[bool]
             Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+
+        tax_category : typing.Optional[UpdateProductsRequestTaxCategory]
+            What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
 
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
@@ -1062,7 +1083,7 @@ class AsyncProductsClient:
         from whop_sdk.products import UpdateProductsRequestWeight
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1091,6 +1112,7 @@ class AsyncProductsClient:
             metadata=metadata,
             product_tax_code_id=product_tax_code_id,
             send_welcome_message=send_welcome_message,
+            tax_category=tax_category,
             title=title,
             visibility=visibility,
             weight=weight,
@@ -1122,7 +1144,7 @@ class AsyncProductsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1163,7 +1185,7 @@ class AsyncProductsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-1",
+            "2026-12-08-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

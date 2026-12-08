@@ -31,6 +31,9 @@ if typing.TYPE_CHECKING:
     from .account_capabilities_run_ads import AccountCapabilitiesRunAds
     from .account_capabilities_standard_payout import AccountCapabilitiesStandardPayout
     from .account_capabilities_transfer import AccountCapabilitiesTransfer
+    from .account_card_present_readiness import AccountCardPresentReadiness
+    from .account_card_present_readiness_platform import AccountCardPresentReadinessPlatform
+    from .account_card_present_readiness_status import AccountCardPresentReadinessStatus
     from .account_cards import AccountCards
     from .account_cards_decline_reason import AccountCardsDeclineReason
     from .account_cards_kind import AccountCardsKind
@@ -1437,6 +1440,8 @@ if typing.TYPE_CHECKING:
     from .product_public_variant import ProductPublicVariant
     from .product_public_variant_billing_type import ProductPublicVariantBillingType
     from .product_public_variant_visibility import ProductPublicVariantVisibility
+    from .product_tax_category import ProductTaxCategory
+    from .product_tax_category_set_by import ProductTaxCategorySetBy
     from .product_tax_code_product_types import ProductTaxCodeProductTypes
     from .product_weight import ProductWeight
     from .product_weight_unit import ProductWeightUnit
@@ -1787,6 +1792,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountCapabilitiesRunAds": ".account_capabilities_run_ads",
     "AccountCapabilitiesStandardPayout": ".account_capabilities_standard_payout",
     "AccountCapabilitiesTransfer": ".account_capabilities_transfer",
+    "AccountCardPresentReadiness": ".account_card_present_readiness",
+    "AccountCardPresentReadinessPlatform": ".account_card_present_readiness_platform",
+    "AccountCardPresentReadinessStatus": ".account_card_present_readiness_status",
     "AccountCards": ".account_cards",
     "AccountCardsDeclineReason": ".account_cards_decline_reason",
     "AccountCardsKind": ".account_cards_kind",
@@ -3053,6 +3061,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProductPublicVariant": ".product_public_variant",
     "ProductPublicVariantBillingType": ".product_public_variant_billing_type",
     "ProductPublicVariantVisibility": ".product_public_variant_visibility",
+    "ProductTaxCategory": ".product_tax_category",
+    "ProductTaxCategorySetBy": ".product_tax_category_set_by",
     "ProductTaxCodeProductTypes": ".product_tax_code_product_types",
     "ProductWeight": ".product_weight",
     "ProductWeightUnit": ".product_weight_unit",
@@ -3425,6 +3435,9 @@ __all__ = [
     "AccountCapabilitiesRunAds",
     "AccountCapabilitiesStandardPayout",
     "AccountCapabilitiesTransfer",
+    "AccountCardPresentReadiness",
+    "AccountCardPresentReadinessPlatform",
+    "AccountCardPresentReadinessStatus",
     "AccountCards",
     "AccountCardsDeclineReason",
     "AccountCardsKind",
@@ -4691,6 +4704,8 @@ __all__ = [
     "ProductPublicVariant",
     "ProductPublicVariantBillingType",
     "ProductPublicVariantVisibility",
+    "ProductTaxCategory",
+    "ProductTaxCategorySetBy",
     "ProductTaxCodeProductTypes",
     "ProductWeight",
     "ProductWeightUnit",

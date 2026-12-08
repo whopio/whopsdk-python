@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .account_balance_token import AccountBalanceToken
 from .account_capabilities import AccountCapabilities
+from .account_card_present_readiness import AccountCardPresentReadiness
 from .account_cards import AccountCards
 from .account_company_formation import AccountCompanyFormation
 from .account_financing import AccountFinancing
@@ -79,6 +80,7 @@ class Account(UniversalBaseModel):
     Payment rails enabled for this account, each `active`, `inactive`, or `pending` (onboarding or review in progress). Computed only on `retrieve` and `me` for callers with `company:balance:read` scope; `null` otherwise.
     """
 
+    card_present_readiness: typing.Optional[typing.List[AccountCardPresentReadiness]] = None
     cards: typing.Optional[AccountCards] = pydantic.Field(default=None)
     """
     Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
