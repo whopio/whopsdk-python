@@ -2627,6 +2627,7 @@ src/whop_sdk/types/account_capabilities.py
 src/whop_sdk/types/account_capabilities_accept_bank_payments.py
 src/whop_sdk/types/account_capabilities_accept_bnpl_payments.py
 src/whop_sdk/types/account_capabilities_accept_card_payments.py
+src/whop_sdk/types/account_capabilities_accept_card_present_payments.py
 src/whop_sdk/types/account_capabilities_bank_deposit.py
 src/whop_sdk/types/account_capabilities_card_deposit.py
 src/whop_sdk/types/account_capabilities_card_issuing.py

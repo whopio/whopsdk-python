@@ -237,7 +237,7 @@ class PeopleClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -332,7 +332,7 @@ class PeopleClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -568,7 +568,7 @@ class AsyncPeopleClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -672,7 +672,7 @@ class AsyncPeopleClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

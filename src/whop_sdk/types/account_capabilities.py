@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .account_capabilities_accept_bank_payments import AccountCapabilitiesAcceptBankPayments
 from .account_capabilities_accept_bnpl_payments import AccountCapabilitiesAcceptBnplPayments
 from .account_capabilities_accept_card_payments import AccountCapabilitiesAcceptCardPayments
+from .account_capabilities_accept_card_present_payments import AccountCapabilitiesAcceptCardPresentPayments
 from .account_capabilities_bank_deposit import AccountCapabilitiesBankDeposit
 from .account_capabilities_card_deposit import AccountCapabilitiesCardDeposit
 from .account_capabilities_card_issuing import AccountCapabilitiesCardIssuing
@@ -32,6 +33,11 @@ class AccountCapabilities(UniversalBaseModel):
     accept_card_payments: AccountCapabilitiesAcceptCardPayments = pydantic.Field()
     """
     Card payins, including Apple Pay and Google Pay
+    """
+
+    accept_card_present_payments: AccountCapabilitiesAcceptCardPresentPayments = pydantic.Field()
+    """
+    In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
     """
 
     bank_deposit: AccountCapabilitiesBankDeposit = pydantic.Field()

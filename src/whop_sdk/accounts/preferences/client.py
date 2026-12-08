@@ -73,7 +73,7 @@ class PreferencesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -96,6 +96,7 @@ class PreferencesClient:
         affiliate_program: typing.Optional[UpdatePreferencesRequestAffiliateProgram] = OMIT,
         apple_iap_fee_payer: typing.Optional[UpdatePreferencesRequestAppleIapFeePayer] = OMIT,
         cancellation_emails: typing.Optional[bool] = OMIT,
+        card_present_enabled: typing.Optional[bool] = OMIT,
         card_surcharge: typing.Optional[UpdatePreferencesRequestCardSurcharge] = OMIT,
         cards_auto_top_up: typing.Optional[bool] = OMIT,
         cards_notifications: typing.Optional[bool] = OMIT,
@@ -126,7 +127,7 @@ class PreferencesClient:
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
-        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.
+        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
@@ -163,6 +164,9 @@ class PreferencesClient:
 
         cancellation_emails : typing.Optional[bool]
             Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
+
+        card_present_enabled : typing.Optional[bool]
+            Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
 
         card_surcharge : typing.Optional[UpdatePreferencesRequestCardSurcharge]
             The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.
@@ -237,7 +241,7 @@ class PreferencesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -255,6 +259,7 @@ class PreferencesClient:
             affiliate_program=affiliate_program,
             apple_iap_fee_payer=apple_iap_fee_payer,
             cancellation_emails=cancellation_emails,
+            card_present_enabled=card_present_enabled,
             card_surcharge=card_surcharge,
             cards_auto_top_up=cards_auto_top_up,
             cards_notifications=cards_notifications,
@@ -321,7 +326,7 @@ class AsyncPreferencesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -350,6 +355,7 @@ class AsyncPreferencesClient:
         affiliate_program: typing.Optional[UpdatePreferencesRequestAffiliateProgram] = OMIT,
         apple_iap_fee_payer: typing.Optional[UpdatePreferencesRequestAppleIapFeePayer] = OMIT,
         cancellation_emails: typing.Optional[bool] = OMIT,
+        card_present_enabled: typing.Optional[bool] = OMIT,
         card_surcharge: typing.Optional[UpdatePreferencesRequestCardSurcharge] = OMIT,
         cards_auto_top_up: typing.Optional[bool] = OMIT,
         cards_notifications: typing.Optional[bool] = OMIT,
@@ -380,7 +386,7 @@ class AsyncPreferencesClient:
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
-        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.
+        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
@@ -417,6 +423,9 @@ class AsyncPreferencesClient:
 
         cancellation_emails : typing.Optional[bool]
             Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
+
+        card_present_enabled : typing.Optional[bool]
+            Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
 
         card_surcharge : typing.Optional[UpdatePreferencesRequestCardSurcharge]
             The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.
@@ -493,7 +502,7 @@ class AsyncPreferencesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-08",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -517,6 +526,7 @@ class AsyncPreferencesClient:
             affiliate_program=affiliate_program,
             apple_iap_fee_payer=apple_iap_fee_payer,
             cancellation_emails=cancellation_emails,
+            card_present_enabled=card_present_enabled,
             card_surcharge=card_surcharge,
             cards_auto_top_up=cards_auto_top_up,
             cards_notifications=cards_notifications,

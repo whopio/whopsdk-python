@@ -78,6 +78,11 @@ class RetrievePreferencesResponse(UniversalBaseModel):
     Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
     """
 
+    card_present_enabled: bool = pydantic.Field()
+    """
+    Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.
+    """
+
     card_surcharge: CardSurchargePreferences = pydantic.Field()
     """
     The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.

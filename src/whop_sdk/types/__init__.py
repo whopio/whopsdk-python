@@ -21,6 +21,7 @@ if typing.TYPE_CHECKING:
     from .account_capabilities_accept_bank_payments import AccountCapabilitiesAcceptBankPayments
     from .account_capabilities_accept_bnpl_payments import AccountCapabilitiesAcceptBnplPayments
     from .account_capabilities_accept_card_payments import AccountCapabilitiesAcceptCardPayments
+    from .account_capabilities_accept_card_present_payments import AccountCapabilitiesAcceptCardPresentPayments
     from .account_capabilities_bank_deposit import AccountCapabilitiesBankDeposit
     from .account_capabilities_card_deposit import AccountCapabilitiesCardDeposit
     from .account_capabilities_card_issuing import AccountCapabilitiesCardIssuing
@@ -1774,6 +1775,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountCapabilitiesAcceptBankPayments": ".account_capabilities_accept_bank_payments",
     "AccountCapabilitiesAcceptBnplPayments": ".account_capabilities_accept_bnpl_payments",
     "AccountCapabilitiesAcceptCardPayments": ".account_capabilities_accept_card_payments",
+    "AccountCapabilitiesAcceptCardPresentPayments": ".account_capabilities_accept_card_present_payments",
     "AccountCapabilitiesBankDeposit": ".account_capabilities_bank_deposit",
     "AccountCapabilitiesCardDeposit": ".account_capabilities_card_deposit",
     "AccountCapabilitiesCardIssuing": ".account_capabilities_card_issuing",
@@ -3409,6 +3411,7 @@ __all__ = [
     "AccountCapabilitiesAcceptBankPayments",
     "AccountCapabilitiesAcceptBnplPayments",
     "AccountCapabilitiesAcceptCardPayments",
+    "AccountCapabilitiesAcceptCardPresentPayments",
     "AccountCapabilitiesBankDeposit",
     "AccountCapabilitiesCardDeposit",
     "AccountCapabilitiesCardIssuing",
