@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .create_verifications_response_address import CreateVerificationsResponseAddress
+from .create_verifications_response_available_actions_item import CreateVerificationsResponseAvailableActionsItem
 from .create_verifications_response_identity_document import CreateVerificationsResponseIdentityDocument
 from .create_verifications_response_kind import CreateVerificationsResponseKind
 from .create_verifications_response_owners_item import CreateVerificationsResponseOwnersItem
@@ -25,6 +26,11 @@ class CreateVerificationsResponse(UniversalBaseModel):
     address: typing.Optional[CreateVerificationsResponseAddress] = pydantic.Field(default=None)
     """
     Address on the verification profile. `null` when no address is set.
+    """
+
+    available_actions: typing.List[CreateVerificationsResponseAvailableActionsItem] = pydantic.Field()
+    """
+    Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
     """
 
     business_name: typing.Optional[str] = pydantic.Field(default=None)

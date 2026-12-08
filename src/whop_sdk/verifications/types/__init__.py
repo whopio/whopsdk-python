@@ -37,6 +37,7 @@ if typing.TYPE_CHECKING:
     )
     from .create_verifications_response import CreateVerificationsResponse
     from .create_verifications_response_address import CreateVerificationsResponseAddress
+    from .create_verifications_response_available_actions_item import CreateVerificationsResponseAvailableActionsItem
     from .create_verifications_response_identity_document import CreateVerificationsResponseIdentityDocument
     from .create_verifications_response_identity_document_status import (
         CreateVerificationsResponseIdentityDocumentStatus,
@@ -81,11 +82,15 @@ if typing.TYPE_CHECKING:
     from .create_verifications_response_selfie_capture import CreateVerificationsResponseSelfieCapture
     from .create_verifications_response_selfie_status import CreateVerificationsResponseSelfieStatus
     from .create_verifications_response_status import CreateVerificationsResponseStatus
+    from .delete_verifications_response import DeleteVerificationsResponse
     from .list_verifications_request_direction import ListVerificationsRequestDirection
     from .list_verifications_request_order import ListVerificationsRequestOrder
     from .list_verifications_response import ListVerificationsResponse
     from .list_verifications_response_data_item import ListVerificationsResponseDataItem
     from .list_verifications_response_data_item_address import ListVerificationsResponseDataItemAddress
+    from .list_verifications_response_data_item_available_actions_item import (
+        ListVerificationsResponseDataItemAvailableActionsItem,
+    )
     from .list_verifications_response_data_item_identity_document import (
         ListVerificationsResponseDataItemIdentityDocument,
     )
@@ -150,6 +155,9 @@ if typing.TYPE_CHECKING:
     from .post_verification_succeeded_payload_type import PostVerificationSucceededPayloadType
     from .retrieve_verifications_response import RetrieveVerificationsResponse
     from .retrieve_verifications_response_address import RetrieveVerificationsResponseAddress
+    from .retrieve_verifications_response_available_actions_item import (
+        RetrieveVerificationsResponseAvailableActionsItem,
+    )
     from .retrieve_verifications_response_identity_document import RetrieveVerificationsResponseIdentityDocument
     from .retrieve_verifications_response_identity_document_status import (
         RetrieveVerificationsResponseIdentityDocumentStatus,
@@ -251,6 +259,7 @@ if typing.TYPE_CHECKING:
     )
     from .update_verifications_response import UpdateVerificationsResponse
     from .update_verifications_response_address import UpdateVerificationsResponseAddress
+    from .update_verifications_response_available_actions_item import UpdateVerificationsResponseAvailableActionsItem
     from .update_verifications_response_identity_document import UpdateVerificationsResponseIdentityDocument
     from .update_verifications_response_identity_document_status import (
         UpdateVerificationsResponseIdentityDocumentStatus,
@@ -313,6 +322,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateVerificationsRequestBody_Individual": ".create_verifications_request_body",
     "CreateVerificationsResponse": ".create_verifications_response",
     "CreateVerificationsResponseAddress": ".create_verifications_response_address",
+    "CreateVerificationsResponseAvailableActionsItem": ".create_verifications_response_available_actions_item",
     "CreateVerificationsResponseIdentityDocument": ".create_verifications_response_identity_document",
     "CreateVerificationsResponseIdentityDocumentStatus": ".create_verifications_response_identity_document_status",
     "CreateVerificationsResponseIdentityDocumentType": ".create_verifications_response_identity_document_type",
@@ -335,11 +345,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateVerificationsResponseSelfieCapture": ".create_verifications_response_selfie_capture",
     "CreateVerificationsResponseSelfieStatus": ".create_verifications_response_selfie_status",
     "CreateVerificationsResponseStatus": ".create_verifications_response_status",
+    "DeleteVerificationsResponse": ".delete_verifications_response",
     "ListVerificationsRequestDirection": ".list_verifications_request_direction",
     "ListVerificationsRequestOrder": ".list_verifications_request_order",
     "ListVerificationsResponse": ".list_verifications_response",
     "ListVerificationsResponseDataItem": ".list_verifications_response_data_item",
     "ListVerificationsResponseDataItemAddress": ".list_verifications_response_data_item_address",
+    "ListVerificationsResponseDataItemAvailableActionsItem": ".list_verifications_response_data_item_available_actions_item",
     "ListVerificationsResponseDataItemIdentityDocument": ".list_verifications_response_data_item_identity_document",
     "ListVerificationsResponseDataItemIdentityDocumentStatus": ".list_verifications_response_data_item_identity_document_status",
     "ListVerificationsResponseDataItemIdentityDocumentType": ".list_verifications_response_data_item_identity_document_type",
@@ -372,6 +384,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostVerificationSucceededPayloadType": ".post_verification_succeeded_payload_type",
     "RetrieveVerificationsResponse": ".retrieve_verifications_response",
     "RetrieveVerificationsResponseAddress": ".retrieve_verifications_response_address",
+    "RetrieveVerificationsResponseAvailableActionsItem": ".retrieve_verifications_response_available_actions_item",
     "RetrieveVerificationsResponseIdentityDocument": ".retrieve_verifications_response_identity_document",
     "RetrieveVerificationsResponseIdentityDocumentStatus": ".retrieve_verifications_response_identity_document_status",
     "RetrieveVerificationsResponseIdentityDocumentType": ".retrieve_verifications_response_identity_document_type",
@@ -415,6 +428,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItemValueType": ".update_verifications_request_body_personal_address_requested_information_item_value_type",
     "UpdateVerificationsResponse": ".update_verifications_response",
     "UpdateVerificationsResponseAddress": ".update_verifications_response_address",
+    "UpdateVerificationsResponseAvailableActionsItem": ".update_verifications_response_available_actions_item",
     "UpdateVerificationsResponseIdentityDocument": ".update_verifications_response_identity_document",
     "UpdateVerificationsResponseIdentityDocumentStatus": ".update_verifications_response_identity_document_status",
     "UpdateVerificationsResponseIdentityDocumentType": ".update_verifications_response_identity_document_type",
@@ -479,6 +493,7 @@ __all__ = [
     "CreateVerificationsRequestBody_Individual",
     "CreateVerificationsResponse",
     "CreateVerificationsResponseAddress",
+    "CreateVerificationsResponseAvailableActionsItem",
     "CreateVerificationsResponseIdentityDocument",
     "CreateVerificationsResponseIdentityDocumentStatus",
     "CreateVerificationsResponseIdentityDocumentType",
@@ -501,11 +516,13 @@ __all__ = [
     "CreateVerificationsResponseSelfieCapture",
     "CreateVerificationsResponseSelfieStatus",
     "CreateVerificationsResponseStatus",
+    "DeleteVerificationsResponse",
     "ListVerificationsRequestDirection",
     "ListVerificationsRequestOrder",
     "ListVerificationsResponse",
     "ListVerificationsResponseDataItem",
     "ListVerificationsResponseDataItemAddress",
+    "ListVerificationsResponseDataItemAvailableActionsItem",
     "ListVerificationsResponseDataItemIdentityDocument",
     "ListVerificationsResponseDataItemIdentityDocumentStatus",
     "ListVerificationsResponseDataItemIdentityDocumentType",
@@ -538,6 +555,7 @@ __all__ = [
     "PostVerificationSucceededPayloadType",
     "RetrieveVerificationsResponse",
     "RetrieveVerificationsResponseAddress",
+    "RetrieveVerificationsResponseAvailableActionsItem",
     "RetrieveVerificationsResponseIdentityDocument",
     "RetrieveVerificationsResponseIdentityDocumentStatus",
     "RetrieveVerificationsResponseIdentityDocumentType",
@@ -581,6 +599,7 @@ __all__ = [
     "UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItemValueType",
     "UpdateVerificationsResponse",
     "UpdateVerificationsResponseAddress",
+    "UpdateVerificationsResponseAvailableActionsItem",
     "UpdateVerificationsResponseIdentityDocument",
     "UpdateVerificationsResponseIdentityDocumentStatus",
     "UpdateVerificationsResponseIdentityDocumentType",

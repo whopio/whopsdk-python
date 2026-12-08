@@ -8,6 +8,7 @@ from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawVerificationsClient, RawVerificationsClient
 from .types.create_verifications_request_body import CreateVerificationsRequestBody
 from .types.create_verifications_response import CreateVerificationsResponse
+from .types.delete_verifications_response import DeleteVerificationsResponse
 from .types.list_verifications_request_direction import ListVerificationsRequestDirection
 from .types.list_verifications_request_order import ListVerificationsRequestOrder
 from .types.list_verifications_response import ListVerificationsResponse
@@ -199,6 +200,48 @@ class VerificationsClient:
         )
         """
         _response = self._raw_client.retrieve(id, request_options=request_options)
+        return _response.data
+
+    def delete(
+        self,
+        id: str,
+        *,
+        account_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DeleteVerificationsResponse:
+        """
+        Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+
+        Parameters
+        ----------
+        id : str
+            Verification profile ID, prefixed `idpf_`.
+
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeleteVerificationsResponse
+            verification unlinked
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-08-3",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.verifications.delete(
+            id="id",
+        )
+        """
+        _response = self._raw_client.delete(id, account_id=account_id, request_options=request_options)
         return _response.data
 
     def update(
@@ -449,6 +492,56 @@ class AsyncVerificationsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.retrieve(id, request_options=request_options)
+        return _response.data
+
+    async def delete(
+        self,
+        id: str,
+        *,
+        account_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DeleteVerificationsResponse:
+        """
+        Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+
+        Parameters
+        ----------
+        id : str
+            Verification profile ID, prefixed `idpf_`.
+
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeleteVerificationsResponse
+            verification unlinked
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-08-3",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.verifications.delete(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete(id, account_id=account_id, request_options=request_options)
         return _response.data
 
     async def update(
