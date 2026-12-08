@@ -18,9 +18,24 @@ class ListStatsResponseDataItemCohortAnchorsItem(UniversalBaseModel):
     Values of `interval` that the cohorts take.
     """
 
+    is_overlapping: bool = pydantic.Field()
+    """
+    Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up.
+    """
+
     mode: ListStatsResponseDataItemCohortAnchorsItemMode = pydantic.Field()
     """
     Value of `mode` that the cohorts take.
+    """
+
+    one_value_properties: typing.List[str] = pydantic.Field()
+    """
+    Keys in `properties` that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For `source`, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.
+    """
+
+    properties: typing.List[str] = pydantic.Field()
+    """
+    Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.
     """
 
     if IS_PYDANTIC_V2:
