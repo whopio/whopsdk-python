@@ -5,23 +5,12 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...types.ai_chat_list_item import AiChatListItem
-from ...types.page_info import PageInfo
+from .list_ai_chats_response_page_info import ListAiChatsResponsePageInfo
 
 
 class ListAiChatsResponse(UniversalBaseModel):
-    """
-    The connection type for AiChat.
-    """
-
-    data: typing.List[AiChatListItem] = pydantic.Field()
-    """
-    A list of nodes.
-    """
-
-    page_info: PageInfo = pydantic.Field()
-    """
-    Information to aid in pagination.
-    """
+    data: typing.List[AiChatListItem]
+    page_info: ListAiChatsResponsePageInfo
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

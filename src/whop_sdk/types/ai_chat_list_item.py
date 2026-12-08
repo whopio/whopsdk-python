@@ -11,10 +11,6 @@ from .ai_chat_notification_preferences import AiChatNotificationPreferences
 
 
 class AiChatListItem(UniversalBaseModel):
-    """
-    An AI-powered chat conversation belonging to a user, with optional scheduled automation.
-    """
-
     agent_identifier: AiChatAgentIdentifiers = pydantic.Field()
     """
     The AI agent that handles this chat. Set when the chat is created and fixed for its lifetime.

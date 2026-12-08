@@ -7,10 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class AiChatListItemUser(UniversalBaseModel):
-    """
-    The user who owns this AI chat conversation.
-    """
-
     id: str = pydantic.Field()
     """
     The unique identifier for the user.

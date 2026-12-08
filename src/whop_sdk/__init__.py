@@ -1949,7 +1949,7 @@ if typing.TYPE_CHECKING:
         UpdateAdsRequestPrimaryTextsItem,
     )
     from .affiliates import ListAffiliatesResponse
-    from .ai_chats import CreateAiChatsRequestMessageAttachmentsItem, ListAiChatsResponse
+    from .ai_chats import CreateAiChatsRequestMessageAttachmentsItem, ListAiChatsResponse, ListAiChatsResponsePageInfo
     from .api_keys import (
         CreateApiKeysRequestApiVersionDate,
         CreateApiKeysRequestPermissions,
@@ -5045,6 +5045,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListAdsResponsePageInfo": ".ads",
     "ListAffiliatesResponse": ".affiliates",
     "ListAiChatsResponse": ".ai_chats",
+    "ListAiChatsResponsePageInfo": ".ai_chats",
     "ListApiKeysRequestCreatedAfter": ".types",
     "ListApiKeysRequestCreatedBefore": ".types",
     "ListApiKeysRequestDirection": ".api_keys",
@@ -8650,6 +8651,7 @@ __all__ = [
     "ListAdsResponsePageInfo",
     "ListAffiliatesResponse",
     "ListAiChatsResponse",
+    "ListAiChatsResponsePageInfo",
     "ListApiKeysRequestCreatedAfter",
     "ListApiKeysRequestCreatedBefore",
     "ListApiKeysRequestDirection",

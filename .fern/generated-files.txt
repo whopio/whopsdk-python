@@ -438,6 +438,7 @@ src/whop_sdk/ai_chats/raw_client.py
 src/whop_sdk/ai_chats/types/__init__.py
 src/whop_sdk/ai_chats/types/create_ai_chats_request_message_attachments_item.py
 src/whop_sdk/ai_chats/types/list_ai_chats_response.py
+src/whop_sdk/ai_chats/types/list_ai_chats_response_page_info.py
 src/whop_sdk/api_keys/__init__.py
 src/whop_sdk/api_keys/client.py
 src/whop_sdk/api_keys/raw_client.py

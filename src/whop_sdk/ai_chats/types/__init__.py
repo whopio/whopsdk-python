@@ -8,9 +8,11 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .create_ai_chats_request_message_attachments_item import CreateAiChatsRequestMessageAttachmentsItem
     from .list_ai_chats_response import ListAiChatsResponse
+    from .list_ai_chats_response_page_info import ListAiChatsResponsePageInfo
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateAiChatsRequestMessageAttachmentsItem": ".create_ai_chats_request_message_attachments_item",
     "ListAiChatsResponse": ".list_ai_chats_response",
+    "ListAiChatsResponsePageInfo": ".list_ai_chats_response_page_info",
 }
 
 
@@ -35,4 +37,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["CreateAiChatsRequestMessageAttachmentsItem", "ListAiChatsResponse"]
+__all__ = ["CreateAiChatsRequestMessageAttachmentsItem", "ListAiChatsResponse", "ListAiChatsResponsePageInfo"]

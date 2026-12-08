@@ -36,10 +36,10 @@ class AiChatsClient:
     def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
         first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         agent_identifier: typing.Optional[AiChatAgentIdentifiers] = None,
         account_id: typing.Optional[str] = None,
         only_active_crons: typing.Optional[bool] = None,
@@ -48,24 +48,22 @@ class AiChatsClient:
         """
         Returns a paginated list of AI chat threads for the current authenticated user.
 
-        Required permissions:
-         - `ai_chat:read`
-
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
         first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         agent_identifier : typing.Optional[AiChatAgentIdentifiers]
+            Only return chats handled by this agent.
 
         account_id : typing.Optional[str]
             Only return chats associated with this business account.
@@ -79,7 +77,7 @@ class AiChatsClient:
         Returns
         -------
         SyncPager[AiChatListItem, ListAiChatsResponse]
-            A successful response
+            AI chats listed
 
         Examples
         --------
@@ -90,10 +88,7 @@ class AiChatsClient:
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
-        response = client.ai_chats.list(
-            first=42,
-            last=42,
-        )
+        response = client.ai_chats.list()
         for item in response:
             yield item
         # alternatively, you can paginate page-by-page
@@ -101,10 +96,10 @@ class AiChatsClient:
             yield page
         """
         return self._raw_client.list(
-            after=after,
-            before=before,
             first=first,
+            after=after,
             last=last,
+            before=before,
             agent_identifier=agent_identifier,
             account_id=account_id,
             only_active_crons=only_active_crons,
@@ -335,10 +330,10 @@ class AsyncAiChatsClient:
     async def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
         first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         agent_identifier: typing.Optional[AiChatAgentIdentifiers] = None,
         account_id: typing.Optional[str] = None,
         only_active_crons: typing.Optional[bool] = None,
@@ -347,24 +342,22 @@ class AsyncAiChatsClient:
         """
         Returns a paginated list of AI chat threads for the current authenticated user.
 
-        Required permissions:
-         - `ai_chat:read`
-
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
         first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         agent_identifier : typing.Optional[AiChatAgentIdentifiers]
+            Only return chats handled by this agent.
 
         account_id : typing.Optional[str]
             Only return chats associated with this business account.
@@ -378,7 +371,7 @@ class AsyncAiChatsClient:
         Returns
         -------
         AsyncPager[AiChatListItem, ListAiChatsResponse]
-            A successful response
+            AI chats listed
 
         Examples
         --------
@@ -394,10 +387,7 @@ class AsyncAiChatsClient:
 
 
         async def main() -> None:
-            response = await client.ai_chats.list(
-                first=42,
-                last=42,
-            )
+            response = await client.ai_chats.list()
             async for item in response:
                 yield item
 
@@ -409,10 +399,10 @@ class AsyncAiChatsClient:
         asyncio.run(main())
         """
         return await self._raw_client.list(
-            after=after,
-            before=before,
             first=first,
+            after=after,
             last=last,
+            before=before,
             agent_identifier=agent_identifier,
             account_id=account_id,
             only_active_crons=only_active_crons,

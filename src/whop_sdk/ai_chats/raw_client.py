@@ -41,10 +41,10 @@ class RawAiChatsClient:
     def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
         first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         agent_identifier: typing.Optional[AiChatAgentIdentifiers] = None,
         account_id: typing.Optional[str] = None,
         only_active_crons: typing.Optional[bool] = None,
@@ -53,24 +53,22 @@ class RawAiChatsClient:
         """
         Returns a paginated list of AI chat threads for the current authenticated user.
 
-        Required permissions:
-         - `ai_chat:read`
-
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
         first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         agent_identifier : typing.Optional[AiChatAgentIdentifiers]
+            Only return chats handled by this agent.
 
         account_id : typing.Optional[str]
             Only return chats associated with this business account.
@@ -84,17 +82,17 @@ class RawAiChatsClient:
         Returns
         -------
         SyncPager[AiChatListItem, ListAiChatsResponse]
-            A successful response
+            AI chats listed
         """
         _response = self._client_wrapper.httpx_client.request(
             "ai_chats",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
             params={
-                "after": after,
-                "before": before,
                 "first": first,
+                "after": after,
                 "last": last,
+                "before": before,
                 "agent_identifier": agent_identifier,
                 "account_id": account_id,
                 "only_active_crons": only_active_crons,
@@ -117,10 +115,10 @@ class RawAiChatsClient:
                     _parsed_next = _parsed_response.page_info.end_cursor
                     _has_next = _parsed_next is not None and _parsed_next != ""
                     _get_next = lambda: self.list(
-                        after=_parsed_next,
-                        before=before,
                         first=first,
+                        after=_parsed_next,
                         last=last,
+                        before=before,
                         agent_identifier=agent_identifier,
                         account_id=account_id,
                         only_active_crons=only_active_crons,
@@ -156,50 +154,6 @@ class RawAiChatsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 404:
-                raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -781,10 +735,10 @@ class AsyncRawAiChatsClient:
     async def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
         first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
         last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         agent_identifier: typing.Optional[AiChatAgentIdentifiers] = None,
         account_id: typing.Optional[str] = None,
         only_active_crons: typing.Optional[bool] = None,
@@ -793,24 +747,22 @@ class AsyncRawAiChatsClient:
         """
         Returns a paginated list of AI chat threads for the current authenticated user.
 
-        Required permissions:
-         - `ai_chat:read`
-
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
         first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         agent_identifier : typing.Optional[AiChatAgentIdentifiers]
+            Only return chats handled by this agent.
 
         account_id : typing.Optional[str]
             Only return chats associated with this business account.
@@ -824,17 +776,17 @@ class AsyncRawAiChatsClient:
         Returns
         -------
         AsyncPager[AiChatListItem, ListAiChatsResponse]
-            A successful response
+            AI chats listed
         """
         _response = await self._client_wrapper.httpx_client.request(
             "ai_chats",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
             params={
-                "after": after,
-                "before": before,
                 "first": first,
+                "after": after,
                 "last": last,
+                "before": before,
                 "agent_identifier": agent_identifier,
                 "account_id": account_id,
                 "only_active_crons": only_active_crons,
@@ -859,10 +811,10 @@ class AsyncRawAiChatsClient:
 
                     async def _get_next():
                         return await self.list(
-                            after=_parsed_next,
-                            before=before,
                             first=first,
+                            after=_parsed_next,
                             last=last,
+                            before=before,
                             agent_identifier=agent_identifier,
                             account_id=account_id,
                             only_active_crons=only_active_crons,
@@ -899,50 +851,6 @@ class AsyncRawAiChatsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 404:
-                raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

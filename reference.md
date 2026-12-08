@@ -6084,9 +6084,6 @@ client.affiliates.unarchive(
 <dd>
 
 Returns a paginated list of AI chat threads for the current authenticated user.
-
-Required permissions:
- - `ai_chat:read`
 </dd>
 </dl>
 </dd>
@@ -6109,10 +6106,7 @@ client = Whop(
     environment=WhopEnvironment.PRODUCTION,
 )
 
-client.ai_chats.list(
-    first=42,
-    last=42,
-)
+client.ai_chats.list()
 
 ```
 </dd>
@@ -6128,7 +6122,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**after:** `typing.Optional[str]` — Returns the elements in the list that come after the specified cursor.
+**first:** `typing.Optional[int]` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -6136,7 +6130,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**before:** `typing.Optional[str]` — Returns the elements in the list that come before the specified cursor.
+**after:** `typing.Optional[str]` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -6144,7 +6138,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**first:** `typing.Optional[int]` — Returns the first _n_ elements from the list.
+**last:** `typing.Optional[int]` — Number of results to return from the end of the range.
     
 </dd>
 </dl>
@@ -6152,7 +6146,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**last:** `typing.Optional[int]` — Returns the last _n_ elements from the list.
+**before:** `typing.Optional[str]` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -6160,7 +6154,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**agent_identifier:** `typing.Optional[AiChatAgentIdentifiers]` 
+**agent_identifier:** `typing.Optional[AiChatAgentIdentifiers]` — Only return chats handled by this agent.
     
 </dd>
 </dl>
