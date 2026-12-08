@@ -59101,6 +59101,7 @@ Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
 | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
 | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
 | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
     
 </dd>
 </dl>
@@ -59258,6 +59259,7 @@ Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
 | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
 | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
 | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
     
 </dd>
 </dl>
@@ -59345,6 +59347,8 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
 | `product_category` | Category of the product that was sold. |
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+| `status` | Status of the records a metric counts, such as `pending` or `completed`. |
+| `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
     
 </dd>
 </dl>
@@ -59847,6 +59851,7 @@ Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
 | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
 | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
 | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
     
 </dd>
 </dl>
@@ -59942,6 +59947,8 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
 | `product_category` | Category of the product that was sold. |
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+| `status` | Status of the records a metric counts, such as `pending` or `completed`. |
+| `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
     
 </dd>
 </dl>

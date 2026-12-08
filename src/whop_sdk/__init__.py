@@ -2310,6 +2310,7 @@ if typing.TYPE_CHECKING:
     )
     from .claim_links import (
         ClaimClaimLinksResponse,
+        ClaimClaimLinksResponseClaimStatus,
         ClaimClaimLinksResponseObject,
         ClaimClaimLinksResponseSender,
         ClaimClaimLinksResponseSenderAccount,
@@ -4175,6 +4176,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CheckoutSessionPaymentMethodConfiguration": ".types",
     "CheckoutShapes": ".types",
     "ClaimClaimLinksResponse": ".claim_links",
+    "ClaimClaimLinksResponseClaimStatus": ".claim_links",
     "ClaimClaimLinksResponseObject": ".claim_links",
     "ClaimClaimLinksResponseSender": ".claim_links",
     "ClaimClaimLinksResponseSenderAccount": ".claim_links",
@@ -7781,6 +7783,7 @@ __all__ = [
     "CheckoutSessionPaymentMethodConfiguration",
     "CheckoutShapes",
     "ClaimClaimLinksResponse",
+    "ClaimClaimLinksResponseClaimStatus",
     "ClaimClaimLinksResponseObject",
     "ClaimClaimLinksResponseSender",
     "ClaimClaimLinksResponseSenderAccount",

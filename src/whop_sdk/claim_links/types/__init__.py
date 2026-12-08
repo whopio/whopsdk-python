@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .claim_claim_links_response import ClaimClaimLinksResponse
+    from .claim_claim_links_response_claim_status import ClaimClaimLinksResponseClaimStatus
     from .claim_claim_links_response_object import ClaimClaimLinksResponseObject
     from .claim_claim_links_response_sender import (
         ClaimClaimLinksResponseSender,
@@ -30,6 +31,7 @@ if typing.TYPE_CHECKING:
     from .retrieve_claim_links_response_status import RetrieveClaimLinksResponseStatus
 _dynamic_imports: typing.Dict[str, str] = {
     "ClaimClaimLinksResponse": ".claim_claim_links_response",
+    "ClaimClaimLinksResponseClaimStatus": ".claim_claim_links_response_claim_status",
     "ClaimClaimLinksResponseObject": ".claim_claim_links_response_object",
     "ClaimClaimLinksResponseSender": ".claim_claim_links_response_sender",
     "ClaimClaimLinksResponseSenderAccount": ".claim_claim_links_response_sender_account",
@@ -73,6 +75,7 @@ def __dir__():
 
 __all__ = [
     "ClaimClaimLinksResponse",
+    "ClaimClaimLinksResponseClaimStatus",
     "ClaimClaimLinksResponseObject",
     "ClaimClaimLinksResponseSender",
     "ClaimClaimLinksResponseSenderAccount",

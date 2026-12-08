@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .claim_claim_links_response_claim_status import ClaimClaimLinksResponseClaimStatus
 from .claim_claim_links_response_object import ClaimClaimLinksResponseObject
 from .claim_claim_links_response_sender import ClaimClaimLinksResponseSender
 from .claim_claim_links_response_source import ClaimClaimLinksResponseSource
@@ -19,6 +20,11 @@ class ClaimClaimLinksResponse(UniversalBaseModel):
     amount: str = pydantic.Field()
     """
     Amount each claim receives.
+    """
+
+    claim_status: ClaimClaimLinksResponseClaimStatus = pydantic.Field()
+    """
+    Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.
     """
 
     claim_url: typing.Optional[str] = pydantic.Field(default=None)

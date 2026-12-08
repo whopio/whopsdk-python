@@ -858,6 +858,7 @@ src/whop_sdk/claim_links/client.py
 src/whop_sdk/claim_links/raw_client.py
 src/whop_sdk/claim_links/types/__init__.py
 src/whop_sdk/claim_links/types/claim_claim_links_response.py
+src/whop_sdk/claim_links/types/claim_claim_links_response_claim_status.py
 src/whop_sdk/claim_links/types/claim_claim_links_response_object.py
 src/whop_sdk/claim_links/types/claim_claim_links_response_sender.py
 src/whop_sdk/claim_links/types/claim_claim_links_response_sender_account.py
