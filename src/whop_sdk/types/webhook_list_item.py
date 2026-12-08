@@ -42,7 +42,7 @@ class WebhookListItem(UniversalBaseModel):
 
     disabled_reason: typing.Optional[WebhookListItemDisabledReason] = pydantic.Field(default=None)
     """
-    Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`.
+    Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`.
     """
 
     enabled: bool = pydantic.Field()

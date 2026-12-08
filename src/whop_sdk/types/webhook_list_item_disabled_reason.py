@@ -2,4 +2,4 @@
 
 import typing
 
-WebhookListItemDisabledReason = typing.Union[typing.Literal["delivery_failures"], typing.Any]
+WebhookListItemDisabledReason = typing.Union[typing.Literal["delivery_failures", "blocked_destination"], typing.Any]

@@ -2,4 +2,4 @@
 
 import typing
 
-WebhookDisabledReason = typing.Union[typing.Literal["delivery_failures"], typing.Any]
+WebhookDisabledReason = typing.Union[typing.Literal["delivery_failures", "blocked_destination"], typing.Any]
