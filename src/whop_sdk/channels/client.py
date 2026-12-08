@@ -62,6 +62,7 @@ class ChannelsClient:
         pinned: typing.Optional[bool] = None,
         viewed: typing.Optional[bool] = None,
         requested: typing.Optional[bool] = None,
+        has_messages: typing.Optional[bool] = None,
         order: typing.Optional[ListChannelsRequestOrder] = None,
         include_members: typing.Optional[ListChannelsRequestIncludeMembers] = None,
         include_last_message: typing.Optional[bool] = None,
@@ -125,6 +126,9 @@ class ChannelsClient:
         requested : typing.Optional[bool]
             `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
 
+        has_messages : typing.Optional[bool]
+            `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+
         order : typing.Optional[ListChannelsRequestOrder]
             The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
 
@@ -141,7 +145,7 @@ class ChannelsClient:
             Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
 
         updated_after : typing.Optional[str]
-            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
 
         created_before : typing.Optional[str]
             Return only channels created before this ISO 8601 timestamp.
@@ -192,6 +196,7 @@ class ChannelsClient:
             pinned=pinned,
             viewed=viewed,
             requested=requested,
+            has_messages=has_messages,
             order=order,
             include_members=include_members,
             include_last_message=include_last_message,
@@ -739,6 +744,7 @@ class AsyncChannelsClient:
         pinned: typing.Optional[bool] = None,
         viewed: typing.Optional[bool] = None,
         requested: typing.Optional[bool] = None,
+        has_messages: typing.Optional[bool] = None,
         order: typing.Optional[ListChannelsRequestOrder] = None,
         include_members: typing.Optional[ListChannelsRequestIncludeMembers] = None,
         include_last_message: typing.Optional[bool] = None,
@@ -802,6 +808,9 @@ class AsyncChannelsClient:
         requested : typing.Optional[bool]
             `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
 
+        has_messages : typing.Optional[bool]
+            `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+
         order : typing.Optional[ListChannelsRequestOrder]
             The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
 
@@ -818,7 +827,7 @@ class AsyncChannelsClient:
             Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
 
         updated_after : typing.Optional[str]
-            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
 
         created_before : typing.Optional[str]
             Return only channels created before this ISO 8601 timestamp.
@@ -878,6 +887,7 @@ class AsyncChannelsClient:
             pinned=pinned,
             viewed=viewed,
             requested=requested,
+            has_messages=has_messages,
             order=order,
             include_members=include_members,
             include_last_message=include_last_message,
