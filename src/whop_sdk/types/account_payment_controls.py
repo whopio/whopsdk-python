@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .account_dispute_alert_auto_refund_control import AccountDisputeAlertAutoRefundControl
+from .account_dispute_insurance import AccountDisputeInsurance
 from .account_payment_controls_restricted_payment_methods_item import AccountPaymentControlsRestrictedPaymentMethodsItem
 from .account_payment_controls_undated_pending_reason import AccountPaymentControlsUndatedPendingReason
 from .account_reserve_control import AccountReserveControl
@@ -23,6 +24,11 @@ class AccountPaymentControls(UniversalBaseModel):
     dispute_alert_fee_usd: typing.Optional[float] = pydantic.Field(default=None)
     """
     Fee charged for each dispute alert in USD. `null` when unavailable.
+    """
+
+    dispute_insurance: typing.Optional[AccountDisputeInsurance] = pydantic.Field(default=None)
+    """
+    The account's dispute insurance. Enroll or leave with `dispute_insurance` on `PATCH /accounts/{id}/preferences`. `null` when dispute insurance is not available to the account.
     """
 
     enforce3ds: typing_extensions.Annotated[

@@ -44,6 +44,8 @@ if typing.TYPE_CHECKING:
     from .account_customer_tracking import AccountCustomerTracking
     from .account_customer_tracking_button_text_color import AccountCustomerTrackingButtonTextColor
     from .account_dispute_alert_auto_refund_control import AccountDisputeAlertAutoRefundControl
+    from .account_dispute_insurance import AccountDisputeInsurance
+    from .account_dispute_insurance_status import AccountDisputeInsuranceStatus
     from .account_economic_intelligence_offer import AccountEconomicIntelligenceOffer
     from .account_economic_intelligence_offer_duration_unit import AccountEconomicIntelligenceOfferDurationUnit
     from .account_economic_intelligence_offer_key import AccountEconomicIntelligenceOfferKey
@@ -83,7 +85,6 @@ if typing.TYPE_CHECKING:
     from .account_payment_controls_undated_pending_reason import AccountPaymentControlsUndatedPendingReason
     from .account_preferences import AccountPreferences
     from .account_preferences_apple_iap_fee_payer import AccountPreferencesAppleIapFeePayer
-    from .account_preferences_dispute_insurance_status import AccountPreferencesDisputeInsuranceStatus
     from .account_preferences_merchant_of_record import AccountPreferencesMerchantOfRecord
     from .account_preferences_preferred_settlement_currency import AccountPreferencesPreferredSettlementCurrency
     from .account_preferences_subscription_failure_behavior import AccountPreferencesSubscriptionFailureBehavior
@@ -1796,6 +1797,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountCustomerTracking": ".account_customer_tracking",
     "AccountCustomerTrackingButtonTextColor": ".account_customer_tracking_button_text_color",
     "AccountDisputeAlertAutoRefundControl": ".account_dispute_alert_auto_refund_control",
+    "AccountDisputeInsurance": ".account_dispute_insurance",
+    "AccountDisputeInsuranceStatus": ".account_dispute_insurance_status",
     "AccountEconomicIntelligenceOffer": ".account_economic_intelligence_offer",
     "AccountEconomicIntelligenceOfferDurationUnit": ".account_economic_intelligence_offer_duration_unit",
     "AccountEconomicIntelligenceOfferKey": ".account_economic_intelligence_offer_key",
@@ -1833,7 +1836,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountPaymentControlsUndatedPendingReason": ".account_payment_controls_undated_pending_reason",
     "AccountPreferences": ".account_preferences",
     "AccountPreferencesAppleIapFeePayer": ".account_preferences_apple_iap_fee_payer",
-    "AccountPreferencesDisputeInsuranceStatus": ".account_preferences_dispute_insurance_status",
     "AccountPreferencesMerchantOfRecord": ".account_preferences_merchant_of_record",
     "AccountPreferencesPreferredSettlementCurrency": ".account_preferences_preferred_settlement_currency",
     "AccountPreferencesSubscriptionFailureBehavior": ".account_preferences_subscription_failure_behavior",
@@ -3430,6 +3432,8 @@ __all__ = [
     "AccountCustomerTracking",
     "AccountCustomerTrackingButtonTextColor",
     "AccountDisputeAlertAutoRefundControl",
+    "AccountDisputeInsurance",
+    "AccountDisputeInsuranceStatus",
     "AccountEconomicIntelligenceOffer",
     "AccountEconomicIntelligenceOfferDurationUnit",
     "AccountEconomicIntelligenceOfferKey",
@@ -3467,7 +3471,6 @@ __all__ = [
     "AccountPaymentControlsUndatedPendingReason",
     "AccountPreferences",
     "AccountPreferencesAppleIapFeePayer",
-    "AccountPreferencesDisputeInsuranceStatus",
     "AccountPreferencesMerchantOfRecord",
     "AccountPreferencesPreferredSettlementCurrency",
     "AccountPreferencesSubscriptionFailureBehavior",

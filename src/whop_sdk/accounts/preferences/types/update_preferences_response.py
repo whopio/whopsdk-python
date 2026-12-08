@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ....types.account_affiliate_program import AccountAffiliateProgram
+from ....types.account_dispute_insurance import AccountDisputeInsurance
 from ....types.card_surcharge_preferences import CardSurchargePreferences
 from ....types.customer_tracking_preferences import CustomerTrackingPreferences
 from ....types.pos_receipt_preferences import PosReceiptPreferences
@@ -13,7 +14,6 @@ from .update_preferences_response_ads_certifications_item import UpdatePreferenc
 from .update_preferences_response_ads_payment_methods import UpdatePreferencesResponseAdsPaymentMethods
 from .update_preferences_response_ads_triple_whale_integration import UpdatePreferencesResponseAdsTripleWhaleIntegration
 from .update_preferences_response_apple_iap_fee_payer import UpdatePreferencesResponseAppleIapFeePayer
-from .update_preferences_response_dispute_insurance_status import UpdatePreferencesResponseDisputeInsuranceStatus
 from .update_preferences_response_economic_intelligence_offers_item import (
     UpdatePreferencesResponseEconomicIntelligenceOffersItem,
 )
@@ -121,11 +121,9 @@ class UpdatePreferencesResponse(UniversalBaseModel):
     Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
     """
 
-    dispute_insurance_status: typing.Optional[UpdatePreferencesResponseDisputeInsuranceStatus] = pydantic.Field(
-        default=None
-    )
+    dispute_insurance: typing.Optional[AccountDisputeInsurance] = pydantic.Field(default=None)
     """
-    Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
+    The account's dispute insurance. Set `enabled` to `true` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Set `enabled` to `false` to leave: Whop stops sending the account's payments to the insurer, and payments made after that are not covered. `null` when dispute insurance is not available to the account.
     """
 
     economic_intelligence: bool = pydantic.Field()
