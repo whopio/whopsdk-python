@@ -1227,7 +1227,7 @@ client.accounts.update(
 <dl>
 <dd>
 
-**product_tax_code_id:** `typing.Optional[str]` — ID of the tax classification code applied by default to the account's products. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+**product_tax_code_id:** `typing.Optional[str]` — Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes).
     
 </dd>
 </dl>
@@ -41914,7 +41914,7 @@ client.products.create(
 <dl>
 <dd>
 
-**product_tax_code_id:** `typing.Optional[str]` — The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
+**product_tax_code_id:** `typing.Optional[str]` — Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes).
     
 </dd>
 </dl>
@@ -41946,7 +41946,7 @@ client.products.create(
 <dl>
 <dd>
 
-**tax_category:** `typing.Optional[CreateProductsRequestTaxCategory]` — What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+**tax_category:** `typing.Optional[CreateProductsRequestTaxCategory]` — Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`.
     
 </dd>
 </dl>
@@ -42250,7 +42250,7 @@ client.products.update(
 <dl>
 <dd>
 
-**product_tax_code_id:** `typing.Optional[str]` — The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
+**product_tax_code_id:** `typing.Optional[str]` — Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes).
     
 </dd>
 </dl>
@@ -42266,7 +42266,7 @@ client.products.update(
 <dl>
 <dd>
 
-**tax_category:** `typing.Optional[UpdateProductsRequestTaxCategory]` — What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
+**tax_category:** `typing.Optional[UpdateProductsRequestTaxCategory]` — Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. You cannot remove a category after you set it. A `null` value returns a `400`. If Whop set the category, an update that sends a different category returns a `409` with the code `tax_category_set_by_whop`.
     
 </dd>
 </dl>

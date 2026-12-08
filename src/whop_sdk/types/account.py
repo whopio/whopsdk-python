@@ -262,7 +262,7 @@ class Account(UniversalBaseModel):
 
     product_tax_code: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
-    Tax classification code applied by default to the account's products, with `id`, `name`, and `product_type`. `null` when no default is set.
+    Default tax code for the account's products. `null` when the account has no default tax code.
     """
 
     recommended_actions: typing.Optional[typing.List[AccountRecommendedAction]] = pydantic.Field(default=None)

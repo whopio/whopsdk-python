@@ -134,7 +134,7 @@ class Product(UniversalBaseModel):
 
     product_tax_code: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
-    Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories).
+    Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code.
     """
 
     published_reviews_count: float = pydantic.Field()
@@ -149,12 +149,12 @@ class Product(UniversalBaseModel):
 
     tax_category: typing.Optional[ProductTaxCategory] = pydantic.Field(default=None)
     """
-    What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+    Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. `null` when the product has no category.
     """
 
     tax_category_set_by: typing.Optional[ProductTaxCategorySetBy] = pydantic.Field(default=None)
     """
-    Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+    Who set `tax_category`. `self` means that the account set it. The account can change it. `whop` means that Whop set it. An update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
     """
 
     title: str = pydantic.Field()
