@@ -633,6 +633,7 @@ if typing.TYPE_CHECKING:
     from .external_account_parent import ExternalAccountParent
     from .external_account_parent_platform import ExternalAccountParentPlatform
     from .external_account_platform import ExternalAccountPlatform
+    from .external_message import ExternalMessage
     from .external_message_email import ExternalMessageEmail
     from .external_message_email_object import ExternalMessageEmailObject
     from .external_message_email_status import ExternalMessageEmailStatus
@@ -2370,6 +2371,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExternalAccountParent": ".external_account_parent",
     "ExternalAccountParentPlatform": ".external_account_parent_platform",
     "ExternalAccountPlatform": ".external_account_platform",
+    "ExternalMessage": ".external_message",
     "ExternalMessageEmail": ".external_message_email",
     "ExternalMessageEmailObject": ".external_message_email_object",
     "ExternalMessageEmailStatus": ".external_message_email_status",
@@ -4007,6 +4009,7 @@ __all__ = [
     "ExternalAccountParent",
     "ExternalAccountParentPlatform",
     "ExternalAccountPlatform",
+    "ExternalMessage",
     "ExternalMessageEmail",
     "ExternalMessageEmailObject",
     "ExternalMessageEmailStatus",

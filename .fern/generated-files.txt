@@ -3219,6 +3219,7 @@ src/whop_sdk/types/external_account_connection_status.py
 src/whop_sdk/types/external_account_parent.py
 src/whop_sdk/types/external_account_parent_platform.py
 src/whop_sdk/types/external_account_platform.py
+src/whop_sdk/types/external_message.py
 src/whop_sdk/types/external_message_email.py
 src/whop_sdk/types/external_message_email_object.py
 src/whop_sdk/types/external_message_email_status.py
