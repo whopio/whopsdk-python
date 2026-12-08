@@ -5,4 +5,4 @@ import typing
 from .money import Money
 from .stats_property_value import StatsPropertyValue
 
-StatsReportValue = typing.Union[StatsPropertyValue, Money, float]
+StatsReportValue = typing.Union[Money, StatsPropertyValue, float]

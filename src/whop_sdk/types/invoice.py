@@ -83,6 +83,11 @@ class Invoice(UniversalBaseModel):
     """
 
     payment_method_id: typing.Optional[str] = None
+    pdf_download_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. `null` while the invoice is a draft or when you cannot read those details. Also `null` on an unauthenticated read with the invoice or quote token.
+    """
+
     quote: typing.Optional[InvoiceQuote] = pydantic.Field(default=None)
     """
     The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.

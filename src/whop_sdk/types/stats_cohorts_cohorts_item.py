@@ -18,6 +18,11 @@ class StatsCohortsCohortsItem(UniversalBaseModel):
     One point for each age that the cohort has reached, by column key. A metric with no rows for the cohort is `null`. In a cohort it has rows for, an age with no rows is `0`.
     """
 
+    size: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. `null` across Whop (`mode=global`), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

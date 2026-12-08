@@ -50,6 +50,7 @@ class ReportsClient:
         to: typing.Optional[str] = None,
         compare_to: typing.Optional[BuildReportsRequestCompareTo] = None,
         breakdown_by: typing.Optional[str] = None,
+        breakdown_limit: typing.Optional[int] = None,
         window: typing.Optional[str] = None,
         aggregation: typing.Optional[BuildReportsRequestAggregation] = None,
         interval: typing.Optional[str] = None,
@@ -120,6 +121,9 @@ class ReportsClient:
             | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
             | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
 
+        breakdown_limit : typing.Optional[int]
+            With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+
         window : typing.Optional[str]
             Trailing span that each value includes, such as `30d`. Each metric must have the window.
 
@@ -173,6 +177,7 @@ class ReportsClient:
             to=to,
             compare_to=compare_to,
             breakdown_by=breakdown_by,
+            breakdown_limit=breakdown_limit,
             window=window,
             aggregation=aggregation,
             interval=interval,
@@ -428,6 +433,7 @@ class AsyncReportsClient:
         to: typing.Optional[str] = None,
         compare_to: typing.Optional[BuildReportsRequestCompareTo] = None,
         breakdown_by: typing.Optional[str] = None,
+        breakdown_limit: typing.Optional[int] = None,
         window: typing.Optional[str] = None,
         aggregation: typing.Optional[BuildReportsRequestAggregation] = None,
         interval: typing.Optional[str] = None,
@@ -498,6 +504,9 @@ class AsyncReportsClient:
             | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
             | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
 
+        breakdown_limit : typing.Optional[int]
+            With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+
         window : typing.Optional[str]
             Trailing span that each value includes, such as `30d`. Each metric must have the window.
 
@@ -559,6 +568,7 @@ class AsyncReportsClient:
             to=to,
             compare_to=compare_to,
             breakdown_by=breakdown_by,
+            breakdown_limit=breakdown_limit,
             window=window,
             aggregation=aggregation,
             interval=interval,

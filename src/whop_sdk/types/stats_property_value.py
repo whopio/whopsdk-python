@@ -7,9 +7,9 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class StatsPropertyValue(UniversalBaseModel):
-    id: str = pydantic.Field()
+    id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Value of the property, such as `payments` for `source`.
+    Value of the property, such as `payments` for `source`. `null` for the row that `breakdown_limit` sums the rest into.
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
