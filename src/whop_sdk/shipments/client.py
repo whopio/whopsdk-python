@@ -8,12 +8,10 @@ from ..core.request_options import RequestOptions
 from ..types.shipment import Shipment
 from ..types.shipment_lookup import ShipmentLookup
 from .raw_client import AsyncRawShipmentsClient, RawShipmentsClient
-from .types.create_shipments_request_line_items_item import CreateShipmentsRequestLineItemsItem
 from .types.list_shipments_request_direction import ListShipmentsRequestDirection
 from .types.list_shipments_request_order import ListShipmentsRequestOrder
 from .types.list_shipments_request_status import ListShipmentsRequestStatus
 from .types.list_shipments_response import ListShipmentsResponse
-from .types.update_shipments_request_line_items_item import UpdateShipmentsRequestLineItemsItem
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -40,7 +38,6 @@ class ShipmentsClient:
         account_id: typing.Optional[str] = None,
         status: typing.Optional[ListShipmentsRequestStatus] = None,
         payment_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        membership_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
@@ -65,9 +62,6 @@ class ShipmentsClient:
 
         payment_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
-
-        membership_id : typing.Optional[str]
-            Only shipments for this membership's order, prefixed `mem_`.
 
         user_id : typing.Optional[str]
             `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
@@ -109,13 +103,12 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         response = client.shipments.list(
             payment_id=["pay_xxxxxxxxxxxxxx"],
-            membership_id="mem_xxxxxxxxxxxxxx",
             user_id="me",
         )
         for item in response:
@@ -128,7 +121,6 @@ class ShipmentsClient:
             account_id=account_id,
             status=status,
             payment_id=payment_id,
-            membership_id=membership_id,
             user_id=user_id,
             created_before=created_before,
             created_after=created_after,
@@ -144,18 +136,18 @@ class ShipmentsClient:
     def create(
         self,
         *,
-        line_items: typing.Sequence[CreateShipmentsRequestLineItemsItem],
+        payment_id: str,
         tracking_number: str,
         account_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+        Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 
         Parameters
         ----------
-        line_items : typing.Sequence[CreateShipmentsRequestLineItemsItem]
-            The payment lines this box carries. The payments come from these lines.
+        payment_id : str
+            The payment to attach the shipment to, prefixed `pay_`.
 
         tracking_number : str
             The carrier-assigned tracking number.
@@ -174,24 +166,19 @@ class ShipmentsClient:
         Examples
         --------
         from whop_sdk import Whop
-        from whop_sdk.shipments import CreateShipmentsRequestLineItemsItem
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.shipments.create(
-            line_items=[
-                CreateShipmentsRequestLineItemsItem(
-                    line_item_id="li_xxxxxxxxxxxxxx",
-                )
-            ],
+            payment_id="pay_xxxxxxxxxxxxxx",
             tracking_number="1Z999AA10123456784",
         )
         """
         _response = self._raw_client.create(
-            line_items=line_items,
+            payment_id=payment_id,
             tracking_number=tracking_number,
             account_id=account_id,
             request_options=request_options,
@@ -237,7 +224,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -277,7 +264,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -289,25 +276,17 @@ class ShipmentsClient:
         return _response.data
 
     def update(
-        self,
-        id: str,
-        *,
-        line_items: typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]] = OMIT,
-        tracking_number: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, tracking_number: str, request_options: typing.Optional[RequestOptions] = None
     ) -> Shipment:
         """
-        Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+        Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 
         Parameters
         ----------
         id : str
             The shipment id (`ship_`), or the payment id (`pay_`) it fulfills.
 
-        line_items : typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]]
-            The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
-
-        tracking_number : typing.Optional[str]
+        tracking_number : str
             The new carrier-assigned tracking number.
 
         request_options : typing.Optional[RequestOptions]
@@ -323,17 +302,16 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.shipments.update(
             id="id",
+            tracking_number="9400111899223456789012",
         )
         """
-        _response = self._raw_client.update(
-            id, line_items=line_items, tracking_number=tracking_number, request_options=request_options
-        )
+        _response = self._raw_client.update(id, tracking_number=tracking_number, request_options=request_options)
         return _response.data
 
 
@@ -358,7 +336,6 @@ class AsyncShipmentsClient:
         account_id: typing.Optional[str] = None,
         status: typing.Optional[ListShipmentsRequestStatus] = None,
         payment_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        membership_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
@@ -383,9 +360,6 @@ class AsyncShipmentsClient:
 
         payment_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
-
-        membership_id : typing.Optional[str]
-            Only shipments for this membership's order, prefixed `mem_`.
 
         user_id : typing.Optional[str]
             `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
@@ -429,7 +403,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -438,7 +412,6 @@ class AsyncShipmentsClient:
         async def main() -> None:
             response = await client.shipments.list(
                 payment_id=["pay_xxxxxxxxxxxxxx"],
-                membership_id="mem_xxxxxxxxxxxxxx",
                 user_id="me",
             )
             async for item in response:
@@ -455,7 +428,6 @@ class AsyncShipmentsClient:
             account_id=account_id,
             status=status,
             payment_id=payment_id,
-            membership_id=membership_id,
             user_id=user_id,
             created_before=created_before,
             created_after=created_after,
@@ -471,18 +443,18 @@ class AsyncShipmentsClient:
     async def create(
         self,
         *,
-        line_items: typing.Sequence[CreateShipmentsRequestLineItemsItem],
+        payment_id: str,
         tracking_number: str,
         account_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+        Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 
         Parameters
         ----------
-        line_items : typing.Sequence[CreateShipmentsRequestLineItemsItem]
-            The payment lines this box carries. The payments come from these lines.
+        payment_id : str
+            The payment to attach the shipment to, prefixed `pay_`.
 
         tracking_number : str
             The carrier-assigned tracking number.
@@ -503,10 +475,9 @@ class AsyncShipmentsClient:
         import asyncio
 
         from whop_sdk import AsyncWhop
-        from whop_sdk.shipments import CreateShipmentsRequestLineItemsItem
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -514,11 +485,7 @@ class AsyncShipmentsClient:
 
         async def main() -> None:
             await client.shipments.create(
-                line_items=[
-                    CreateShipmentsRequestLineItemsItem(
-                        line_item_id="li_xxxxxxxxxxxxxx",
-                    )
-                ],
+                payment_id="pay_xxxxxxxxxxxxxx",
                 tracking_number="1Z999AA10123456784",
             )
 
@@ -526,7 +493,7 @@ class AsyncShipmentsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.create(
-            line_items=line_items,
+            payment_id=payment_id,
             tracking_number=tracking_number,
             account_id=account_id,
             request_options=request_options,
@@ -574,7 +541,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -622,7 +589,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -640,25 +607,17 @@ class AsyncShipmentsClient:
         return _response.data
 
     async def update(
-        self,
-        id: str,
-        *,
-        line_items: typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]] = OMIT,
-        tracking_number: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, tracking_number: str, request_options: typing.Optional[RequestOptions] = None
     ) -> Shipment:
         """
-        Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+        Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 
         Parameters
         ----------
         id : str
             The shipment id (`ship_`), or the payment id (`pay_`) it fulfills.
 
-        line_items : typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]]
-            The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
-
-        tracking_number : typing.Optional[str]
+        tracking_number : str
             The new carrier-assigned tracking number.
 
         request_options : typing.Optional[RequestOptions]
@@ -676,7 +635,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-07",
+            "2026-12-04-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -685,12 +644,11 @@ class AsyncShipmentsClient:
         async def main() -> None:
             await client.shipments.update(
                 id="id",
+                tracking_number="9400111899223456789012",
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.update(
-            id, line_items=line_items, tracking_number=tracking_number, request_options=request_options
-        )
+        _response = await self._raw_client.update(id, tracking_number=tracking_number, request_options=request_options)
         return _response.data

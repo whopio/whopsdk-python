@@ -182,6 +182,7 @@ PermissionAction = typing.Union[
         "partner:commission_advance:accept",
         "partner:commission_advance:update",
         "partner:create",
+        "partner:deal_participants:update",
         "partner:email:read",
         "partner:fees:update",
         "partner:handoff",

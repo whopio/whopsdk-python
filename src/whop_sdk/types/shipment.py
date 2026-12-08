@@ -5,7 +5,6 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .shipment_checkpoint import ShipmentCheckpoint
-from .shipment_line_item import ShipmentLineItem
 from .shipment_product import ShipmentProduct
 from .shipment_status import ShipmentStatus
 
@@ -32,13 +31,11 @@ class Shipment(UniversalBaseModel):
     Shipment ID, prefixed `ship_`.
     """
 
-    line_items: typing.List[ShipmentLineItem]
-    membership_id: typing.Optional[str] = pydantic.Field(default=None)
+    payment_id: str = pydantic.Field()
     """
-    The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership.
+    The payment this shipment fulfills, prefixed `pay_`.
     """
 
-    payment_ids: typing.List[str]
     product: typing.Optional[ShipmentProduct] = pydantic.Field(default=None)
     """
     The product bought with the payment this shipment fulfills. `null` when the payment has no product.

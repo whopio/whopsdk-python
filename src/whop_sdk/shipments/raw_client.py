@@ -11,7 +11,6 @@ from ..core.pagination import AsyncPager, SyncPager
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
-from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
@@ -19,12 +18,10 @@ from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.shipment import Shipment
 from ..types.shipment_lookup import ShipmentLookup
-from .types.create_shipments_request_line_items_item import CreateShipmentsRequestLineItemsItem
 from .types.list_shipments_request_direction import ListShipmentsRequestDirection
 from .types.list_shipments_request_order import ListShipmentsRequestOrder
 from .types.list_shipments_request_status import ListShipmentsRequestStatus
 from .types.list_shipments_response import ListShipmentsResponse
-from .types.update_shipments_request_line_items_item import UpdateShipmentsRequestLineItemsItem
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -41,7 +38,6 @@ class RawShipmentsClient:
         account_id: typing.Optional[str] = None,
         status: typing.Optional[ListShipmentsRequestStatus] = None,
         payment_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        membership_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
@@ -66,9 +62,6 @@ class RawShipmentsClient:
 
         payment_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
-
-        membership_id : typing.Optional[str]
-            Only shipments for this membership's order, prefixed `mem_`.
 
         user_id : typing.Optional[str]
             `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
@@ -113,7 +106,6 @@ class RawShipmentsClient:
                 "account_id": account_id,
                 "status": status,
                 "payment_id": payment_id,
-                "membership_id": membership_id,
                 "user_id": user_id,
                 "created_before": created_before,
                 "created_after": created_after,
@@ -145,7 +137,6 @@ class RawShipmentsClient:
                         account_id=account_id,
                         status=status,
                         payment_id=payment_id,
-                        membership_id=membership_id,
                         user_id=user_id,
                         created_before=created_before,
                         created_after=created_after,
@@ -214,18 +205,18 @@ class RawShipmentsClient:
     def create(
         self,
         *,
-        line_items: typing.Sequence[CreateShipmentsRequestLineItemsItem],
+        payment_id: str,
         tracking_number: str,
         account_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Shipment]:
         """
-        Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+        Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 
         Parameters
         ----------
-        line_items : typing.Sequence[CreateShipmentsRequestLineItemsItem]
-            The payment lines this box carries. The payments come from these lines.
+        payment_id : str
+            The payment to attach the shipment to, prefixed `pay_`.
 
         tracking_number : str
             The carrier-assigned tracking number.
@@ -247,11 +238,7 @@ class RawShipmentsClient:
             method="POST",
             json={
                 "account_id": account_id,
-                "line_items": convert_and_respect_annotation_metadata(
-                    object_=line_items,
-                    annotation=typing.Sequence[CreateShipmentsRequestLineItemsItem],
-                    direction="write",
-                ),
+                "payment_id": payment_id,
                 "tracking_number": tracking_number,
             },
             headers={
@@ -501,25 +488,17 @@ class RawShipmentsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def update(
-        self,
-        id: str,
-        *,
-        line_items: typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]] = OMIT,
-        tracking_number: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, tracking_number: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[Shipment]:
         """
-        Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+        Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 
         Parameters
         ----------
         id : str
             The shipment id (`ship_`), or the payment id (`pay_`) it fulfills.
 
-        line_items : typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]]
-            The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
-
-        tracking_number : typing.Optional[str]
+        tracking_number : str
             The new carrier-assigned tracking number.
 
         request_options : typing.Optional[RequestOptions]
@@ -535,11 +514,6 @@ class RawShipmentsClient:
             base_url=self._client_wrapper.get_environment().api,
             method="PATCH",
             json={
-                "line_items": convert_and_respect_annotation_metadata(
-                    object_=line_items,
-                    annotation=typing.Sequence[UpdateShipmentsRequestLineItemsItem],
-                    direction="write",
-                ),
                 "tracking_number": tracking_number,
             },
             headers={
@@ -602,17 +576,6 @@ class RawShipmentsClient:
                         ),
                     ),
                 )
-            if _response.status_code == 409:
-                raise ConflictError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -633,7 +596,6 @@ class AsyncRawShipmentsClient:
         account_id: typing.Optional[str] = None,
         status: typing.Optional[ListShipmentsRequestStatus] = None,
         payment_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        membership_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
@@ -658,9 +620,6 @@ class AsyncRawShipmentsClient:
 
         payment_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
-
-        membership_id : typing.Optional[str]
-            Only shipments for this membership's order, prefixed `mem_`.
 
         user_id : typing.Optional[str]
             `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
@@ -705,7 +664,6 @@ class AsyncRawShipmentsClient:
                 "account_id": account_id,
                 "status": status,
                 "payment_id": payment_id,
-                "membership_id": membership_id,
                 "user_id": user_id,
                 "created_before": created_before,
                 "created_after": created_after,
@@ -739,7 +697,6 @@ class AsyncRawShipmentsClient:
                             account_id=account_id,
                             status=status,
                             payment_id=payment_id,
-                            membership_id=membership_id,
                             user_id=user_id,
                             created_before=created_before,
                             created_after=created_after,
@@ -809,18 +766,18 @@ class AsyncRawShipmentsClient:
     async def create(
         self,
         *,
-        line_items: typing.Sequence[CreateShipmentsRequestLineItemsItem],
+        payment_id: str,
         tracking_number: str,
         account_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Shipment]:
         """
-        Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+        Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 
         Parameters
         ----------
-        line_items : typing.Sequence[CreateShipmentsRequestLineItemsItem]
-            The payment lines this box carries. The payments come from these lines.
+        payment_id : str
+            The payment to attach the shipment to, prefixed `pay_`.
 
         tracking_number : str
             The carrier-assigned tracking number.
@@ -842,11 +799,7 @@ class AsyncRawShipmentsClient:
             method="POST",
             json={
                 "account_id": account_id,
-                "line_items": convert_and_respect_annotation_metadata(
-                    object_=line_items,
-                    annotation=typing.Sequence[CreateShipmentsRequestLineItemsItem],
-                    direction="write",
-                ),
+                "payment_id": payment_id,
                 "tracking_number": tracking_number,
             },
             headers={
@@ -1098,25 +1051,17 @@ class AsyncRawShipmentsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def update(
-        self,
-        id: str,
-        *,
-        line_items: typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]] = OMIT,
-        tracking_number: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, tracking_number: str, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[Shipment]:
         """
-        Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+        Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 
         Parameters
         ----------
         id : str
             The shipment id (`ship_`), or the payment id (`pay_`) it fulfills.
 
-        line_items : typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]]
-            The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
-
-        tracking_number : typing.Optional[str]
+        tracking_number : str
             The new carrier-assigned tracking number.
 
         request_options : typing.Optional[RequestOptions]
@@ -1132,11 +1077,6 @@ class AsyncRawShipmentsClient:
             base_url=self._client_wrapper.get_environment().api,
             method="PATCH",
             json={
-                "line_items": convert_and_respect_annotation_metadata(
-                    object_=line_items,
-                    annotation=typing.Sequence[UpdateShipmentsRequestLineItemsItem],
-                    direction="write",
-                ),
                 "tracking_number": tracking_number,
             },
             headers={
@@ -1190,17 +1130,6 @@ class AsyncRawShipmentsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 409:
-                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

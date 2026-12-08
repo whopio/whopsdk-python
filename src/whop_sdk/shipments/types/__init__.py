@@ -6,7 +6,6 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .create_shipments_request_line_items_item import CreateShipmentsRequestLineItemsItem
     from .list_shipments_request_direction import ListShipmentsRequestDirection
     from .list_shipments_request_order import ListShipmentsRequestOrder
     from .list_shipments_request_status import ListShipmentsRequestStatus
@@ -18,9 +17,7 @@ if typing.TYPE_CHECKING:
     from .post_shipment_updated_payload import PostShipmentUpdatedPayload
     from .post_shipment_updated_payload_api_version import PostShipmentUpdatedPayloadApiVersion
     from .post_shipment_updated_payload_type import PostShipmentUpdatedPayloadType
-    from .update_shipments_request_line_items_item import UpdateShipmentsRequestLineItemsItem
 _dynamic_imports: typing.Dict[str, str] = {
-    "CreateShipmentsRequestLineItemsItem": ".create_shipments_request_line_items_item",
     "ListShipmentsRequestDirection": ".list_shipments_request_direction",
     "ListShipmentsRequestOrder": ".list_shipments_request_order",
     "ListShipmentsRequestStatus": ".list_shipments_request_status",
@@ -32,7 +29,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostShipmentUpdatedPayload": ".post_shipment_updated_payload",
     "PostShipmentUpdatedPayloadApiVersion": ".post_shipment_updated_payload_api_version",
     "PostShipmentUpdatedPayloadType": ".post_shipment_updated_payload_type",
-    "UpdateShipmentsRequestLineItemsItem": ".update_shipments_request_line_items_item",
 }
 
 
@@ -58,7 +54,6 @@ def __dir__():
 
 
 __all__ = [
-    "CreateShipmentsRequestLineItemsItem",
     "ListShipmentsRequestDirection",
     "ListShipmentsRequestOrder",
     "ListShipmentsRequestStatus",
@@ -70,5 +65,4 @@ __all__ = [
     "PostShipmentUpdatedPayload",
     "PostShipmentUpdatedPayloadApiVersion",
     "PostShipmentUpdatedPayloadType",
-    "UpdateShipmentsRequestLineItemsItem",
 ]
