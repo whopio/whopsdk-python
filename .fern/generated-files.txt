@@ -2338,6 +2338,7 @@ src/whop_sdk/shipments/__init__.py
 src/whop_sdk/shipments/client.py
 src/whop_sdk/shipments/raw_client.py
 src/whop_sdk/shipments/types/__init__.py
+src/whop_sdk/shipments/types/create_shipments_request_line_items_item.py
 src/whop_sdk/shipments/types/list_shipments_request_direction.py
 src/whop_sdk/shipments/types/list_shipments_request_order.py
 src/whop_sdk/shipments/types/list_shipments_request_status.py
@@ -2349,6 +2350,7 @@ src/whop_sdk/shipments/types/post_shipment_created_payload_type.py
 src/whop_sdk/shipments/types/post_shipment_updated_payload.py
 src/whop_sdk/shipments/types/post_shipment_updated_payload_api_version.py
 src/whop_sdk/shipments/types/post_shipment_updated_payload_type.py
+src/whop_sdk/shipments/types/update_shipments_request_line_items_item.py
 src/whop_sdk/social_accounts/__init__.py
 src/whop_sdk/social_accounts/client.py
 src/whop_sdk/social_accounts/raw_client.py
@@ -4021,6 +4023,7 @@ src/whop_sdk/types/shipment_checkpoint.py
 src/whop_sdk/types/shipment_checkpoint_status.py
 src/whop_sdk/types/shipment_legacy.py
 src/whop_sdk/types/shipment_legacy_payment.py
+src/whop_sdk/types/shipment_line_item.py
 src/whop_sdk/types/shipment_list_item.py
 src/whop_sdk/types/shipment_list_item_payment.py
 src/whop_sdk/types/shipment_lookup.py
