@@ -153,7 +153,7 @@ class PartnerReferralRequestsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PartnerReferralRequest:
         """
-        Creates a referral link, or sends an attribution request to an existing business for approval. Links require an enrolled partner who is not suspended. Attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program.
+        Creates a referral link, or sends an attribution request to an existing business for approval. Both require an enrolled partner who is not suspended. Recipients do not need to join the partner program.
 
         Parameters
         ----------
@@ -503,7 +503,7 @@ class AsyncPartnerReferralRequestsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PartnerReferralRequest:
         """
-        Creates a referral link, or sends an attribution request to an existing business for approval. Links require an enrolled partner who is not suspended. Attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program.
+        Creates a referral link, or sends an attribution request to an existing business for approval. Both require an enrolled partner who is not suspended. Recipients do not need to join the partner program.
 
         Parameters
         ----------
