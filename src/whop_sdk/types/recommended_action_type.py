@@ -4,12 +4,10 @@ import typing
 
 RecommendedActionType = typing.Union[
     typing.Literal[
-        "add_cancel_offer",
         "create_message_automation",
         "create_email_automation",
         "improve_landing_page",
         "fix_broken_website",
-        "clone_and_ab_test_site",
         "create_website",
         "optimize_checkout",
     ],
