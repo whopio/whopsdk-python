@@ -236,9 +236,7 @@ if typing.TYPE_CHECKING:
     from .app_app_type import AppAppType
     from .app_banner_image import AppBannerImage
     from .app_build import AppBuild
-    from .app_build_list_item import AppBuildListItem
     from .app_build_platform import AppBuildPlatform
-    from .app_build_platforms import AppBuildPlatforms
     from .app_build_status import AppBuildStatus
     from .app_build_statuses import AppBuildStatuses
     from .app_build_supported_app_view_types_item import AppBuildSupportedAppViewTypesItem
@@ -2001,9 +1999,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AppAppType": ".app_app_type",
     "AppBannerImage": ".app_banner_image",
     "AppBuild": ".app_build",
-    "AppBuildListItem": ".app_build_list_item",
     "AppBuildPlatform": ".app_build_platform",
-    "AppBuildPlatforms": ".app_build_platforms",
     "AppBuildStatus": ".app_build_status",
     "AppBuildStatuses": ".app_build_statuses",
     "AppBuildSupportedAppViewTypesItem": ".app_build_supported_app_view_types_item",
@@ -3652,9 +3648,7 @@ __all__ = [
     "AppAppType",
     "AppBannerImage",
     "AppBuild",
-    "AppBuildListItem",
     "AppBuildPlatform",
-    "AppBuildPlatforms",
     "AppBuildStatus",
     "AppBuildStatuses",
     "AppBuildSupportedAppViewTypesItem",

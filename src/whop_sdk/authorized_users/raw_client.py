@@ -399,7 +399,7 @@ class RawAuthorizedUsersClient:
         Parameters
         ----------
         id : str
-            The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+            The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -527,7 +527,7 @@ class RawAuthorizedUsersClient:
         Parameters
         ----------
         id : str
-            The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+            The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
 
         account_id : typing.Optional[str]
             The ID of the company the authorized user belongs to. Optional if the authorized user ID is provided.
@@ -1013,7 +1013,7 @@ class AsyncRawAuthorizedUsersClient:
         Parameters
         ----------
         id : str
-            The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+            The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1141,7 +1141,7 @@ class AsyncRawAuthorizedUsersClient:
         Parameters
         ----------
         id : str
-            The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+            The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
 
         account_id : typing.Optional[str]
             The ID of the company the authorized user belongs to. Optional if the authorized user ID is provided.

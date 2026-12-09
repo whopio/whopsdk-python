@@ -2844,9 +2844,7 @@ src/whop_sdk/types/app_api_key.py
 src/whop_sdk/types/app_app_type.py
 src/whop_sdk/types/app_banner_image.py
 src/whop_sdk/types/app_build.py
-src/whop_sdk/types/app_build_list_item.py
 src/whop_sdk/types/app_build_platform.py
-src/whop_sdk/types/app_build_platforms.py
 src/whop_sdk/types/app_build_status.py
 src/whop_sdk/types/app_build_statuses.py
 src/whop_sdk/types/app_build_supported_app_view_types_item.py
