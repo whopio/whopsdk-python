@@ -8,7 +8,6 @@ ImportSource = typing.Union[
         "housecall_pro",
         "servicetitan",
         "csv_customers",
-        "stripe",
         "shopify",
         "woocommerce",
         "gumroad",

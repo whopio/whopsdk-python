@@ -126,7 +126,7 @@ class ImportsClient:
             The account to import into, prefixed `biz_`.
 
         source : CreateImportsRequestSource
-            Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+            Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
 
         file_ids : typing.Optional[typing.Sequence[str]]
             The uploaded export files: the IDs of files uploaded through the files API. Required for file sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`).
@@ -138,7 +138,7 @@ class ImportsClient:
             Which data types to preview. Defaults to all the source has.
 
         url : typing.Optional[str]
-            The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+            The store or creator page address. Required for store sources (every source except the file sources).
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -372,7 +372,7 @@ class AsyncImportsClient:
             The account to import into, prefixed `biz_`.
 
         source : CreateImportsRequestSource
-            Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+            Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
 
         file_ids : typing.Optional[typing.Sequence[str]]
             The uploaded export files: the IDs of files uploaded through the files API. Required for file sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`).
@@ -384,7 +384,7 @@ class AsyncImportsClient:
             Which data types to preview. Defaults to all the source has.
 
         url : typing.Optional[str]
-            The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+            The store or creator page address. Required for store sources (every source except the file sources).
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

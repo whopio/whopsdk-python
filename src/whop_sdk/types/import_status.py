@@ -2,6 +2,4 @@
 
 import typing
 
-ImportStatus = typing.Union[
-    typing.Literal["previewing", "ready", "running", "awaiting_transfer", "completed", "failed"], typing.Any
-]
+ImportStatus = typing.Union[typing.Literal["previewing", "ready", "running", "completed", "failed"], typing.Any]

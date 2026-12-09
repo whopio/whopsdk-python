@@ -58,7 +58,7 @@ class Import(UniversalBaseModel):
 
     status: ImportStatus = pydantic.Field()
     """
-    `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final.
+    `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final.
     """
 
     types: typing.List[ImportTypesItem]
@@ -69,7 +69,7 @@ class Import(UniversalBaseModel):
 
     url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The store or creator page address. Null for file and Stripe sources.
+    The store or creator page address. Null for file sources.
     """
 
     if IS_PYDANTIC_V2:

@@ -3,5 +3,5 @@
 import typing
 
 ConfirmImportsRequestTypesItem = typing.Union[
-    typing.Literal["customers", "products", "quotes", "invoices", "subscriptions", "payment_methods"], typing.Any
+    typing.Literal["customers", "products", "quotes", "invoices", "subscriptions"], typing.Any
 ]
