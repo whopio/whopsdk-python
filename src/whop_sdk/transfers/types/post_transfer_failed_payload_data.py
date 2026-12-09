@@ -29,7 +29,7 @@ class PostTransferFailedPayloadData(UniversalBaseModel):
 
     destination: typing.Optional[PostTransferFailedPayloadDataDestination] = pydantic.Field(default=None)
     """
-    Business account or user receiving the transfer.
+    Business account or user receiving the transfer. Null on Capital funding transfers.
     """
 
     failed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -74,7 +74,7 @@ class PostTransferFailedPayloadData(UniversalBaseModel):
 
     origin: typing.Optional[PostTransferFailedPayloadDataOrigin] = pydantic.Field(default=None)
     """
-    Business account or user sending the transfer.
+    Business account or user sending the transfer. Null on Capital funding transfers.
     """
 
     status: PostTransferFailedPayloadDataStatus = pydantic.Field()

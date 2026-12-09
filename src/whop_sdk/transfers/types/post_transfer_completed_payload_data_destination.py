@@ -9,7 +9,7 @@ from .post_transfer_completed_payload_data_destination_object import PostTransfe
 
 class PostTransferCompletedPayloadDataDestination(UniversalBaseModel):
     """
-    Business account or user receiving the transfer.
+    Business account or user receiving the transfer. Null on Capital funding transfers.
     """
 
     id: str = pydantic.Field()

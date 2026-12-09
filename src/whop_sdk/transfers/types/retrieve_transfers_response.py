@@ -29,7 +29,7 @@ class RetrieveTransfersResponse(UniversalBaseModel):
 
     destination: typing.Optional[RetrieveTransfersResponseDestination] = pydantic.Field(default=None)
     """
-    Business account or user receiving the transfer.
+    Business account or user receiving the transfer. Null on Capital funding transfers.
     """
 
     failed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -74,7 +74,7 @@ class RetrieveTransfersResponse(UniversalBaseModel):
 
     origin: typing.Optional[RetrieveTransfersResponseOrigin] = pydantic.Field(default=None)
     """
-    Business account or user sending the transfer.
+    Business account or user sending the transfer. Null on Capital funding transfers.
     """
 
     status: RetrieveTransfersResponseStatus = pydantic.Field()

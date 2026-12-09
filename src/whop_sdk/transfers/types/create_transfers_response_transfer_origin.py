@@ -9,7 +9,7 @@ from .create_transfers_response_transfer_origin_object import CreateTransfersRes
 
 class CreateTransfersResponseTransferOrigin(UniversalBaseModel):
     """
-    Business account or user sending the transfer.
+    Business account or user sending the transfer. Null on Capital funding transfers.
     """
 
     id: str = pydantic.Field()

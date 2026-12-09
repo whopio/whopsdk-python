@@ -29,7 +29,7 @@ class ListTransfersResponseDataItem(UniversalBaseModel):
 
     destination: typing.Optional[ListTransfersResponseDataItemDestination] = pydantic.Field(default=None)
     """
-    Business account or user receiving the transfer.
+    Business account or user receiving the transfer. Null on Capital funding transfers.
     """
 
     failed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -74,7 +74,7 @@ class ListTransfersResponseDataItem(UniversalBaseModel):
 
     origin: typing.Optional[ListTransfersResponseDataItemOrigin] = pydantic.Field(default=None)
     """
-    Business account or user sending the transfer.
+    Business account or user sending the transfer. Null on Capital funding transfers.
     """
 
     status: ListTransfersResponseDataItemStatus = pydantic.Field()

@@ -131,7 +131,7 @@ class LedgerActivitySource(UniversalBaseModel):
 
     reason: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally.
+    Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally.
     """
 
     risk_review_hold: typing.Optional[bool] = pydantic.Field(default=None)

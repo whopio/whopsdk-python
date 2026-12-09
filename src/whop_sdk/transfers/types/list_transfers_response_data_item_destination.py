@@ -9,7 +9,7 @@ from .list_transfers_response_data_item_destination_object import ListTransfersR
 
 class ListTransfersResponseDataItemDestination(UniversalBaseModel):
     """
-    Business account or user receiving the transfer.
+    Business account or user receiving the transfer. Null on Capital funding transfers.
     """
 
     id: str = pydantic.Field()
