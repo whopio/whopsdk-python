@@ -16,7 +16,7 @@ class Partner(UniversalBaseModel):
 
     certification_complete: bool = pydantic.Field()
     """
-    Whether the user finished the partner certification course: every visible quiz and knowledge check has a passing result, or, when the course has none, every visible lesson is marked completed.
+    Whether the user has access to the partner certification course. A Verified Partner application requires this access. The course quizzes are optional.
     """
 
     joined_at: typing.Optional[str] = pydantic.Field(default=None)
