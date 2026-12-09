@@ -2,4 +2,4 @@
 
 import typing
 
-CreateExperimentsRequestBucketBy = typing.Union[typing.Literal["user", "account", "anonymous"], typing.Any]
+CreateExperimentsRequestBucketBy = typing.Union[typing.Literal["user", "account", "anonymous", "member"], typing.Any]

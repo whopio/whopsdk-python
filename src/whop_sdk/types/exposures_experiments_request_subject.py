@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class ExposuresExperimentsRequestSubject(UniversalBaseModel):
     account_id: typing.Optional[str] = None
     anonymous_id: typing.Optional[str] = None
+    member_id: typing.Optional[str] = None
     user_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
