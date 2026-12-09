@@ -34,6 +34,8 @@ AccountPaymentControlsRestrictedPaymentMethodsItem = typing.Union[
         "card_installments_twelve",
         "oney_3x",
         "oney_4x",
+        "alma_3x",
+        "alma_4x",
         "klarna_pay_now",
         "us_bank_account",
         "sepa_debit",

@@ -8,6 +8,8 @@ FinancingAccessChangeDisabledPaymentMethodsItem = typing.Union[
         "affirm",
         "afterpay_clearpay",
         "alma",
+        "alma_3x",
+        "alma_4x",
         "billie",
         "capchase_pay",
         "claritypay",

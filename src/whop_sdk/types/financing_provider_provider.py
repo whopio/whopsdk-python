@@ -13,6 +13,7 @@ FinancingProviderProvider = typing.Union[
         "addi",
         "klarna",
         "oney",
+        "alma",
         "splitit",
         "claritypay",
         "flex_pay",

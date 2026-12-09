@@ -61,6 +61,8 @@ SummaryPaymentsRequestPaymentMethodsItem = typing.Union[
         "alipay",
         "alipayhk",
         "alma",
+        "alma_3x",
+        "alma_4x",
         "amazon_pay",
         "apple",
         "apple_pay",
