@@ -75,7 +75,7 @@ class RawAdCampaignsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[AdCampaign, ListAdCampaignsResponse]:
         """
-        Lists the ad campaigns for an account, with stats over the requested window.
+        Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
 
         Parameters
         ----------
@@ -207,6 +207,17 @@ class RawAdCampaignsClient:
                 )
             if _response.status_code == 401:
                 raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -911,7 +922,7 @@ class AsyncRawAdCampaignsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[AdCampaign, ListAdCampaignsResponse]:
         """
-        Lists the ad campaigns for an account, with stats over the requested window.
+        Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
 
         Parameters
         ----------
@@ -1046,6 +1057,17 @@ class AsyncRawAdCampaignsClient:
                 )
             if _response.status_code == 401:
                 raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

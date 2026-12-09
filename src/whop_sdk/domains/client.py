@@ -463,14 +463,23 @@ class DomainsClient:
         )
         return _response.data
 
-    def check(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Domain:
+    def check(
+        self,
+        id: str,
+        *,
+        pixel_audit: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Domain:
         """
-        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 
         Parameters
         ----------
         id : str
             Domain ID, prefixed `dom_`.
+
+        pixel_audit : typing.Optional[bool]
+            Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -493,7 +502,7 @@ class DomainsClient:
             id="id",
         )
         """
-        _response = self._raw_client.check(id, request_options=request_options)
+        _response = self._raw_client.check(id, pixel_audit=pixel_audit, request_options=request_options)
         return _response.data
 
 
@@ -958,14 +967,23 @@ class AsyncDomainsClient:
         )
         return _response.data
 
-    async def check(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Domain:
+    async def check(
+        self,
+        id: str,
+        *,
+        pixel_audit: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Domain:
         """
-        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 
         Parameters
         ----------
         id : str
             Domain ID, prefixed `dom_`.
+
+        pixel_audit : typing.Optional[bool]
+            Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -996,5 +1014,5 @@ class AsyncDomainsClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.check(id, request_options=request_options)
+        _response = await self._raw_client.check(id, pixel_audit=pixel_audit, request_options=request_options)
         return _response.data

@@ -682,14 +682,23 @@ class RawDomainsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    def check(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[Domain]:
+    def check(
+        self,
+        id: str,
+        *,
+        pixel_audit: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[Domain]:
         """
-        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 
         Parameters
         ----------
         id : str
             Domain ID, prefixed `dom_`.
+
+        pixel_audit : typing.Optional[bool]
+            Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -703,7 +712,14 @@ class RawDomainsClient:
             f"domains/{encode_path_param(id)}/check",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
+            json={
+                "pixel_audit": pixel_audit,
+            },
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
+            omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
@@ -1371,15 +1387,22 @@ class AsyncRawDomainsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def check(
-        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self,
+        id: str,
+        *,
+        pixel_audit: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Domain]:
         """
-        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 
         Parameters
         ----------
         id : str
             Domain ID, prefixed `dom_`.
+
+        pixel_audit : typing.Optional[bool]
+            Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1393,7 +1416,14 @@ class AsyncRawDomainsClient:
             f"domains/{encode_path_param(id)}/check",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
+            json={
+                "pixel_audit": pixel_audit,
+            },
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
+            omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:

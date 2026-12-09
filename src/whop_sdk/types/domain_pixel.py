@@ -11,7 +11,7 @@ from .domain_pixel_state import DomainPixelState
 class DomainPixel(UniversalBaseModel):
     audit: typing.Optional[DomainPixelAudit] = pydantic.Field(default=None)
     """
-    The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. `null` when the site has no audit, or in a list of domains.
+    The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain with `pixel_audit` starts a new one. `null` when the site has no audit, or in a list of domains.
     """
 
     state: typing.Optional[DomainPixelState] = pydantic.Field(default=None)
