@@ -34,134 +34,6 @@ class TimeSeriesClient:
         """
         return self._raw_client
 
-    def build(
-        self,
-        *,
-        metrics: str,
-        interval: BuildTimeSeriesRequestInterval,
-        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
-        account_id: typing.Optional[str] = None,
-        account_ids: typing.Optional[str] = None,
-        user_id: typing.Optional[str] = None,
-        period: typing.Optional[str] = None,
-        from_: typing.Optional[str] = None,
-        to: typing.Optional[str] = None,
-        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
-        breakdown_by: typing.Optional[str] = None,
-        breakdown_limit: typing.Optional[int] = None,
-        window: typing.Optional[str] = None,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> BuildTimeSeriesResponse:
-        """
-        Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
-
-        Parameters
-        ----------
-        metrics : str
-            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
-
-            | Metric | Description |
-            | --- | --- |
-            | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-            | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-            | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-            | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
-            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-            | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
-
-        interval : BuildTimeSeriesRequestInterval
-            Length of each row of the series. Each metric must have the interval.
-
-        mode : typing.Optional[BuildTimeSeriesRequestMode]
-            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
-
-        account_id : typing.Optional[str]
-            Account to read, prefixed `biz_`. Defaults to the account of your credential.
-
-        account_ids : typing.Optional[str]
-            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
-
-        user_id : typing.Optional[str]
-            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
-
-        period : typing.Optional[str]
-            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
-
-        from_ : typing.Optional[str]
-            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
-
-        to : typing.Optional[str]
-            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
-
-        compare_to : typing.Optional[BuildTimeSeriesRequestCompareTo]
-            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
-
-        breakdown_by : typing.Optional[str]
-            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
-
-            | Property | Description |
-            | --- | --- |
-            | `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |
-            | `account_country` | Country of the account. |
-            | `business_type` | Business type of the account, such as `education`. |
-            | `category` | Category of the ledger line, such as `application_fee`. |
-            | `customer_country` | Country of the customer who paid. |
-            | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |
-            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
-            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
-            | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
-            | `product_category` | Category of the product that was sold. |
-            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
-            | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
-            | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
-
-        breakdown_limit : typing.Optional[int]
-            With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
-
-        window : typing.Optional[str]
-            Trailing span that each value includes, such as `30d`. Each metric must have the window.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        BuildTimeSeriesResponse
-            The time series, with one entry for each period.
-
-        Examples
-        --------
-        from whop_sdk import Whop
-
-        client = Whop(
-            "2026-12-08-3",
-            idempotency_key="YOUR_IDEMPOTENCY_KEY",
-            token="YOUR_TOKEN",
-        )
-        client.stats.time_series.build(
-            metrics="metrics",
-            interval="hour",
-        )
-        """
-        _response = self._raw_client.build(
-            metrics=metrics,
-            interval=interval,
-            mode=mode,
-            account_id=account_id,
-            account_ids=account_ids,
-            user_id=user_id,
-            period=period,
-            from_=from_,
-            to=to,
-            compare_to=compare_to,
-            breakdown_by=breakdown_by,
-            breakdown_limit=breakdown_limit,
-            window=window,
-            request_options=request_options,
-        )
-        return _response.data
-
     def retrieve(
         self,
         metric: str,
@@ -521,7 +393,7 @@ class TimeSeriesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -625,27 +497,12 @@ class TimeSeriesClient:
         )
         return _response.data
 
-
-class AsyncTimeSeriesClient:
-    def __init__(self, *, client_wrapper: AsyncClientWrapper):
-        self._raw_client = AsyncRawTimeSeriesClient(client_wrapper=client_wrapper)
-
-    @property
-    def with_raw_response(self) -> AsyncRawTimeSeriesClient:
-        """
-        Retrieves a raw implementation of this client that returns raw responses.
-
-        Returns
-        -------
-        AsyncRawTimeSeriesClient
-        """
-        return self._raw_client
-
-    async def build(
+    def build(
         self,
+        metric: str,
         *,
-        metrics: str,
         interval: BuildTimeSeriesRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -660,12 +517,12 @@ class AsyncTimeSeriesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BuildTimeSeriesResponse:
         """
-        Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
+        Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/{metric}/reports`.
 
         Parameters
         ----------
-        metrics : str
-            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+        metric : str
+            Key of the primary metric to read. List the metrics with `GET /stats`.
 
             | Metric | Description |
             | --- | --- |
@@ -679,6 +536,9 @@ class AsyncTimeSeriesClient:
 
         interval : BuildTimeSeriesRequestInterval
             Length of each row of the series. Each metric must have the interval.
+
+        additional_metrics : typing.Optional[str]
+            Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
 
         mode : typing.Optional[BuildTimeSeriesRequestMode]
             Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
@@ -739,29 +599,22 @@ class AsyncTimeSeriesClient:
 
         Examples
         --------
-        import asyncio
+        from whop_sdk import Whop
 
-        from whop_sdk import AsyncWhop
-
-        client = AsyncWhop(
-            "2026-12-08-3",
+        client = Whop(
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
-
-
-        async def main() -> None:
-            await client.stats.time_series.build(
-                metrics="metrics",
-                interval="hour",
-            )
-
-
-        asyncio.run(main())
+        client.stats.time_series.build(
+            metric="metric",
+            interval="hour",
+        )
         """
-        _response = await self._raw_client.build(
-            metrics=metrics,
+        _response = self._raw_client.build(
+            metric,
             interval=interval,
+            additional_metrics=additional_metrics,
             mode=mode,
             account_id=account_id,
             account_ids=account_ids,
@@ -776,6 +629,22 @@ class AsyncTimeSeriesClient:
             request_options=request_options,
         )
         return _response.data
+
+
+class AsyncTimeSeriesClient:
+    def __init__(self, *, client_wrapper: AsyncClientWrapper):
+        self._raw_client = AsyncRawTimeSeriesClient(client_wrapper=client_wrapper)
+
+    @property
+    def with_raw_response(self) -> AsyncRawTimeSeriesClient:
+        """
+        Retrieves a raw implementation of this client that returns raw responses.
+
+        Returns
+        -------
+        AsyncRawTimeSeriesClient
+        """
+        return self._raw_client
 
     async def retrieve(
         self,
@@ -1138,7 +1007,7 @@ class AsyncTimeSeriesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1244,6 +1113,147 @@ class AsyncTimeSeriesClient:
             mode=mode,
             account_ids=account_ids,
             runner_ids=runner_ids,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def build(
+        self,
+        metric: str,
+        *,
+        interval: BuildTimeSeriesRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
+        mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
+        account_id: typing.Optional[str] = None,
+        account_ids: typing.Optional[str] = None,
+        user_id: typing.Optional[str] = None,
+        period: typing.Optional[str] = None,
+        from_: typing.Optional[str] = None,
+        to: typing.Optional[str] = None,
+        compare_to: typing.Optional[BuildTimeSeriesRequestCompareTo] = None,
+        breakdown_by: typing.Optional[str] = None,
+        breakdown_limit: typing.Optional[int] = None,
+        window: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BuildTimeSeriesResponse:
+        """
+        Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/{metric}/reports`.
+
+        Parameters
+        ----------
+        metric : str
+            Key of the primary metric to read. List the metrics with `GET /stats`.
+
+            | Metric | Description |
+            | --- | --- |
+            | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
+            | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+            | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+            | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+            | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
+            | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+            | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
+
+        interval : BuildTimeSeriesRequestInterval
+            Length of each row of the series. Each metric must have the interval.
+
+        additional_metrics : typing.Optional[str]
+            Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+
+        mode : typing.Optional[BuildTimeSeriesRequestMode]
+            Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+
+        account_id : typing.Optional[str]
+            Account to read, prefixed `biz_`. Defaults to the account of your credential.
+
+        account_ids : typing.Optional[str]
+            Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+
+        user_id : typing.Optional[str]
+            User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+
+        period : typing.Optional[str]
+            Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+
+        from_ : typing.Optional[str]
+            Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+
+        to : typing.Optional[str]
+            End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+
+        compare_to : typing.Optional[BuildTimeSeriesRequestCompareTo]
+            Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+
+        breakdown_by : typing.Optional[str]
+            Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+            | Property | Description |
+            | --- | --- |
+            | `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |
+            | `account_country` | Country of the account. |
+            | `business_type` | Business type of the account, such as `education`. |
+            | `category` | Category of the ledger line, such as `application_fee`. |
+            | `customer_country` | Country of the customer who paid. |
+            | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |
+            | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+            | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+            | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
+            | `product_category` | Category of the product that was sold. |
+            | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+            | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
+            | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+
+        breakdown_limit : typing.Optional[int]
+            With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+
+        window : typing.Optional[str]
+            Trailing span that each value includes, such as `30d`. Each metric must have the window.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BuildTimeSeriesResponse
+            The time series, with one entry for each period.
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-08-4",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.stats.time_series.build(
+                metric="metric",
+                interval="hour",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.build(
+            metric,
+            interval=interval,
+            additional_metrics=additional_metrics,
+            mode=mode,
+            account_id=account_id,
+            account_ids=account_ids,
+            user_id=user_id,
+            period=period,
+            from_=from_,
+            to=to,
+            compare_to=compare_to,
+            breakdown_by=breakdown_by,
+            breakdown_limit=breakdown_limit,
+            window=window,
             request_options=request_options,
         )
         return _response.data

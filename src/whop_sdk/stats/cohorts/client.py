@@ -27,10 +27,11 @@ class CohortsClient:
 
     def build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -41,12 +42,12 @@ class CohortsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BuildCohortsResponse:
         """
-        Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+        Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
 
         Parameters
         ----------
-        metrics : str
-            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+        metric : str
+            Key of the primary metric to read. List the metrics with `GET /stats`.
 
             | Metric | Description |
             | --- | --- |
@@ -63,6 +64,9 @@ class CohortsClient:
 
         interval : BuildCohortsRequestInterval
             Length of each cohort and of each age. Each metric must have the interval for the anchor.
+
+        additional_metrics : typing.Optional[str]
+            Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
 
         mode : typing.Optional[BuildCohortsRequestMode]
             Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
@@ -98,21 +102,22 @@ class CohortsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.stats.cohorts.build(
-            metrics="metrics",
+            metric="metric",
             anchor="first_network_volume_usd",
             interval="day",
             ages="0,1,2,3,6",
         )
         """
         _response = self._raw_client.build(
-            metrics=metrics,
+            metric,
             anchor=anchor,
             interval=interval,
+            additional_metrics=additional_metrics,
             mode=mode,
             account_id=account_id,
             user_id=user_id,
@@ -142,10 +147,11 @@ class AsyncCohortsClient:
 
     async def build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -156,12 +162,12 @@ class AsyncCohortsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BuildCohortsResponse:
         """
-        Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+        Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
 
         Parameters
         ----------
-        metrics : str
-            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+        metric : str
+            Key of the primary metric to read. List the metrics with `GET /stats`.
 
             | Metric | Description |
             | --- | --- |
@@ -178,6 +184,9 @@ class AsyncCohortsClient:
 
         interval : BuildCohortsRequestInterval
             Length of each cohort and of each age. Each metric must have the interval for the anchor.
+
+        additional_metrics : typing.Optional[str]
+            Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
 
         mode : typing.Optional[BuildCohortsRequestMode]
             Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
@@ -215,7 +224,7 @@ class AsyncCohortsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -223,7 +232,7 @@ class AsyncCohortsClient:
 
         async def main() -> None:
             await client.stats.cohorts.build(
-                metrics="metrics",
+                metric="metric",
                 anchor="first_network_volume_usd",
                 interval="day",
                 ages="0,1,2,3,6",
@@ -233,9 +242,10 @@ class AsyncCohortsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.build(
-            metrics=metrics,
+            metric,
             anchor=anchor,
             interval=interval,
+            additional_metrics=additional_metrics,
             mode=mode,
             account_id=account_id,
             user_id=user_id,

@@ -21,7 +21,7 @@ class StatsCohorts(UniversalBaseModel):
 
     columns: typing.List[StatsColumn] = pydantic.Field()
     """
-    Each requested metric, in the order of `metrics`.
+    The path metric first, then any `additional_metrics` in order.
     """
 
     data_as_of: str = pydantic.Field()

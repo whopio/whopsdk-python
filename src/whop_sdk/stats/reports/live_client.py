@@ -22,8 +22,9 @@ from whop_sdk.stats.reports.types.platform_trends_reports_response import Platfo
 class ReportsClient(generated.ReportsClient):
     def watch_build(
         self,
+        metric: str,
         *,
-        metrics: str,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildReportsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -49,7 +50,8 @@ class ReportsClient(generated.ReportsClient):
         return _live.watch(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,
@@ -75,8 +77,9 @@ class ReportsClient(generated.ReportsClient):
 
     def wait_for_build(
         self,
+        metric: str,
         *,
-        metrics: str,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildReportsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -105,7 +108,8 @@ class ReportsClient(generated.ReportsClient):
         return _live.wait_for(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,
@@ -240,8 +244,9 @@ class ReportsClient(generated.ReportsClient):
 class AsyncReportsClient(generated.AsyncReportsClient):
     def watch_build(
         self,
+        metric: str,
         *,
-        metrics: str,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildReportsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -267,7 +272,8 @@ class AsyncReportsClient(generated.AsyncReportsClient):
         return _live.async_watch(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,
@@ -293,8 +299,9 @@ class AsyncReportsClient(generated.AsyncReportsClient):
 
     async def wait_for_build(
         self,
+        metric: str,
         *,
-        metrics: str,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildReportsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -323,7 +330,8 @@ class AsyncReportsClient(generated.AsyncReportsClient):
         return await _live.async_wait_for(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,

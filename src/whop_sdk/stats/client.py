@@ -27,9 +27,9 @@ class StatsClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._raw_client = RawStatsClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
-        self._cohorts: typing.Optional[CohortsClient] = None
         self._reports: typing.Optional[ReportsClient] = None
         self._time_series: typing.Optional[TimeSeriesClient] = None
+        self._cohorts: typing.Optional[CohortsClient] = None
 
     @property
     def with_raw_response(self) -> RawStatsClient:
@@ -44,7 +44,7 @@ class StatsClient:
 
     def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListStatsResponse:
         """
-        Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+        Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 
         Parameters
         ----------
@@ -61,7 +61,7 @@ class StatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -429,7 +429,7 @@ class StatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -534,14 +534,6 @@ class StatsClient:
         return _response.data
 
     @property
-    def cohorts(self):
-        if self._cohorts is None:
-            from .cohorts.client import CohortsClient  # noqa: E402
-
-            self._cohorts = CohortsClient(client_wrapper=self._client_wrapper)
-        return self._cohorts
-
-    @property
     def reports(self):
         if self._reports is None:
             from .reports.client import ReportsClient  # noqa: E402
@@ -557,14 +549,22 @@ class StatsClient:
             self._time_series = TimeSeriesClient(client_wrapper=self._client_wrapper)
         return self._time_series
 
+    @property
+    def cohorts(self):
+        if self._cohorts is None:
+            from .cohorts.client import CohortsClient  # noqa: E402
+
+            self._cohorts = CohortsClient(client_wrapper=self._client_wrapper)
+        return self._cohorts
+
 
 class AsyncStatsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._raw_client = AsyncRawStatsClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
-        self._cohorts: typing.Optional[AsyncCohortsClient] = None
         self._reports: typing.Optional[AsyncReportsClient] = None
         self._time_series: typing.Optional[AsyncTimeSeriesClient] = None
+        self._cohorts: typing.Optional[AsyncCohortsClient] = None
 
     @property
     def with_raw_response(self) -> AsyncRawStatsClient:
@@ -579,7 +579,7 @@ class AsyncStatsClient:
 
     async def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListStatsResponse:
         """
-        Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+        Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 
         Parameters
         ----------
@@ -598,7 +598,7 @@ class AsyncStatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -974,7 +974,7 @@ class AsyncStatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-3",
+            "2026-12-08-4",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1085,14 +1085,6 @@ class AsyncStatsClient:
         return _response.data
 
     @property
-    def cohorts(self):
-        if self._cohorts is None:
-            from .cohorts.client import AsyncCohortsClient  # noqa: E402
-
-            self._cohorts = AsyncCohortsClient(client_wrapper=self._client_wrapper)
-        return self._cohorts
-
-    @property
     def reports(self):
         if self._reports is None:
             from .reports.client import AsyncReportsClient  # noqa: E402
@@ -1107,3 +1099,11 @@ class AsyncStatsClient:
 
             self._time_series = AsyncTimeSeriesClient(client_wrapper=self._client_wrapper)
         return self._time_series
+
+    @property
+    def cohorts(self):
+        if self._cohorts is None:
+            from .cohorts.client import AsyncCohortsClient  # noqa: E402
+
+            self._cohorts = AsyncCohortsClient(client_wrapper=self._client_wrapper)
+        return self._cohorts

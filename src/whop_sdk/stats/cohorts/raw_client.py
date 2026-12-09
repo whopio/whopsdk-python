@@ -6,6 +6,7 @@ from json.decoder import JSONDecodeError
 from ...core.api_error import ApiError
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.http_response import AsyncHttpResponse, HttpResponse
+from ...core.jsonable_encoder import encode_path_param
 from ...core.parse_error import ParsingError
 from ...core.pydantic_utilities import parse_obj_as
 from ...core.request_options import RequestOptions
@@ -24,10 +25,11 @@ class RawCohortsClient:
 
     def build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -38,12 +40,12 @@ class RawCohortsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[BuildCohortsResponse]:
         """
-        Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+        Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
 
         Parameters
         ----------
-        metrics : str
-            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+        metric : str
+            Key of the primary metric to read. List the metrics with `GET /stats`.
 
             | Metric | Description |
             | --- | --- |
@@ -60,6 +62,9 @@ class RawCohortsClient:
 
         interval : BuildCohortsRequestInterval
             Length of each cohort and of each age. Each metric must have the interval for the anchor.
+
+        additional_metrics : typing.Optional[str]
+            Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
 
         mode : typing.Optional[BuildCohortsRequestMode]
             Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
@@ -91,11 +96,11 @@ class RawCohortsClient:
             The cohorts, with a point for each age.
         """
         _response = self._client_wrapper.httpx_client.request(
-            "stats/cohorts",
+            f"stats/{encode_path_param(metric)}/cohorts",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
             params={
-                "metrics": metrics,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "user_id": user_id,
@@ -167,10 +172,11 @@ class AsyncRawCohortsClient:
 
     async def build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -181,12 +187,12 @@ class AsyncRawCohortsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[BuildCohortsResponse]:
         """
-        Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+        Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
 
         Parameters
         ----------
-        metrics : str
-            Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+        metric : str
+            Key of the primary metric to read. List the metrics with `GET /stats`.
 
             | Metric | Description |
             | --- | --- |
@@ -203,6 +209,9 @@ class AsyncRawCohortsClient:
 
         interval : BuildCohortsRequestInterval
             Length of each cohort and of each age. Each metric must have the interval for the anchor.
+
+        additional_metrics : typing.Optional[str]
+            Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
 
         mode : typing.Optional[BuildCohortsRequestMode]
             Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
@@ -234,11 +243,11 @@ class AsyncRawCohortsClient:
             The cohorts, with a point for each age.
         """
         _response = await self._client_wrapper.httpx_client.request(
-            "stats/cohorts",
+            f"stats/{encode_path_param(metric)}/cohorts",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
             params={
-                "metrics": metrics,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "user_id": user_id,

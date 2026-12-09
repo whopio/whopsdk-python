@@ -24,9 +24,10 @@ from whop_sdk.types.retrieve_time_series_request_steps import RetrieveTimeSeries
 class TimeSeriesClient(generated.TimeSeriesClient):
     def watch_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         interval: BuildTimeSeriesRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -46,8 +47,9 @@ class TimeSeriesClient(generated.TimeSeriesClient):
         return _live.watch(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,
@@ -67,9 +69,10 @@ class TimeSeriesClient(generated.TimeSeriesClient):
 
     def wait_for_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         interval: BuildTimeSeriesRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -92,8 +95,9 @@ class TimeSeriesClient(generated.TimeSeriesClient):
         return _live.wait_for(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,
@@ -494,9 +498,10 @@ class TimeSeriesClient(generated.TimeSeriesClient):
 class AsyncTimeSeriesClient(generated.AsyncTimeSeriesClient):
     def watch_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         interval: BuildTimeSeriesRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -516,8 +521,9 @@ class AsyncTimeSeriesClient(generated.AsyncTimeSeriesClient):
         return _live.async_watch(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,
@@ -537,9 +543,10 @@ class AsyncTimeSeriesClient(generated.AsyncTimeSeriesClient):
 
     async def wait_for_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         interval: BuildTimeSeriesRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildTimeSeriesRequestMode] = None,
         account_id: typing.Optional[str] = None,
         account_ids: typing.Optional[str] = None,
@@ -562,8 +569,9 @@ class AsyncTimeSeriesClient(generated.AsyncTimeSeriesClient):
         return await _live.async_wait_for(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "account_ids": account_ids,

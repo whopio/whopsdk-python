@@ -13,10 +13,11 @@ from whop_sdk.stats.cohorts.types.build_cohorts_response import BuildCohortsResp
 class CohortsClient(generated.CohortsClient):
     def watch_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -32,9 +33,10 @@ class CohortsClient(generated.CohortsClient):
         return _live.watch(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "anchor": anchor,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "user_id": user_id,
@@ -50,10 +52,11 @@ class CohortsClient(generated.CohortsClient):
 
     def wait_for_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -72,9 +75,10 @@ class CohortsClient(generated.CohortsClient):
         return _live.wait_for(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "anchor": anchor,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "user_id": user_id,
@@ -95,10 +99,11 @@ class CohortsClient(generated.CohortsClient):
 class AsyncCohortsClient(generated.AsyncCohortsClient):
     def watch_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -114,9 +119,10 @@ class AsyncCohortsClient(generated.AsyncCohortsClient):
         return _live.async_watch(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "anchor": anchor,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "user_id": user_id,
@@ -132,10 +138,11 @@ class AsyncCohortsClient(generated.AsyncCohortsClient):
 
     async def wait_for_build(
         self,
+        metric: str,
         *,
-        metrics: str,
         anchor: str,
         interval: BuildCohortsRequestInterval,
+        additional_metrics: typing.Optional[str] = None,
         mode: typing.Optional[BuildCohortsRequestMode] = None,
         account_id: typing.Optional[str] = None,
         user_id: typing.Optional[str] = None,
@@ -154,9 +161,10 @@ class AsyncCohortsClient(generated.AsyncCohortsClient):
         return await _live.async_wait_for(
             self.build,
             {
-                "metrics": metrics,
+                "metric": metric,
                 "anchor": anchor,
                 "interval": interval,
+                "additional_metrics": additional_metrics,
                 "mode": mode,
                 "account_id": account_id,
                 "user_id": user_id,

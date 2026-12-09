@@ -19,7 +19,7 @@ class ListStatsResponseDataItem(UniversalBaseModel):
 
     cohort_anchors: typing.List[ListStatsResponseDataItemCohortAnchorsItem] = pydantic.Field()
     """
-    Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none.
+    Cohorts that `GET /stats/{metric}/cohorts` builds from the metric. Empty when it builds none.
     """
 
     cumulative_windows: typing.List[str] = pydantic.Field()
@@ -44,7 +44,7 @@ class ListStatsResponseDataItem(UniversalBaseModel):
 
     key: str = pydantic.Field()
     """
-    Key of the metric. Pass it in `metrics`.
+    Key of the metric. Pass it as `metric` in the path, or in `additional_metrics`.
     """
 
     mode_params: typing.List[ListStatsResponseDataItemModeParamsItem] = pydantic.Field()
