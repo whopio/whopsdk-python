@@ -58,6 +58,11 @@ class PaymentBankTransfer(UniversalBaseModel):
     The receiving bank's name.
     """
 
+    beneficiary_address: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The account holder's address, which the buyer's bank may ask for alongside `beneficiary_name`.
+    """
+
     beneficiary_document: typing.Optional[str] = pydantic.Field(default=None)
     """
     The account holder's tax or identity document number, where the local system needs it to send.
