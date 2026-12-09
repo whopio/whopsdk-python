@@ -84,7 +84,7 @@ class AiChatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -160,7 +160,7 @@ class AiChatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -205,7 +205,7 @@ class AiChatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -241,7 +241,7 @@ class AiChatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -294,7 +294,7 @@ class AiChatsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -380,7 +380,7 @@ class AsyncAiChatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -465,7 +465,7 @@ class AsyncAiChatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -518,7 +518,7 @@ class AsyncAiChatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -562,7 +562,7 @@ class AsyncAiChatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -623,7 +623,7 @@ class AsyncAiChatsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

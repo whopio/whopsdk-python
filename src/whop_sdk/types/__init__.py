@@ -1374,6 +1374,9 @@ if typing.TYPE_CHECKING:
     from .payment_rule_status import PaymentRuleStatus
     from .payment_status import PaymentStatus
     from .payment_status_status import PaymentStatusStatus
+    from .payment_tax import PaymentTax
+    from .payment_tax_jurisdiction import PaymentTaxJurisdiction
+    from .payment_tax_jurisdiction_level import PaymentTaxJurisdictionLevel
     from .payment_transaction_statuses import PaymentTransactionStatuses
     from .payment_transaction_types import PaymentTransactionTypes
     from .payment_verification_checks import PaymentVerificationChecks
@@ -2998,6 +3001,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentRuleStatus": ".payment_rule_status",
     "PaymentStatus": ".payment_status",
     "PaymentStatusStatus": ".payment_status_status",
+    "PaymentTax": ".payment_tax",
+    "PaymentTaxJurisdiction": ".payment_tax_jurisdiction",
+    "PaymentTaxJurisdictionLevel": ".payment_tax_jurisdiction_level",
     "PaymentTransactionStatuses": ".payment_transaction_statuses",
     "PaymentTransactionTypes": ".payment_transaction_types",
     "PaymentVerificationChecks": ".payment_verification_checks",
@@ -4646,6 +4652,9 @@ __all__ = [
     "PaymentRuleStatus",
     "PaymentStatus",
     "PaymentStatusStatus",
+    "PaymentTax",
+    "PaymentTaxJurisdiction",
+    "PaymentTaxJurisdictionLevel",
     "PaymentTransactionStatuses",
     "PaymentTransactionTypes",
     "PaymentVerificationChecks",

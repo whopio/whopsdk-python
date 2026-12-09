@@ -177,7 +177,7 @@ class RawPaymentsClient:
             Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several. Combined with `currency` when both are sent.
 
         min_amount : typing.Optional[float]
-            Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in, the same amount `order=amount` sorts by. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax, so a 995 price with tax added does not match `995`: match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount.
+            Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. This is the same amount `order=amount` sorts by. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A 995 price with tax added does not match `995`, so match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount.
 
         max_amount : typing.Optional[float]
             Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax, in the currency each payment was presented in. Inclusive and compared to the cent. Must not be less than `min_amount`.
@@ -722,7 +722,7 @@ class RawPaymentsClient:
             Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several.
 
         min_amount : typing.Optional[float]
-            Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
+            Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
 
         max_amount : typing.Optional[float]
             Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax. Inclusive and compared to the cent. Must not be less than `min_amount`.
@@ -2072,7 +2072,7 @@ class AsyncRawPaymentsClient:
             Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several. Combined with `currency` when both are sent.
 
         min_amount : typing.Optional[float]
-            Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in, the same amount `order=amount` sorts by. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax, so a 995 price with tax added does not match `995`: match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount.
+            Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. This is the same amount `order=amount` sorts by. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A 995 price with tax added does not match `995`, so match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount.
 
         max_amount : typing.Optional[float]
             Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax, in the currency each payment was presented in. Inclusive and compared to the cent. Must not be less than `min_amount`.
@@ -2620,7 +2620,7 @@ class AsyncRawPaymentsClient:
             Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several.
 
         min_amount : typing.Optional[float]
-            Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
+            Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
 
         max_amount : typing.Optional[float]
             Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax. Inclusive and compared to the cent. Must not be less than `min_amount`.

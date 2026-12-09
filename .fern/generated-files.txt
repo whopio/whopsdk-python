@@ -3815,6 +3815,9 @@ src/whop_sdk/types/payment_rule_match_action.py
 src/whop_sdk/types/payment_rule_status.py
 src/whop_sdk/types/payment_status.py
 src/whop_sdk/types/payment_status_status.py
+src/whop_sdk/types/payment_tax.py
+src/whop_sdk/types/payment_tax_jurisdiction.py
+src/whop_sdk/types/payment_tax_jurisdiction_level.py
 src/whop_sdk/types/payment_transaction_statuses.py
 src/whop_sdk/types/payment_transaction_types.py
 src/whop_sdk/types/payment_verification_checks.py

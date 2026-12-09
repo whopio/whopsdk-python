@@ -16,10 +16,10 @@ from .payment_instrument import PaymentInstrument
 from .payment_method_types import PaymentMethodTypes
 from .payment_resolution_center_ineligible_reason import PaymentResolutionCenterIneligibleReason
 from .payment_rule_match import PaymentRuleMatch
+from .payment_tax import PaymentTax
 from .payment_verification_checks import PaymentVerificationChecks
 from .receipt_line_item import ReceiptLineItem
 from .receipt_status import ReceiptStatus
-from .receipt_tax_behaviors import ReceiptTaxBehaviors
 from .user_summary import UserSummary
 
 
@@ -217,11 +217,6 @@ class Payment(UniversalBaseModel):
     How much has been refunded so far, in the currency presented to the buyer. Zero when nothing has been refunded.
     """
 
-    presentment_tax_amount: typing.Optional[Money] = pydantic.Field(default=None)
-    """
-    The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.
-    """
-
     presentment_total: typing.Optional[Money] = pydantic.Field(default=None)
     """
     The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees.
@@ -239,7 +234,7 @@ class Payment(UniversalBaseModel):
 
     quote_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax_amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
+    The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax.amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
     """
 
     recovery_url: typing.Optional[str] = pydantic.Field(default=None)
@@ -330,19 +325,9 @@ class Payment(UniversalBaseModel):
     The card surcharge the buyer pays for paying by credit card. It is included in `total` and `amount_charged`, and appears in `line_items` as a line of its own. Null when the payment has no surcharge.
     """
 
-    tax_amount: typing.Optional[Money] = pydantic.Field(default=None)
+    tax: PaymentTax = pydantic.Field()
     """
-    The sales tax or VAT collected. Null when no tax applied.
-    """
-
-    tax_behavior: typing.Optional[ReceiptTaxBehaviors] = pydantic.Field(default=None)
-    """
-    Whether `tax_amount` was added on top of the price (`exclusive`) or was already inside it (`inclusive`).
-    """
-
-    tax_refunded_amount: Money = pydantic.Field()
-    """
-    How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.
+    Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.
     """
 
     three_ds_verified: bool = pydantic.Field()

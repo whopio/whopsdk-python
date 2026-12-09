@@ -95,7 +95,7 @@ class VerificationsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -154,7 +154,7 @@ class VerificationsClient:
         from whop_sdk.verifications import CreateVerificationsRequestBody_Individual
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -191,7 +191,7 @@ class VerificationsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -233,7 +233,7 @@ class VerificationsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -275,7 +275,7 @@ class VerificationsClient:
         from whop_sdk.verifications import UpdateVerificationsRequestBodyPersonalAddress
 
         client = Whop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -364,7 +364,7 @@ class AsyncVerificationsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -432,7 +432,7 @@ class AsyncVerificationsClient:
         from whop_sdk.verifications import CreateVerificationsRequestBody_Individual
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -477,7 +477,7 @@ class AsyncVerificationsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -527,7 +527,7 @@ class AsyncVerificationsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -577,7 +577,7 @@ class AsyncVerificationsClient:
         from whop_sdk.verifications import UpdateVerificationsRequestBodyPersonalAddress
 
         client = AsyncWhop(
-            "2026-12-08-4",
+            "2026-12-08-5",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
