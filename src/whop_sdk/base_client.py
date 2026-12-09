@@ -5,7 +5,7 @@ from __future__ import annotations
 import typing
 
 import httpx
-from .core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from .lib.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from .core.logging import LogConfig, Logger
 from .environment import WhopEnvironment
 
