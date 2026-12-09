@@ -16,6 +16,7 @@ if typing.TYPE_CHECKING:
     from .create_domains_request_verification import CreateDomainsRequestVerification
     from .create_domains_request_website import CreateDomainsRequestWebsite
     from .list_domains_request_apple_pay import ListDomainsRequestApplePay
+    from .list_domains_request_audit_type import ListDomainsRequestAuditType
     from .list_domains_request_direction import ListDomainsRequestDirection
     from .list_domains_request_email import ListDomainsRequestEmail
     from .list_domains_request_order import ListDomainsRequestOrder
@@ -58,6 +59,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateDomainsRequestVerification": ".create_domains_request_verification",
     "CreateDomainsRequestWebsite": ".create_domains_request_website",
     "ListDomainsRequestApplePay": ".list_domains_request_apple_pay",
+    "ListDomainsRequestAuditType": ".list_domains_request_audit_type",
     "ListDomainsRequestDirection": ".list_domains_request_direction",
     "ListDomainsRequestEmail": ".list_domains_request_email",
     "ListDomainsRequestOrder": ".list_domains_request_order",
@@ -124,6 +126,7 @@ __all__ = [
     "CreateDomainsRequestVerification",
     "CreateDomainsRequestWebsite",
     "ListDomainsRequestApplePay",
+    "ListDomainsRequestAuditType",
     "ListDomainsRequestDirection",
     "ListDomainsRequestEmail",
     "ListDomainsRequestOrder",

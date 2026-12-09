@@ -553,6 +553,11 @@ if typing.TYPE_CHECKING:
     from .domain_list_item_status import DomainListItemStatus
     from .domain_owner import DomainOwner
     from .domain_pixel import DomainPixel
+    from .domain_pixel_audit import DomainPixelAudit
+    from .domain_pixel_audit_fix import DomainPixelAuditFix
+    from .domain_pixel_audit_recording import DomainPixelAuditRecording
+    from .domain_pixel_audit_status import DomainPixelAuditStatus
+    from .domain_pixel_audit_verdict import DomainPixelAuditVerdict
     from .domain_pixel_state import DomainPixelState
     from .domain_platform import DomainPlatform
     from .domain_platform_state import DomainPlatformState
@@ -2298,6 +2303,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DomainListItemStatus": ".domain_list_item_status",
     "DomainOwner": ".domain_owner",
     "DomainPixel": ".domain_pixel",
+    "DomainPixelAudit": ".domain_pixel_audit",
+    "DomainPixelAuditFix": ".domain_pixel_audit_fix",
+    "DomainPixelAuditRecording": ".domain_pixel_audit_recording",
+    "DomainPixelAuditStatus": ".domain_pixel_audit_status",
+    "DomainPixelAuditVerdict": ".domain_pixel_audit_verdict",
     "DomainPixelState": ".domain_pixel_state",
     "DomainPlatform": ".domain_platform",
     "DomainPlatformState": ".domain_platform_state",
@@ -3941,6 +3951,11 @@ __all__ = [
     "DomainListItemStatus",
     "DomainOwner",
     "DomainPixel",
+    "DomainPixelAudit",
+    "DomainPixelAuditFix",
+    "DomainPixelAuditRecording",
+    "DomainPixelAuditStatus",
+    "DomainPixelAuditVerdict",
     "DomainPixelState",
     "DomainPlatform",
     "DomainPlatformState",

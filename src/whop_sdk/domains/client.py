@@ -17,6 +17,7 @@ from .types.create_domains_request_transfer import CreateDomainsRequestTransfer
 from .types.create_domains_request_verification import CreateDomainsRequestVerification
 from .types.create_domains_request_website import CreateDomainsRequestWebsite
 from .types.list_domains_request_apple_pay import ListDomainsRequestApplePay
+from .types.list_domains_request_audit_type import ListDomainsRequestAuditType
 from .types.list_domains_request_direction import ListDomainsRequestDirection
 from .types.list_domains_request_email import ListDomainsRequestEmail
 from .types.list_domains_request_order import ListDomainsRequestOrder
@@ -81,6 +82,7 @@ class DomainsClient:
         pixel: typing.Optional[ListDomainsRequestPixel] = None,
         email: typing.Optional[ListDomainsRequestEmail] = None,
         transfer: typing.Optional[ListDomainsRequestTransfer] = None,
+        audit_type: typing.Optional[ListDomainsRequestAuditType] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[DomainListItem, ListDomainsResponse]:
         """
@@ -153,6 +155,9 @@ class DomainsClient:
         transfer : typing.Optional[ListDomainsRequestTransfer]
             Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
 
+        audit_type : typing.Optional[ListDomainsRequestAuditType]
+            Only domains with a finished audit of this kind, such as `pixel`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -201,6 +206,7 @@ class DomainsClient:
             pixel=pixel,
             email=email,
             transfer=transfer,
+            audit_type=audit_type,
             request_options=request_options,
         )
 
@@ -459,7 +465,7 @@ class DomainsClient:
 
     def check(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Domain:
         """
-        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
 
         Parameters
         ----------
@@ -530,6 +536,7 @@ class AsyncDomainsClient:
         pixel: typing.Optional[ListDomainsRequestPixel] = None,
         email: typing.Optional[ListDomainsRequestEmail] = None,
         transfer: typing.Optional[ListDomainsRequestTransfer] = None,
+        audit_type: typing.Optional[ListDomainsRequestAuditType] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[DomainListItem, ListDomainsResponse]:
         """
@@ -602,6 +609,9 @@ class AsyncDomainsClient:
         transfer : typing.Optional[ListDomainsRequestTransfer]
             Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
 
+        audit_type : typing.Optional[ListDomainsRequestAuditType]
+            Only domains with a finished audit of this kind, such as `pixel`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -659,6 +669,7 @@ class AsyncDomainsClient:
             pixel=pixel,
             email=email,
             transfer=transfer,
+            audit_type=audit_type,
             request_options=request_options,
         )
 
@@ -949,7 +960,7 @@ class AsyncDomainsClient:
 
     async def check(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Domain:
         """
-        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+        Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
 
         Parameters
         ----------

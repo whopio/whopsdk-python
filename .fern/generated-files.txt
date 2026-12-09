@@ -1025,6 +1025,7 @@ src/whop_sdk/domains/types/create_domains_request_transfer_destination.py
 src/whop_sdk/domains/types/create_domains_request_verification.py
 src/whop_sdk/domains/types/create_domains_request_website.py
 src/whop_sdk/domains/types/list_domains_request_apple_pay.py
+src/whop_sdk/domains/types/list_domains_request_audit_type.py
 src/whop_sdk/domains/types/list_domains_request_direction.py
 src/whop_sdk/domains/types/list_domains_request_email.py
 src/whop_sdk/domains/types/list_domains_request_order.py
@@ -3144,6 +3145,11 @@ src/whop_sdk/types/domain_list_item.py
 src/whop_sdk/types/domain_list_item_status.py
 src/whop_sdk/types/domain_owner.py
 src/whop_sdk/types/domain_pixel.py
+src/whop_sdk/types/domain_pixel_audit.py
+src/whop_sdk/types/domain_pixel_audit_fix.py
+src/whop_sdk/types/domain_pixel_audit_recording.py
+src/whop_sdk/types/domain_pixel_audit_status.py
+src/whop_sdk/types/domain_pixel_audit_verdict.py
 src/whop_sdk/types/domain_pixel_state.py
 src/whop_sdk/types/domain_platform.py
 src/whop_sdk/types/domain_platform_state.py

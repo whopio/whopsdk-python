@@ -70,7 +70,7 @@ class Domain(UniversalBaseModel):
 
     pixel: typing.Optional[DomainPixel] = pydantic.Field(default=None)
     """
-    Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you.
+    Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you.
     """
 
     platform: typing.Optional[DomainPlatform] = pydantic.Field(default=None)

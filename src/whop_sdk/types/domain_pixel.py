@@ -4,13 +4,19 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .domain_pixel_audit import DomainPixelAudit
 from .domain_pixel_state import DomainPixelState
 
 
 class DomainPixel(UniversalBaseModel):
-    state: DomainPixelState = pydantic.Field()
+    audit: typing.Optional[DomainPixelAudit] = pydantic.Field(default=None)
     """
-    `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one; its issue says what to do.
+    The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. `null` when the site has no audit, or in a list of domains.
+    """
+
+    state: typing.Optional[DomainPixelState] = pydantic.Field(default=None)
+    """
+    `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel.
     """
 
     if IS_PYDANTIC_V2:
