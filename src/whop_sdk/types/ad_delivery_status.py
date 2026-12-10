@@ -12,6 +12,7 @@ AdDeliveryStatus = typing.Union[
         "revise_content",
         "issues",
         "scheduled",
+        "completed",
         "off_schedule",
         "learning",
         "active",
