@@ -102,6 +102,7 @@ class PreferencesClient:
         cards_notifications: typing.Optional[bool] = OMIT,
         covers_subaccount_negative_balances: typing.Optional[bool] = OMIT,
         customer_tracking: typing.Optional[UpdatePreferencesRequestCustomerTracking] = OMIT,
+        dispute_alert_auto_refund_threshold_usd: typing.Optional[int] = OMIT,
         dispute_fighter_enabled: typing.Optional[bool] = OMIT,
         dispute_insurance: typing.Optional[UpdatePreferencesRequestDisputeInsurance] = OMIT,
         economic_intelligence_auto_renew: typing.Optional[bool] = OMIT,
@@ -129,7 +130,7 @@ class PreferencesClient:
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
-        - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.
+        - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
@@ -182,6 +183,9 @@ class PreferencesClient:
 
         customer_tracking : typing.Optional[UpdatePreferencesRequestCustomerTracking]
             Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key.
+
+        dispute_alert_auto_refund_threshold_usd : typing.Optional[int]
+            Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`. Returns a `403` when Whop has locked it. Requires the `payment:dispute` scope on your API key.
 
         dispute_fighter_enabled : typing.Optional[bool]
             Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
@@ -265,6 +269,7 @@ class PreferencesClient:
             cards_notifications=cards_notifications,
             covers_subaccount_negative_balances=covers_subaccount_negative_balances,
             customer_tracking=customer_tracking,
+            dispute_alert_auto_refund_threshold_usd=dispute_alert_auto_refund_threshold_usd,
             dispute_fighter_enabled=dispute_fighter_enabled,
             dispute_insurance=dispute_insurance,
             economic_intelligence_auto_renew=economic_intelligence_auto_renew,
@@ -361,6 +366,7 @@ class AsyncPreferencesClient:
         cards_notifications: typing.Optional[bool] = OMIT,
         covers_subaccount_negative_balances: typing.Optional[bool] = OMIT,
         customer_tracking: typing.Optional[UpdatePreferencesRequestCustomerTracking] = OMIT,
+        dispute_alert_auto_refund_threshold_usd: typing.Optional[int] = OMIT,
         dispute_fighter_enabled: typing.Optional[bool] = OMIT,
         dispute_insurance: typing.Optional[UpdatePreferencesRequestDisputeInsurance] = OMIT,
         economic_intelligence_auto_renew: typing.Optional[bool] = OMIT,
@@ -388,7 +394,7 @@ class AsyncPreferencesClient:
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
-        - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.
+        - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
@@ -441,6 +447,9 @@ class AsyncPreferencesClient:
 
         customer_tracking : typing.Optional[UpdatePreferencesRequestCustomerTracking]
             Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key.
+
+        dispute_alert_auto_refund_threshold_usd : typing.Optional[int]
+            Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`. Returns a `403` when Whop has locked it. Requires the `payment:dispute` scope on your API key.
 
         dispute_fighter_enabled : typing.Optional[bool]
             Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
@@ -532,6 +541,7 @@ class AsyncPreferencesClient:
             cards_notifications=cards_notifications,
             covers_subaccount_negative_balances=covers_subaccount_negative_balances,
             customer_tracking=customer_tracking,
+            dispute_alert_auto_refund_threshold_usd=dispute_alert_auto_refund_threshold_usd,
             dispute_fighter_enabled=dispute_fighter_enabled,
             dispute_insurance=dispute_insurance,
             economic_intelligence_auto_renew=economic_intelligence_auto_renew,

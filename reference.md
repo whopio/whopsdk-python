@@ -55053,7 +55053,7 @@ The required scope depends on which preferences you update.
 - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
 - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
 - `payment:manage`: `off_session_payment_rules`.
-- `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.
+- `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
 - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
 - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
 - `affiliate:update`: `affiliate_program`.
@@ -55212,6 +55212,14 @@ client.accounts.preferences.update(
 <dd>
 
 **customer_tracking:** `typing.Optional[UpdatePreferencesRequestCustomerTracking]` — Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dispute_alert_auto_refund_threshold_usd:** `typing.Optional[int]` — Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`. Returns a `403` when Whop has locked it. Requires the `payment:dispute` scope on your API key.
     
 </dd>
 </dl>

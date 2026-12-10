@@ -118,7 +118,7 @@ class UpdatePreferencesResponse(UniversalBaseModel):
 
     dispute_alert_auto_refund_threshold_usd: int = pydantic.Field()
     """
-    Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+    Dispute alerts on payments under this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. Set it to a whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`, unless Whop has locked it.
     """
 
     dispute_fighter_enabled: bool = pydantic.Field()
