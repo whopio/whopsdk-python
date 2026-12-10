@@ -3429,8 +3429,10 @@ src/whop_sdk/types/media_asset_status.py
 src/whop_sdk/types/media_assets_ad_video.py
 src/whop_sdk/types/member.py
 src/whop_sdk/types/member_access_level.py
+src/whop_sdk/types/member_last_activity.py
+src/whop_sdk/types/member_last_activity_event.py
+src/whop_sdk/types/member_last_activity_event_event_name.py
 src/whop_sdk/types/member_last_activity_message.py
-src/whop_sdk/types/member_last_activity_message_type.py
 src/whop_sdk/types/member_legacy.py
 src/whop_sdk/types/member_legacy_company.py
 src/whop_sdk/types/member_legacy_user.py

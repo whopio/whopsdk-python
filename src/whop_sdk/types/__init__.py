@@ -847,8 +847,10 @@ if typing.TYPE_CHECKING:
     from .media_assets_ad_video import MediaAssetsAdVideo
     from .member import Member
     from .member_access_level import MemberAccessLevel
+    from .member_last_activity import MemberLastActivity, MemberLastActivity_Event, MemberLastActivity_Message
+    from .member_last_activity_event import MemberLastActivityEvent
+    from .member_last_activity_event_event_name import MemberLastActivityEventEventName
     from .member_last_activity_message import MemberLastActivityMessage
-    from .member_last_activity_message_type import MemberLastActivityMessageType
     from .member_legacy import MemberLegacy
     from .member_legacy_company import MemberLegacyCompany
     from .member_legacy_user import MemberLegacyUser
@@ -2592,8 +2594,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MediaAssetsAdVideo": ".media_assets_ad_video",
     "Member": ".member",
     "MemberAccessLevel": ".member_access_level",
+    "MemberLastActivity": ".member_last_activity",
+    "MemberLastActivityEvent": ".member_last_activity_event",
+    "MemberLastActivityEventEventName": ".member_last_activity_event_event_name",
     "MemberLastActivityMessage": ".member_last_activity_message",
-    "MemberLastActivityMessageType": ".member_last_activity_message_type",
+    "MemberLastActivity_Event": ".member_last_activity",
+    "MemberLastActivity_Message": ".member_last_activity",
     "MemberLegacy": ".member_legacy",
     "MemberLegacyCompany": ".member_legacy_company",
     "MemberLegacyUser": ".member_legacy_user",
@@ -4241,8 +4247,12 @@ __all__ = [
     "MediaAssetsAdVideo",
     "Member",
     "MemberAccessLevel",
+    "MemberLastActivity",
+    "MemberLastActivityEvent",
+    "MemberLastActivityEventEventName",
     "MemberLastActivityMessage",
-    "MemberLastActivityMessageType",
+    "MemberLastActivity_Event",
+    "MemberLastActivity_Message",
     "MemberLegacy",
     "MemberLegacyCompany",
     "MemberLegacyUser",
