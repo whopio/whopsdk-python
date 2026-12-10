@@ -78,7 +78,7 @@ class Dispute(UniversalBaseModel):
 
     fee_charged: bool = pydantic.Field()
     """
-    Whether Whop charged the account a dispute fee for this one. `false` when the payment was fully refunded before the dispute was opened, for a Visa RDR resolution, and for an inquiry.
+    Whether Whop charged the account a dispute fee for this one. `false` for a Visa RDR resolution, for an inquiry, and for a dispute opened before December 10, 2026 on a payment fully refunded before it.
     """
 
     id: str = pydantic.Field()
