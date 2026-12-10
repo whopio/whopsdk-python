@@ -20,7 +20,7 @@ class UserEarnings(UniversalBaseModel):
 
     partners: UserEarningsAmount = pydantic.Field()
     """
-    Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income.
+    Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income.
     """
 
     personal: UserEarningsAmount = pydantic.Field()
