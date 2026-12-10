@@ -2,4 +2,4 @@
 
 import typing
 
-BuildCohortsRequestMode = typing.Union[typing.Literal["global", "owner", "partners", "platforms", "public"], typing.Any]
+BuildCohortsRequestMode = typing.Union[typing.Literal["owner", "partners", "platforms", "public"], typing.Any]

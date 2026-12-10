@@ -2,6 +2,4 @@
 
 import typing
 
-BuildTimeSeriesRequestMode = typing.Union[
-    typing.Literal["global", "owner", "partners", "platforms", "public"], typing.Any
-]
+BuildTimeSeriesRequestMode = typing.Union[typing.Literal["owner", "partners", "platforms", "public"], typing.Any]

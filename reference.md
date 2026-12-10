@@ -48375,7 +48375,7 @@ client.stats.retrieve(
 <dl>
 <dd>
 
-**mode:** `typing.Optional[RetrieveStatsRequestMode]` — Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+**mode:** `typing.Optional[RetrieveStatsRequestMode]` — Whose figures the metric reads, one of the modes the metric lists. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
     
 </dd>
 </dl>
@@ -48383,7 +48383,7 @@ client.stats.retrieve(
 <dl>
 <dd>
 
-**account_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
+**account_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `public`.
     
 </dd>
 </dl>
@@ -59291,7 +59291,7 @@ client.stats.reports.partner_revenue_lines(
 <dl>
 <dd>
 
-**mode:** `typing.Optional[PartnerRevenueLinesReportsRequestMode]` — Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+**mode:** `typing.Optional[PartnerRevenueLinesReportsRequestMode]` — Whose figures the report reads, one of the modes the report has.
     
 </dd>
 </dl>
@@ -59482,7 +59482,7 @@ client.stats.reports.platform_trends()
 <dl>
 <dd>
 
-**mode:** `typing.Optional[PlatformTrendsReportsRequestMode]` — Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+**mode:** `typing.Optional[PlatformTrendsReportsRequestMode]` — Whose figures the report reads, one of the modes the report has.
     
 </dd>
 </dl>
@@ -60475,7 +60475,7 @@ client.stats.time_series.retrieve(
 <dl>
 <dd>
 
-**mode:** `typing.Optional[RetrieveTimeSeriesRequestMode]` — Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+**mode:** `typing.Optional[RetrieveTimeSeriesRequestMode]` — Whose figures the metric reads, one of the modes the metric lists. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
     
 </dd>
 </dl>
@@ -60483,7 +60483,7 @@ client.stats.time_series.retrieve(
 <dl>
 <dd>
 
-**account_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
+**account_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `public`.
     
 </dd>
 </dl>

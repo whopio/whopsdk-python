@@ -2,4 +2,4 @@
 
 import typing
 
-BuildReportsRequestMode = typing.Union[typing.Literal["global", "owner", "partners", "platforms", "public"], typing.Any]
+BuildReportsRequestMode = typing.Union[typing.Literal["owner", "partners", "platforms", "public"], typing.Any]

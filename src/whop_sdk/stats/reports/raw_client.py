@@ -95,7 +95,7 @@ class RawReportsClient:
             Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         mode : typing.Optional[PartnerRevenueLinesReportsRequestMode]
-            Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+            Whose figures the report reads, one of the modes the report has.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -239,7 +239,7 @@ class RawReportsClient:
             Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         mode : typing.Optional[PlatformTrendsReportsRequestMode]
-            Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+            Whose figures the report reads, one of the modes the report has.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -573,7 +573,7 @@ class AsyncRawReportsClient:
             Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         mode : typing.Optional[PartnerRevenueLinesReportsRequestMode]
-            Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+            Whose figures the report reads, one of the modes the report has.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -717,7 +717,7 @@ class AsyncRawReportsClient:
             Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 
         mode : typing.Optional[PlatformTrendsReportsRequestMode]
-            Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+            Whose figures the report reads, one of the modes the report has.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
