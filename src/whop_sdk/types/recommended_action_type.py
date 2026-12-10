@@ -8,6 +8,7 @@ RecommendedActionType = typing.Union[
         "create_email_automation",
         "improve_landing_page",
         "fix_broken_website",
+        "improve_seo",
         "create_website",
         "optimize_checkout",
         "add_payment_method",
