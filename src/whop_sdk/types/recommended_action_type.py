@@ -10,6 +10,8 @@ RecommendedActionType = typing.Union[
         "fix_broken_website",
         "create_website",
         "optimize_checkout",
+        "add_payment_method",
+        "make_checkout_onbrand",
     ],
     typing.Any,
 ]
