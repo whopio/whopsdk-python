@@ -3479,6 +3479,7 @@ src/whop_sdk/types/membership_affiliate.py
 src/whop_sdk/types/membership_affiliate_applies_to_payments.py
 src/whop_sdk/types/membership_affiliate_commission_source.py
 src/whop_sdk/types/membership_affiliate_commission_type.py
+src/whop_sdk/types/membership_cancel_discount.py
 src/whop_sdk/types/membership_cancel_option.py
 src/whop_sdk/types/membership_cancellation_modes.py
 src/whop_sdk/types/membership_collection_method.py

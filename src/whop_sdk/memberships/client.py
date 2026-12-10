@@ -343,7 +343,7 @@ class MembershipsClient:
         self, id: str, *, promo_code: str, request_options: typing.Optional[RequestOptions] = None
     ) -> Membership:
         """
-        Applies a promo code to an `active` or `trialing` membership that does not already have one and has exactly one recurring item, for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`).
+        Applies a promo code to an `active` or `trialing` membership that has no promo code and exactly one recurring item. It works for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`). The membership's buyer can apply only the `code` in the membership's `cancel_discount`, when they accept it instead of canceling. A buyer's scoped token needs `membership:cancel`. Returns a `cancel_discount_unavailable` error when the membership has no cancellation discount to apply. Returns a `cancel_discount_changed` conflict when the membership's cancellation discount is no longer the one sent.
 
         Parameters
         ----------
@@ -351,7 +351,7 @@ class MembershipsClient:
             Membership ID (`mem_` tag).
 
         promo_code : str
-            The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout.
+            The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the `code` from the membership's `cancel_discount`. That code gets the cancellation discount checks, not the checkout checks.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -372,7 +372,7 @@ class MembershipsClient:
         )
         client.memberships.apply_promo_code(
             id="id",
-            promo_code="SAVE20",
+            promo_code="STAY40",
         )
         """
         _response = self._raw_client.apply_promo_code(id, promo_code=promo_code, request_options=request_options)
@@ -1073,7 +1073,7 @@ class AsyncMembershipsClient:
         self, id: str, *, promo_code: str, request_options: typing.Optional[RequestOptions] = None
     ) -> Membership:
         """
-        Applies a promo code to an `active` or `trialing` membership that does not already have one and has exactly one recurring item, for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`).
+        Applies a promo code to an `active` or `trialing` membership that has no promo code and exactly one recurring item. It works for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`). The membership's buyer can apply only the `code` in the membership's `cancel_discount`, when they accept it instead of canceling. A buyer's scoped token needs `membership:cancel`. Returns a `cancel_discount_unavailable` error when the membership has no cancellation discount to apply. Returns a `cancel_discount_changed` conflict when the membership's cancellation discount is no longer the one sent.
 
         Parameters
         ----------
@@ -1081,7 +1081,7 @@ class AsyncMembershipsClient:
             Membership ID (`mem_` tag).
 
         promo_code : str
-            The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout.
+            The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the `code` from the membership's `cancel_discount`. That code gets the cancellation discount checks, not the checkout checks.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1107,7 +1107,7 @@ class AsyncMembershipsClient:
         async def main() -> None:
             await client.memberships.apply_promo_code(
                 id="id",
-                promo_code="SAVE20",
+                promo_code="STAY40",
             )
 
 

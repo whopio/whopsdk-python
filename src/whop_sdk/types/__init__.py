@@ -897,6 +897,7 @@ if typing.TYPE_CHECKING:
     from .membership_affiliate_applies_to_payments import MembershipAffiliateAppliesToPayments
     from .membership_affiliate_commission_source import MembershipAffiliateCommissionSource
     from .membership_affiliate_commission_type import MembershipAffiliateCommissionType
+    from .membership_cancel_discount import MembershipCancelDiscount
     from .membership_cancel_option import MembershipCancelOption
     from .membership_cancellation_modes import MembershipCancellationModes
     from .membership_collection_method import MembershipCollectionMethod
@@ -2676,6 +2677,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MembershipAffiliateAppliesToPayments": ".membership_affiliate_applies_to_payments",
     "MembershipAffiliateCommissionSource": ".membership_affiliate_commission_source",
     "MembershipAffiliateCommissionType": ".membership_affiliate_commission_type",
+    "MembershipCancelDiscount": ".membership_cancel_discount",
     "MembershipCancelOption": ".membership_cancel_option",
     "MembershipCancellationModes": ".membership_cancellation_modes",
     "MembershipCollectionMethod": ".membership_collection_method",
@@ -4359,6 +4361,7 @@ __all__ = [
     "MembershipAffiliateAppliesToPayments",
     "MembershipAffiliateCommissionSource",
     "MembershipAffiliateCommissionType",
+    "MembershipCancelDiscount",
     "MembershipCancelOption",
     "MembershipCancellationModes",
     "MembershipCollectionMethod",
