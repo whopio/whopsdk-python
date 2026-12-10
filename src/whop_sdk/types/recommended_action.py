@@ -34,7 +34,7 @@ class RecommendedAction(UniversalBaseModel):
 
     preview: typing.Optional[RecommendedActionPreview] = pydantic.Field(default=None)
     """
-    The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show.
+    The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.
     """
 
     reasoning: str = pydantic.Field()

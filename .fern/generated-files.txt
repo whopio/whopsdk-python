@@ -3946,6 +3946,8 @@ src/whop_sdk/types/receipt_status.py
 src/whop_sdk/types/receipt_tax_behaviors.py
 src/whop_sdk/types/receipt_v2order.py
 src/whop_sdk/types/recommended_action.py
+src/whop_sdk/types/recommended_action_ad_video_preview.py
+src/whop_sdk/types/recommended_action_ad_video_preview_call_to_action.py
 src/whop_sdk/types/recommended_action_changed_resource.py
 src/whop_sdk/types/recommended_action_changed_resource_resource_type.py
 src/whop_sdk/types/recommended_action_checkout_change_preview.py

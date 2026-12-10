@@ -1505,6 +1505,8 @@ if typing.TYPE_CHECKING:
     from .receipt_tax_behaviors import ReceiptTaxBehaviors
     from .receipt_v2order import ReceiptV2Order
     from .recommended_action import RecommendedAction
+    from .recommended_action_ad_video_preview import RecommendedActionAdVideoPreview
+    from .recommended_action_ad_video_preview_call_to_action import RecommendedActionAdVideoPreviewCallToAction
     from .recommended_action_changed_resource import RecommendedActionChangedResource
     from .recommended_action_changed_resource_resource_type import RecommendedActionChangedResourceResourceType
     from .recommended_action_checkout_change_preview import RecommendedActionCheckoutChangePreview
@@ -3161,6 +3163,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceiptTaxBehaviors": ".receipt_tax_behaviors",
     "ReceiptV2Order": ".receipt_v2order",
     "RecommendedAction": ".recommended_action",
+    "RecommendedActionAdVideoPreview": ".recommended_action_ad_video_preview",
+    "RecommendedActionAdVideoPreviewCallToAction": ".recommended_action_ad_video_preview_call_to_action",
     "RecommendedActionChangedResource": ".recommended_action_changed_resource",
     "RecommendedActionChangedResourceResourceType": ".recommended_action_changed_resource_resource_type",
     "RecommendedActionCheckoutChangePreview": ".recommended_action_checkout_change_preview",
@@ -4839,6 +4843,8 @@ __all__ = [
     "ReceiptTaxBehaviors",
     "ReceiptV2Order",
     "RecommendedAction",
+    "RecommendedActionAdVideoPreview",
+    "RecommendedActionAdVideoPreviewCallToAction",
     "RecommendedActionChangedResource",
     "RecommendedActionChangedResourceResourceType",
     "RecommendedActionCheckoutChangePreview",
