@@ -42,6 +42,7 @@ ExportResource = typing.Union[
         "child_companies",
         "ledger_lines",
         "withdrawal_lines",
+        "wrapped",
     ],
     typing.Any,
 ]
