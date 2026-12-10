@@ -2732,6 +2732,9 @@ src/whop_sdk/types/account_tax_identifier.py
 src/whop_sdk/types/account_tax_identifier_tax_id_type.py
 src/whop_sdk/types/account_tax_remitted_by.py
 src/whop_sdk/types/account_tax_type.py
+src/whop_sdk/types/account_tax_validation.py
+src/whop_sdk/types/account_tax_validation_reason.py
+src/whop_sdk/types/account_tax_validation_status.py
 src/whop_sdk/types/account_three_ds_level.py
 src/whop_sdk/types/account_wallet.py
 src/whop_sdk/types/account_wallet_network.py

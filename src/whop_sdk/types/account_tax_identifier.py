@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .account_tax_identifier_tax_id_type import AccountTaxIdentifierTaxIdType
+from .account_tax_validation import AccountTaxValidation
 
 
 class AccountTaxIdentifier(UniversalBaseModel):
@@ -22,6 +23,8 @@ class AccountTaxIdentifier(UniversalBaseModel):
     """
     Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids).
     """
+
+    validation: AccountTaxValidation
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

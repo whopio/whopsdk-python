@@ -122,6 +122,9 @@ if typing.TYPE_CHECKING:
     from .account_tax_identifier_tax_id_type import AccountTaxIdentifierTaxIdType
     from .account_tax_remitted_by import AccountTaxRemittedBy
     from .account_tax_type import AccountTaxType
+    from .account_tax_validation import AccountTaxValidation
+    from .account_tax_validation_reason import AccountTaxValidationReason
+    from .account_tax_validation_status import AccountTaxValidationStatus
     from .account_three_ds_level import AccountThreeDsLevel
     from .account_wallet import AccountWallet
     from .account_wallet_network import AccountWalletNetwork
@@ -1916,6 +1919,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountTaxIdentifierTaxIdType": ".account_tax_identifier_tax_id_type",
     "AccountTaxRemittedBy": ".account_tax_remitted_by",
     "AccountTaxType": ".account_tax_type",
+    "AccountTaxValidation": ".account_tax_validation",
+    "AccountTaxValidationReason": ".account_tax_validation_reason",
+    "AccountTaxValidationStatus": ".account_tax_validation_status",
     "AccountThreeDsLevel": ".account_three_ds_level",
     "AccountWallet": ".account_wallet",
     "AccountWalletNetwork": ".account_wallet_network",
@@ -3596,6 +3602,9 @@ __all__ = [
     "AccountTaxIdentifierTaxIdType",
     "AccountTaxRemittedBy",
     "AccountTaxType",
+    "AccountTaxValidation",
+    "AccountTaxValidationReason",
+    "AccountTaxValidationStatus",
     "AccountThreeDsLevel",
     "AccountWallet",
     "AccountWalletNetwork",
