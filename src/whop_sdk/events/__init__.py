@@ -7,12 +7,12 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
-        CreateEventsRequestActionSource,
-        CreateEventsRequestContext,
-        CreateEventsRequestCurrency,
-        CreateEventsRequestUser,
-        CreateEventsRequestUserGender,
+        CreateEventsRequestBody,
+        CreateEventsRequestBodyEvents,
         CreateEventsResponse,
+        CreateEventsResponseEvents,
+        CreateEventsResponseEventsEventsItem,
+        CreateEventsResponseId,
         ListEventsRequestAttributionModel,
         ListEventsRequestDirection,
         ListEventsResponse,
@@ -51,12 +51,12 @@ if typing.TYPE_CHECKING:
         PulseEventsResponsePageInfo,
     )
 _dynamic_imports: typing.Dict[str, str] = {
-    "CreateEventsRequestActionSource": ".types",
-    "CreateEventsRequestContext": ".types",
-    "CreateEventsRequestCurrency": ".types",
-    "CreateEventsRequestUser": ".types",
-    "CreateEventsRequestUserGender": ".types",
+    "CreateEventsRequestBody": ".types",
+    "CreateEventsRequestBodyEvents": ".types",
     "CreateEventsResponse": ".types",
+    "CreateEventsResponseEvents": ".types",
+    "CreateEventsResponseEventsEventsItem": ".types",
+    "CreateEventsResponseId": ".types",
     "ListEventsRequestAttributionModel": ".types",
     "ListEventsRequestDirection": ".types",
     "ListEventsResponse": ".types",
@@ -118,12 +118,12 @@ def __dir__():
 
 
 __all__ = [
-    "CreateEventsRequestActionSource",
-    "CreateEventsRequestContext",
-    "CreateEventsRequestCurrency",
-    "CreateEventsRequestUser",
-    "CreateEventsRequestUserGender",
+    "CreateEventsRequestBody",
+    "CreateEventsRequestBodyEvents",
     "CreateEventsResponse",
+    "CreateEventsResponseEvents",
+    "CreateEventsResponseEventsEventsItem",
+    "CreateEventsResponseId",
     "ListEventsRequestAttributionModel",
     "ListEventsRequestDirection",
     "ListEventsResponse",

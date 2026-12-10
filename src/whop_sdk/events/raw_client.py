@@ -19,10 +19,7 @@ from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.pixel_validation import PixelValidation
-from .types.create_events_request_action_source import CreateEventsRequestActionSource
-from .types.create_events_request_context import CreateEventsRequestContext
-from .types.create_events_request_currency import CreateEventsRequestCurrency
-from .types.create_events_request_user import CreateEventsRequestUser
+from .types.create_events_request_body import CreateEventsRequestBody
 from .types.create_events_response import CreateEventsResponse
 from .types.list_events_request_attribution_model import ListEventsRequestAttributionModel
 from .types.list_events_request_direction import ListEventsRequestDirection
@@ -231,96 +228,14 @@ class RawEventsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def create(
-        self,
-        *,
-        account_id: str,
-        event_name: str,
-        action_source: typing.Optional[CreateEventsRequestActionSource] = OMIT,
-        app_build_id: typing.Optional[str] = OMIT,
-        app_id: typing.Optional[str] = OMIT,
-        context: typing.Optional[CreateEventsRequestContext] = OMIT,
-        currency: typing.Optional[CreateEventsRequestCurrency] = OMIT,
-        custom_name: typing.Optional[str] = OMIT,
-        duration: typing.Optional[int] = OMIT,
-        event_id: typing.Optional[str] = OMIT,
-        event_time: typing.Optional[dt.datetime] = OMIT,
-        product_id: typing.Optional[str] = OMIT,
-        referrer_url: typing.Optional[str] = OMIT,
-        resumed: typing.Optional[bool] = OMIT,
-        source: typing.Optional[str] = OMIT,
-        title: typing.Optional[str] = OMIT,
-        url: typing.Optional[str] = OMIT,
-        user: typing.Optional[CreateEventsRequestUser] = OMIT,
-        value: typing.Optional[float] = OMIT,
-        variant_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, *, request: CreateEventsRequestBody, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[CreateEventsResponse]:
         """
-        Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+        Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 
         Parameters
         ----------
-        account_id : str
-            The account to associate with this event.
-
-        event_name : str
-            The type of event.
-
-            Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-
-        action_source : typing.Optional[CreateEventsRequestActionSource]
-            Where the event originated.
-
-        app_build_id : typing.Optional[str]
-            The build of the hosted app that served the page where the event occurred.
-
-        app_id : typing.Optional[str]
-            The hosted app that served the page where the event occurred.
-
-        context : typing.Optional[CreateEventsRequestContext]
-            Tracking and attribution context.
-
-        currency : typing.Optional[CreateEventsRequestCurrency]
-            ISO 4217 currency code.
-
-        custom_name : typing.Optional[str]
-            Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-
-        duration : typing.Optional[int]
-            For 'leave' events: milliseconds the visitor spent on the page.
-
-        event_id : typing.Optional[str]
-            Client-provided identifier for deduplication. Generated if omitted.
-
-        event_time : typing.Optional[dt.datetime]
-            When the event occurred. Defaults to now.
-
-        product_id : typing.Optional[str]
-            The product associated with the event.
-
-        referrer_url : typing.Optional[str]
-            The referring URL.
-
-        resumed : typing.Optional[bool]
-            For 'page' events: true when the page was restored from the back/forward cache.
-
-        source : typing.Optional[str]
-            For 'identify' events: where the identity was captured (url, form, manual, iframe).
-
-        title : typing.Optional[str]
-            For 'page' events: the document title.
-
-        url : typing.Optional[str]
-            The URL where the event occurred.
-
-        user : typing.Optional[CreateEventsRequestUser]
-            User identity and profile data.
-
-        value : typing.Optional[float]
-            Monetary value associated with the event.
-
-        variant_id : typing.Optional[str]
-            The variant associated with the event.
+        request : CreateEventsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -334,35 +249,9 @@ class RawEventsClient:
             "events",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
-            json={
-                "account_id": account_id,
-                "action_source": action_source,
-                "app_build_id": app_build_id,
-                "app_id": app_id,
-                "context": convert_and_respect_annotation_metadata(
-                    object_=context, annotation=typing.Optional[CreateEventsRequestContext], direction="write"
-                ),
-                "currency": currency,
-                "custom_name": custom_name,
-                "duration": duration,
-                "event_id": event_id,
-                "event_name": event_name,
-                "event_time": event_time,
-                "product_id": product_id,
-                "referrer_url": referrer_url,
-                "resumed": resumed,
-                "source": source,
-                "title": title,
-                "url": url,
-                "user": convert_and_respect_annotation_metadata(
-                    object_=user, annotation=typing.Optional[CreateEventsRequestUser], direction="write"
-                ),
-                "value": value,
-                "variant_id": variant_id,
-            },
-            headers={
-                "content-type": "application/json",
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateEventsRequestBody, direction="write"
+            ),
             request_options=request_options,
             omit=OMIT,
         )
@@ -376,6 +265,28 @@ class RawEventsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 409:
                 raise ConflictError(
                     headers=dict(_response.headers),
@@ -787,96 +698,14 @@ class AsyncRawEventsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def create(
-        self,
-        *,
-        account_id: str,
-        event_name: str,
-        action_source: typing.Optional[CreateEventsRequestActionSource] = OMIT,
-        app_build_id: typing.Optional[str] = OMIT,
-        app_id: typing.Optional[str] = OMIT,
-        context: typing.Optional[CreateEventsRequestContext] = OMIT,
-        currency: typing.Optional[CreateEventsRequestCurrency] = OMIT,
-        custom_name: typing.Optional[str] = OMIT,
-        duration: typing.Optional[int] = OMIT,
-        event_id: typing.Optional[str] = OMIT,
-        event_time: typing.Optional[dt.datetime] = OMIT,
-        product_id: typing.Optional[str] = OMIT,
-        referrer_url: typing.Optional[str] = OMIT,
-        resumed: typing.Optional[bool] = OMIT,
-        source: typing.Optional[str] = OMIT,
-        title: typing.Optional[str] = OMIT,
-        url: typing.Optional[str] = OMIT,
-        user: typing.Optional[CreateEventsRequestUser] = OMIT,
-        value: typing.Optional[float] = OMIT,
-        variant_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, *, request: CreateEventsRequestBody, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[CreateEventsResponse]:
         """
-        Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+        Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 
         Parameters
         ----------
-        account_id : str
-            The account to associate with this event.
-
-        event_name : str
-            The type of event.
-
-            Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-
-        action_source : typing.Optional[CreateEventsRequestActionSource]
-            Where the event originated.
-
-        app_build_id : typing.Optional[str]
-            The build of the hosted app that served the page where the event occurred.
-
-        app_id : typing.Optional[str]
-            The hosted app that served the page where the event occurred.
-
-        context : typing.Optional[CreateEventsRequestContext]
-            Tracking and attribution context.
-
-        currency : typing.Optional[CreateEventsRequestCurrency]
-            ISO 4217 currency code.
-
-        custom_name : typing.Optional[str]
-            Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-
-        duration : typing.Optional[int]
-            For 'leave' events: milliseconds the visitor spent on the page.
-
-        event_id : typing.Optional[str]
-            Client-provided identifier for deduplication. Generated if omitted.
-
-        event_time : typing.Optional[dt.datetime]
-            When the event occurred. Defaults to now.
-
-        product_id : typing.Optional[str]
-            The product associated with the event.
-
-        referrer_url : typing.Optional[str]
-            The referring URL.
-
-        resumed : typing.Optional[bool]
-            For 'page' events: true when the page was restored from the back/forward cache.
-
-        source : typing.Optional[str]
-            For 'identify' events: where the identity was captured (url, form, manual, iframe).
-
-        title : typing.Optional[str]
-            For 'page' events: the document title.
-
-        url : typing.Optional[str]
-            The URL where the event occurred.
-
-        user : typing.Optional[CreateEventsRequestUser]
-            User identity and profile data.
-
-        value : typing.Optional[float]
-            Monetary value associated with the event.
-
-        variant_id : typing.Optional[str]
-            The variant associated with the event.
+        request : CreateEventsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -890,35 +719,9 @@ class AsyncRawEventsClient:
             "events",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
-            json={
-                "account_id": account_id,
-                "action_source": action_source,
-                "app_build_id": app_build_id,
-                "app_id": app_id,
-                "context": convert_and_respect_annotation_metadata(
-                    object_=context, annotation=typing.Optional[CreateEventsRequestContext], direction="write"
-                ),
-                "currency": currency,
-                "custom_name": custom_name,
-                "duration": duration,
-                "event_id": event_id,
-                "event_name": event_name,
-                "event_time": event_time,
-                "product_id": product_id,
-                "referrer_url": referrer_url,
-                "resumed": resumed,
-                "source": source,
-                "title": title,
-                "url": url,
-                "user": convert_and_respect_annotation_metadata(
-                    object_=user, annotation=typing.Optional[CreateEventsRequestUser], direction="write"
-                ),
-                "value": value,
-                "variant_id": variant_id,
-            },
-            headers={
-                "content-type": "application/json",
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateEventsRequestBody, direction="write"
+            ),
             request_options=request_options,
             omit=OMIT,
         )
@@ -932,6 +735,28 @@ class AsyncRawEventsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 409:
                 raise ConflictError(
                     headers=dict(_response.headers),

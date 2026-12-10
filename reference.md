@@ -21810,7 +21810,7 @@ client.events.list()
 <dl>
 <dd>
 
-Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 </dd>
 </dl>
 </dd>
@@ -21825,7 +21825,7 @@ Tracks a conversion or engagement event for an account, such as a lead or a sign
 <dd>
 
 ```python
-from whop_sdk import Whop
+from whop_sdk import Whop, EventInput
 from whop_sdk.environment import WhopEnvironment
 
 client = Whop(
@@ -21834,8 +21834,10 @@ client = Whop(
 )
 
 client.events.create(
-    account_id="biz_xxxxxxxxxxxxxx",
-    event_name="coating_deposit_paid",
+    request=EventInput(
+        account_id="biz_xxxxxxxxxxxxxx",
+        type="view",
+    ),
 )
 
 ```
@@ -21852,163 +21854,7 @@ client.events.create(
 <dl>
 <dd>
 
-**account_id:** `str` — The account to associate with this event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_name:** `str` 
-
-The type of event.
-
-Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**action_source:** `typing.Optional[CreateEventsRequestActionSource]` — Where the event originated.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**app_build_id:** `typing.Optional[str]` — The build of the hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**app_id:** `typing.Optional[str]` — The hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**context:** `typing.Optional[CreateEventsRequestContext]` — Tracking and attribution context.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**currency:** `typing.Optional[CreateEventsRequestCurrency]` — ISO 4217 currency code.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**custom_name:** `typing.Optional[str]` — Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**duration:** `typing.Optional[int]` — For 'leave' events: milliseconds the visitor spent on the page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_id:** `typing.Optional[str]` — Client-provided identifier for deduplication. Generated if omitted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_time:** `typing.Optional[datetime.datetime]` — When the event occurred. Defaults to now.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**product_id:** `typing.Optional[str]` — The product associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**referrer_url:** `typing.Optional[str]` — The referring URL.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**resumed:** `typing.Optional[bool]` — For 'page' events: true when the page was restored from the back/forward cache.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**source:** `typing.Optional[str]` — For 'identify' events: where the identity was captured (url, form, manual, iframe).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `typing.Optional[str]` — For 'page' events: the document title.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**url:** `typing.Optional[str]` — The URL where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user:** `typing.Optional[CreateEventsRequestUser]` — User identity and profile data.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**value:** `typing.Optional[float]` — Monetary value associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**variant_id:** `typing.Optional[str]` — The variant associated with the event.
+**request:** `CreateEventsRequestBody` 
     
 </dd>
 </dl>

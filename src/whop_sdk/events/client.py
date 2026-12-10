@@ -8,10 +8,7 @@ from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..types.pixel_validation import PixelValidation
 from .raw_client import AsyncRawEventsClient, RawEventsClient
-from .types.create_events_request_action_source import CreateEventsRequestActionSource
-from .types.create_events_request_context import CreateEventsRequestContext
-from .types.create_events_request_currency import CreateEventsRequestCurrency
-from .types.create_events_request_user import CreateEventsRequestUser
+from .types.create_events_request_body import CreateEventsRequestBody
 from .types.create_events_response import CreateEventsResponse
 from .types.list_events_request_attribution_model import ListEventsRequestAttributionModel
 from .types.list_events_request_direction import ListEventsRequestDirection
@@ -138,7 +135,7 @@ class EventsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -173,96 +170,14 @@ class EventsClient:
         )
 
     def create(
-        self,
-        *,
-        account_id: str,
-        event_name: str,
-        action_source: typing.Optional[CreateEventsRequestActionSource] = OMIT,
-        app_build_id: typing.Optional[str] = OMIT,
-        app_id: typing.Optional[str] = OMIT,
-        context: typing.Optional[CreateEventsRequestContext] = OMIT,
-        currency: typing.Optional[CreateEventsRequestCurrency] = OMIT,
-        custom_name: typing.Optional[str] = OMIT,
-        duration: typing.Optional[int] = OMIT,
-        event_id: typing.Optional[str] = OMIT,
-        event_time: typing.Optional[dt.datetime] = OMIT,
-        product_id: typing.Optional[str] = OMIT,
-        referrer_url: typing.Optional[str] = OMIT,
-        resumed: typing.Optional[bool] = OMIT,
-        source: typing.Optional[str] = OMIT,
-        title: typing.Optional[str] = OMIT,
-        url: typing.Optional[str] = OMIT,
-        user: typing.Optional[CreateEventsRequestUser] = OMIT,
-        value: typing.Optional[float] = OMIT,
-        variant_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, *, request: CreateEventsRequestBody, request_options: typing.Optional[RequestOptions] = None
     ) -> CreateEventsResponse:
         """
-        Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+        Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 
         Parameters
         ----------
-        account_id : str
-            The account to associate with this event.
-
-        event_name : str
-            The type of event.
-
-            Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-
-        action_source : typing.Optional[CreateEventsRequestActionSource]
-            Where the event originated.
-
-        app_build_id : typing.Optional[str]
-            The build of the hosted app that served the page where the event occurred.
-
-        app_id : typing.Optional[str]
-            The hosted app that served the page where the event occurred.
-
-        context : typing.Optional[CreateEventsRequestContext]
-            Tracking and attribution context.
-
-        currency : typing.Optional[CreateEventsRequestCurrency]
-            ISO 4217 currency code.
-
-        custom_name : typing.Optional[str]
-            Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-
-        duration : typing.Optional[int]
-            For 'leave' events: milliseconds the visitor spent on the page.
-
-        event_id : typing.Optional[str]
-            Client-provided identifier for deduplication. Generated if omitted.
-
-        event_time : typing.Optional[dt.datetime]
-            When the event occurred. Defaults to now.
-
-        product_id : typing.Optional[str]
-            The product associated with the event.
-
-        referrer_url : typing.Optional[str]
-            The referring URL.
-
-        resumed : typing.Optional[bool]
-            For 'page' events: true when the page was restored from the back/forward cache.
-
-        source : typing.Optional[str]
-            For 'identify' events: where the identity was captured (url, form, manual, iframe).
-
-        title : typing.Optional[str]
-            For 'page' events: the document title.
-
-        url : typing.Optional[str]
-            The URL where the event occurred.
-
-        user : typing.Optional[CreateEventsRequestUser]
-            User identity and profile data.
-
-        value : typing.Optional[float]
-            Monetary value associated with the event.
-
-        variant_id : typing.Optional[str]
-            The variant associated with the event.
+        request : CreateEventsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -274,41 +189,21 @@ class EventsClient:
 
         Examples
         --------
-        from whop_sdk import Whop
+        from whop_sdk import EventInput, Whop
 
         client = Whop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.events.create(
-            account_id="biz_xxxxxxxxxxxxxx",
-            event_name="coating_deposit_paid",
+            request=EventInput(
+                account_id="biz_xxxxxxxxxxxxxx",
+                type="view",
+            ),
         )
         """
-        _response = self._raw_client.create(
-            account_id=account_id,
-            event_name=event_name,
-            action_source=action_source,
-            app_build_id=app_build_id,
-            app_id=app_id,
-            context=context,
-            currency=currency,
-            custom_name=custom_name,
-            duration=duration,
-            event_id=event_id,
-            event_time=event_time,
-            product_id=product_id,
-            referrer_url=referrer_url,
-            resumed=resumed,
-            source=source,
-            title=title,
-            url=url,
-            user=user,
-            value=value,
-            variant_id=variant_id,
-            request_options=request_options,
-        )
+        _response = self._raw_client.create(request=request, request_options=request_options)
         return _response.data
 
     def pulse(
@@ -350,7 +245,7 @@ class EventsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -396,7 +291,7 @@ class EventsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -522,7 +417,7 @@ class AsyncEventsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -564,96 +459,14 @@ class AsyncEventsClient:
         )
 
     async def create(
-        self,
-        *,
-        account_id: str,
-        event_name: str,
-        action_source: typing.Optional[CreateEventsRequestActionSource] = OMIT,
-        app_build_id: typing.Optional[str] = OMIT,
-        app_id: typing.Optional[str] = OMIT,
-        context: typing.Optional[CreateEventsRequestContext] = OMIT,
-        currency: typing.Optional[CreateEventsRequestCurrency] = OMIT,
-        custom_name: typing.Optional[str] = OMIT,
-        duration: typing.Optional[int] = OMIT,
-        event_id: typing.Optional[str] = OMIT,
-        event_time: typing.Optional[dt.datetime] = OMIT,
-        product_id: typing.Optional[str] = OMIT,
-        referrer_url: typing.Optional[str] = OMIT,
-        resumed: typing.Optional[bool] = OMIT,
-        source: typing.Optional[str] = OMIT,
-        title: typing.Optional[str] = OMIT,
-        url: typing.Optional[str] = OMIT,
-        user: typing.Optional[CreateEventsRequestUser] = OMIT,
-        value: typing.Optional[float] = OMIT,
-        variant_id: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, *, request: CreateEventsRequestBody, request_options: typing.Optional[RequestOptions] = None
     ) -> CreateEventsResponse:
         """
-        Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+        Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 
         Parameters
         ----------
-        account_id : str
-            The account to associate with this event.
-
-        event_name : str
-            The type of event.
-
-            Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-
-        action_source : typing.Optional[CreateEventsRequestActionSource]
-            Where the event originated.
-
-        app_build_id : typing.Optional[str]
-            The build of the hosted app that served the page where the event occurred.
-
-        app_id : typing.Optional[str]
-            The hosted app that served the page where the event occurred.
-
-        context : typing.Optional[CreateEventsRequestContext]
-            Tracking and attribution context.
-
-        currency : typing.Optional[CreateEventsRequestCurrency]
-            ISO 4217 currency code.
-
-        custom_name : typing.Optional[str]
-            Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-
-        duration : typing.Optional[int]
-            For 'leave' events: milliseconds the visitor spent on the page.
-
-        event_id : typing.Optional[str]
-            Client-provided identifier for deduplication. Generated if omitted.
-
-        event_time : typing.Optional[dt.datetime]
-            When the event occurred. Defaults to now.
-
-        product_id : typing.Optional[str]
-            The product associated with the event.
-
-        referrer_url : typing.Optional[str]
-            The referring URL.
-
-        resumed : typing.Optional[bool]
-            For 'page' events: true when the page was restored from the back/forward cache.
-
-        source : typing.Optional[str]
-            For 'identify' events: where the identity was captured (url, form, manual, iframe).
-
-        title : typing.Optional[str]
-            For 'page' events: the document title.
-
-        url : typing.Optional[str]
-            The URL where the event occurred.
-
-        user : typing.Optional[CreateEventsRequestUser]
-            User identity and profile data.
-
-        value : typing.Optional[float]
-            Monetary value associated with the event.
-
-        variant_id : typing.Optional[str]
-            The variant associated with the event.
+        request : CreateEventsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -667,10 +480,10 @@ class AsyncEventsClient:
         --------
         import asyncio
 
-        from whop_sdk import AsyncWhop
+        from whop_sdk import AsyncWhop, EventInput
 
         client = AsyncWhop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -678,36 +491,16 @@ class AsyncEventsClient:
 
         async def main() -> None:
             await client.events.create(
-                account_id="biz_xxxxxxxxxxxxxx",
-                event_name="coating_deposit_paid",
+                request=EventInput(
+                    account_id="biz_xxxxxxxxxxxxxx",
+                    type="view",
+                ),
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create(
-            account_id=account_id,
-            event_name=event_name,
-            action_source=action_source,
-            app_build_id=app_build_id,
-            app_id=app_id,
-            context=context,
-            currency=currency,
-            custom_name=custom_name,
-            duration=duration,
-            event_id=event_id,
-            event_time=event_time,
-            product_id=product_id,
-            referrer_url=referrer_url,
-            resumed=resumed,
-            source=source,
-            title=title,
-            url=url,
-            user=user,
-            value=value,
-            variant_id=variant_id,
-            request_options=request_options,
-        )
+        _response = await self._raw_client.create(request=request, request_options=request_options)
         return _response.data
 
     async def pulse(
@@ -751,7 +544,7 @@ class AsyncEventsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -806,7 +599,7 @@ class AsyncEventsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09",
+            "2026-12-09-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

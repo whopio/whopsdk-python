@@ -592,6 +592,31 @@ if typing.TYPE_CHECKING:
     from .entry_product import EntryProduct
     from .entry_status import EntryStatus
     from .entry_user import EntryUser
+    from .event_input import EventInput
+    from .event_input_actor import EventInputActor
+    from .event_input_actor_gender import EventInputActorGender
+    from .event_input_address import EventInputAddress
+    from .event_input_client import EventInputClient
+    from .event_input_client_type import EventInputClientType
+    from .event_input_device import EventInputDevice
+    from .event_input_device_location import EventInputDeviceLocation
+    from .event_input_error import EventInputError
+    from .event_input_items_item import EventInputItemsItem
+    from .event_input_items_item_resource import EventInputItemsItemResource
+    from .event_input_items_item_value import EventInputItemsItemValue
+    from .event_input_items_item_value_kind import EventInputItemsItemValueKind
+    from .event_input_network import EventInputNetwork
+    from .event_input_network_effective_type import EventInputNetworkEffectiveType
+    from .event_input_outcome import EventInputOutcome
+    from .event_input_page import EventInputPage
+    from .event_input_performance import EventInputPerformance
+    from .event_input_performance_load_type import EventInputPerformanceLoadType
+    from .event_input_source import EventInputSource
+    from .event_input_subject import EventInputSubject
+    from .event_input_target_element import EventInputTargetElement
+    from .event_input_type import EventInputType
+    from .event_input_value import EventInputValue
+    from .event_input_value_kind import EventInputValueKind
     from .experience import Experience
     from .experience_access_levels import ExperienceAccessLevels
     from .experience_app import ExperienceApp
@@ -2345,6 +2370,31 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EntryProduct": ".entry_product",
     "EntryStatus": ".entry_status",
     "EntryUser": ".entry_user",
+    "EventInput": ".event_input",
+    "EventInputActor": ".event_input_actor",
+    "EventInputActorGender": ".event_input_actor_gender",
+    "EventInputAddress": ".event_input_address",
+    "EventInputClient": ".event_input_client",
+    "EventInputClientType": ".event_input_client_type",
+    "EventInputDevice": ".event_input_device",
+    "EventInputDeviceLocation": ".event_input_device_location",
+    "EventInputError": ".event_input_error",
+    "EventInputItemsItem": ".event_input_items_item",
+    "EventInputItemsItemResource": ".event_input_items_item_resource",
+    "EventInputItemsItemValue": ".event_input_items_item_value",
+    "EventInputItemsItemValueKind": ".event_input_items_item_value_kind",
+    "EventInputNetwork": ".event_input_network",
+    "EventInputNetworkEffectiveType": ".event_input_network_effective_type",
+    "EventInputOutcome": ".event_input_outcome",
+    "EventInputPage": ".event_input_page",
+    "EventInputPerformance": ".event_input_performance",
+    "EventInputPerformanceLoadType": ".event_input_performance_load_type",
+    "EventInputSource": ".event_input_source",
+    "EventInputSubject": ".event_input_subject",
+    "EventInputTargetElement": ".event_input_target_element",
+    "EventInputType": ".event_input_type",
+    "EventInputValue": ".event_input_value",
+    "EventInputValueKind": ".event_input_value_kind",
     "Experience": ".experience",
     "ExperienceAccessLevels": ".experience_access_levels",
     "ExperienceApp": ".experience_app",
@@ -3998,6 +4048,31 @@ __all__ = [
     "EntryProduct",
     "EntryStatus",
     "EntryUser",
+    "EventInput",
+    "EventInputActor",
+    "EventInputActorGender",
+    "EventInputAddress",
+    "EventInputClient",
+    "EventInputClientType",
+    "EventInputDevice",
+    "EventInputDeviceLocation",
+    "EventInputError",
+    "EventInputItemsItem",
+    "EventInputItemsItemResource",
+    "EventInputItemsItemValue",
+    "EventInputItemsItemValueKind",
+    "EventInputNetwork",
+    "EventInputNetworkEffectiveType",
+    "EventInputOutcome",
+    "EventInputPage",
+    "EventInputPerformance",
+    "EventInputPerformanceLoadType",
+    "EventInputSource",
+    "EventInputSubject",
+    "EventInputTargetElement",
+    "EventInputType",
+    "EventInputValue",
+    "EventInputValueKind",
     "Experience",
     "ExperienceAccessLevels",
     "ExperienceApp",

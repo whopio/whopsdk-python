@@ -6,12 +6,12 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .create_events_request_action_source import CreateEventsRequestActionSource
-    from .create_events_request_context import CreateEventsRequestContext
-    from .create_events_request_currency import CreateEventsRequestCurrency
-    from .create_events_request_user import CreateEventsRequestUser
-    from .create_events_request_user_gender import CreateEventsRequestUserGender
+    from .create_events_request_body import CreateEventsRequestBody
+    from .create_events_request_body_events import CreateEventsRequestBodyEvents
     from .create_events_response import CreateEventsResponse
+    from .create_events_response_events import CreateEventsResponseEvents
+    from .create_events_response_events_events_item import CreateEventsResponseEventsEventsItem
+    from .create_events_response_id import CreateEventsResponseId
     from .list_events_request_attribution_model import ListEventsRequestAttributionModel
     from .list_events_request_direction import ListEventsRequestDirection
     from .list_events_response import ListEventsResponse
@@ -53,12 +53,12 @@ if typing.TYPE_CHECKING:
     from .pulse_events_response_data_item_user import PulseEventsResponseDataItemUser
     from .pulse_events_response_page_info import PulseEventsResponsePageInfo
 _dynamic_imports: typing.Dict[str, str] = {
-    "CreateEventsRequestActionSource": ".create_events_request_action_source",
-    "CreateEventsRequestContext": ".create_events_request_context",
-    "CreateEventsRequestCurrency": ".create_events_request_currency",
-    "CreateEventsRequestUser": ".create_events_request_user",
-    "CreateEventsRequestUserGender": ".create_events_request_user_gender",
+    "CreateEventsRequestBody": ".create_events_request_body",
+    "CreateEventsRequestBodyEvents": ".create_events_request_body_events",
     "CreateEventsResponse": ".create_events_response",
+    "CreateEventsResponseEvents": ".create_events_response_events",
+    "CreateEventsResponseEventsEventsItem": ".create_events_response_events_events_item",
+    "CreateEventsResponseId": ".create_events_response_id",
     "ListEventsRequestAttributionModel": ".list_events_request_attribution_model",
     "ListEventsRequestDirection": ".list_events_request_direction",
     "ListEventsResponse": ".list_events_response",
@@ -120,12 +120,12 @@ def __dir__():
 
 
 __all__ = [
-    "CreateEventsRequestActionSource",
-    "CreateEventsRequestContext",
-    "CreateEventsRequestCurrency",
-    "CreateEventsRequestUser",
-    "CreateEventsRequestUserGender",
+    "CreateEventsRequestBody",
+    "CreateEventsRequestBodyEvents",
     "CreateEventsResponse",
+    "CreateEventsResponseEvents",
+    "CreateEventsResponseEventsEventsItem",
+    "CreateEventsResponseId",
     "ListEventsRequestAttributionModel",
     "ListEventsRequestDirection",
     "ListEventsResponse",
