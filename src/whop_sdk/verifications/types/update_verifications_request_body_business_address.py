@@ -11,6 +11,9 @@ from .update_verifications_request_body_business_address_business_address import
 from .update_verifications_request_body_business_address_documents import (
     UpdateVerificationsRequestBodyBusinessAddressDocuments,
 )
+from .update_verifications_request_body_business_address_operating_address import (
+    UpdateVerificationsRequestBodyBusinessAddressOperatingAddress,
+)
 from .update_verifications_request_body_business_address_owners_item import (
     UpdateVerificationsRequestBodyBusinessAddressOwnersItem,
 )
@@ -74,6 +77,13 @@ class UpdateVerificationsRequestBodyBusinessAddress(UniversalBaseModel):
     last_name: typing.Optional[str] = pydantic.Field(default=None)
     """
     Last name of the business representative.
+    """
+
+    operating_address: typing.Optional[UpdateVerificationsRequestBodyBusinessAddressOperatingAddress] = pydantic.Field(
+        default=None
+    )
+    """
+    Physical street address where the business operates, when it differs from the registered address. Send `null` to clear it.
     """
 
     owners: typing.Optional[typing.List[UpdateVerificationsRequestBodyBusinessAddressOwnersItem]] = pydantic.Field(

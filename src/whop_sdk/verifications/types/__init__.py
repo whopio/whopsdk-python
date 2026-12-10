@@ -14,6 +14,9 @@ if typing.TYPE_CHECKING:
     from .create_verifications_request_body_business import CreateVerificationsRequestBodyBusiness
     from .create_verifications_request_body_business_address import CreateVerificationsRequestBodyBusinessAddress
     from .create_verifications_request_body_business_documents import CreateVerificationsRequestBodyBusinessDocuments
+    from .create_verifications_request_body_business_operating_address import (
+        CreateVerificationsRequestBodyBusinessOperatingAddress,
+    )
     from .create_verifications_request_body_business_owners_item import CreateVerificationsRequestBodyBusinessOwnersItem
     from .create_verifications_request_body_business_owners_item_address import (
         CreateVerificationsRequestBodyBusinessOwnersItemAddress,
@@ -44,6 +47,7 @@ if typing.TYPE_CHECKING:
     )
     from .create_verifications_response_identity_document_type import CreateVerificationsResponseIdentityDocumentType
     from .create_verifications_response_kind import CreateVerificationsResponseKind
+    from .create_verifications_response_operating_address import CreateVerificationsResponseOperatingAddress
     from .create_verifications_response_owners_item import CreateVerificationsResponseOwnersItem
     from .create_verifications_response_owners_item_rejected_checks_item import (
         CreateVerificationsResponseOwnersItemRejectedChecksItem,
@@ -101,6 +105,9 @@ if typing.TYPE_CHECKING:
         ListVerificationsResponseDataItemIdentityDocumentType,
     )
     from .list_verifications_response_data_item_kind import ListVerificationsResponseDataItemKind
+    from .list_verifications_response_data_item_operating_address import (
+        ListVerificationsResponseDataItemOperatingAddress,
+    )
     from .list_verifications_response_data_item_owners_item import ListVerificationsResponseDataItemOwnersItem
     from .list_verifications_response_data_item_owners_item_rejected_checks_item import (
         ListVerificationsResponseDataItemOwnersItemRejectedChecksItem,
@@ -166,6 +173,7 @@ if typing.TYPE_CHECKING:
         RetrieveVerificationsResponseIdentityDocumentType,
     )
     from .retrieve_verifications_response_kind import RetrieveVerificationsResponseKind
+    from .retrieve_verifications_response_operating_address import RetrieveVerificationsResponseOperatingAddress
     from .retrieve_verifications_response_owners_item import RetrieveVerificationsResponseOwnersItem
     from .retrieve_verifications_response_owners_item_rejected_checks_item import (
         RetrieveVerificationsResponseOwnersItemRejectedChecksItem,
@@ -213,6 +221,9 @@ if typing.TYPE_CHECKING:
     )
     from .update_verifications_request_body_business_address_documents import (
         UpdateVerificationsRequestBodyBusinessAddressDocuments,
+    )
+    from .update_verifications_request_body_business_address_operating_address import (
+        UpdateVerificationsRequestBodyBusinessAddressOperatingAddress,
     )
     from .update_verifications_request_body_business_address_owners_item import (
         UpdateVerificationsRequestBodyBusinessAddressOwnersItem,
@@ -266,6 +277,7 @@ if typing.TYPE_CHECKING:
     )
     from .update_verifications_response_identity_document_type import UpdateVerificationsResponseIdentityDocumentType
     from .update_verifications_response_kind import UpdateVerificationsResponseKind
+    from .update_verifications_response_operating_address import UpdateVerificationsResponseOperatingAddress
     from .update_verifications_response_owners_item import UpdateVerificationsResponseOwnersItem
     from .update_verifications_response_owners_item_rejected_checks_item import (
         UpdateVerificationsResponseOwnersItemRejectedChecksItem,
@@ -309,6 +321,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateVerificationsRequestBodyBusiness": ".create_verifications_request_body_business",
     "CreateVerificationsRequestBodyBusinessAddress": ".create_verifications_request_body_business_address",
     "CreateVerificationsRequestBodyBusinessDocuments": ".create_verifications_request_body_business_documents",
+    "CreateVerificationsRequestBodyBusinessOperatingAddress": ".create_verifications_request_body_business_operating_address",
     "CreateVerificationsRequestBodyBusinessOwnersItem": ".create_verifications_request_body_business_owners_item",
     "CreateVerificationsRequestBodyBusinessOwnersItemAddress": ".create_verifications_request_body_business_owners_item_address",
     "CreateVerificationsRequestBodyBusinessOwnersItemDocumentType": ".create_verifications_request_body_business_owners_item_document_type",
@@ -327,6 +340,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateVerificationsResponseIdentityDocumentStatus": ".create_verifications_response_identity_document_status",
     "CreateVerificationsResponseIdentityDocumentType": ".create_verifications_response_identity_document_type",
     "CreateVerificationsResponseKind": ".create_verifications_response_kind",
+    "CreateVerificationsResponseOperatingAddress": ".create_verifications_response_operating_address",
     "CreateVerificationsResponseOwnersItem": ".create_verifications_response_owners_item",
     "CreateVerificationsResponseOwnersItemRejectedChecksItem": ".create_verifications_response_owners_item_rejected_checks_item",
     "CreateVerificationsResponseOwnersItemRequiredDocumentsItem": ".create_verifications_response_owners_item_required_documents_item",
@@ -356,6 +370,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListVerificationsResponseDataItemIdentityDocumentStatus": ".list_verifications_response_data_item_identity_document_status",
     "ListVerificationsResponseDataItemIdentityDocumentType": ".list_verifications_response_data_item_identity_document_type",
     "ListVerificationsResponseDataItemKind": ".list_verifications_response_data_item_kind",
+    "ListVerificationsResponseDataItemOperatingAddress": ".list_verifications_response_data_item_operating_address",
     "ListVerificationsResponseDataItemOwnersItem": ".list_verifications_response_data_item_owners_item",
     "ListVerificationsResponseDataItemOwnersItemRejectedChecksItem": ".list_verifications_response_data_item_owners_item_rejected_checks_item",
     "ListVerificationsResponseDataItemOwnersItemRequiredDocumentsItem": ".list_verifications_response_data_item_owners_item_required_documents_item",
@@ -389,6 +404,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveVerificationsResponseIdentityDocumentStatus": ".retrieve_verifications_response_identity_document_status",
     "RetrieveVerificationsResponseIdentityDocumentType": ".retrieve_verifications_response_identity_document_type",
     "RetrieveVerificationsResponseKind": ".retrieve_verifications_response_kind",
+    "RetrieveVerificationsResponseOperatingAddress": ".retrieve_verifications_response_operating_address",
     "RetrieveVerificationsResponseOwnersItem": ".retrieve_verifications_response_owners_item",
     "RetrieveVerificationsResponseOwnersItemRejectedChecksItem": ".retrieve_verifications_response_owners_item_rejected_checks_item",
     "RetrieveVerificationsResponseOwnersItemRequiredDocumentsItem": ".retrieve_verifications_response_owners_item_required_documents_item",
@@ -411,6 +427,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateVerificationsRequestBodyBusinessAddress": ".update_verifications_request_body_business_address",
     "UpdateVerificationsRequestBodyBusinessAddressBusinessAddress": ".update_verifications_request_body_business_address_business_address",
     "UpdateVerificationsRequestBodyBusinessAddressDocuments": ".update_verifications_request_body_business_address_documents",
+    "UpdateVerificationsRequestBodyBusinessAddressOperatingAddress": ".update_verifications_request_body_business_address_operating_address",
     "UpdateVerificationsRequestBodyBusinessAddressOwnersItem": ".update_verifications_request_body_business_address_owners_item",
     "UpdateVerificationsRequestBodyBusinessAddressOwnersItemAddress": ".update_verifications_request_body_business_address_owners_item_address",
     "UpdateVerificationsRequestBodyBusinessAddressOwnersItemDocumentType": ".update_verifications_request_body_business_address_owners_item_document_type",
@@ -433,6 +450,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateVerificationsResponseIdentityDocumentStatus": ".update_verifications_response_identity_document_status",
     "UpdateVerificationsResponseIdentityDocumentType": ".update_verifications_response_identity_document_type",
     "UpdateVerificationsResponseKind": ".update_verifications_response_kind",
+    "UpdateVerificationsResponseOperatingAddress": ".update_verifications_response_operating_address",
     "UpdateVerificationsResponseOwnersItem": ".update_verifications_response_owners_item",
     "UpdateVerificationsResponseOwnersItemRejectedChecksItem": ".update_verifications_response_owners_item_rejected_checks_item",
     "UpdateVerificationsResponseOwnersItemRequiredDocumentsItem": ".update_verifications_response_owners_item_required_documents_item",
@@ -480,6 +498,7 @@ __all__ = [
     "CreateVerificationsRequestBodyBusiness",
     "CreateVerificationsRequestBodyBusinessAddress",
     "CreateVerificationsRequestBodyBusinessDocuments",
+    "CreateVerificationsRequestBodyBusinessOperatingAddress",
     "CreateVerificationsRequestBodyBusinessOwnersItem",
     "CreateVerificationsRequestBodyBusinessOwnersItemAddress",
     "CreateVerificationsRequestBodyBusinessOwnersItemDocumentType",
@@ -498,6 +517,7 @@ __all__ = [
     "CreateVerificationsResponseIdentityDocumentStatus",
     "CreateVerificationsResponseIdentityDocumentType",
     "CreateVerificationsResponseKind",
+    "CreateVerificationsResponseOperatingAddress",
     "CreateVerificationsResponseOwnersItem",
     "CreateVerificationsResponseOwnersItemRejectedChecksItem",
     "CreateVerificationsResponseOwnersItemRequiredDocumentsItem",
@@ -527,6 +547,7 @@ __all__ = [
     "ListVerificationsResponseDataItemIdentityDocumentStatus",
     "ListVerificationsResponseDataItemIdentityDocumentType",
     "ListVerificationsResponseDataItemKind",
+    "ListVerificationsResponseDataItemOperatingAddress",
     "ListVerificationsResponseDataItemOwnersItem",
     "ListVerificationsResponseDataItemOwnersItemRejectedChecksItem",
     "ListVerificationsResponseDataItemOwnersItemRequiredDocumentsItem",
@@ -560,6 +581,7 @@ __all__ = [
     "RetrieveVerificationsResponseIdentityDocumentStatus",
     "RetrieveVerificationsResponseIdentityDocumentType",
     "RetrieveVerificationsResponseKind",
+    "RetrieveVerificationsResponseOperatingAddress",
     "RetrieveVerificationsResponseOwnersItem",
     "RetrieveVerificationsResponseOwnersItemRejectedChecksItem",
     "RetrieveVerificationsResponseOwnersItemRequiredDocumentsItem",
@@ -582,6 +604,7 @@ __all__ = [
     "UpdateVerificationsRequestBodyBusinessAddress",
     "UpdateVerificationsRequestBodyBusinessAddressBusinessAddress",
     "UpdateVerificationsRequestBodyBusinessAddressDocuments",
+    "UpdateVerificationsRequestBodyBusinessAddressOperatingAddress",
     "UpdateVerificationsRequestBodyBusinessAddressOwnersItem",
     "UpdateVerificationsRequestBodyBusinessAddressOwnersItemAddress",
     "UpdateVerificationsRequestBodyBusinessAddressOwnersItemDocumentType",
@@ -604,6 +627,7 @@ __all__ = [
     "UpdateVerificationsResponseIdentityDocumentStatus",
     "UpdateVerificationsResponseIdentityDocumentType",
     "UpdateVerificationsResponseKind",
+    "UpdateVerificationsResponseOperatingAddress",
     "UpdateVerificationsResponseOwnersItem",
     "UpdateVerificationsResponseOwnersItemRejectedChecksItem",
     "UpdateVerificationsResponseOwnersItemRequiredDocumentsItem",

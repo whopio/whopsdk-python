@@ -8,6 +8,7 @@ from .update_verifications_response_address import UpdateVerificationsResponseAd
 from .update_verifications_response_available_actions_item import UpdateVerificationsResponseAvailableActionsItem
 from .update_verifications_response_identity_document import UpdateVerificationsResponseIdentityDocument
 from .update_verifications_response_kind import UpdateVerificationsResponseKind
+from .update_verifications_response_operating_address import UpdateVerificationsResponseOperatingAddress
 from .update_verifications_response_owners_item import UpdateVerificationsResponseOwnersItem
 from .update_verifications_response_requested_information_item import (
     UpdateVerificationsResponseRequestedInformationItem,
@@ -81,6 +82,11 @@ class UpdateVerificationsResponse(UniversalBaseModel):
 
     kind: typing.Optional[UpdateVerificationsResponseKind] = None
     last_name: typing.Optional[str] = None
+    operating_address: typing.Optional[UpdateVerificationsResponseOperatingAddress] = pydantic.Field(default=None)
+    """
+    Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+    """
+
     owners: typing.List[UpdateVerificationsResponseOwnersItem] = pydantic.Field()
     """
     Owners of the business and the progress of each one's own verification. Empty for individual verifications.

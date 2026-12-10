@@ -7,6 +7,9 @@ import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .create_verifications_request_body_business_address import CreateVerificationsRequestBodyBusinessAddress
 from .create_verifications_request_body_business_documents import CreateVerificationsRequestBodyBusinessDocuments
+from .create_verifications_request_body_business_operating_address import (
+    CreateVerificationsRequestBodyBusinessOperatingAddress,
+)
 from .create_verifications_request_body_business_owners_item import CreateVerificationsRequestBodyBusinessOwnersItem
 
 
@@ -68,6 +71,13 @@ class CreateVerificationsRequestBodyBusiness(UniversalBaseModel):
     last_name: typing.Optional[str] = pydantic.Field(default=None)
     """
     Last name of the business representative, used to prefill the verification session.
+    """
+
+    operating_address: typing.Optional[CreateVerificationsRequestBodyBusinessOperatingAddress] = pydantic.Field(
+        default=None
+    )
+    """
+    Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address.
     """
 
     owners: typing.Optional[typing.List[CreateVerificationsRequestBodyBusinessOwnersItem]] = pydantic.Field(

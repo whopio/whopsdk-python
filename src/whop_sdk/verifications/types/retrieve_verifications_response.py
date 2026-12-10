@@ -8,6 +8,7 @@ from .retrieve_verifications_response_address import RetrieveVerificationsRespon
 from .retrieve_verifications_response_available_actions_item import RetrieveVerificationsResponseAvailableActionsItem
 from .retrieve_verifications_response_identity_document import RetrieveVerificationsResponseIdentityDocument
 from .retrieve_verifications_response_kind import RetrieveVerificationsResponseKind
+from .retrieve_verifications_response_operating_address import RetrieveVerificationsResponseOperatingAddress
 from .retrieve_verifications_response_owners_item import RetrieveVerificationsResponseOwnersItem
 from .retrieve_verifications_response_requested_information_item import (
     RetrieveVerificationsResponseRequestedInformationItem,
@@ -81,6 +82,11 @@ class RetrieveVerificationsResponse(UniversalBaseModel):
 
     kind: typing.Optional[RetrieveVerificationsResponseKind] = None
     last_name: typing.Optional[str] = None
+    operating_address: typing.Optional[RetrieveVerificationsResponseOperatingAddress] = pydantic.Field(default=None)
+    """
+    Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+    """
+
     owners: typing.List[RetrieveVerificationsResponseOwnersItem] = pydantic.Field()
     """
     Owners of the business and the progress of each one's own verification. Empty for individual verifications.

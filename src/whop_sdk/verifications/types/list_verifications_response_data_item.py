@@ -10,6 +10,7 @@ from .list_verifications_response_data_item_available_actions_item import (
 )
 from .list_verifications_response_data_item_identity_document import ListVerificationsResponseDataItemIdentityDocument
 from .list_verifications_response_data_item_kind import ListVerificationsResponseDataItemKind
+from .list_verifications_response_data_item_operating_address import ListVerificationsResponseDataItemOperatingAddress
 from .list_verifications_response_data_item_owners_item import ListVerificationsResponseDataItemOwnersItem
 from .list_verifications_response_data_item_requested_information_item import (
     ListVerificationsResponseDataItemRequestedInformationItem,
@@ -85,6 +86,11 @@ class ListVerificationsResponseDataItem(UniversalBaseModel):
 
     kind: typing.Optional[ListVerificationsResponseDataItemKind] = None
     last_name: typing.Optional[str] = None
+    operating_address: typing.Optional[ListVerificationsResponseDataItemOperatingAddress] = pydantic.Field(default=None)
+    """
+    Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+    """
+
     owners: typing.List[ListVerificationsResponseDataItemOwnersItem] = pydantic.Field()
     """
     Owners of the business and the progress of each one's own verification. Empty for individual verifications.
