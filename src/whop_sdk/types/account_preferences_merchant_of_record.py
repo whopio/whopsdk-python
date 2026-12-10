@@ -2,4 +2,4 @@
 
 import typing
 
-AccountPreferencesMerchantOfRecord = typing.Union[typing.Literal["whop", "pending", "account"], typing.Any]
+AccountPreferencesMerchantOfRecord = typing.Union[typing.Literal["whop", "pending", "rejected", "account"], typing.Any]

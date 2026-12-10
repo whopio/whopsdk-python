@@ -182,7 +182,7 @@ class UpdatePreferencesResponse(UniversalBaseModel):
 
     merchant_of_record: typing.Optional[UpdatePreferencesResponseMerchantOfRecord] = pydantic.Field(default=None)
     """
-    The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record.
+    The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
     """
 
     off_session_payment_rules: bool = pydantic.Field()

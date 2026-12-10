@@ -2,4 +2,6 @@
 
 import typing
 
-RetrievePreferencesResponseMerchantOfRecord = typing.Union[typing.Literal["whop", "pending", "account"], typing.Any]
+RetrievePreferencesResponseMerchantOfRecord = typing.Union[
+    typing.Literal["whop", "pending", "rejected", "account"], typing.Any
+]
