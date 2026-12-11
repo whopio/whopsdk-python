@@ -90,7 +90,7 @@ class AdsClient:
         from whop_sdk.ads import ReportIssuesAdsRequestIssuesItem
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -152,7 +152,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -277,7 +277,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -382,7 +382,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -447,7 +447,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -487,7 +487,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -557,7 +557,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -606,7 +606,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -640,7 +640,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -655,8 +655,8 @@ class AdsClient:
         self,
         id: str,
         *,
+        note: str,
         reason: DeclineAdsRequestReason,
-        note: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Ad:
         """
@@ -667,11 +667,11 @@ class AdsClient:
         id : str
             The ad ID.
 
+        note : str
+            What to change in the ad. The user who added the ad sees this note.
+
         reason : DeclineAdsRequestReason
             Why you decline the ad.
-
-        note : typing.Optional[str]
-            More detail on why you decline the ad.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -686,16 +686,17 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.ads.decline(
             id="id",
+            note="This promotes last year's cohort.",
             reason="off_brand",
         )
         """
-        _response = self._raw_client.decline(id, reason=reason, note=note, request_options=request_options)
+        _response = self._raw_client.decline(id, note=note, reason=reason, request_options=request_options)
         return _response.data
 
     def duplicate(
@@ -733,7 +734,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -768,7 +769,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -801,7 +802,7 @@ class AdsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -866,7 +867,7 @@ class AsyncAdsClient:
         from whop_sdk.ads import ReportIssuesAdsRequestIssuesItem
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -935,7 +936,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1068,7 +1069,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1182,7 +1183,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1255,7 +1256,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1303,7 +1304,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1381,7 +1382,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1438,7 +1439,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1480,7 +1481,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1501,8 +1502,8 @@ class AsyncAdsClient:
         self,
         id: str,
         *,
+        note: str,
         reason: DeclineAdsRequestReason,
-        note: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Ad:
         """
@@ -1513,11 +1514,11 @@ class AsyncAdsClient:
         id : str
             The ad ID.
 
+        note : str
+            What to change in the ad. The user who added the ad sees this note.
+
         reason : DeclineAdsRequestReason
             Why you decline the ad.
-
-        note : typing.Optional[str]
-            More detail on why you decline the ad.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1534,7 +1535,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1543,13 +1544,14 @@ class AsyncAdsClient:
         async def main() -> None:
             await client.ads.decline(
                 id="id",
+                note="This promotes last year's cohort.",
                 reason="off_brand",
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.decline(id, reason=reason, note=note, request_options=request_options)
+        _response = await self._raw_client.decline(id, note=note, reason=reason, request_options=request_options)
         return _response.data
 
     async def duplicate(
@@ -1589,7 +1591,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1632,7 +1634,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1673,7 +1675,7 @@ class AsyncAdsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-09-2",
+            "2026-12-09-3",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

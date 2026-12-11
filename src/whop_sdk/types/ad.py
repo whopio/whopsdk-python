@@ -165,7 +165,7 @@ class Ad(UniversalBaseModel):
 
     decline_note: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    The business's note on why it declined the ad. `null` unless `status` is `declined`, and when `decline_reason` is `expired`.
     """
 
     decline_reason: typing.Optional[AdDeclineReason] = pydantic.Field(default=None)

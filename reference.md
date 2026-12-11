@@ -5087,6 +5087,7 @@ client = Whop(
 
 client.ads.decline(
     id="id",
+    note="This promotes last year\'s cohort.",
     reason="off_brand",
 )
 
@@ -5112,7 +5113,7 @@ client.ads.decline(
 <dl>
 <dd>
 
-**reason:** `DeclineAdsRequestReason` — Why you decline the ad.
+**note:** `str` — What to change in the ad. The user who added the ad sees this note.
     
 </dd>
 </dl>
@@ -5120,7 +5121,7 @@ client.ads.decline(
 <dl>
 <dd>
 
-**note:** `typing.Optional[str]` — More detail on why you decline the ad.
+**reason:** `DeclineAdsRequestReason` — Why you decline the ad.
     
 </dd>
 </dl>

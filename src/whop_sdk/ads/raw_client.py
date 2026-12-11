@@ -1054,8 +1054,8 @@ class RawAdsClient:
         self,
         id: str,
         *,
+        note: str,
         reason: DeclineAdsRequestReason,
-        note: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Ad]:
         """
@@ -1066,11 +1066,11 @@ class RawAdsClient:
         id : str
             The ad ID.
 
+        note : str
+            What to change in the ad. The user who added the ad sees this note.
+
         reason : DeclineAdsRequestReason
             Why you decline the ad.
-
-        note : typing.Optional[str]
-            More detail on why you decline the ad.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2356,8 +2356,8 @@ class AsyncRawAdsClient:
         self,
         id: str,
         *,
+        note: str,
         reason: DeclineAdsRequestReason,
-        note: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Ad]:
         """
@@ -2368,11 +2368,11 @@ class AsyncRawAdsClient:
         id : str
             The ad ID.
 
+        note : str
+            What to change in the ad. The user who added the ad sees this note.
+
         reason : DeclineAdsRequestReason
             Why you decline the ad.
-
-        note : typing.Optional[str]
-            More detail on why you decline the ad.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
