@@ -2,4 +2,6 @@
 
 import typing
 
-AdStatus = typing.Union[typing.Literal["active", "paused", "in_review", "rejected"], typing.Any]
+AdStatus = typing.Union[
+    typing.Literal["active", "paused", "in_review", "rejected", "pending_approval", "declined"], typing.Any
+]

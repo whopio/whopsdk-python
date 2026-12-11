@@ -383,6 +383,7 @@ src/whop_sdk/ads/types/create_ads_request_creatives_item_format.py
 src/whop_sdk/ads/types/create_ads_request_descriptions_item.py
 src/whop_sdk/ads/types/create_ads_request_headlines_item.py
 src/whop_sdk/ads/types/create_ads_request_primary_texts_item.py
+src/whop_sdk/ads/types/decline_ads_request_reason.py
 src/whop_sdk/ads/types/delete_ads_response.py
 src/whop_sdk/ads/types/duplicate_ads_response.py
 src/whop_sdk/ads/types/list_ads_request_attribution_model.py
@@ -395,6 +396,7 @@ src/whop_sdk/ads/types/post_ad_updated_payload.py
 src/whop_sdk/ads/types/post_ad_updated_payload_api_version.py
 src/whop_sdk/ads/types/post_ad_updated_payload_data.py
 src/whop_sdk/ads/types/post_ad_updated_payload_data_call_to_action.py
+src/whop_sdk/ads/types/post_ad_updated_payload_data_decline_reason.py
 src/whop_sdk/ads/types/post_ad_updated_payload_data_delivery_status.py
 src/whop_sdk/ads/types/post_ad_updated_payload_data_status.py
 src/whop_sdk/ads/types/post_ad_updated_payload_type.py
@@ -2763,6 +2765,7 @@ src/whop_sdk/types/ad_content_review_tag_locations_item.py
 src/whop_sdk/types/ad_creative.py
 src/whop_sdk/types/ad_creative_crop.py
 src/whop_sdk/types/ad_creative_format.py
+src/whop_sdk/types/ad_decline_reason.py
 src/whop_sdk/types/ad_delivery_status.py
 src/whop_sdk/types/ad_entity_reference.py
 src/whop_sdk/types/ad_group.py

@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .ad_call_to_action import AdCallToAction
 from .ad_content_review import AdContentReview
 from .ad_creative import AdCreative
+from .ad_decline_reason import AdDeclineReason
 from .ad_delivery_status import AdDeliveryStatus
 from .ad_entity_reference import AdEntityReference
 from .ad_platform_issue import AdPlatformIssue
@@ -162,6 +163,16 @@ class Ad(UniversalBaseModel):
     Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     """
 
+    decline_note: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    """
+
+    decline_reason: typing.Optional[AdDeclineReason] = pydantic.Field(default=None)
+    """
+    Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+    """
+
     delivery_status: AdDeliveryStatus = pydantic.Field()
     """
     Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
@@ -258,7 +269,7 @@ class Ad(UniversalBaseModel):
 
     status: AdStatus = pydantic.Field()
     """
-    Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+    Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     """
 
     submitted_application_value: float = pydantic.Field()

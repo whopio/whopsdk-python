@@ -148,6 +148,7 @@ if typing.TYPE_CHECKING:
     from .ad_creative import AdCreative
     from .ad_creative_crop import AdCreativeCrop
     from .ad_creative_format import AdCreativeFormat
+    from .ad_decline_reason import AdDeclineReason
     from .ad_delivery_status import AdDeliveryStatus
     from .ad_entity_reference import AdEntityReference
     from .ad_group import AdGroup
@@ -1952,6 +1953,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdCreative": ".ad_creative",
     "AdCreativeCrop": ".ad_creative_crop",
     "AdCreativeFormat": ".ad_creative_format",
+    "AdDeclineReason": ".ad_decline_reason",
     "AdDeliveryStatus": ".ad_delivery_status",
     "AdEntityReference": ".ad_entity_reference",
     "AdGroup": ".ad_group",
@@ -3642,6 +3644,7 @@ __all__ = [
     "AdCreative",
     "AdCreativeCrop",
     "AdCreativeFormat",
+    "AdDeclineReason",
     "AdDeliveryStatus",
     "AdEntityReference",
     "AdGroup",

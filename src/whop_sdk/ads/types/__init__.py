@@ -14,6 +14,7 @@ if typing.TYPE_CHECKING:
     from .create_ads_request_descriptions_item import CreateAdsRequestDescriptionsItem
     from .create_ads_request_headlines_item import CreateAdsRequestHeadlinesItem
     from .create_ads_request_primary_texts_item import CreateAdsRequestPrimaryTextsItem
+    from .decline_ads_request_reason import DeclineAdsRequestReason
     from .delete_ads_response import DeleteAdsResponse
     from .duplicate_ads_response import DuplicateAdsResponse
     from .list_ads_request_attribution_model import ListAdsRequestAttributionModel
@@ -26,6 +27,7 @@ if typing.TYPE_CHECKING:
     from .post_ad_updated_payload_api_version import PostAdUpdatedPayloadApiVersion
     from .post_ad_updated_payload_data import PostAdUpdatedPayloadData
     from .post_ad_updated_payload_data_call_to_action import PostAdUpdatedPayloadDataCallToAction
+    from .post_ad_updated_payload_data_decline_reason import PostAdUpdatedPayloadDataDeclineReason
     from .post_ad_updated_payload_data_delivery_status import PostAdUpdatedPayloadDataDeliveryStatus
     from .post_ad_updated_payload_data_status import PostAdUpdatedPayloadDataStatus
     from .post_ad_updated_payload_type import PostAdUpdatedPayloadType
@@ -56,6 +58,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdsRequestDescriptionsItem": ".create_ads_request_descriptions_item",
     "CreateAdsRequestHeadlinesItem": ".create_ads_request_headlines_item",
     "CreateAdsRequestPrimaryTextsItem": ".create_ads_request_primary_texts_item",
+    "DeclineAdsRequestReason": ".decline_ads_request_reason",
     "DeleteAdsResponse": ".delete_ads_response",
     "DuplicateAdsResponse": ".duplicate_ads_response",
     "ListAdsRequestAttributionModel": ".list_ads_request_attribution_model",
@@ -68,6 +71,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostAdUpdatedPayloadApiVersion": ".post_ad_updated_payload_api_version",
     "PostAdUpdatedPayloadData": ".post_ad_updated_payload_data",
     "PostAdUpdatedPayloadDataCallToAction": ".post_ad_updated_payload_data_call_to_action",
+    "PostAdUpdatedPayloadDataDeclineReason": ".post_ad_updated_payload_data_decline_reason",
     "PostAdUpdatedPayloadDataDeliveryStatus": ".post_ad_updated_payload_data_delivery_status",
     "PostAdUpdatedPayloadDataStatus": ".post_ad_updated_payload_data_status",
     "PostAdUpdatedPayloadType": ".post_ad_updated_payload_type",
@@ -122,6 +126,7 @@ __all__ = [
     "CreateAdsRequestDescriptionsItem",
     "CreateAdsRequestHeadlinesItem",
     "CreateAdsRequestPrimaryTextsItem",
+    "DeclineAdsRequestReason",
     "DeleteAdsResponse",
     "DuplicateAdsResponse",
     "ListAdsRequestAttributionModel",
@@ -134,6 +139,7 @@ __all__ = [
     "PostAdUpdatedPayloadApiVersion",
     "PostAdUpdatedPayloadData",
     "PostAdUpdatedPayloadDataCallToAction",
+    "PostAdUpdatedPayloadDataDeclineReason",
     "PostAdUpdatedPayloadDataDeliveryStatus",
     "PostAdUpdatedPayloadDataStatus",
     "PostAdUpdatedPayloadType",

@@ -10,6 +10,7 @@ from ...types.ad_entity_reference import AdEntityReference
 from ...types.ad_platform_issue import AdPlatformIssue
 from ...types.ad_text import AdText
 from .post_ad_updated_payload_data_call_to_action import PostAdUpdatedPayloadDataCallToAction
+from .post_ad_updated_payload_data_decline_reason import PostAdUpdatedPayloadDataDeclineReason
 from .post_ad_updated_payload_data_delivery_status import PostAdUpdatedPayloadDataDeliveryStatus
 from .post_ad_updated_payload_data_status import PostAdUpdatedPayloadDataStatus
 
@@ -46,6 +47,16 @@ class PostAdUpdatedPayloadData(UniversalBaseModel):
     """
 
     creatives: typing.List[AdCreative]
+    decline_note: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    """
+
+    decline_reason: typing.Optional[PostAdUpdatedPayloadDataDeclineReason] = pydantic.Field(default=None)
+    """
+    Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+    """
+
     delivery_status: PostAdUpdatedPayloadDataDeliveryStatus = pydantic.Field()
     """
     Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
@@ -62,7 +73,7 @@ class PostAdUpdatedPayloadData(UniversalBaseModel):
     primary_texts: typing.List[AdText]
     status: PostAdUpdatedPayloadDataStatus = pydantic.Field()
     """
-    Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+    Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     """
 
     title: typing.Optional[str] = pydantic.Field(default=None)

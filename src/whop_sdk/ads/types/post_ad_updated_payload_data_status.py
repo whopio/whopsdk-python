@@ -2,4 +2,6 @@
 
 import typing
 
-PostAdUpdatedPayloadDataStatus = typing.Union[typing.Literal["active", "paused", "in_review", "rejected"], typing.Any]
+PostAdUpdatedPayloadDataStatus = typing.Union[
+    typing.Literal["active", "paused", "in_review", "rejected", "pending_approval", "declined"], typing.Any
+]

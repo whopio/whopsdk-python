@@ -34,7 +34,7 @@ class PostAdCampaignPaymentFailedPayloadData(UniversalBaseModel):
     account_ads_certifications: typing.List[AdsCertification]
     allows_optimizations: bool = pydantic.Field()
     """
-    Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
     """
 
     budget_amount: typing.Optional[float] = pydantic.Field(default=None)

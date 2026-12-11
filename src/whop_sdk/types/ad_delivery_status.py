@@ -16,6 +16,8 @@ AdDeliveryStatus = typing.Union[
         "off_schedule",
         "learning",
         "active",
+        "pending_approval",
+        "declined",
     ],
     typing.Any,
 ]
