@@ -2909,6 +2909,7 @@ src/whop_sdk/types/automation_enrollment_trigger_event.py
 src/whop_sdk/types/automation_status.py
 src/whop_sdk/types/automation_step.py
 src/whop_sdk/types/automation_step_action_type.py
+src/whop_sdk/types/automation_step_branch_config.py
 src/whop_sdk/types/automation_step_config.py
 src/whop_sdk/types/automation_step_email_address_sender.py
 src/whop_sdk/types/automation_step_email_config.py

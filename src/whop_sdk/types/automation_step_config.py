@@ -2,8 +2,11 @@
 
 import typing
 
+from .automation_step_branch_config import AutomationStepBranchConfig
 from .automation_step_email_config import AutomationStepEmailConfig
 from .automation_step_message_config import AutomationStepMessageConfig
 from .automation_step_wait_config import AutomationStepWaitConfig
 
-AutomationStepConfig = typing.Union[AutomationStepWaitConfig, AutomationStepEmailConfig, AutomationStepMessageConfig]
+AutomationStepConfig = typing.Union[
+    AutomationStepWaitConfig, AutomationStepEmailConfig, AutomationStepMessageConfig, AutomationStepBranchConfig
+]

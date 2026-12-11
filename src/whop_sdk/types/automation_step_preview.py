@@ -11,7 +11,12 @@ from .automation_step_preview_outcome import AutomationStepPreviewOutcome
 class AutomationStepPreview(UniversalBaseModel):
     action_type: AutomationStepPreviewActionType = pydantic.Field()
     """
-    The step's action type: `email` or `message`.
+    The step's action type: `email`, `message` or `logic_branch`.
+    """
+
+    branch: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The branch the member takes. `null` unless a `logic_branch` step branched.
     """
 
     html: typing.Optional[str] = pydantic.Field(default=None)
@@ -21,7 +26,7 @@ class AutomationStepPreview(UniversalBaseModel):
 
     outcome: AutomationStepPreviewOutcome = pydantic.Field()
     """
-    What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation.
+    What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches.
     """
 
     preheader: typing.Optional[str] = pydantic.Field(default=None)

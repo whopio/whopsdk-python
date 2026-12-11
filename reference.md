@@ -10477,7 +10477,7 @@ client.automation_enrollments.cancel(
 <dl>
 <dd>
 
-Lists automation steps. With `automation_id`, lists one version of that automation in the order its steps run: the draft version unless `version` names another. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by `key`.
+Lists automation steps. With `automation_id`, lists one version of that automation in the order its steps run: the draft version unless `version` names another. The steps on each branch of a `logic_branch` step come directly after it. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by `key`.
 </dd>
 </dl>
 </dd>
@@ -10612,7 +10612,7 @@ client.automation_steps.list()
 <dl>
 <dd>
 
-Adds a step to an automation's draft version, directly after `previous_step_id`, or first when it's left out. The step that held that position now runs after the new one. Steps can't be moved, so add each one where it belongs. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
+Adds a step to an automation's draft version, directly after `previous_step_id`, or first when it's left out. The step that held that position now runs after the new one, on the first branch of a new `logic_branch` step. Steps can't be moved, so add each one where it belongs. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
 </dd>
 </dl>
 </dd>
@@ -10654,7 +10654,7 @@ client.automation_steps.create(
 <dl>
 <dd>
 
-**action_type:** `CreateAutomationStepsRequestActionType` — What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+**action_type:** `CreateAutomationStepsRequestActionType` — What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
     
 </dd>
 </dl>
@@ -10678,6 +10678,14 @@ client.automation_steps.create(
 <dl>
 <dd>
 
+**previous_step_branch:** `typing.Optional[str]` — The branch of `previous_step_id` the new step runs on, as that step's `config.branches` spells it. Required when the previous step is a `logic_branch`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **previous_step_id:** `typing.Optional[str]` — ID of the draft step the new one runs after, prefixed `atos_`. Leave it out to make the new step run first.
     
 </dd>
@@ -10686,7 +10694,7 @@ client.automation_steps.create(
 <dl>
 <dd>
 
-**source_code:** `typing.Optional[str]` — An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
+**source_code:** `typing.Optional[str]` — An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written.
     
 </dd>
 </dl>
@@ -10791,7 +10799,7 @@ client.automation_steps.retrieve(
 <dl>
 <dd>
 
-Deletes a step of the draft version. The step after it runs in its place. Members already in the automation aren't affected until the draft is published.
+Deletes a step of the draft version. The step after it runs in its place. Deleting a `logic_branch` step also deletes the steps on its branches. Members already in the automation aren't affected until the draft is published.
 </dd>
 </dl>
 </dd>
@@ -10864,7 +10872,7 @@ client.automation_steps.delete(
 <dl>
 <dd>
 
-Edits a step of the draft version. A published version's steps never change; edit the same `key` in the draft instead. `previous_step_id` can't change. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
+Edits a step of the draft version. A published version's steps never change. Edit the same `key` in the draft instead. `previous_step_id` and `previous_step_branch` can't change. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
 </dd>
 </dl>
 </dd>
@@ -10913,7 +10921,7 @@ client.automation_steps.update(
 <dl>
 <dd>
 
-**action_type:** `typing.Optional[UpdateAutomationStepsRequestActionType]` — What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+**action_type:** `typing.Optional[UpdateAutomationStepsRequestActionType]` — What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
     
 </dd>
 </dl>
@@ -10929,7 +10937,7 @@ client.automation_steps.update(
 <dl>
 <dd>
 
-**source_code:** `typing.Optional[str]` — An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
+**source_code:** `typing.Optional[str]` — An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written.
     
 </dd>
 </dl>
@@ -10961,7 +10969,7 @@ client.automation_steps.update(
 <dl>
 <dd>
 
-Runs an `email` or `message` step's code for one member, as if they had reached it, and returns what it would send. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold except `payout:account:read`, so previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
+Runs an `email`, `message` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
 </dd>
 </dl>
 </dd>

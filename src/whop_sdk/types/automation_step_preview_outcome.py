@@ -2,4 +2,4 @@
 
 import typing
 
-AutomationStepPreviewOutcome = typing.Union[typing.Literal["sent", "skipped", "exited"], typing.Any]
+AutomationStepPreviewOutcome = typing.Union[typing.Literal["sent", "skipped", "exited", "branched"], typing.Any]

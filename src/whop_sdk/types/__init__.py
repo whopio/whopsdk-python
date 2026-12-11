@@ -296,6 +296,7 @@ if typing.TYPE_CHECKING:
     from .automation_status import AutomationStatus
     from .automation_step import AutomationStep
     from .automation_step_action_type import AutomationStepActionType
+    from .automation_step_branch_config import AutomationStepBranchConfig
     from .automation_step_config import AutomationStepConfig
     from .automation_step_email_address_sender import AutomationStepEmailAddressSender
     from .automation_step_email_config import AutomationStepEmailConfig
@@ -2097,6 +2098,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AutomationStatus": ".automation_status",
     "AutomationStep": ".automation_step",
     "AutomationStepActionType": ".automation_step_action_type",
+    "AutomationStepBranchConfig": ".automation_step_branch_config",
     "AutomationStepConfig": ".automation_step_config",
     "AutomationStepEmailAddressSender": ".automation_step_email_address_sender",
     "AutomationStepEmailConfig": ".automation_step_email_config",
@@ -3786,6 +3788,7 @@ __all__ = [
     "AutomationStatus",
     "AutomationStep",
     "AutomationStepActionType",
+    "AutomationStepBranchConfig",
     "AutomationStepConfig",
     "AutomationStepEmailAddressSender",
     "AutomationStepEmailConfig",
