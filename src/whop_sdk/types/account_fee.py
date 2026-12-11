@@ -56,7 +56,7 @@ class AccountFee(UniversalBaseModel):
 
     region: typing.Optional[AccountFeeRegion] = pydantic.Field(default=None)
     """
-    The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region.
+    The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region.
     """
 
     regions: typing.Dict[str, AccountFeeRegionalRate] = pydantic.Field()
