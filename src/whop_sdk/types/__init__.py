@@ -1469,6 +1469,7 @@ if typing.TYPE_CHECKING:
     from .product_dimensions_unit import ProductDimensionsUnit
     from .product_experience import ProductExperience
     from .product_experience_app import ProductExperienceApp
+    from .product_faq import ProductFaq
     from .product_gallery_image import ProductGalleryImage
     from .product_global_affiliate_status import ProductGlobalAffiliateStatus
     from .product_legacy import ProductLegacy
@@ -1479,6 +1480,8 @@ if typing.TYPE_CHECKING:
     from .product_list_item import ProductListItem
     from .product_marketplace_status import ProductMarketplaceStatus
     from .product_member_affiliate_status import ProductMemberAffiliateStatus
+    from .product_page_config import ProductPageConfig
+    from .product_page_config_accent_color import ProductPageConfigAccentColor
     from .product_public_variant import ProductPublicVariant
     from .product_public_variant_billing_type import ProductPublicVariantBillingType
     from .product_public_variant_visibility import ProductPublicVariantVisibility
@@ -3140,6 +3143,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProductDimensionsUnit": ".product_dimensions_unit",
     "ProductExperience": ".product_experience",
     "ProductExperienceApp": ".product_experience_app",
+    "ProductFaq": ".product_faq",
     "ProductGalleryImage": ".product_gallery_image",
     "ProductGlobalAffiliateStatus": ".product_global_affiliate_status",
     "ProductLegacy": ".product_legacy",
@@ -3150,6 +3154,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ProductListItem": ".product_list_item",
     "ProductMarketplaceStatus": ".product_marketplace_status",
     "ProductMemberAffiliateStatus": ".product_member_affiliate_status",
+    "ProductPageConfig": ".product_page_config",
+    "ProductPageConfigAccentColor": ".product_page_config_accent_color",
     "ProductPublicVariant": ".product_public_variant",
     "ProductPublicVariantBillingType": ".product_public_variant_billing_type",
     "ProductPublicVariantVisibility": ".product_public_variant_visibility",
@@ -4833,6 +4839,7 @@ __all__ = [
     "ProductDimensionsUnit",
     "ProductExperience",
     "ProductExperienceApp",
+    "ProductFaq",
     "ProductGalleryImage",
     "ProductGlobalAffiliateStatus",
     "ProductLegacy",
@@ -4843,6 +4850,8 @@ __all__ = [
     "ProductListItem",
     "ProductMarketplaceStatus",
     "ProductMemberAffiliateStatus",
+    "ProductPageConfig",
+    "ProductPageConfigAccentColor",
     "ProductPublicVariant",
     "ProductPublicVariantBillingType",
     "ProductPublicVariantVisibility",

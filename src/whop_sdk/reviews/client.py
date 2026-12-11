@@ -36,6 +36,7 @@ class ReviewsClient:
         account_id: typing.Optional[str] = None,
         product_id: typing.Optional[str] = None,
         min_stars: typing.Optional[int] = None,
+        pinned: typing.Optional[bool] = None,
         max_stars: typing.Optional[int] = None,
         created_before: typing.Optional[dt.datetime] = None,
         created_after: typing.Optional[dt.datetime] = None,
@@ -62,6 +63,9 @@ class ReviewsClient:
 
         min_stars : typing.Optional[int]
             The minimum star rating to include in results, from 1 to 5 inclusive.
+
+        pinned : typing.Optional[bool]
+            Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
 
         max_stars : typing.Optional[int]
             The maximum star rating to include in results, from 1 to 5 inclusive.
@@ -127,6 +131,7 @@ class ReviewsClient:
             account_id=account_id,
             product_id=product_id,
             min_stars=min_stars,
+            pinned=pinned,
             max_stars=max_stars,
             created_before=created_before,
             created_after=created_after,
@@ -229,6 +234,7 @@ class AsyncReviewsClient:
         account_id: typing.Optional[str] = None,
         product_id: typing.Optional[str] = None,
         min_stars: typing.Optional[int] = None,
+        pinned: typing.Optional[bool] = None,
         max_stars: typing.Optional[int] = None,
         created_before: typing.Optional[dt.datetime] = None,
         created_after: typing.Optional[dt.datetime] = None,
@@ -255,6 +261,9 @@ class AsyncReviewsClient:
 
         min_stars : typing.Optional[int]
             The minimum star rating to include in results, from 1 to 5 inclusive.
+
+        pinned : typing.Optional[bool]
+            Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
 
         max_stars : typing.Optional[int]
             The maximum star rating to include in results, from 1 to 5 inclusive.
@@ -329,6 +338,7 @@ class AsyncReviewsClient:
             account_id=account_id,
             product_id=product_id,
             min_stars=min_stars,
+            pinned=pinned,
             max_stars=max_stars,
             created_before=created_before,
             created_after=created_after,

@@ -3919,6 +3919,7 @@ src/whop_sdk/types/product_dimensions.py
 src/whop_sdk/types/product_dimensions_unit.py
 src/whop_sdk/types/product_experience.py
 src/whop_sdk/types/product_experience_app.py
+src/whop_sdk/types/product_faq.py
 src/whop_sdk/types/product_gallery_image.py
 src/whop_sdk/types/product_global_affiliate_status.py
 src/whop_sdk/types/product_legacy.py
@@ -3929,6 +3930,8 @@ src/whop_sdk/types/product_legacy_product_tax_code.py
 src/whop_sdk/types/product_list_item.py
 src/whop_sdk/types/product_marketplace_status.py
 src/whop_sdk/types/product_member_affiliate_status.py
+src/whop_sdk/types/product_page_config.py
+src/whop_sdk/types/product_page_config_accent_color.py
 src/whop_sdk/types/product_public_variant.py
 src/whop_sdk/types/product_public_variant_billing_type.py
 src/whop_sdk/types/product_public_variant_visibility.py

@@ -36,6 +36,11 @@ class ReviewListItem(UniversalBaseModel):
     Whether the reviewer paid for the product. Null if the payment status is unknown.
     """
 
+    pinned: bool = pydantic.Field()
+    """
+    Whether the account pinned this review to its store page.
+    """
+
     published_at: typing.Optional[str] = pydantic.Field(default=None)
     """
     When the review was published, as an ISO 8601 timestamp. Null if unknown.

@@ -7,10 +7,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .product_custom_cta import ProductCustomCta
 from .product_dimensions import ProductDimensions
 from .product_experience import ProductExperience
+from .product_faq import ProductFaq
 from .product_gallery_image import ProductGalleryImage
 from .product_global_affiliate_status import ProductGlobalAffiliateStatus
 from .product_marketplace_status import ProductMarketplaceStatus
 from .product_member_affiliate_status import ProductMemberAffiliateStatus
+from .product_page_config import ProductPageConfig
 from .product_public_variant import ProductPublicVariant
 from .product_tax_category import ProductTaxCategory
 from .product_tax_category_set_by import ProductTaxCategorySetBy
@@ -27,6 +29,11 @@ class Product(UniversalBaseModel):
     average_review_rating: float = pydantic.Field()
     """
     Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available.
+    """
+
+    business_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the [business types and industries glossary](/api-reference/accounts/account#business-types-and-industries-glossary) for valid values. `null` when neither is classified.
     """
 
     collect_shipping_address: bool = pydantic.Field()
@@ -75,6 +82,7 @@ class Product(UniversalBaseModel):
     External identifier stored on the product for your own reference.
     """
 
+    faq: typing.List[ProductFaq]
     gallery_images: typing.List[ProductGalleryImage]
     global_affiliate_percentage: typing.Optional[float] = pydantic.Field(default=None)
     """
@@ -94,6 +102,11 @@ class Product(UniversalBaseModel):
     id: str = pydantic.Field()
     """
     Product ID, prefixed `prod_`.
+    """
+
+    industry_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Industry type the product belongs to, within its `business_type`. It comes from the product's category, and is the account's own industry type when the category allows it. `null` when neither is classified.
     """
 
     labels: typing.List[str]
@@ -130,6 +143,11 @@ class Product(UniversalBaseModel):
     owner_user: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
     User who owns the account selling this product.
+    """
+
+    product_page_config: ProductPageConfig = pydantic.Field()
+    """
+    Display settings of the product page.
     """
 
     product_tax_code: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)

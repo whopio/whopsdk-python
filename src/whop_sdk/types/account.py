@@ -44,6 +44,11 @@ class Account(UniversalBaseModel):
     Lifetime charged ad spend for the account, in USD. Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
     """
 
+    average_review_rating: float = pydantic.Field()
+    """
+    Average star rating across this account's published reviews, from `1.0` to `5.0`. Returns `0.0` when the account has no published reviews.
+    """
+
     balances: typing.List[AccountBalanceToken]
     banner_image_url: typing.Optional[str] = pydantic.Field(default=None)
     """
@@ -263,6 +268,11 @@ class Account(UniversalBaseModel):
     product_tax_code: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
     Default tax code for the account's products. `null` when the account has no default tax code.
+    """
+
+    published_reviews_count: int = pydantic.Field()
+    """
+    Published customer reviews across this account's products.
     """
 
     recommended_actions: typing.Optional[typing.List[AccountRecommendedAction]] = pydantic.Field(default=None)

@@ -43,6 +43,11 @@ class Review(UniversalBaseModel):
     Whether the reviewer paid for the product. Null if the payment status is unknown.
     """
 
+    pinned: bool = pydantic.Field()
+    """
+    Whether the account pinned this review to its store page.
+    """
+
     product: ReviewProduct = pydantic.Field()
     """
     The product that this review was written for.
