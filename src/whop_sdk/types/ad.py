@@ -14,6 +14,7 @@ from .ad_platform_issue import AdPlatformIssue
 from .ad_result_event import AdResultEvent
 from .ad_status import AdStatus
 from .ad_text import AdText
+from .file import File
 
 
 class Ad(UniversalBaseModel):
@@ -227,6 +228,7 @@ class Ad(UniversalBaseModel):
     The number of unique people who saw this.
     """
 
+    reference_files: typing.List[File]
     result_event: typing.Optional[AdResultEvent] = pydantic.Field(default=None)
     """
     The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.

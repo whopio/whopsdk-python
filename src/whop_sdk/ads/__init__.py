@@ -15,6 +15,7 @@ if typing.TYPE_CHECKING:
         CreateAdsRequestDescriptionsItem,
         CreateAdsRequestHeadlinesItem,
         CreateAdsRequestPrimaryTextsItem,
+        CreateAdsRequestReferenceFilesItem,
         DeclineAdsRequestReason,
         DeleteAdsResponse,
         DuplicateAdsResponse,
@@ -50,6 +51,7 @@ if typing.TYPE_CHECKING:
         UpdateAdsRequestDescriptionsItem,
         UpdateAdsRequestHeadlinesItem,
         UpdateAdsRequestPrimaryTextsItem,
+        UpdateAdsRequestReferenceFilesItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "AppealAdsRequestType": ".types",
@@ -60,6 +62,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdsRequestDescriptionsItem": ".types",
     "CreateAdsRequestHeadlinesItem": ".types",
     "CreateAdsRequestPrimaryTextsItem": ".types",
+    "CreateAdsRequestReferenceFilesItem": ".types",
     "DeclineAdsRequestReason": ".types",
     "DeleteAdsResponse": ".types",
     "DuplicateAdsResponse": ".types",
@@ -95,6 +98,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAdsRequestDescriptionsItem": ".types",
     "UpdateAdsRequestHeadlinesItem": ".types",
     "UpdateAdsRequestPrimaryTextsItem": ".types",
+    "UpdateAdsRequestReferenceFilesItem": ".types",
 }
 
 
@@ -128,6 +132,7 @@ __all__ = [
     "CreateAdsRequestDescriptionsItem",
     "CreateAdsRequestHeadlinesItem",
     "CreateAdsRequestPrimaryTextsItem",
+    "CreateAdsRequestReferenceFilesItem",
     "DeclineAdsRequestReason",
     "DeleteAdsResponse",
     "DuplicateAdsResponse",
@@ -163,4 +168,5 @@ __all__ = [
     "UpdateAdsRequestDescriptionsItem",
     "UpdateAdsRequestHeadlinesItem",
     "UpdateAdsRequestPrimaryTextsItem",
+    "UpdateAdsRequestReferenceFilesItem",
 ]

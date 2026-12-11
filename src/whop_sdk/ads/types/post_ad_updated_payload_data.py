@@ -9,6 +9,7 @@ from ...types.ad_creative import AdCreative
 from ...types.ad_entity_reference import AdEntityReference
 from ...types.ad_platform_issue import AdPlatformIssue
 from ...types.ad_text import AdText
+from ...types.file import File
 from .post_ad_updated_payload_data_call_to_action import PostAdUpdatedPayloadDataCallToAction
 from .post_ad_updated_payload_data_decline_reason import PostAdUpdatedPayloadDataDeclineReason
 from .post_ad_updated_payload_data_delivery_status import PostAdUpdatedPayloadDataDeliveryStatus
@@ -71,6 +72,7 @@ class PostAdUpdatedPayloadData(UniversalBaseModel):
 
     issues: typing.List[AdPlatformIssue]
     primary_texts: typing.List[AdText]
+    reference_files: typing.List[File]
     status: PostAdUpdatedPayloadDataStatus = pydantic.Field()
     """
     Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.

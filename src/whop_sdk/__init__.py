@@ -1976,6 +1976,7 @@ if typing.TYPE_CHECKING:
         CreateAdsRequestDescriptionsItem,
         CreateAdsRequestHeadlinesItem,
         CreateAdsRequestPrimaryTextsItem,
+        CreateAdsRequestReferenceFilesItem,
         DeclineAdsRequestReason,
         DeleteAdsResponse,
         DuplicateAdsResponse,
@@ -2011,6 +2012,7 @@ if typing.TYPE_CHECKING:
         UpdateAdsRequestDescriptionsItem,
         UpdateAdsRequestHeadlinesItem,
         UpdateAdsRequestPrimaryTextsItem,
+        UpdateAdsRequestReferenceFilesItem,
     )
     from .affiliates import ListAffiliatesResponse
     from .ai_chats import CreateAiChatsRequestMessageAttachmentsItem, ListAiChatsResponse, ListAiChatsResponsePageInfo
@@ -4376,6 +4378,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdsRequestDescriptionsItem": ".ads",
     "CreateAdsRequestHeadlinesItem": ".ads",
     "CreateAdsRequestPrimaryTextsItem": ".ads",
+    "CreateAdsRequestReferenceFilesItem": ".ads",
     "CreateAiChatsRequestMessageAttachmentsItem": ".ai_chats",
     "CreateAimerceExternalAccount": ".types",
     "CreateApiKeysRequestApiVersionDate": ".api_keys",
@@ -7155,6 +7158,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAdsRequestDescriptionsItem": ".ads",
     "UpdateAdsRequestHeadlinesItem": ".ads",
     "UpdateAdsRequestPrimaryTextsItem": ".ads",
+    "UpdateAdsRequestReferenceFilesItem": ".ads",
     "UpdateApiKeysRequestApiVersionDate": ".api_keys",
     "UpdateApiKeysRequestPermissions": ".api_keys",
     "UpdateApiKeysRequestPermissionsStatementsItem": ".api_keys",
@@ -8064,6 +8068,7 @@ __all__ = [
     "CreateAdsRequestDescriptionsItem",
     "CreateAdsRequestHeadlinesItem",
     "CreateAdsRequestPrimaryTextsItem",
+    "CreateAdsRequestReferenceFilesItem",
     "CreateAiChatsRequestMessageAttachmentsItem",
     "CreateAimerceExternalAccount",
     "CreateApiKeysRequestApiVersionDate",
@@ -10843,6 +10848,7 @@ __all__ = [
     "UpdateAdsRequestDescriptionsItem",
     "UpdateAdsRequestHeadlinesItem",
     "UpdateAdsRequestPrimaryTextsItem",
+    "UpdateAdsRequestReferenceFilesItem",
     "UpdateApiKeysRequestApiVersionDate",
     "UpdateApiKeysRequestPermissions",
     "UpdateApiKeysRequestPermissionsStatementsItem",

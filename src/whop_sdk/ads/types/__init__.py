@@ -14,6 +14,7 @@ if typing.TYPE_CHECKING:
     from .create_ads_request_descriptions_item import CreateAdsRequestDescriptionsItem
     from .create_ads_request_headlines_item import CreateAdsRequestHeadlinesItem
     from .create_ads_request_primary_texts_item import CreateAdsRequestPrimaryTextsItem
+    from .create_ads_request_reference_files_item import CreateAdsRequestReferenceFilesItem
     from .decline_ads_request_reason import DeclineAdsRequestReason
     from .delete_ads_response import DeleteAdsResponse
     from .duplicate_ads_response import DuplicateAdsResponse
@@ -49,6 +50,7 @@ if typing.TYPE_CHECKING:
     from .update_ads_request_descriptions_item import UpdateAdsRequestDescriptionsItem
     from .update_ads_request_headlines_item import UpdateAdsRequestHeadlinesItem
     from .update_ads_request_primary_texts_item import UpdateAdsRequestPrimaryTextsItem
+    from .update_ads_request_reference_files_item import UpdateAdsRequestReferenceFilesItem
 _dynamic_imports: typing.Dict[str, str] = {
     "AppealAdsRequestType": ".appeal_ads_request_type",
     "CreateAdsRequestCallToAction": ".create_ads_request_call_to_action",
@@ -58,6 +60,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAdsRequestDescriptionsItem": ".create_ads_request_descriptions_item",
     "CreateAdsRequestHeadlinesItem": ".create_ads_request_headlines_item",
     "CreateAdsRequestPrimaryTextsItem": ".create_ads_request_primary_texts_item",
+    "CreateAdsRequestReferenceFilesItem": ".create_ads_request_reference_files_item",
     "DeclineAdsRequestReason": ".decline_ads_request_reason",
     "DeleteAdsResponse": ".delete_ads_response",
     "DuplicateAdsResponse": ".duplicate_ads_response",
@@ -93,6 +96,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAdsRequestDescriptionsItem": ".update_ads_request_descriptions_item",
     "UpdateAdsRequestHeadlinesItem": ".update_ads_request_headlines_item",
     "UpdateAdsRequestPrimaryTextsItem": ".update_ads_request_primary_texts_item",
+    "UpdateAdsRequestReferenceFilesItem": ".update_ads_request_reference_files_item",
 }
 
 
@@ -126,6 +130,7 @@ __all__ = [
     "CreateAdsRequestDescriptionsItem",
     "CreateAdsRequestHeadlinesItem",
     "CreateAdsRequestPrimaryTextsItem",
+    "CreateAdsRequestReferenceFilesItem",
     "DeclineAdsRequestReason",
     "DeleteAdsResponse",
     "DuplicateAdsResponse",
@@ -161,4 +166,5 @@ __all__ = [
     "UpdateAdsRequestDescriptionsItem",
     "UpdateAdsRequestHeadlinesItem",
     "UpdateAdsRequestPrimaryTextsItem",
+    "UpdateAdsRequestReferenceFilesItem",
 ]

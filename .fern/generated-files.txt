@@ -383,6 +383,7 @@ src/whop_sdk/ads/types/create_ads_request_creatives_item_format.py
 src/whop_sdk/ads/types/create_ads_request_descriptions_item.py
 src/whop_sdk/ads/types/create_ads_request_headlines_item.py
 src/whop_sdk/ads/types/create_ads_request_primary_texts_item.py
+src/whop_sdk/ads/types/create_ads_request_reference_files_item.py
 src/whop_sdk/ads/types/decline_ads_request_reason.py
 src/whop_sdk/ads/types/delete_ads_response.py
 src/whop_sdk/ads/types/duplicate_ads_response.py
@@ -418,6 +419,7 @@ src/whop_sdk/ads/types/update_ads_request_creatives_item_format.py
 src/whop_sdk/ads/types/update_ads_request_descriptions_item.py
 src/whop_sdk/ads/types/update_ads_request_headlines_item.py
 src/whop_sdk/ads/types/update_ads_request_primary_texts_item.py
+src/whop_sdk/ads/types/update_ads_request_reference_files_item.py
 src/whop_sdk/affiliates/__init__.py
 src/whop_sdk/affiliates/client.py
 src/whop_sdk/affiliates/overrides/__init__.py

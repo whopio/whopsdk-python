@@ -27,6 +27,7 @@ from .types.create_ads_request_creatives_item import CreateAdsRequestCreativesIt
 from .types.create_ads_request_descriptions_item import CreateAdsRequestDescriptionsItem
 from .types.create_ads_request_headlines_item import CreateAdsRequestHeadlinesItem
 from .types.create_ads_request_primary_texts_item import CreateAdsRequestPrimaryTextsItem
+from .types.create_ads_request_reference_files_item import CreateAdsRequestReferenceFilesItem
 from .types.decline_ads_request_reason import DeclineAdsRequestReason
 from .types.delete_ads_response import DeleteAdsResponse
 from .types.duplicate_ads_response import DuplicateAdsResponse
@@ -46,6 +47,7 @@ from .types.update_ads_request_creatives_item import UpdateAdsRequestCreativesIt
 from .types.update_ads_request_descriptions_item import UpdateAdsRequestDescriptionsItem
 from .types.update_ads_request_headlines_item import UpdateAdsRequestHeadlinesItem
 from .types.update_ads_request_primary_texts_item import UpdateAdsRequestPrimaryTextsItem
+from .types.update_ads_request_reference_files_item import UpdateAdsRequestReferenceFilesItem
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -510,6 +512,7 @@ class RawAdsClient:
         descriptions: typing.Optional[typing.Sequence[CreateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[CreateAdsRequestHeadlinesItem]] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]] = OMIT,
+        reference_files: typing.Optional[typing.Sequence[CreateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
         url: typing.Optional[str] = OMIT,
         url_parameters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -543,6 +546,9 @@ class RawAdsClient:
 
         primary_texts : typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
+
+        reference_files : typing.Optional[typing.Sequence[CreateAdsRequestReferenceFilesItem]]
+            Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
 
         title : typing.Optional[str]
             The display name of the ad.
@@ -584,6 +590,11 @@ class RawAdsClient:
                 "primary_texts": convert_and_respect_annotation_metadata(
                     object_=primary_texts,
                     annotation=typing.Sequence[CreateAdsRequestPrimaryTextsItem],
+                    direction="write",
+                ),
+                "reference_files": convert_and_respect_annotation_metadata(
+                    object_=reference_files,
+                    annotation=typing.Sequence[CreateAdsRequestReferenceFilesItem],
                     direction="write",
                 ),
                 "title": title,
@@ -792,6 +803,7 @@ class RawAdsClient:
         descriptions: typing.Optional[typing.Sequence[UpdateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[UpdateAdsRequestHeadlinesItem]] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]] = OMIT,
+        reference_files: typing.Optional[typing.Sequence[UpdateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
         url: typing.Optional[str] = OMIT,
         url_parameters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -809,7 +821,7 @@ class RawAdsClient:
             The call-to-action button shown on the ad.
 
         creatives : typing.Optional[typing.Sequence[UpdateAdsRequestCreativesItem]]
-            The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.
+            The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.
 
         descriptions : typing.Optional[typing.Sequence[UpdateAdsRequestDescriptionsItem]]
             The description shown on the ad.
@@ -819,6 +831,9 @@ class RawAdsClient:
 
         primary_texts : typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
+
+        reference_files : typing.Optional[typing.Sequence[UpdateAdsRequestReferenceFilesItem]]
+            Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
 
         title : typing.Optional[str]
             The display name of the ad.
@@ -857,6 +872,11 @@ class RawAdsClient:
                 "primary_texts": convert_and_respect_annotation_metadata(
                     object_=primary_texts,
                     annotation=typing.Sequence[UpdateAdsRequestPrimaryTextsItem],
+                    direction="write",
+                ),
+                "reference_files": convert_and_respect_annotation_metadata(
+                    object_=reference_files,
+                    annotation=typing.Sequence[UpdateAdsRequestReferenceFilesItem],
                     direction="write",
                 ),
                 "title": title,
@@ -1810,6 +1830,7 @@ class AsyncRawAdsClient:
         descriptions: typing.Optional[typing.Sequence[CreateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[CreateAdsRequestHeadlinesItem]] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]] = OMIT,
+        reference_files: typing.Optional[typing.Sequence[CreateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
         url: typing.Optional[str] = OMIT,
         url_parameters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -1843,6 +1864,9 @@ class AsyncRawAdsClient:
 
         primary_texts : typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
+
+        reference_files : typing.Optional[typing.Sequence[CreateAdsRequestReferenceFilesItem]]
+            Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
 
         title : typing.Optional[str]
             The display name of the ad.
@@ -1884,6 +1908,11 @@ class AsyncRawAdsClient:
                 "primary_texts": convert_and_respect_annotation_metadata(
                     object_=primary_texts,
                     annotation=typing.Sequence[CreateAdsRequestPrimaryTextsItem],
+                    direction="write",
+                ),
+                "reference_files": convert_and_respect_annotation_metadata(
+                    object_=reference_files,
+                    annotation=typing.Sequence[CreateAdsRequestReferenceFilesItem],
                     direction="write",
                 ),
                 "title": title,
@@ -2092,6 +2121,7 @@ class AsyncRawAdsClient:
         descriptions: typing.Optional[typing.Sequence[UpdateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[UpdateAdsRequestHeadlinesItem]] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]] = OMIT,
+        reference_files: typing.Optional[typing.Sequence[UpdateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
         url: typing.Optional[str] = OMIT,
         url_parameters: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -2109,7 +2139,7 @@ class AsyncRawAdsClient:
             The call-to-action button shown on the ad.
 
         creatives : typing.Optional[typing.Sequence[UpdateAdsRequestCreativesItem]]
-            The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.
+            The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.
 
         descriptions : typing.Optional[typing.Sequence[UpdateAdsRequestDescriptionsItem]]
             The description shown on the ad.
@@ -2119,6 +2149,9 @@ class AsyncRawAdsClient:
 
         primary_texts : typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
+
+        reference_files : typing.Optional[typing.Sequence[UpdateAdsRequestReferenceFilesItem]]
+            Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
 
         title : typing.Optional[str]
             The display name of the ad.
@@ -2157,6 +2190,11 @@ class AsyncRawAdsClient:
                 "primary_texts": convert_and_respect_annotation_metadata(
                     object_=primary_texts,
                     annotation=typing.Sequence[UpdateAdsRequestPrimaryTextsItem],
+                    direction="write",
+                ),
+                "reference_files": convert_and_respect_annotation_metadata(
+                    object_=reference_files,
+                    annotation=typing.Sequence[UpdateAdsRequestReferenceFilesItem],
                     direction="write",
                 ),
                 "title": title,
