@@ -157,12 +157,12 @@ class RawExportsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Export]:
         """
-        Starts an asynchronous export of a resource for an account. Returns the export in `pending`; poll `GET /exports/:id` until `download_url` is set.
+        Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet.
 
         Parameters
         ----------
         resource : CreateExportsRequestResource
-            The resource to export, e.g. `payouts`, `receipts`, or `members`.
+            The resource to export, such as `payouts`, `receipts`, or `members`.
 
         account_id : typing.Optional[str]
             The account to export from, prefixed `biz_`. Defaults to the credential's account.
@@ -171,13 +171,13 @@ class RawExportsClient:
             Column keys to include. Empty means all columns for the resource.
 
         filters : typing.Optional[typing.Dict[str, typing.Any]]
-            Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
+            Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
 
         send_email : typing.Optional[bool]
             Whether to send an email when the export is ready. Defaults to `true`.
 
         timezone : typing.Optional[str]
-            IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
+            IANA timezone for date columns, such as `America/New_York`. Defaults to `UTC`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -270,7 +270,7 @@ class RawExportsClient:
 
     def retrieve(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[Export]:
         """
-        Fetches an export's status and, once complete, its download link.
+        Fetches an export's status and download link. `download_url` is `null` if a completed export has no records.
 
         Parameters
         ----------
@@ -473,12 +473,12 @@ class AsyncRawExportsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Export]:
         """
-        Starts an asynchronous export of a resource for an account. Returns the export in `pending`; poll `GET /exports/:id` until `download_url` is set.
+        Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet.
 
         Parameters
         ----------
         resource : CreateExportsRequestResource
-            The resource to export, e.g. `payouts`, `receipts`, or `members`.
+            The resource to export, such as `payouts`, `receipts`, or `members`.
 
         account_id : typing.Optional[str]
             The account to export from, prefixed `biz_`. Defaults to the credential's account.
@@ -487,13 +487,13 @@ class AsyncRawExportsClient:
             Column keys to include. Empty means all columns for the resource.
 
         filters : typing.Optional[typing.Dict[str, typing.Any]]
-            Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
+            Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
 
         send_email : typing.Optional[bool]
             Whether to send an email when the export is ready. Defaults to `true`.
 
         timezone : typing.Optional[str]
-            IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
+            IANA timezone for date columns, such as `America/New_York`. Defaults to `UTC`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -588,7 +588,7 @@ class AsyncRawExportsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[Export]:
         """
-        Fetches an export's status and, once complete, its download link.
+        Fetches an export's status and download link. `download_url` is `null` if a completed export has no records.
 
         Parameters
         ----------

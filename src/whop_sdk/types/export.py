@@ -16,7 +16,7 @@ class Export(UniversalBaseModel):
 
     download_url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    A short-lived link to download the finished file. `null` until `status` is `completed`, and again once the export has expired.
+    A short-lived link to download the finished file. `null` until `status` is `completed`, when a completed export has no records, or after it expires.
     """
 
     expires_at: str = pydantic.Field()
@@ -36,12 +36,12 @@ class Export(UniversalBaseModel):
 
     resource: ExportResource = pydantic.Field()
     """
-    The resource that was exported, e.g. `receipts`, `members`, or `payouts`.
+    The resource that was exported, such as `receipts`, `members`, or `payouts`.
     """
 
     status: ExportStatus = pydantic.Field()
     """
-    `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted.
+    `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file.
     """
 
     updated_at: str = pydantic.Field()

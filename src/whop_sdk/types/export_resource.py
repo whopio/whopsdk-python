@@ -31,6 +31,7 @@ ExportResource = typing.Union[
         "webhooks",
         "members",
         "receipts",
+        "tax_reports",
         "unclaimed_memberships",
         "memberships",
         "tracking_links",
