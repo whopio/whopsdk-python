@@ -1427,14 +1427,6 @@ client.accounts.update(
 <dl>
 <dd>
 
-**industry_type:** `typing.Optional[typing.Any]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>

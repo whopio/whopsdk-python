@@ -17,11 +17,6 @@ class AppApiKey(UniversalBaseModel):
     The key's secret token, sent as a bearer token to authenticate requests on the app's behalf.
     """
 
-    id: str = pydantic.Field()
-    """
-    The unique identifier for the private api key.
-    """
-
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

@@ -533,7 +533,6 @@ class AccountsClient:
         use_logo_as_opengraph_image_fallback: typing.Optional[bool] = OMIT,
         website: typing.Optional[str] = OMIT,
         whop_partner_enabled: typing.Optional[bool] = OMIT,
-        industry_type: typing.Optional[typing.Any] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Account:
         """
@@ -688,8 +687,6 @@ class AccountsClient:
         whop_partner_enabled : typing.Optional[bool]
             Set to `true` to turn on Whop Partner mode for the account, so its team can refer businesses and the account is paid partner commission on their sales. Recorded once; `false` is rejected. Only a verified Whop Partner can turn it on.
 
-        industry_type : typing.Optional[typing.Any]
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -761,7 +758,6 @@ class AccountsClient:
             use_logo_as_opengraph_image_fallback=use_logo_as_opengraph_image_fallback,
             website=website,
             whop_partner_enabled=whop_partner_enabled,
-            industry_type=industry_type,
             request_options=request_options,
         )
         return _response.data
@@ -1618,7 +1614,6 @@ class AsyncAccountsClient:
         use_logo_as_opengraph_image_fallback: typing.Optional[bool] = OMIT,
         website: typing.Optional[str] = OMIT,
         whop_partner_enabled: typing.Optional[bool] = OMIT,
-        industry_type: typing.Optional[typing.Any] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Account:
         """
@@ -1773,8 +1768,6 @@ class AsyncAccountsClient:
         whop_partner_enabled : typing.Optional[bool]
             Set to `true` to turn on Whop Partner mode for the account, so its team can refer businesses and the account is paid partner commission on their sales. Recorded once; `false` is rejected. Only a verified Whop Partner can turn it on.
 
-        industry_type : typing.Optional[typing.Any]
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1854,7 +1847,6 @@ class AsyncAccountsClient:
             use_logo_as_opengraph_image_fallback=use_logo_as_opengraph_image_fallback,
             website=website,
             whop_partner_enabled=whop_partner_enabled,
-            industry_type=industry_type,
             request_options=request_options,
         )
         return _response.data
