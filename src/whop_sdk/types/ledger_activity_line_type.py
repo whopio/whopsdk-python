@@ -158,6 +158,8 @@ LedgerActivityLineType = typing.Union[
         "card_interchange",
         "platform_interchange_share_expense",
         "platform_interchange_share_payable",
+        "card_issuing_fee",
+        "psp_card_issuing_fee",
         "account_settlement",
         "currency_conversion_outgoing",
         "currency_conversion_incoming",
