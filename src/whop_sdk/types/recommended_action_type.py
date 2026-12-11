@@ -6,6 +6,8 @@ RecommendedActionType = typing.Union[
     typing.Literal[
         "create_message_automation",
         "create_email_automation",
+        "optimize_message_automation",
+        "optimize_email_automation",
         "improve_landing_page",
         "fix_broken_website",
         "improve_seo",

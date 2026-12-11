@@ -3,6 +3,7 @@
 import typing
 
 from .recommended_action_ad_video_preview import RecommendedActionAdVideoPreview
+from .recommended_action_automation_preview import RecommendedActionAutomationPreview
 from .recommended_action_checkout_change_preview import RecommendedActionCheckoutChangePreview
 from .recommended_action_email_preview import RecommendedActionEmailPreview
 from .recommended_action_website_preview import RecommendedActionWebsitePreview
@@ -12,4 +13,5 @@ RecommendedActionPreview = typing.Union[
     RecommendedActionCheckoutChangePreview,
     RecommendedActionEmailPreview,
     RecommendedActionAdVideoPreview,
+    RecommendedActionAutomationPreview,
 ]
