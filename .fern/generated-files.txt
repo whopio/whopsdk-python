@@ -3966,6 +3966,8 @@ src/whop_sdk/types/recommended_action_ad_video_preview.py
 src/whop_sdk/types/recommended_action_ad_video_preview_call_to_action.py
 src/whop_sdk/types/recommended_action_automation_preview.py
 src/whop_sdk/types/recommended_action_automation_preview_trigger_event.py
+src/whop_sdk/types/recommended_action_blast_audience.py
+src/whop_sdk/types/recommended_action_blast_preview.py
 src/whop_sdk/types/recommended_action_changed_resource.py
 src/whop_sdk/types/recommended_action_changed_resource_resource_type.py
 src/whop_sdk/types/recommended_action_checkout_change_preview.py

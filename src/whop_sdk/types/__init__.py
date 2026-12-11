@@ -1518,6 +1518,8 @@ if typing.TYPE_CHECKING:
     from .recommended_action_ad_video_preview_call_to_action import RecommendedActionAdVideoPreviewCallToAction
     from .recommended_action_automation_preview import RecommendedActionAutomationPreview
     from .recommended_action_automation_preview_trigger_event import RecommendedActionAutomationPreviewTriggerEvent
+    from .recommended_action_blast_audience import RecommendedActionBlastAudience
+    from .recommended_action_blast_preview import RecommendedActionBlastPreview
     from .recommended_action_changed_resource import RecommendedActionChangedResource
     from .recommended_action_changed_resource_resource_type import RecommendedActionChangedResourceResourceType
     from .recommended_action_checkout_change_preview import RecommendedActionCheckoutChangePreview
@@ -3187,6 +3189,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecommendedActionAdVideoPreviewCallToAction": ".recommended_action_ad_video_preview_call_to_action",
     "RecommendedActionAutomationPreview": ".recommended_action_automation_preview",
     "RecommendedActionAutomationPreviewTriggerEvent": ".recommended_action_automation_preview_trigger_event",
+    "RecommendedActionBlastAudience": ".recommended_action_blast_audience",
+    "RecommendedActionBlastPreview": ".recommended_action_blast_preview",
     "RecommendedActionChangedResource": ".recommended_action_changed_resource",
     "RecommendedActionChangedResourceResourceType": ".recommended_action_changed_resource_resource_type",
     "RecommendedActionCheckoutChangePreview": ".recommended_action_checkout_change_preview",
@@ -4878,6 +4882,8 @@ __all__ = [
     "RecommendedActionAdVideoPreviewCallToAction",
     "RecommendedActionAutomationPreview",
     "RecommendedActionAutomationPreviewTriggerEvent",
+    "RecommendedActionBlastAudience",
+    "RecommendedActionBlastPreview",
     "RecommendedActionChangedResource",
     "RecommendedActionChangedResourceResourceType",
     "RecommendedActionCheckoutChangePreview",
