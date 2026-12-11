@@ -21,6 +21,9 @@ if typing.TYPE_CHECKING:
     from .list_accounts_request_status import ListAccountsRequestStatus
     from .list_accounts_response import ListAccountsResponse
     from .list_accounts_response_page_info import ListAccountsResponsePageInfo
+    from .post_account_deleted_payload import PostAccountDeletedPayload
+    from .post_account_deleted_payload_api_version import PostAccountDeletedPayloadApiVersion
+    from .post_account_deleted_payload_type import PostAccountDeletedPayloadType
     from .post_account_updated_payload import PostAccountUpdatedPayload
     from .post_account_updated_payload_api_version import PostAccountUpdatedPayloadApiVersion
     from .post_account_updated_payload_type import PostAccountUpdatedPayloadType
@@ -79,6 +82,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListAccountsRequestStatus": ".list_accounts_request_status",
     "ListAccountsResponse": ".list_accounts_response",
     "ListAccountsResponsePageInfo": ".list_accounts_response_page_info",
+    "PostAccountDeletedPayload": ".post_account_deleted_payload",
+    "PostAccountDeletedPayloadApiVersion": ".post_account_deleted_payload_api_version",
+    "PostAccountDeletedPayloadType": ".post_account_deleted_payload_type",
     "PostAccountUpdatedPayload": ".post_account_updated_payload",
     "PostAccountUpdatedPayloadApiVersion": ".post_account_updated_payload_api_version",
     "PostAccountUpdatedPayloadType": ".post_account_updated_payload_type",
@@ -153,6 +159,9 @@ __all__ = [
     "ListAccountsRequestStatus",
     "ListAccountsResponse",
     "ListAccountsResponsePageInfo",
+    "PostAccountDeletedPayload",
+    "PostAccountDeletedPayloadApiVersion",
+    "PostAccountDeletedPayloadType",
     "PostAccountUpdatedPayload",
     "PostAccountUpdatedPayloadApiVersion",
     "PostAccountUpdatedPayloadType",

@@ -5,6 +5,7 @@ import typing
 WebhookEventsItem = typing.Union[
     typing.Literal[
         "account.updated",
+        "account.deleted",
         "account.financing_approved",
         "account.financing_denied",
         "account.financing_disabled",

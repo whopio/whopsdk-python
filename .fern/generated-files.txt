@@ -212,6 +212,9 @@ src/whop_sdk/accounts/types/list_accounts_request_order.py
 src/whop_sdk/accounts/types/list_accounts_request_status.py
 src/whop_sdk/accounts/types/list_accounts_response.py
 src/whop_sdk/accounts/types/list_accounts_response_page_info.py
+src/whop_sdk/accounts/types/post_account_deleted_payload.py
+src/whop_sdk/accounts/types/post_account_deleted_payload_api_version.py
+src/whop_sdk/accounts/types/post_account_deleted_payload_type.py
 src/whop_sdk/accounts/types/post_account_updated_payload.py
 src/whop_sdk/accounts/types/post_account_updated_payload_api_version.py
 src/whop_sdk/accounts/types/post_account_updated_payload_type.py
