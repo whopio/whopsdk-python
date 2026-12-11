@@ -98,7 +98,7 @@ class PaymentInputVariant(UniversalBaseModel):
 
     title: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Variant title.
+    Variant title. Maximum 80 characters.
     """
 
     trial_period_days: typing.Optional[int] = pydantic.Field(default=None)
