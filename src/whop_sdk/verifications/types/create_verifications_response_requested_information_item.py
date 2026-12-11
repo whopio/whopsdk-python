@@ -25,6 +25,11 @@ class CreateVerificationsResponseRequestedInformationItem(UniversalBaseModel):
     URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available.
     """
 
+    allows_non_us_address: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia.
+    """
+
     alternative_document_label: typing.Optional[str] = pydantic.Field(default=None)
     """
     A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted.
