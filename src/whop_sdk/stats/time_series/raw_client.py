@@ -157,7 +157,7 @@ class RawTimeSeriesClient:
             Select the source currency or asset on metrics that list currency. For transaction metrics, for example currency=eur, values are reported without conversion. For market_prices, use btc or xaut and convert_to=usd. Pair with breakdown_by=currency to split a metric by currency.
 
         time_zone : typing.Optional[str]
-            IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+            IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
 
         payment_method : typing.Optional[str]
             Filter to a single payment method, for example card or crypto. Available on metrics that list payment_method.
@@ -852,7 +852,7 @@ class AsyncRawTimeSeriesClient:
             Select the source currency or asset on metrics that list currency. For transaction metrics, for example currency=eur, values are reported without conversion. For market_prices, use btc or xaut and convert_to=usd. Pair with breakdown_by=currency to split a metric by currency.
 
         time_zone : typing.Optional[str]
-            IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+            IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
 
         payment_method : typing.Optional[str]
             Filter to a single payment method, for example card or crypto. Available on metrics that list payment_method.
