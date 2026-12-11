@@ -31,7 +31,7 @@ class RawPartnersClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[CreatePartnersResponse]:
         """
-        Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings. Idempotent — enrolling again keeps the original enrollment time.
+        Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings, and returns their referral link. Enrolling again keeps the original enrollment time and returns the same link.
 
         Parameters
         ----------
@@ -310,7 +310,7 @@ class AsyncRawPartnersClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[CreatePartnersResponse]:
         """
-        Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings. Idempotent — enrolling again keeps the original enrollment time.
+        Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings, and returns their referral link. Enrolling again keeps the original enrollment time and returns the same link.
 
         Parameters
         ----------

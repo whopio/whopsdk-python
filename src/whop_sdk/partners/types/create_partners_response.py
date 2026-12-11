@@ -10,7 +10,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class CreatePartnersResponse(UniversalBaseModel):
     referral_link: str = pydantic.Field()
     """
-    The caller's referral link — businesses that sign up through it are attributed to the caller.
+    The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.
     """
 
     whop_partner_enabled_at: dt.datetime = pydantic.Field()
