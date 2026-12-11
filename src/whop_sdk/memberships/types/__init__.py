@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .assign_affiliate_memberships_request_commission_type import AssignAffiliateMembershipsRequestCommissionType
+    from .change_variant_memberships_request_proration_behavior import ChangeVariantMembershipsRequestProrationBehavior
     from .invite_memberships_response import InviteMembershipsResponse
     from .list_memberships_request_direction import ListMembershipsRequestDirection
     from .list_memberships_request_order import ListMembershipsRequestOrder
@@ -26,6 +27,7 @@ if typing.TYPE_CHECKING:
     from .transfer_memberships_response import TransferMembershipsResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "AssignAffiliateMembershipsRequestCommissionType": ".assign_affiliate_memberships_request_commission_type",
+    "ChangeVariantMembershipsRequestProrationBehavior": ".change_variant_memberships_request_proration_behavior",
     "InviteMembershipsResponse": ".invite_memberships_response",
     "ListMembershipsRequestDirection": ".list_memberships_request_direction",
     "ListMembershipsRequestOrder": ".list_memberships_request_order",
@@ -69,6 +71,7 @@ def __dir__():
 
 __all__ = [
     "AssignAffiliateMembershipsRequestCommissionType",
+    "ChangeVariantMembershipsRequestProrationBehavior",
     "InviteMembershipsResponse",
     "ListMembershipsRequestDirection",
     "ListMembershipsRequestOrder",

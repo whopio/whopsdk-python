@@ -31134,7 +31134,7 @@ client.memberships.retrieve(
 <dl>
 <dd>
 
-Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
 </dd>
 </dl>
 </dd>
@@ -31233,6 +31233,14 @@ client.memberships.update(
 <dd>
 
 **renewal_price:** `typing.Optional[float]` — The amount future renewals charge, in the membership's renewal currency. It can only lower the current renewal price. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `current_period_end`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scheduled_variant_id:** `typing.Optional[str]` — The ID of the variant to switch to at renewal, prefixed `plan_`. It must use the same currency and billing period. Pass `null` to clear the change. Send this field by itself. Requires the member:manage permission.
     
 </dd>
 </dl>
@@ -31528,6 +31536,96 @@ client.memberships.cancel(
 <dd>
 
 **reason:** `typing.Optional[str]` — Free-form note recording why the membership was canceled.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.memberships.<a href="src/whop_sdk/memberships/client.py">change_variant</a>(...) -> Membership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.memberships.change_variant(
+    id="id",
+    variant_id="plan_xxxxxxxxxxxxxx",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — Membership ID (`mem_` tag).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variant_id:** `str` — The ID of the new variant, prefixed `plan_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**proration_behavior:** `typing.Optional[ChangeVariantMembershipsRequestProrationBehavior]` — Use charge_now to charge the upgrade price difference for the rest of the current period. This requires payment:charge. Clear any scheduled variant change before using charge_now. Use none to switch without charging proration.
     
 </dd>
 </dl>

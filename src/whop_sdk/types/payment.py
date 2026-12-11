@@ -56,7 +56,7 @@ class Payment(UniversalBaseModel):
 
     billing_reason: typing.Optional[BillingReasons] = pydantic.Field(default=None)
     """
-    Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge that added items to an existing membership.
+    Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge to add items to a membership. `variant_change` is a proration charge to change its variant.
     """
 
     capture_expires_at: typing.Optional[str] = pydantic.Field(default=None)

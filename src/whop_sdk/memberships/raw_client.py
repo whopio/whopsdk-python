@@ -21,6 +21,9 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..types.membership import Membership
 from ..types.v1error_response import V1ErrorResponse
 from .types.assign_affiliate_memberships_request_commission_type import AssignAffiliateMembershipsRequestCommissionType
+from .types.change_variant_memberships_request_proration_behavior import (
+    ChangeVariantMembershipsRequestProrationBehavior,
+)
 from .types.invite_memberships_response import InviteMembershipsResponse
 from .types.list_memberships_request_direction import ListMembershipsRequestDirection
 from .types.list_memberships_request_order import ListMembershipsRequestOrder
@@ -452,10 +455,11 @@ class RawMembershipsClient:
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
         renewal_price: typing.Optional[float] = OMIT,
+        scheduled_variant_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Membership]:
         """
-        Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+        Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
 
         Parameters
         ----------
@@ -483,6 +487,9 @@ class RawMembershipsClient:
         renewal_price : typing.Optional[float]
             The amount future renewals charge, in the membership's renewal currency. It can only lower the current renewal price. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `current_period_end`.
 
+        scheduled_variant_id : typing.Optional[str]
+            The ID of the variant to switch to at renewal, prefixed `plan_`. It must use the same currency and billing period. Pass `null` to clear the change. Send this field by itself. Requires the member:manage permission.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -503,6 +510,7 @@ class RawMembershipsClient:
                 "metadata": metadata,
                 "payment_method_id": payment_method_id,
                 "renewal_price": renewal_price,
+                "scheduled_variant_id": scheduled_variant_id,
             },
             headers={
                 "content-type": "application/json",
@@ -876,6 +884,102 @@ class RawMembershipsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def change_variant(
+        self,
+        id: str,
+        *,
+        variant_id: str,
+        proration_behavior: typing.Optional[ChangeVariantMembershipsRequestProrationBehavior] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[Membership]:
+        """
+        Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+
+        Parameters
+        ----------
+        id : str
+            Membership ID (`mem_` tag).
+
+        variant_id : str
+            The ID of the new variant, prefixed `plan_`.
+
+        proration_behavior : typing.Optional[ChangeVariantMembershipsRequestProrationBehavior]
+            Use charge_now to charge the upgrade price difference for the rest of the current period. This requires payment:charge. Clear any scheduled variant change before using charge_now. Use none to switch without charging proration.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[Membership]
+            variant changed
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"memberships/{encode_path_param(id)}/change_variant",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "proration_behavior": proration_behavior,
+                "variant_id": variant_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Membership,
+                    parse_obj_as(
+                        type_=Membership,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1852,10 +1956,11 @@ class AsyncRawMembershipsClient:
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
         renewal_price: typing.Optional[float] = OMIT,
+        scheduled_variant_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Membership]:
         """
-        Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+        Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
 
         Parameters
         ----------
@@ -1883,6 +1988,9 @@ class AsyncRawMembershipsClient:
         renewal_price : typing.Optional[float]
             The amount future renewals charge, in the membership's renewal currency. It can only lower the current renewal price. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `current_period_end`.
 
+        scheduled_variant_id : typing.Optional[str]
+            The ID of the variant to switch to at renewal, prefixed `plan_`. It must use the same currency and billing period. Pass `null` to clear the change. Send this field by itself. Requires the member:manage permission.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1903,6 +2011,7 @@ class AsyncRawMembershipsClient:
                 "metadata": metadata,
                 "payment_method_id": payment_method_id,
                 "renewal_price": renewal_price,
+                "scheduled_variant_id": scheduled_variant_id,
             },
             headers={
                 "content-type": "application/json",
@@ -2276,6 +2385,102 @@ class AsyncRawMembershipsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def change_variant(
+        self,
+        id: str,
+        *,
+        variant_id: str,
+        proration_behavior: typing.Optional[ChangeVariantMembershipsRequestProrationBehavior] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[Membership]:
+        """
+        Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+
+        Parameters
+        ----------
+        id : str
+            Membership ID (`mem_` tag).
+
+        variant_id : str
+            The ID of the new variant, prefixed `plan_`.
+
+        proration_behavior : typing.Optional[ChangeVariantMembershipsRequestProrationBehavior]
+            Use charge_now to charge the upgrade price difference for the rest of the current period. This requires payment:charge. Clear any scheduled variant change before using charge_now. Use none to switch without charging proration.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[Membership]
+            variant changed
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"memberships/{encode_path_param(id)}/change_variant",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "proration_behavior": proration_behavior,
+                "variant_id": variant_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Membership,
+                    parse_obj_as(
+                        type_=Membership,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

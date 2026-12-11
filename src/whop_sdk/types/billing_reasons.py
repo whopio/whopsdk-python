@@ -11,6 +11,7 @@ BillingReasons = typing.Union[
         "manual",
         "subscription",
         "add_on",
+        "variant_change",
     ],
     typing.Any,
 ]

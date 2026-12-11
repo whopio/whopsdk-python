@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .latest_membership_variant_change import LatestMembershipVariantChange
 from .membership_affiliate import MembershipAffiliate
 from .membership_cancel_discount import MembershipCancelDiscount
 from .membership_cancel_option import MembershipCancelOption
@@ -105,6 +106,11 @@ class Membership(UniversalBaseModel):
     The variant's current up-front price, in the variant's currency. A list price, not necessarily what the buyer paid. `amount` is `"0.00"` when the first charge is free.
     """
 
+    latest_variant_change: typing.Optional[LatestMembershipVariantChange] = pydantic.Field(default=None)
+    """
+    The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one.
+    """
+
     license_key: typing.Optional[str] = pydantic.Field(default=None)
     """
     The software license key for this membership. Only present when the product includes a software licensing experience.
@@ -163,6 +169,11 @@ class Membership(UniversalBaseModel):
     renewal_price: typing.Optional[Money] = pydantic.Field(default=None)
     """
     The variant's renewal price, in the variant's currency, after any promo code that still applies. A membership billed in the buyer's local currency is charged this price converted at the exchange rate on each billing date. `null` for non-renewing memberships.
+    """
+
+    scheduled_variant_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The variant scheduled to replace the current variant at renewal, prefixed `plan_`. `null` when no change is scheduled.
     """
 
     split_pay_current_payments: typing.Optional[int] = pydantic.Field(default=None)

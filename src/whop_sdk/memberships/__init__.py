@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         AssignAffiliateMembershipsRequestCommissionType,
+        ChangeVariantMembershipsRequestProrationBehavior,
         InviteMembershipsResponse,
         ListMembershipsRequestDirection,
         ListMembershipsRequestOrder,
@@ -28,6 +29,7 @@ if typing.TYPE_CHECKING:
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "AssignAffiliateMembershipsRequestCommissionType": ".types",
+    "ChangeVariantMembershipsRequestProrationBehavior": ".types",
     "InviteMembershipsResponse": ".types",
     "ListMembershipsRequestDirection": ".types",
     "ListMembershipsRequestOrder": ".types",
@@ -71,6 +73,7 @@ def __dir__():
 
 __all__ = [
     "AssignAffiliateMembershipsRequestCommissionType",
+    "ChangeVariantMembershipsRequestProrationBehavior",
     "InviteMembershipsResponse",
     "ListMembershipsRequestDirection",
     "ListMembershipsRequestOrder",

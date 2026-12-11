@@ -777,6 +777,8 @@ if typing.TYPE_CHECKING:
     from .invoice_totals_status import InvoiceTotalsStatus
     from .invoices_sortable_columns import InvoicesSortableColumns
     from .languages import Languages
+    from .latest_membership_variant_change import LatestMembershipVariantChange
+    from .latest_membership_variant_change_status import LatestMembershipVariantChangeStatus
     from .ledger_account import LedgerAccount
     from .ledger_account_balances_item import LedgerAccountBalancesItem
     from .ledger_account_owner import LedgerAccountOwner, LedgerAccountOwner_Company, LedgerAccountOwner_User
@@ -2562,6 +2564,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoiceTotalsStatus": ".invoice_totals_status",
     "InvoicesSortableColumns": ".invoices_sortable_columns",
     "Languages": ".languages",
+    "LatestMembershipVariantChange": ".latest_membership_variant_change",
+    "LatestMembershipVariantChangeStatus": ".latest_membership_variant_change_status",
     "LedgerAccount": ".ledger_account",
     "LedgerAccountBalancesItem": ".ledger_account_balances_item",
     "LedgerAccountOwner": ".ledger_account_owner",
@@ -4249,6 +4253,8 @@ __all__ = [
     "InvoiceTotalsStatus",
     "InvoicesSortableColumns",
     "Languages",
+    "LatestMembershipVariantChange",
+    "LatestMembershipVariantChangeStatus",
     "LedgerAccount",
     "LedgerAccountBalancesItem",
     "LedgerAccountOwner",

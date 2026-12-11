@@ -1466,6 +1466,7 @@ src/whop_sdk/memberships/client.py
 src/whop_sdk/memberships/raw_client.py
 src/whop_sdk/memberships/types/__init__.py
 src/whop_sdk/memberships/types/assign_affiliate_memberships_request_commission_type.py
+src/whop_sdk/memberships/types/change_variant_memberships_request_proration_behavior.py
 src/whop_sdk/memberships/types/invite_memberships_response.py
 src/whop_sdk/memberships/types/list_memberships_request_direction.py
 src/whop_sdk/memberships/types/list_memberships_request_order.py
@@ -3371,6 +3372,8 @@ src/whop_sdk/types/invoice_statuses.py
 src/whop_sdk/types/invoice_totals_status.py
 src/whop_sdk/types/invoices_sortable_columns.py
 src/whop_sdk/types/languages.py
+src/whop_sdk/types/latest_membership_variant_change.py
+src/whop_sdk/types/latest_membership_variant_change_status.py
 src/whop_sdk/types/ledger_account.py
 src/whop_sdk/types/ledger_account_balances_item.py
 src/whop_sdk/types/ledger_account_owner.py
