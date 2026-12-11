@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .account_summary import AccountSummary
+from .app_installation_website_script import AppInstallationWebsiteScript
 from .app_summary import AppSummary
 
 
@@ -47,6 +48,11 @@ class AppInstallation(UniversalBaseModel):
     updated_at: str = pydantic.Field()
     """
     When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp.
+    """
+
+    website_script: typing.Optional[AppInstallationWebsiteScript] = pydantic.Field(default=None)
+    """
+    The websites of the account this app adds its script to. `null` when the app adds no script.
     """
 
     if IS_PYDANTIC_V2:

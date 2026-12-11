@@ -18,6 +18,7 @@ if typing.TYPE_CHECKING:
         PostAppInstallationDeletedPayload,
         PostAppInstallationDeletedPayloadApiVersion,
         PostAppInstallationDeletedPayloadType,
+        UpdateAppInstallationsRequestWebsiteScript,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAppInstallationsRequestDirection": ".types",
@@ -31,6 +32,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostAppInstallationDeletedPayload": ".types",
     "PostAppInstallationDeletedPayloadApiVersion": ".types",
     "PostAppInstallationDeletedPayloadType": ".types",
+    "UpdateAppInstallationsRequestWebsiteScript": ".types",
 }
 
 
@@ -67,4 +69,5 @@ __all__ = [
     "PostAppInstallationDeletedPayload",
     "PostAppInstallationDeletedPayloadApiVersion",
     "PostAppInstallationDeletedPayloadType",
+    "UpdateAppInstallationsRequestWebsiteScript",
 ]

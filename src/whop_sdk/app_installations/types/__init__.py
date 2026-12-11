@@ -17,6 +17,7 @@ if typing.TYPE_CHECKING:
     from .post_app_installation_deleted_payload import PostAppInstallationDeletedPayload
     from .post_app_installation_deleted_payload_api_version import PostAppInstallationDeletedPayloadApiVersion
     from .post_app_installation_deleted_payload_type import PostAppInstallationDeletedPayloadType
+    from .update_app_installations_request_website_script import UpdateAppInstallationsRequestWebsiteScript
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAppInstallationsRequestDirection": ".list_app_installations_request_direction",
     "ListAppInstallationsRequestOrder": ".list_app_installations_request_order",
@@ -29,6 +30,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostAppInstallationDeletedPayload": ".post_app_installation_deleted_payload",
     "PostAppInstallationDeletedPayloadApiVersion": ".post_app_installation_deleted_payload_api_version",
     "PostAppInstallationDeletedPayloadType": ".post_app_installation_deleted_payload_type",
+    "UpdateAppInstallationsRequestWebsiteScript": ".update_app_installations_request_website_script",
 }
 
 
@@ -65,4 +67,5 @@ __all__ = [
     "PostAppInstallationDeletedPayload",
     "PostAppInstallationDeletedPayloadApiVersion",
     "PostAppInstallationDeletedPayloadType",
+    "UpdateAppInstallationsRequestWebsiteScript",
 ]

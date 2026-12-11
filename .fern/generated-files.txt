@@ -499,6 +499,7 @@ src/whop_sdk/app_installations/types/post_app_installation_created_payload_type.
 src/whop_sdk/app_installations/types/post_app_installation_deleted_payload.py
 src/whop_sdk/app_installations/types/post_app_installation_deleted_payload_api_version.py
 src/whop_sdk/app_installations/types/post_app_installation_deleted_payload_type.py
+src/whop_sdk/app_installations/types/update_app_installations_request_website_script.py
 src/whop_sdk/apps/__init__.py
 src/whop_sdk/apps/categories/__init__.py
 src/whop_sdk/apps/categories/client.py
@@ -2865,6 +2866,7 @@ src/whop_sdk/types/app_domain_status.py
 src/whop_sdk/types/app_elements_used_item.py
 src/whop_sdk/types/app_icon.py
 src/whop_sdk/types/app_installation.py
+src/whop_sdk/types/app_installation_website_script.py
 src/whop_sdk/types/app_list_item.py
 src/whop_sdk/types/app_list_item_app_type.py
 src/whop_sdk/types/app_list_item_status.py

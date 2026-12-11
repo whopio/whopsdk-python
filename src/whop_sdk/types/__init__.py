@@ -254,6 +254,7 @@ if typing.TYPE_CHECKING:
     from .app_elements_used_item import AppElementsUsedItem
     from .app_icon import AppIcon
     from .app_installation import AppInstallation
+    from .app_installation_website_script import AppInstallationWebsiteScript
     from .app_list_item import AppListItem
     from .app_list_item_app_type import AppListItemAppType
     from .app_list_item_status import AppListItemStatus
@@ -2052,6 +2053,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AppElementsUsedItem": ".app_elements_used_item",
     "AppIcon": ".app_icon",
     "AppInstallation": ".app_installation",
+    "AppInstallationWebsiteScript": ".app_installation_website_script",
     "AppListItem": ".app_list_item",
     "AppListItemAppType": ".app_list_item_app_type",
     "AppListItemStatus": ".app_list_item_status",
@@ -3738,6 +3740,7 @@ __all__ = [
     "AppElementsUsedItem",
     "AppIcon",
     "AppInstallation",
+    "AppInstallationWebsiteScript",
     "AppListItem",
     "AppListItemAppType",
     "AppListItemStatus",

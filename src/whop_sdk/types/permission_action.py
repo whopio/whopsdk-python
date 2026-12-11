@@ -114,6 +114,7 @@ PermissionAction = typing.Union[
         "developer:manage_webhook",
         "developer:update_app",
         "developer:update_app_authorization",
+        "developer:website_script:create",
         "dms:channel:manage",
         "dms:message:manage",
         "dms:read",

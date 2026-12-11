@@ -11,6 +11,7 @@ from .types.list_app_installations_request_direction import ListAppInstallations
 from .types.list_app_installations_request_order import ListAppInstallationsRequestOrder
 from .types.list_app_installations_request_view_type import ListAppInstallationsRequestViewType
 from .types.list_app_installations_response import ListAppInstallationsResponse
+from .types.update_app_installations_request_website_script import UpdateAppInstallationsRequestWebsiteScript
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -178,6 +179,7 @@ class AppInstallationsClient:
         *,
         external_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[str]]] = OMIT,
+        website_script: typing.Optional[UpdateAppInstallationsRequestWebsiteScript] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AppInstallation:
         """
@@ -193,6 +195,9 @@ class AppInstallationsClient:
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[str]]]
             Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500.
+
+        website_script : typing.Optional[UpdateAppInstallationsRequestWebsiteScript]
+            The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -216,7 +221,11 @@ class AppInstallationsClient:
         )
         """
         _response = self._raw_client.update(
-            id, external_id=external_id, metadata=metadata, request_options=request_options
+            id,
+            external_id=external_id,
+            metadata=metadata,
+            website_script=website_script,
+            request_options=request_options,
         )
         return _response.data
 
@@ -400,6 +409,7 @@ class AsyncAppInstallationsClient:
         *,
         external_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[str]]] = OMIT,
+        website_script: typing.Optional[UpdateAppInstallationsRequestWebsiteScript] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AppInstallation:
         """
@@ -415,6 +425,9 @@ class AsyncAppInstallationsClient:
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[str]]]
             Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500.
+
+        website_script : typing.Optional[UpdateAppInstallationsRequestWebsiteScript]
+            The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -446,6 +459,10 @@ class AsyncAppInstallationsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.update(
-            id, external_id=external_id, metadata=metadata, request_options=request_options
+            id,
+            external_id=external_id,
+            metadata=metadata,
+            website_script=website_script,
+            request_options=request_options,
         )
         return _response.data

@@ -543,6 +543,7 @@ class RawAppsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         skills_path: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAppsRequestStatus] = OMIT,
+        website_script_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[App]:
         """
@@ -625,6 +626,9 @@ class RawAppsClient:
         status : typing.Optional[UpdateAppsRequestStatus]
             Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 
+        website_script_url : typing.Optional[str]
+            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -664,6 +668,7 @@ class RawAppsClient:
                 "secrets": secrets,
                 "skills_path": skills_path,
                 "status": status,
+                "website_script_url": website_script_url,
             },
             headers={
                 "content-type": "application/json",
@@ -1559,6 +1564,7 @@ class AsyncRawAppsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         skills_path: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAppsRequestStatus] = OMIT,
+        website_script_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[App]:
         """
@@ -1641,6 +1647,9 @@ class AsyncRawAppsClient:
         status : typing.Optional[UpdateAppsRequestStatus]
             Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 
+        website_script_url : typing.Optional[str]
+            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1680,6 +1689,7 @@ class AsyncRawAppsClient:
                 "secrets": secrets,
                 "skills_path": skills_path,
                 "status": status,
+                "website_script_url": website_script_url,
             },
             headers={
                 "content-type": "application/json",

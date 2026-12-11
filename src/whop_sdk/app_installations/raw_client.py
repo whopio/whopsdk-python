@@ -11,6 +11,7 @@ from ..core.pagination import AsyncPager, SyncPager
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
+from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
@@ -21,6 +22,7 @@ from .types.list_app_installations_request_direction import ListAppInstallations
 from .types.list_app_installations_request_order import ListAppInstallationsRequestOrder
 from .types.list_app_installations_request_view_type import ListAppInstallationsRequestViewType
 from .types.list_app_installations_response import ListAppInstallationsResponse
+from .types.update_app_installations_request_website_script import UpdateAppInstallationsRequestWebsiteScript
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -285,6 +287,7 @@ class RawAppInstallationsClient:
         *,
         external_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[str]]] = OMIT,
+        website_script: typing.Optional[UpdateAppInstallationsRequestWebsiteScript] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AppInstallation]:
         """
@@ -301,6 +304,9 @@ class RawAppInstallationsClient:
         metadata : typing.Optional[typing.Dict[str, typing.Optional[str]]]
             Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500.
 
+        website_script : typing.Optional[UpdateAppInstallationsRequestWebsiteScript]
+            The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -316,6 +322,9 @@ class RawAppInstallationsClient:
             json={
                 "external_id": external_id,
                 "metadata": metadata,
+                "website_script": convert_and_respect_annotation_metadata(
+                    object_=website_script, annotation=UpdateAppInstallationsRequestWebsiteScript, direction="write"
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -659,6 +668,7 @@ class AsyncRawAppInstallationsClient:
         *,
         external_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[str]]] = OMIT,
+        website_script: typing.Optional[UpdateAppInstallationsRequestWebsiteScript] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AppInstallation]:
         """
@@ -675,6 +685,9 @@ class AsyncRawAppInstallationsClient:
         metadata : typing.Optional[typing.Dict[str, typing.Optional[str]]]
             Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500.
 
+        website_script : typing.Optional[UpdateAppInstallationsRequestWebsiteScript]
+            The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -690,6 +703,9 @@ class AsyncRawAppInstallationsClient:
             json={
                 "external_id": external_id,
                 "metadata": metadata,
+                "website_script": convert_and_respect_annotation_metadata(
+                    object_=website_script, annotation=UpdateAppInstallationsRequestWebsiteScript, direction="write"
+                ),
             },
             headers={
                 "content-type": "application/json",

@@ -357,6 +357,7 @@ class AppsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         skills_path: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAppsRequestStatus] = OMIT,
+        website_script_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> App:
         """
@@ -439,6 +440,9 @@ class AppsClient:
         status : typing.Optional[UpdateAppsRequestStatus]
             Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 
+        website_script_url : typing.Optional[str]
+            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -486,6 +490,7 @@ class AppsClient:
             secrets=secrets,
             skills_path=skills_path,
             status=status,
+            website_script_url=website_script_url,
             request_options=request_options,
         )
         return _response.data
@@ -1027,6 +1032,7 @@ class AsyncAppsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         skills_path: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAppsRequestStatus] = OMIT,
+        website_script_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> App:
         """
@@ -1109,6 +1115,9 @@ class AsyncAppsClient:
         status : typing.Optional[UpdateAppsRequestStatus]
             Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 
+        website_script_url : typing.Optional[str]
+            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1164,6 +1173,7 @@ class AsyncAppsClient:
             secrets=secrets,
             skills_path=skills_path,
             status=status,
+            website_script_url=website_script_url,
             request_options=request_options,
         )
         return _response.data
