@@ -28,6 +28,7 @@ AccountFeeRegion = typing.Union[
         "ec",
         "py",
         "bo",
+        "za",
     ],
     typing.Any,
 ]
