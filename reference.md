@@ -57345,7 +57345,7 @@ client.partners.businesses.list()
 <dl>
 <dd>
 
-**referring_account_id:** `typing.Optional[str]` — List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every referral; anyone else reads only the referrals made by themselves and by the people under them in the org chart.
+**referring_account_id:** `typing.Optional[str]` — List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role and the business's account API keys read every referral. Anyone else reads only their own referrals and those of the people under them in the org chart.
     
 </dd>
 </dl>
