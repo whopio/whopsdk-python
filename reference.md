@@ -31462,7 +31462,7 @@ client.memberships.assign_affiliate(
 <dl>
 <dd>
 
-Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (`splitit`, `sezzle`) or non-trial split-pay memberships.
+Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send `cancel_at_period_end` to `PATCH /memberships/:id` instead. Buyers cannot cancel buy-now-pay-later (`splitit`, `sezzle`) or non-trial split-pay memberships.
 </dd>
 </dl>
 </dd>
@@ -31511,7 +31511,7 @@ client.memberships.cancel(
 <dl>
 <dd>
 
-**cancel_at_period_end:** `typing.Optional[bool]` — `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
+**cancel_at_period_end:** `typing.Optional[bool]` — Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
     
 </dd>
 </dl>
