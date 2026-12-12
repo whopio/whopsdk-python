@@ -24,6 +24,8 @@ if typing.TYPE_CHECKING:
         ListExternalAccountsResponse,
         ListExternalAccountsResponsePageInfo,
     )
+    from .resources import ListResourcesRequestType, ListResourcesResponse
+    from . import resources
 _dynamic_imports: typing.Dict[str, str] = {
     "ConnectExternalAccountsRequestPlatform": ".types",
     "ConnectExternalAccountsResponse": ".types",
@@ -41,6 +43,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListExternalAccountsRequestTrustLevel": ".types",
     "ListExternalAccountsResponse": ".types",
     "ListExternalAccountsResponsePageInfo": ".types",
+    "ListResourcesRequestType": ".resources",
+    "ListResourcesResponse": ".resources",
+    "resources": ".resources",
 }
 
 
@@ -82,4 +87,7 @@ __all__ = [
     "ListExternalAccountsRequestTrustLevel",
     "ListExternalAccountsResponse",
     "ListExternalAccountsResponsePageInfo",
+    "ListResourcesRequestType",
+    "ListResourcesResponse",
+    "resources",
 ]

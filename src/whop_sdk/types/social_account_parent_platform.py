@@ -19,6 +19,7 @@ SocialAccountParentPlatform = typing.Union[
         "stripe",
         "shopify",
         "square",
+        "slack",
     ],
     typing.Any,
 ]

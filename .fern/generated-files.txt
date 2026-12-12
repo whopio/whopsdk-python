@@ -1225,6 +1225,12 @@ src/whop_sdk/exports/types/post_export_failed_payload_type.py
 src/whop_sdk/external_accounts/__init__.py
 src/whop_sdk/external_accounts/client.py
 src/whop_sdk/external_accounts/raw_client.py
+src/whop_sdk/external_accounts/resources/__init__.py
+src/whop_sdk/external_accounts/resources/client.py
+src/whop_sdk/external_accounts/resources/raw_client.py
+src/whop_sdk/external_accounts/resources/types/__init__.py
+src/whop_sdk/external_accounts/resources/types/list_resources_request_type.py
+src/whop_sdk/external_accounts/resources/types/list_resources_response.py
 src/whop_sdk/external_accounts/types/__init__.py
 src/whop_sdk/external_accounts/types/connect_external_accounts_request_platform.py
 src/whop_sdk/external_accounts/types/connect_external_accounts_response.py
@@ -1476,6 +1482,8 @@ src/whop_sdk/members/types/post_member_created_payload_type.py
 src/whop_sdk/members/types/post_member_updated_payload.py
 src/whop_sdk/members/types/post_member_updated_payload_api_version.py
 src/whop_sdk/members/types/post_member_updated_payload_type.py
+src/whop_sdk/members/types/update_members_request_external_resources_item.py
+src/whop_sdk/members/types/update_members_request_external_resources_item_type.py
 src/whop_sdk/members/types/update_members_request_metadata_value.py
 src/whop_sdk/members/types/update_members_request_unsubscribe_status.py
 src/whop_sdk/memberships/__init__.py
@@ -3283,6 +3291,8 @@ src/whop_sdk/types/external_account_connection_status.py
 src/whop_sdk/types/external_account_parent.py
 src/whop_sdk/types/external_account_parent_platform.py
 src/whop_sdk/types/external_account_platform.py
+src/whop_sdk/types/external_account_resource.py
+src/whop_sdk/types/external_account_resource_type.py
 src/whop_sdk/types/external_message.py
 src/whop_sdk/types/external_message_email.py
 src/whop_sdk/types/external_message_email_object.py
@@ -3485,6 +3495,8 @@ src/whop_sdk/types/media_asset_status.py
 src/whop_sdk/types/media_assets_ad_video.py
 src/whop_sdk/types/member.py
 src/whop_sdk/types/member_access_level.py
+src/whop_sdk/types/member_external_resource.py
+src/whop_sdk/types/member_external_resource_type.py
 src/whop_sdk/types/member_last_activity.py
 src/whop_sdk/types/member_last_activity_event.py
 src/whop_sdk/types/member_last_activity_event_event_name.py

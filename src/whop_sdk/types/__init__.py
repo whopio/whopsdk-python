@@ -671,6 +671,8 @@ if typing.TYPE_CHECKING:
     from .external_account_parent import ExternalAccountParent
     from .external_account_parent_platform import ExternalAccountParentPlatform
     from .external_account_platform import ExternalAccountPlatform
+    from .external_account_resource import ExternalAccountResource
+    from .external_account_resource_type import ExternalAccountResourceType
     from .external_message import ExternalMessage
     from .external_message_email import ExternalMessageEmail
     from .external_message_email_object import ExternalMessageEmailObject
@@ -881,6 +883,8 @@ if typing.TYPE_CHECKING:
     from .media_assets_ad_video import MediaAssetsAdVideo
     from .member import Member
     from .member_access_level import MemberAccessLevel
+    from .member_external_resource import MemberExternalResource
+    from .member_external_resource_type import MemberExternalResourceType
     from .member_last_activity import MemberLastActivity, MemberLastActivity_Event, MemberLastActivity_Message
     from .member_last_activity_event import MemberLastActivityEvent
     from .member_last_activity_event_event_name import MemberLastActivityEventEventName
@@ -2466,6 +2470,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExternalAccountParent": ".external_account_parent",
     "ExternalAccountParentPlatform": ".external_account_parent_platform",
     "ExternalAccountPlatform": ".external_account_platform",
+    "ExternalAccountResource": ".external_account_resource",
+    "ExternalAccountResourceType": ".external_account_resource_type",
     "ExternalMessage": ".external_message",
     "ExternalMessageEmail": ".external_message_email",
     "ExternalMessageEmailObject": ".external_message_email_object",
@@ -2672,6 +2678,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MediaAssetsAdVideo": ".media_assets_ad_video",
     "Member": ".member",
     "MemberAccessLevel": ".member_access_level",
+    "MemberExternalResource": ".member_external_resource",
+    "MemberExternalResourceType": ".member_external_resource_type",
     "MemberLastActivity": ".member_last_activity",
     "MemberLastActivityEvent": ".member_last_activity_event",
     "MemberLastActivityEventEventName": ".member_last_activity_event_event_name",
@@ -4163,6 +4171,8 @@ __all__ = [
     "ExternalAccountParent",
     "ExternalAccountParentPlatform",
     "ExternalAccountPlatform",
+    "ExternalAccountResource",
+    "ExternalAccountResourceType",
     "ExternalMessage",
     "ExternalMessageEmail",
     "ExternalMessageEmailObject",
@@ -4369,6 +4379,8 @@ __all__ = [
     "MediaAssetsAdVideo",
     "Member",
     "MemberAccessLevel",
+    "MemberExternalResource",
+    "MemberExternalResourceType",
     "MemberLastActivity",
     "MemberLastActivityEvent",
     "MemberLastActivityEventEventName",

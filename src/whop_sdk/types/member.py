@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .member_access_level import MemberAccessLevel
+from .member_external_resource import MemberExternalResource
 from .member_last_activity import MemberLastActivity
 from .member_most_recent_action import MemberMostRecentAction
 from .member_status import MemberStatus
@@ -50,6 +51,7 @@ class Member(UniversalBaseModel):
     The user's email address. `null` without `member:email:read` on the account, when the buyer is another business, or when the user has no assigned email.
     """
 
+    external_resources: typing.Optional[typing.List[MemberExternalResource]] = None
     id: str = pydantic.Field()
     """
     Member ID, prefixed `mber_`.

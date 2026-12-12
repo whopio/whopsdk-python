@@ -26,6 +26,7 @@ from .types.list_members_request_order import ListMembersRequestOrder
 from .types.list_members_request_status import ListMembersRequestStatus
 from .types.list_members_request_support_status import ListMembersRequestSupportStatus
 from .types.list_members_response import ListMembersResponse
+from .types.update_members_request_external_resources_item import UpdateMembersRequestExternalResourcesItem
 from .types.update_members_request_metadata_value import UpdateMembersRequestMetadataValue
 from .types.update_members_request_unsubscribe_status import UpdateMembersRequestUnsubscribeStatus
 from pydantic import ValidationError
@@ -443,6 +444,7 @@ class RawMembersClient:
         self,
         id: str,
         *,
+        external_resources: typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]] = OMIT,
         name: typing.Optional[str] = OMIT,
         unsubscribe_status: typing.Optional[UpdateMembersRequestUnsubscribeStatus] = OMIT,
@@ -455,6 +457,9 @@ class RawMembersClient:
         ----------
         id : str
             Member ID (`mber_` tag).
+
+        external_resources : typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]]
+            What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`.
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]]
             Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`.
@@ -478,6 +483,11 @@ class RawMembersClient:
             base_url=self._client_wrapper.get_environment().api,
             method="PATCH",
             json={
+                "external_resources": convert_and_respect_annotation_metadata(
+                    object_=external_resources,
+                    annotation=typing.Sequence[UpdateMembersRequestExternalResourcesItem],
+                    direction="write",
+                ),
                 "metadata": convert_and_respect_annotation_metadata(
                     object_=metadata,
                     annotation=typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]],
@@ -1034,6 +1044,7 @@ class AsyncRawMembersClient:
         self,
         id: str,
         *,
+        external_resources: typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]] = OMIT,
         name: typing.Optional[str] = OMIT,
         unsubscribe_status: typing.Optional[UpdateMembersRequestUnsubscribeStatus] = OMIT,
@@ -1046,6 +1057,9 @@ class AsyncRawMembersClient:
         ----------
         id : str
             Member ID (`mber_` tag).
+
+        external_resources : typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]]
+            What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`.
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]]
             Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`.
@@ -1069,6 +1083,11 @@ class AsyncRawMembersClient:
             base_url=self._client_wrapper.get_environment().api,
             method="PATCH",
             json={
+                "external_resources": convert_and_respect_annotation_metadata(
+                    object_=external_resources,
+                    annotation=typing.Sequence[UpdateMembersRequestExternalResourcesItem],
+                    direction="write",
+                ),
                 "metadata": convert_and_respect_annotation_metadata(
                     object_=metadata,
                     annotation=typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]],

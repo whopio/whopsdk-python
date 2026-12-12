@@ -17,6 +17,7 @@ from .types.list_members_request_order import ListMembersRequestOrder
 from .types.list_members_request_status import ListMembersRequestStatus
 from .types.list_members_request_support_status import ListMembersRequestSupportStatus
 from .types.list_members_response import ListMembersResponse
+from .types.update_members_request_external_resources_item import UpdateMembersRequestExternalResourcesItem
 from .types.update_members_request_metadata_value import UpdateMembersRequestMetadataValue
 from .types.update_members_request_unsubscribe_status import UpdateMembersRequestUnsubscribeStatus
 
@@ -294,6 +295,7 @@ class MembersClient:
         self,
         id: str,
         *,
+        external_resources: typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]] = OMIT,
         name: typing.Optional[str] = OMIT,
         unsubscribe_status: typing.Optional[UpdateMembersRequestUnsubscribeStatus] = OMIT,
@@ -306,6 +308,9 @@ class MembersClient:
         ----------
         id : str
             Member ID (`mber_` tag).
+
+        external_resources : typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]]
+            What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`.
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]]
             Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`.
@@ -338,7 +343,12 @@ class MembersClient:
         )
         """
         _response = self._raw_client.update(
-            id, metadata=metadata, name=name, unsubscribe_status=unsubscribe_status, request_options=request_options
+            id,
+            external_resources=external_resources,
+            metadata=metadata,
+            name=name,
+            unsubscribe_status=unsubscribe_status,
+            request_options=request_options,
         )
         return _response.data
 
@@ -687,6 +697,7 @@ class AsyncMembersClient:
         self,
         id: str,
         *,
+        external_resources: typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]] = OMIT,
         name: typing.Optional[str] = OMIT,
         unsubscribe_status: typing.Optional[UpdateMembersRequestUnsubscribeStatus] = OMIT,
@@ -699,6 +710,9 @@ class AsyncMembersClient:
         ----------
         id : str
             Member ID (`mber_` tag).
+
+        external_resources : typing.Optional[typing.Sequence[UpdateMembersRequestExternalResourcesItem]]
+            What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`.
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[UpdateMembersRequestMetadataValue]]]
             Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`.
@@ -739,7 +753,12 @@ class AsyncMembersClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.update(
-            id, metadata=metadata, name=name, unsubscribe_status=unsubscribe_status, request_options=request_options
+            id,
+            external_resources=external_resources,
+            metadata=metadata,
+            name=name,
+            unsubscribe_status=unsubscribe_status,
+            request_options=request_options,
         )
         return _response.data
 
