@@ -277,6 +277,7 @@ if typing.TYPE_CHECKING:
     from .app_usage_stats import AppUsageStats
     from .app_valid_scopes import AppValidScopes
     from .app_view_types import AppViewTypes
+    from .article import Article
     from .audience import Audience
     from .audience_audience_type import AudienceAudienceType
     from .audience_source_type import AudienceSourceType
@@ -2085,6 +2086,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AppUsageStats": ".app_usage_stats",
     "AppValidScopes": ".app_valid_scopes",
     "AppViewTypes": ".app_view_types",
+    "Article": ".article",
     "Audience": ".audience",
     "AudienceAudienceType": ".audience_audience_type",
     "AudienceSourceType": ".audience_source_type",
@@ -3781,6 +3783,7 @@ __all__ = [
     "AppUsageStats",
     "AppValidScopes",
     "AppViewTypes",
+    "Article",
     "Audience",
     "AudienceAudienceType",
     "AudienceSourceType",

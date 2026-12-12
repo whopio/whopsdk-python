@@ -24,6 +24,7 @@ if typing.TYPE_CHECKING:
     from .app_builds.client import AppBuildsClient, AsyncAppBuildsClient
     from .app_installations.client import AppInstallationsClient, AsyncAppInstallationsClient
     from .apps.client import AppsClient, AsyncAppsClient
+    from .articles.client import ArticlesClient, AsyncArticlesClient
     from .audiences.client import AsyncAudiencesClient, AudiencesClient
     from .authorized_users.client import AsyncAuthorizedUsersClient, AuthorizedUsersClient
     from .automation_enrollments.client import AsyncAutomationEnrollmentsClient, AutomationEnrollmentsClient
@@ -216,6 +217,7 @@ class BaseWhop:
         self._app_builds: typing.Optional[AppBuildsClient] = None
         self._app_installations: typing.Optional[AppInstallationsClient] = None
         self._apps: typing.Optional[AppsClient] = None
+        self._articles: typing.Optional[ArticlesClient] = None
         self._audiences: typing.Optional[AudiencesClient] = None
         self._authorized_users: typing.Optional[AuthorizedUsersClient] = None
         self._automation_enrollments: typing.Optional[AutomationEnrollmentsClient] = None
@@ -416,6 +418,14 @@ class BaseWhop:
 
             self._apps = AppsClient(client_wrapper=self._client_wrapper)
         return self._apps
+
+    @property
+    def articles(self):
+        if self._articles is None:
+            from .articles.client import ArticlesClient  # noqa: E402
+
+            self._articles = ArticlesClient(client_wrapper=self._client_wrapper)
+        return self._articles
 
     @property
     def audiences(self):
@@ -1245,6 +1255,7 @@ class AsyncBaseWhop:
         self._app_builds: typing.Optional[AsyncAppBuildsClient] = None
         self._app_installations: typing.Optional[AsyncAppInstallationsClient] = None
         self._apps: typing.Optional[AsyncAppsClient] = None
+        self._articles: typing.Optional[AsyncArticlesClient] = None
         self._audiences: typing.Optional[AsyncAudiencesClient] = None
         self._authorized_users: typing.Optional[AsyncAuthorizedUsersClient] = None
         self._automation_enrollments: typing.Optional[AsyncAutomationEnrollmentsClient] = None
@@ -1445,6 +1456,14 @@ class AsyncBaseWhop:
 
             self._apps = AsyncAppsClient(client_wrapper=self._client_wrapper)
         return self._apps
+
+    @property
+    def articles(self):
+        if self._articles is None:
+            from .articles.client import AsyncArticlesClient  # noqa: E402
+
+            self._articles = AsyncArticlesClient(client_wrapper=self._client_wrapper)
+        return self._articles
 
     @property
     def audiences(self):

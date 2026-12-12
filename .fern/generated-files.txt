@@ -535,6 +535,19 @@ src/whop_sdk/apps/types/update_apps_request_icon.py
 src/whop_sdk/apps/types/update_apps_request_oauth_client_type.py
 src/whop_sdk/apps/types/update_apps_request_status.py
 src/whop_sdk/apps/types/update_permissions_apps_request_requested_permissions_item.py
+src/whop_sdk/articles/__init__.py
+src/whop_sdk/articles/client.py
+src/whop_sdk/articles/raw_client.py
+src/whop_sdk/articles/types/__init__.py
+src/whop_sdk/articles/types/create_articles_request_attachments_item.py
+src/whop_sdk/articles/types/create_articles_request_thumbnail.py
+src/whop_sdk/articles/types/delete_articles_response.py
+src/whop_sdk/articles/types/list_articles_request_direction.py
+src/whop_sdk/articles/types/list_articles_request_order.py
+src/whop_sdk/articles/types/list_articles_response.py
+src/whop_sdk/articles/types/list_articles_response_page_info.py
+src/whop_sdk/articles/types/update_articles_request_attachments_item.py
+src/whop_sdk/articles/types/update_articles_request_thumbnail.py
 src/whop_sdk/audiences/__init__.py
 src/whop_sdk/audiences/client.py
 src/whop_sdk/audiences/raw_client.py
@@ -2894,6 +2907,7 @@ src/whop_sdk/types/app_types.py
 src/whop_sdk/types/app_usage_stats.py
 src/whop_sdk/types/app_valid_scopes.py
 src/whop_sdk/types/app_view_types.py
+src/whop_sdk/types/article.py
 src/whop_sdk/types/audience.py
 src/whop_sdk/types/audience_audience_type.py
 src/whop_sdk/types/audience_source_type.py

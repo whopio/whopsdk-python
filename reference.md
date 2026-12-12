@@ -9406,6 +9406,603 @@ client.apps.update_permissions(
 </dl>
 </details>
 
+## Articles
+<details><summary><code>client.articles.<a href="src/whop_sdk/articles/client.py">list</a>(...) -> ListArticlesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists articles, newest first. Without `experience_id`, an API key lists the articles of its account. A user lists the articles of the accounts they manage and of the experiences they are a member of.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.articles.list()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**experience_id:** `typing.Optional[str]` — Only articles in this experience, prefixed `exp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**category:** `typing.Optional[str]` — Only articles in the category with this name, matched exactly.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `typing.Optional[str]` — Only articles whose title contains this text.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `typing.Optional[str]` — Only the article with this `external_id`, matched exactly and case-sensitively.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `typing.Optional[ListArticlesRequestOrder]` — Field to sort articles by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `typing.Optional[ListArticlesRequestDirection]` — Sort direction.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `typing.Optional[int]` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `typing.Optional[str]` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `typing.Optional[int]` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `typing.Optional[str]` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="src/whop_sdk/articles/client.py">create</a>(...) -> Article</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an article in an experience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.articles.create(
+    experience_id="exp_xxxxxxxxxxxxxx",
+    title="Wheel cleaning",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**experience_id:** `str` — ID of the experience to add the article to, prefixed `exp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `str` — Title of the article, at most 255 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attachments:** `typing.Optional[typing.List[CreateArticlesRequestAttachmentsItem]]` — Files attached to the article, in display order. Each file must finish its upload first. Replaces the current list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `typing.Optional[str]` — Content of the article, in Markdown. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**categories:** `typing.Optional[typing.List[str]]` — Names of the categories the article belongs to, in display order. Each name has 1 to 64 characters with no leading or trailing spaces, and is matched exactly. Replaces the current list. Send `null` or an empty list to remove all categories.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `typing.Optional[str]` — Name of the color for the article, for example `blue`. At most 32 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — Short summary of the article, at most 1000 characters. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `typing.Optional[str]` — Your own identifier for the article, such as its ID in another system. At most 255 characters, case-sensitive, and unique among the experience's articles. Find the article with `GET /articles?external_id=`. Setting one that another article in the experience has returns a `409`. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `typing.Optional[str]` — Name of the icon for the article, for example `book20`. At most 64 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**links:** `typing.Optional[typing.List[str]]` — HTTP or HTTPS URLs linked to the article, in display order. Each URL has at most 1024 characters. Replaces the current list. Send `null` or an empty list to remove all links.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**thumbnail:** `typing.Optional[CreateArticlesRequestThumbnail]` — Image shown for the article. The file must be an image and must finish its upload first. Replaced as a whole. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="src/whop_sdk/articles/client.py">retrieve</a>(...) -> Article</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves an article. Members of the experience can retrieve its articles.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.articles.retrieve(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — ID of the article, prefixed `art_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="src/whop_sdk/articles/client.py">delete</a>(...) -> DeleteArticlesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an article.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.articles.delete(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — ID of the article, prefixed `art_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="src/whop_sdk/articles/client.py">update</a>(...) -> Article</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an article. You cannot change its experience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.articles.update(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — ID of the article, prefixed `art_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attachments:** `typing.Optional[typing.List[UpdateArticlesRequestAttachmentsItem]]` — Files attached to the article, in display order. Each file must finish its upload first. Replaces the current list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body:** `typing.Optional[str]` — Content of the article, in Markdown. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**categories:** `typing.Optional[typing.List[str]]` — Names of the categories the article belongs to, in display order. Each name has 1 to 64 characters with no leading or trailing spaces, and is matched exactly. Replaces the current list. Send `null` or an empty list to remove all categories.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `typing.Optional[str]` — Name of the color for the article, for example `blue`. At most 32 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — Short summary of the article, at most 1000 characters. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**external_id:** `typing.Optional[str]` — Your own identifier for the article, such as its ID in another system. At most 255 characters, case-sensitive, and unique among the experience's articles. Find the article with `GET /articles?external_id=`. Setting one that another article in the experience has returns a `409`. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `typing.Optional[str]` — Name of the icon for the article, for example `book20`. At most 64 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**links:** `typing.Optional[typing.List[str]]` — HTTP or HTTPS URLs linked to the article, in display order. Each URL has at most 1024 characters. Replaces the current list. Send `null` or an empty list to remove all links.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**thumbnail:** `typing.Optional[UpdateArticlesRequestThumbnail]` — Image shown for the article. The file must be an image and must finish its upload first. Replaced as a whole. Send `null` to remove it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `typing.Optional[str]` — Title of the article, at most 255 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Audiences
 <details><summary><code>client.audiences.<a href="src/whop_sdk/audiences/client.py">list</a>(...) -> ListAudiencesResponse</code></summary>
 <dl>
