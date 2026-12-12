@@ -54,7 +54,7 @@ class RawAccountLinksClient:
             The URL to redirect the user to when they want to return to your site, such as 'https://example.com/return'.
 
         use_case : AccountLinkUseCases
-            The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+            The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -205,7 +205,7 @@ class AsyncRawAccountLinksClient:
             The URL to redirect the user to when they want to return to your site, such as 'https://example.com/return'.
 
         use_case : AccountLinkUseCases
-            The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+            The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

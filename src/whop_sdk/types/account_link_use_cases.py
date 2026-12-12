@@ -2,4 +2,4 @@
 
 import typing
 
-AccountLinkUseCases = typing.Union[typing.Literal["account_onboarding", "payouts_portal"], typing.Any]
+AccountLinkUseCases = typing.Union[typing.Literal["account_onboarding", "payouts_portal", "cards_portal"], typing.Any]
