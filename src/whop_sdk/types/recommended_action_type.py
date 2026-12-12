@@ -18,6 +18,7 @@ RecommendedActionType = typing.Union[
         "add_seasonal_campaign",
         "add_order_bump",
         "add_lead_capture",
+        "add_competitor_comparison",
         "optimize_checkout",
         "add_payment_method",
         "make_checkout_onbrand",
