@@ -13,6 +13,7 @@ RecommendedActionType = typing.Union[
         "improve_landing_page",
         "fix_broken_website",
         "improve_seo",
+        "improve_site_speed",
         "create_website",
         "add_seasonal_campaign",
         "add_order_bump",
