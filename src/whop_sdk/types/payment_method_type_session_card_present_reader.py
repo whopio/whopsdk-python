@@ -13,6 +13,11 @@ class PaymentMethodTypeSessionCardPresentReader(UniversalBaseModel):
     The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque.
     """
 
+    merchant_name: str = pydantic.Field()
+    """
+    The merchant name the reader shows the buyer. It is the account's current name, or the person's name for a personal account. It is `Whop Tap to Pay` when no name is set. A test-mode session returns a fixed name. Pass it as the merchant display name when the reader connects.
+    """
+
     on_behalf_of_account: typing.Optional[str] = pydantic.Field(default=None)
     """
     The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.
