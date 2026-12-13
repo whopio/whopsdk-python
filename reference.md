@@ -31977,7 +31977,7 @@ client.memberships.update(
 <dl>
 <dd>
 
-**cancel_at_period_end:** `typing.Optional[bool]` — `true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation.
+**cancel_at_period_end:** `typing.Optional[bool]` — Set to `true` to end access at the end of the billing period. Past-due memberships end immediately. Set to `false` with `member:manage` to undo a period-end cancellation. This keeps any separate `cancels_at` date.
     
 </dd>
 </dl>
@@ -32304,7 +32304,7 @@ client.memberships.cancel(
 <dl>
 <dd>
 
-**cancel_at_period_end:** `typing.Optional[bool]` — Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
+**cancel_at_period_end:** `typing.Optional[bool]` — Deprecated. Use `PATCH /memberships/{id}` to schedule a cancellation. On this endpoint, `true` cancels at period end unless the membership is past due. Past-due memberships end immediately. Omitting this field or sending `false` ends access immediately.
     
 </dd>
 </dl>
