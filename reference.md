@@ -48640,7 +48640,7 @@ client.stats.retrieve(
 <dl>
 <dd>
 
-**event_name:** `typing.Optional[str]` — Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.
+**event_name:** `typing.Optional[str]` — Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event.
     
 </dd>
 </dl>
@@ -48648,7 +48648,7 @@ client.stats.retrieve(
 <dl>
 <dd>
 
-**event_type:** `typing.Optional[RetrieveStatsRequestEventType]` — Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.
+**event_type:** `typing.Optional[RetrieveStatsRequestEventType]` — Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group.
     
 </dd>
 </dl>
@@ -48656,7 +48656,7 @@ client.stats.retrieve(
 <dl>
 <dd>
 
-**custom_name:** `typing.Optional[str]` — Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.
+**custom_name:** `typing.Optional[str]` — Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name.
     
 </dd>
 </dl>
@@ -60711,7 +60711,7 @@ client.stats.time_series.retrieve(
 <dl>
 <dd>
 
-**metric:** `str` — The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
+**metric:** `str` — The metric key, for example `net_revenue`. See the Stats glossary for units, filters, and breakdowns. Use `GET /stats/{metric}/time_series` for keys from `GET /stats`.
     
 </dd>
 </dl>
@@ -60855,7 +60855,7 @@ client.stats.time_series.retrieve(
 <dl>
 <dd>
 
-**event_name:** `typing.Optional[str]` — Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.
+**event_name:** `typing.Optional[str]` — Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event.
     
 </dd>
 </dl>
@@ -60863,7 +60863,7 @@ client.stats.time_series.retrieve(
 <dl>
 <dd>
 
-**event_type:** `typing.Optional[RetrieveTimeSeriesRequestEventType]` — Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.
+**event_type:** `typing.Optional[RetrieveTimeSeriesRequestEventType]` — Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group.
     
 </dd>
 </dl>
@@ -60871,7 +60871,7 @@ client.stats.time_series.retrieve(
 <dl>
 <dd>
 
-**custom_name:** `typing.Optional[str]` — Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.
+**custom_name:** `typing.Optional[str]` — Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name.
     
 </dd>
 </dl>
