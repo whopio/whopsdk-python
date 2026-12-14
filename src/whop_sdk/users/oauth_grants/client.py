@@ -199,6 +199,39 @@ class OauthGrantsClient:
         )
         return _response.data
 
+    def revoke(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> OauthGrant:
+        """
+        Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the grant to revoke, prefixed `oag_`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OauthGrant
+            the grant is revoked
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-09-3",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.users.oauth_grants.revoke(
+            id="id",
+        )
+        """
+        _response = self._raw_client.revoke(id, request_options=request_options)
+        return _response.data
+
 
 class AsyncOauthGrantsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -396,4 +429,45 @@ class AsyncOauthGrantsClient:
             state=state,
             request_options=request_options,
         )
+        return _response.data
+
+    async def revoke(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> OauthGrant:
+        """
+        Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the grant to revoke, prefixed `oag_`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OauthGrant
+            the grant is revoked
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-09-3",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.users.oauth_grants.revoke(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.revoke(id, request_options=request_options)
         return _response.data
