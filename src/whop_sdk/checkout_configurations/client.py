@@ -14,6 +14,9 @@ from .types.create_checkout_configurations_request_payment_method_configuration 
     CreateCheckoutConfigurationsRequestPaymentMethodConfiguration,
 )
 from .types.create_checkout_configurations_request_three_ds_level import CreateCheckoutConfigurationsRequestThreeDsLevel
+from .types.create_checkout_configurations_request_trial_eligibility import (
+    CreateCheckoutConfigurationsRequestTrialEligibility,
+)
 from .types.create_checkout_configurations_request_variant import CreateCheckoutConfigurationsRequestVariant
 from .types.create_checkout_configurations_response import CreateCheckoutConfigurationsResponse
 from .types.delete_checkout_configurations_response import DeleteCheckoutConfigurationsResponse
@@ -136,6 +139,7 @@ class CheckoutConfigurationsClient:
         ] = OMIT,
         redirect_url: typing.Optional[str] = OMIT,
         three_ds_level: typing.Optional[CreateCheckoutConfigurationsRequestThreeDsLevel] = OMIT,
+        trial_eligibility: typing.Optional[CreateCheckoutConfigurationsRequestTrialEligibility] = OMIT,
         variant: typing.Optional[CreateCheckoutConfigurationsRequestVariant] = OMIT,
         variant_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -171,6 +175,9 @@ class CheckoutConfigurationsClient:
 
         three_ds_level : typing.Optional[CreateCheckoutConfigurationsRequestThreeDsLevel]
             3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+
+        trial_eligibility : typing.Optional[CreateCheckoutConfigurationsRequestTrialEligibility]
+            `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`.
 
         variant : typing.Optional[CreateCheckoutConfigurationsRequestVariant]
             Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with `variant_id`.
@@ -210,6 +217,7 @@ class CheckoutConfigurationsClient:
             payment_method_configuration=payment_method_configuration,
             redirect_url=redirect_url,
             three_ds_level=three_ds_level,
+            trial_eligibility=trial_eligibility,
             variant=variant,
             variant_id=variant_id,
             request_options=request_options,
@@ -405,6 +413,7 @@ class AsyncCheckoutConfigurationsClient:
         ] = OMIT,
         redirect_url: typing.Optional[str] = OMIT,
         three_ds_level: typing.Optional[CreateCheckoutConfigurationsRequestThreeDsLevel] = OMIT,
+        trial_eligibility: typing.Optional[CreateCheckoutConfigurationsRequestTrialEligibility] = OMIT,
         variant: typing.Optional[CreateCheckoutConfigurationsRequestVariant] = OMIT,
         variant_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -440,6 +449,9 @@ class AsyncCheckoutConfigurationsClient:
 
         three_ds_level : typing.Optional[CreateCheckoutConfigurationsRequestThreeDsLevel]
             3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+
+        trial_eligibility : typing.Optional[CreateCheckoutConfigurationsRequestTrialEligibility]
+            `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`.
 
         variant : typing.Optional[CreateCheckoutConfigurationsRequestVariant]
             Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with `variant_id`.
@@ -487,6 +499,7 @@ class AsyncCheckoutConfigurationsClient:
             payment_method_configuration=payment_method_configuration,
             redirect_url=redirect_url,
             three_ds_level=three_ds_level,
+            trial_eligibility=trial_eligibility,
             variant=variant,
             variant_id=variant_id,
             request_options=request_options,

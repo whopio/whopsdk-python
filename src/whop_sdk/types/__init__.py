@@ -396,6 +396,7 @@ if typing.TYPE_CHECKING:
     from .checkout_configuration_list_item_plan import CheckoutConfigurationListItemPlan
     from .checkout_configuration_mode import CheckoutConfigurationMode
     from .checkout_configuration_three_ds_level import CheckoutConfigurationThreeDsLevel
+    from .checkout_configuration_trial_eligibility import CheckoutConfigurationTrialEligibility
     from .checkout_configuration_variant import CheckoutConfigurationVariant
     from .checkout_configuration_variant_billing_type import CheckoutConfigurationVariantBillingType
     from .checkout_configuration_variant_release_method import CheckoutConfigurationVariantReleaseMethod
@@ -2207,6 +2208,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CheckoutConfigurationListItemPlan": ".checkout_configuration_list_item_plan",
     "CheckoutConfigurationMode": ".checkout_configuration_mode",
     "CheckoutConfigurationThreeDsLevel": ".checkout_configuration_three_ds_level",
+    "CheckoutConfigurationTrialEligibility": ".checkout_configuration_trial_eligibility",
     "CheckoutConfigurationVariant": ".checkout_configuration_variant",
     "CheckoutConfigurationVariantBillingType": ".checkout_configuration_variant_billing_type",
     "CheckoutConfigurationVariantReleaseMethod": ".checkout_configuration_variant_release_method",
@@ -3908,6 +3910,7 @@ __all__ = [
     "CheckoutConfigurationListItemPlan",
     "CheckoutConfigurationMode",
     "CheckoutConfigurationThreeDsLevel",
+    "CheckoutConfigurationTrialEligibility",
     "CheckoutConfigurationVariant",
     "CheckoutConfigurationVariantBillingType",
     "CheckoutConfigurationVariantReleaseMethod",

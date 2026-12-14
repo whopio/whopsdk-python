@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .checkout_configuration_currency import CheckoutConfigurationCurrency
 from .checkout_configuration_mode import CheckoutConfigurationMode
 from .checkout_configuration_three_ds_level import CheckoutConfigurationThreeDsLevel
+from .checkout_configuration_trial_eligibility import CheckoutConfigurationTrialEligibility
 from .checkout_configuration_variant import CheckoutConfigurationVariant
 from .checkout_session_payment_method_configuration import CheckoutSessionPaymentMethodConfiguration
 
@@ -68,6 +69,11 @@ class CheckoutConfiguration(UniversalBaseModel):
     three_ds_level: typing.Optional[CheckoutConfigurationThreeDsLevel] = pydantic.Field(default=None)
     """
     3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+    """
+
+    trial_eligibility: CheckoutConfigurationTrialEligibility = pydantic.Field()
+    """
+    Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
     """
 
     updated_at: str = pydantic.Field()

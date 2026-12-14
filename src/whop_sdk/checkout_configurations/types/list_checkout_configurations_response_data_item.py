@@ -14,6 +14,9 @@ from .list_checkout_configurations_response_data_item_payment_method_configurati
 from .list_checkout_configurations_response_data_item_three_ds_level import (
     ListCheckoutConfigurationsResponseDataItemThreeDsLevel,
 )
+from .list_checkout_configurations_response_data_item_trial_eligibility import (
+    ListCheckoutConfigurationsResponseDataItemTrialEligibility,
+)
 from .list_checkout_configurations_response_data_item_variant import ListCheckoutConfigurationsResponseDataItemVariant
 
 
@@ -82,6 +85,11 @@ class ListCheckoutConfigurationsResponseDataItem(UniversalBaseModel):
     )
     """
     3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+    """
+
+    trial_eligibility: ListCheckoutConfigurationsResponseDataItemTrialEligibility = pydantic.Field()
+    """
+    Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
     """
 
     updated_at: str = pydantic.Field()

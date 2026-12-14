@@ -17,6 +17,9 @@ if typing.TYPE_CHECKING:
         CreateCheckoutConfigurationsRequestPaymentMethodConfiguration,
     )
     from .create_checkout_configurations_request_three_ds_level import CreateCheckoutConfigurationsRequestThreeDsLevel
+    from .create_checkout_configurations_request_trial_eligibility import (
+        CreateCheckoutConfigurationsRequestTrialEligibility,
+    )
     from .create_checkout_configurations_request_variant import CreateCheckoutConfigurationsRequestVariant
     from .create_checkout_configurations_request_variant_billing_type import (
         CreateCheckoutConfigurationsRequestVariantBillingType,
@@ -42,6 +45,9 @@ if typing.TYPE_CHECKING:
         CreateCheckoutConfigurationsResponsePaymentMethodConfiguration,
     )
     from .create_checkout_configurations_response_three_ds_level import CreateCheckoutConfigurationsResponseThreeDsLevel
+    from .create_checkout_configurations_response_trial_eligibility import (
+        CreateCheckoutConfigurationsResponseTrialEligibility,
+    )
     from .create_checkout_configurations_response_variant import CreateCheckoutConfigurationsResponseVariant
     from .create_checkout_configurations_response_variant_billing_type import (
         CreateCheckoutConfigurationsResponseVariantBillingType,
@@ -70,6 +76,9 @@ if typing.TYPE_CHECKING:
     from .list_checkout_configurations_response_data_item_three_ds_level import (
         ListCheckoutConfigurationsResponseDataItemThreeDsLevel,
     )
+    from .list_checkout_configurations_response_data_item_trial_eligibility import (
+        ListCheckoutConfigurationsResponseDataItemTrialEligibility,
+    )
     from .list_checkout_configurations_response_data_item_variant import (
         ListCheckoutConfigurationsResponseDataItemVariant,
     )
@@ -97,6 +106,9 @@ if typing.TYPE_CHECKING:
     from .retrieve_checkout_configurations_response_three_ds_level import (
         RetrieveCheckoutConfigurationsResponseThreeDsLevel,
     )
+    from .retrieve_checkout_configurations_response_trial_eligibility import (
+        RetrieveCheckoutConfigurationsResponseTrialEligibility,
+    )
     from .retrieve_checkout_configurations_response_variant import RetrieveCheckoutConfigurationsResponseVariant
     from .retrieve_checkout_configurations_response_variant_billing_type import (
         RetrieveCheckoutConfigurationsResponseVariantBillingType,
@@ -116,6 +128,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateCheckoutConfigurationsRequestMode": ".create_checkout_configurations_request_mode",
     "CreateCheckoutConfigurationsRequestPaymentMethodConfiguration": ".create_checkout_configurations_request_payment_method_configuration",
     "CreateCheckoutConfigurationsRequestThreeDsLevel": ".create_checkout_configurations_request_three_ds_level",
+    "CreateCheckoutConfigurationsRequestTrialEligibility": ".create_checkout_configurations_request_trial_eligibility",
     "CreateCheckoutConfigurationsRequestVariant": ".create_checkout_configurations_request_variant",
     "CreateCheckoutConfigurationsRequestVariantBillingType": ".create_checkout_configurations_request_variant_billing_type",
     "CreateCheckoutConfigurationsRequestVariantPaymentMethodConfiguration": ".create_checkout_configurations_request_variant_payment_method_configuration",
@@ -127,6 +140,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateCheckoutConfigurationsResponseMode": ".create_checkout_configurations_response_mode",
     "CreateCheckoutConfigurationsResponsePaymentMethodConfiguration": ".create_checkout_configurations_response_payment_method_configuration",
     "CreateCheckoutConfigurationsResponseThreeDsLevel": ".create_checkout_configurations_response_three_ds_level",
+    "CreateCheckoutConfigurationsResponseTrialEligibility": ".create_checkout_configurations_response_trial_eligibility",
     "CreateCheckoutConfigurationsResponseVariant": ".create_checkout_configurations_response_variant",
     "CreateCheckoutConfigurationsResponseVariantBillingType": ".create_checkout_configurations_response_variant_billing_type",
     "CreateCheckoutConfigurationsResponseVariantReleaseMethod": ".create_checkout_configurations_response_variant_release_method",
@@ -141,6 +155,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListCheckoutConfigurationsResponseDataItemMode": ".list_checkout_configurations_response_data_item_mode",
     "ListCheckoutConfigurationsResponseDataItemPaymentMethodConfiguration": ".list_checkout_configurations_response_data_item_payment_method_configuration",
     "ListCheckoutConfigurationsResponseDataItemThreeDsLevel": ".list_checkout_configurations_response_data_item_three_ds_level",
+    "ListCheckoutConfigurationsResponseDataItemTrialEligibility": ".list_checkout_configurations_response_data_item_trial_eligibility",
     "ListCheckoutConfigurationsResponseDataItemVariant": ".list_checkout_configurations_response_data_item_variant",
     "ListCheckoutConfigurationsResponseDataItemVariantBillingType": ".list_checkout_configurations_response_data_item_variant_billing_type",
     "ListCheckoutConfigurationsResponseDataItemVariantReleaseMethod": ".list_checkout_configurations_response_data_item_variant_release_method",
@@ -152,6 +167,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrieveCheckoutConfigurationsResponseMode": ".retrieve_checkout_configurations_response_mode",
     "RetrieveCheckoutConfigurationsResponsePaymentMethodConfiguration": ".retrieve_checkout_configurations_response_payment_method_configuration",
     "RetrieveCheckoutConfigurationsResponseThreeDsLevel": ".retrieve_checkout_configurations_response_three_ds_level",
+    "RetrieveCheckoutConfigurationsResponseTrialEligibility": ".retrieve_checkout_configurations_response_trial_eligibility",
     "RetrieveCheckoutConfigurationsResponseVariant": ".retrieve_checkout_configurations_response_variant",
     "RetrieveCheckoutConfigurationsResponseVariantBillingType": ".retrieve_checkout_configurations_response_variant_billing_type",
     "RetrieveCheckoutConfigurationsResponseVariantReleaseMethod": ".retrieve_checkout_configurations_response_variant_release_method",
@@ -187,6 +203,7 @@ __all__ = [
     "CreateCheckoutConfigurationsRequestMode",
     "CreateCheckoutConfigurationsRequestPaymentMethodConfiguration",
     "CreateCheckoutConfigurationsRequestThreeDsLevel",
+    "CreateCheckoutConfigurationsRequestTrialEligibility",
     "CreateCheckoutConfigurationsRequestVariant",
     "CreateCheckoutConfigurationsRequestVariantBillingType",
     "CreateCheckoutConfigurationsRequestVariantPaymentMethodConfiguration",
@@ -198,6 +215,7 @@ __all__ = [
     "CreateCheckoutConfigurationsResponseMode",
     "CreateCheckoutConfigurationsResponsePaymentMethodConfiguration",
     "CreateCheckoutConfigurationsResponseThreeDsLevel",
+    "CreateCheckoutConfigurationsResponseTrialEligibility",
     "CreateCheckoutConfigurationsResponseVariant",
     "CreateCheckoutConfigurationsResponseVariantBillingType",
     "CreateCheckoutConfigurationsResponseVariantReleaseMethod",
@@ -212,6 +230,7 @@ __all__ = [
     "ListCheckoutConfigurationsResponseDataItemMode",
     "ListCheckoutConfigurationsResponseDataItemPaymentMethodConfiguration",
     "ListCheckoutConfigurationsResponseDataItemThreeDsLevel",
+    "ListCheckoutConfigurationsResponseDataItemTrialEligibility",
     "ListCheckoutConfigurationsResponseDataItemVariant",
     "ListCheckoutConfigurationsResponseDataItemVariantBillingType",
     "ListCheckoutConfigurationsResponseDataItemVariantReleaseMethod",
@@ -223,6 +242,7 @@ __all__ = [
     "RetrieveCheckoutConfigurationsResponseMode",
     "RetrieveCheckoutConfigurationsResponsePaymentMethodConfiguration",
     "RetrieveCheckoutConfigurationsResponseThreeDsLevel",
+    "RetrieveCheckoutConfigurationsResponseTrialEligibility",
     "RetrieveCheckoutConfigurationsResponseVariant",
     "RetrieveCheckoutConfigurationsResponseVariantBillingType",
     "RetrieveCheckoutConfigurationsResponseVariantReleaseMethod",
