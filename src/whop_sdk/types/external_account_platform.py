@@ -17,6 +17,7 @@ ExternalAccountPlatform = typing.Union[
         "stripe",
         "shopify",
         "square",
+        "paypal",
         "slack",
     ],
     typing.Any,

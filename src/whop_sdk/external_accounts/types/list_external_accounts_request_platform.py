@@ -19,6 +19,7 @@ ListExternalAccountsRequestPlatform = typing.Union[
         "stripe",
         "shopify",
         "square",
+        "paypal",
         "slack",
     ],
     typing.Any,
