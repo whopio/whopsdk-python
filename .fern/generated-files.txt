@@ -2378,6 +2378,14 @@ src/whop_sdk/shipments/__init__.py
 src/whop_sdk/shipments/client.py
 src/whop_sdk/shipments/raw_client.py
 src/whop_sdk/shipments/types/__init__.py
+src/whop_sdk/shipments/types/create_quote_shipments_request_line_items_item.py
+src/whop_sdk/shipments/types/create_quote_shipments_request_parcel.py
+src/whop_sdk/shipments/types/create_quote_shipments_request_parcel_dimension_unit.py
+src/whop_sdk/shipments/types/create_quote_shipments_request_parcel_weight_unit.py
+src/whop_sdk/shipments/types/create_quote_shipments_request_ship_from.py
+src/whop_sdk/shipments/types/create_quote_shipments_request_ship_from_country.py
+src/whop_sdk/shipments/types/create_quote_shipments_response.py
+src/whop_sdk/shipments/types/create_shipments_request_label.py
 src/whop_sdk/shipments/types/create_shipments_request_line_items_item.py
 src/whop_sdk/shipments/types/list_shipments_request_direction.py
 src/whop_sdk/shipments/types/list_shipments_request_order.py
@@ -2390,6 +2398,7 @@ src/whop_sdk/shipments/types/post_shipment_created_payload_type.py
 src/whop_sdk/shipments/types/post_shipment_updated_payload.py
 src/whop_sdk/shipments/types/post_shipment_updated_payload_api_version.py
 src/whop_sdk/shipments/types/post_shipment_updated_payload_type.py
+src/whop_sdk/shipments/types/update_shipments_request_label.py
 src/whop_sdk/shipments/types/update_shipments_request_line_items_item.py
 src/whop_sdk/social_accounts/__init__.py
 src/whop_sdk/social_accounts/client.py
@@ -4125,6 +4134,15 @@ src/whop_sdk/types/setup_status_status.py
 src/whop_sdk/types/shipment.py
 src/whop_sdk/types/shipment_checkpoint.py
 src/whop_sdk/types/shipment_checkpoint_status.py
+src/whop_sdk/types/shipment_label.py
+src/whop_sdk/types/shipment_label_address.py
+src/whop_sdk/types/shipment_label_address_country.py
+src/whop_sdk/types/shipment_label_label_format.py
+src/whop_sdk/types/shipment_label_parcel.py
+src/whop_sdk/types/shipment_label_parcel_dimension_unit.py
+src/whop_sdk/types/shipment_label_parcel_weight_unit.py
+src/whop_sdk/types/shipment_label_source.py
+src/whop_sdk/types/shipment_label_status.py
 src/whop_sdk/types/shipment_legacy.py
 src/whop_sdk/types/shipment_legacy_payment.py
 src/whop_sdk/types/shipment_line_item.py
@@ -4132,6 +4150,7 @@ src/whop_sdk/types/shipment_list_item.py
 src/whop_sdk/types/shipment_list_item_payment.py
 src/whop_sdk/types/shipment_lookup.py
 src/whop_sdk/types/shipment_product.py
+src/whop_sdk/types/shipment_rate.py
 src/whop_sdk/types/shipment_status.py
 src/whop_sdk/types/shipment_statuses.py
 src/whop_sdk/types/shipment_substatuses.py

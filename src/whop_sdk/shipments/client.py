@@ -8,11 +8,17 @@ from ..core.request_options import RequestOptions
 from ..types.shipment import Shipment
 from ..types.shipment_lookup import ShipmentLookup
 from .raw_client import AsyncRawShipmentsClient, RawShipmentsClient
+from .types.create_quote_shipments_request_line_items_item import CreateQuoteShipmentsRequestLineItemsItem
+from .types.create_quote_shipments_request_parcel import CreateQuoteShipmentsRequestParcel
+from .types.create_quote_shipments_request_ship_from import CreateQuoteShipmentsRequestShipFrom
+from .types.create_quote_shipments_response import CreateQuoteShipmentsResponse
+from .types.create_shipments_request_label import CreateShipmentsRequestLabel
 from .types.create_shipments_request_line_items_item import CreateShipmentsRequestLineItemsItem
 from .types.list_shipments_request_direction import ListShipmentsRequestDirection
 from .types.list_shipments_request_order import ListShipmentsRequestOrder
 from .types.list_shipments_request_status import ListShipmentsRequestStatus
 from .types.list_shipments_response import ListShipmentsResponse
+from .types.update_shipments_request_label import UpdateShipmentsRequestLabel
 from .types.update_shipments_request_line_items_item import UpdateShipmentsRequestLineItemsItem
 
 # this is used as the default value for optional parameters
@@ -109,7 +115,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -144,21 +150,21 @@ class ShipmentsClient:
     def create(
         self,
         *,
+        label: CreateShipmentsRequestLabel,
         line_items: typing.Sequence[CreateShipmentsRequestLineItemsItem],
-        tracking_number: str,
         account_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+        Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass `label.rate_id` and the same lines you quoted. Use `label.variant_id` and `label.seller_account_id` for the payment element. Create the checkout session with `label.checkout_configuration_id` to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
 
         Parameters
         ----------
+        label : CreateShipmentsRequestLabel
+            Pass exactly one of `tracking_number` or `rate_id`.
+
         line_items : typing.Sequence[CreateShipmentsRequestLineItemsItem]
             The payment lines this box carries. The payments come from these lines.
-
-        tracking_number : str
-            The carrier-assigned tracking number.
 
         account_id : typing.Optional[str]
             The unique identifier of the account, prefixed `biz_`.
@@ -174,27 +180,27 @@ class ShipmentsClient:
         Examples
         --------
         from whop_sdk import Whop
-        from whop_sdk.shipments import CreateShipmentsRequestLineItemsItem
+        from whop_sdk.shipments import (
+            CreateShipmentsRequestLabel,
+            CreateShipmentsRequestLineItemsItem,
+        )
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.shipments.create(
+            label=CreateShipmentsRequestLabel(),
             line_items=[
                 CreateShipmentsRequestLineItemsItem(
                     line_item_id="li_xxxxxxxxxxxxxx",
                 )
             ],
-            tracking_number="1Z999AA10123456784",
         )
         """
         _response = self._raw_client.create(
-            line_items=line_items,
-            tracking_number=tracking_number,
-            account_id=account_id,
-            request_options=request_options,
+            label=label, line_items=line_items, account_id=account_id, request_options=request_options
         )
         return _response.data
 
@@ -237,7 +243,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -251,6 +257,84 @@ class ShipmentsClient:
             email=email,
             order_number=order_number,
             tracking_number=tracking_number,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def create_quote(
+        self,
+        *,
+        parcel: CreateQuoteShipmentsRequestParcel,
+        ship_from: CreateQuoteShipmentsRequestShipFrom,
+        account_id: typing.Optional[str] = OMIT,
+        line_items: typing.Optional[typing.Sequence[CreateQuoteShipmentsRequestLineItemsItem]] = OMIT,
+        shipment_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateQuoteShipmentsResponse:
+        """
+        Quotes rates to the shipping address without reserving items or charging for a label. Pass either `line_items` or `shipment_id`. Pass the selected `id` as `label.rate_id` to create or update the shipment within 30 minutes.
+
+        Parameters
+        ----------
+        parcel : CreateQuoteShipmentsRequestParcel
+
+        ship_from : CreateQuoteShipmentsRequestShipFrom
+
+        account_id : typing.Optional[str]
+            The account that owns the payments, prefixed `biz_`.
+
+        line_items : typing.Optional[typing.Sequence[CreateQuoteShipmentsRequestLineItemsItem]]
+            The payment lines the parcel carries. Their shipping address is where the parcel goes.
+
+        shipment_id : typing.Optional[str]
+            Existing shipment ID, prefixed `ship_`. Omit `line_items` for an existing shipment.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateQuoteShipmentsResponse
+            quotes listed
+
+        Examples
+        --------
+        from whop_sdk import Whop
+        from whop_sdk.shipments import (
+            CreateQuoteShipmentsRequestParcel,
+            CreateQuoteShipmentsRequestShipFrom,
+        )
+
+        client = Whop(
+            "2026-12-13-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.shipments.create_quote(
+            parcel=CreateQuoteShipmentsRequestParcel(
+                dimension_unit="in",
+                height=4.0,
+                length=6.0,
+                weight=16.0,
+                weight_unit="oz",
+                width=6.0,
+            ),
+            ship_from=CreateQuoteShipmentsRequestShipFrom(
+                city="San Francisco",
+                country="US",
+                line1="1 Market St",
+                name="Shop",
+                postal_code="94105",
+                state="CA",
+            ),
+        )
+        """
+        _response = self._raw_client.create_quote(
+            parcel=parcel,
+            ship_from=ship_from,
+            account_id=account_id,
+            line_items=line_items,
+            shipment_id=shipment_id,
             request_options=request_options,
         )
         return _response.data
@@ -277,7 +361,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -292,23 +376,23 @@ class ShipmentsClient:
         self,
         id: str,
         *,
+        label: typing.Optional[UpdateShipmentsRequestLabel] = OMIT,
         line_items: typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]] = OMIT,
-        tracking_number: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+        Updates a shipment's label or contents. Pass `label.rate_id` from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
 
         Parameters
         ----------
         id : str
             The shipment id (`ship_`), or the payment id (`pay_`) it fulfills.
 
+        label : typing.Optional[UpdateShipmentsRequestLabel]
+            Pass exactly one of `tracking_number` or `rate_id`.
+
         line_items : typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]]
             The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
-
-        tracking_number : typing.Optional[str]
-            The new carrier-assigned tracking number.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -323,7 +407,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -331,9 +415,40 @@ class ShipmentsClient:
             id="id",
         )
         """
-        _response = self._raw_client.update(
-            id, line_items=line_items, tracking_number=tracking_number, request_options=request_options
+        _response = self._raw_client.update(id, label=label, line_items=line_items, request_options=request_options)
+        return _response.data
+
+    def void_label(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Shipment:
+        """
+        Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+
+        Parameters
+        ----------
+        id : str
+            The shipment id (`ship_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Shipment
+            label voided
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-13-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
         )
+        client.shipments.void_label(
+            id="id",
+        )
+        """
+        _response = self._raw_client.void_label(id, request_options=request_options)
         return _response.data
 
 
@@ -429,7 +544,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -471,21 +586,21 @@ class AsyncShipmentsClient:
     async def create(
         self,
         *,
+        label: CreateShipmentsRequestLabel,
         line_items: typing.Sequence[CreateShipmentsRequestLineItemsItem],
-        tracking_number: str,
         account_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+        Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass `label.rate_id` and the same lines you quoted. Use `label.variant_id` and `label.seller_account_id` for the payment element. Create the checkout session with `label.checkout_configuration_id` to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
 
         Parameters
         ----------
+        label : CreateShipmentsRequestLabel
+            Pass exactly one of `tracking_number` or `rate_id`.
+
         line_items : typing.Sequence[CreateShipmentsRequestLineItemsItem]
             The payment lines this box carries. The payments come from these lines.
-
-        tracking_number : str
-            The carrier-assigned tracking number.
 
         account_id : typing.Optional[str]
             The unique identifier of the account, prefixed `biz_`.
@@ -503,10 +618,13 @@ class AsyncShipmentsClient:
         import asyncio
 
         from whop_sdk import AsyncWhop
-        from whop_sdk.shipments import CreateShipmentsRequestLineItemsItem
+        from whop_sdk.shipments import (
+            CreateShipmentsRequestLabel,
+            CreateShipmentsRequestLineItemsItem,
+        )
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -514,22 +632,19 @@ class AsyncShipmentsClient:
 
         async def main() -> None:
             await client.shipments.create(
+                label=CreateShipmentsRequestLabel(),
                 line_items=[
                     CreateShipmentsRequestLineItemsItem(
                         line_item_id="li_xxxxxxxxxxxxxx",
                     )
                 ],
-                tracking_number="1Z999AA10123456784",
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.create(
-            line_items=line_items,
-            tracking_number=tracking_number,
-            account_id=account_id,
-            request_options=request_options,
+            label=label, line_items=line_items, account_id=account_id, request_options=request_options
         )
         return _response.data
 
@@ -574,7 +689,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -594,6 +709,92 @@ class AsyncShipmentsClient:
             email=email,
             order_number=order_number,
             tracking_number=tracking_number,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def create_quote(
+        self,
+        *,
+        parcel: CreateQuoteShipmentsRequestParcel,
+        ship_from: CreateQuoteShipmentsRequestShipFrom,
+        account_id: typing.Optional[str] = OMIT,
+        line_items: typing.Optional[typing.Sequence[CreateQuoteShipmentsRequestLineItemsItem]] = OMIT,
+        shipment_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateQuoteShipmentsResponse:
+        """
+        Quotes rates to the shipping address without reserving items or charging for a label. Pass either `line_items` or `shipment_id`. Pass the selected `id` as `label.rate_id` to create or update the shipment within 30 minutes.
+
+        Parameters
+        ----------
+        parcel : CreateQuoteShipmentsRequestParcel
+
+        ship_from : CreateQuoteShipmentsRequestShipFrom
+
+        account_id : typing.Optional[str]
+            The account that owns the payments, prefixed `biz_`.
+
+        line_items : typing.Optional[typing.Sequence[CreateQuoteShipmentsRequestLineItemsItem]]
+            The payment lines the parcel carries. Their shipping address is where the parcel goes.
+
+        shipment_id : typing.Optional[str]
+            Existing shipment ID, prefixed `ship_`. Omit `line_items` for an existing shipment.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateQuoteShipmentsResponse
+            quotes listed
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+        from whop_sdk.shipments import (
+            CreateQuoteShipmentsRequestParcel,
+            CreateQuoteShipmentsRequestShipFrom,
+        )
+
+        client = AsyncWhop(
+            "2026-12-13-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.shipments.create_quote(
+                parcel=CreateQuoteShipmentsRequestParcel(
+                    dimension_unit="in",
+                    height=4.0,
+                    length=6.0,
+                    weight=16.0,
+                    weight_unit="oz",
+                    width=6.0,
+                ),
+                ship_from=CreateQuoteShipmentsRequestShipFrom(
+                    city="San Francisco",
+                    country="US",
+                    line1="1 Market St",
+                    name="Shop",
+                    postal_code="94105",
+                    state="CA",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_quote(
+            parcel=parcel,
+            ship_from=ship_from,
+            account_id=account_id,
+            line_items=line_items,
+            shipment_id=shipment_id,
             request_options=request_options,
         )
         return _response.data
@@ -622,7 +823,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -643,23 +844,23 @@ class AsyncShipmentsClient:
         self,
         id: str,
         *,
+        label: typing.Optional[UpdateShipmentsRequestLabel] = OMIT,
         line_items: typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]] = OMIT,
-        tracking_number: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Shipment:
         """
-        Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+        Updates a shipment's label or contents. Pass `label.rate_id` from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
 
         Parameters
         ----------
         id : str
             The shipment id (`ship_`), or the payment id (`pay_`) it fulfills.
 
+        label : typing.Optional[UpdateShipmentsRequestLabel]
+            Pass exactly one of `tracking_number` or `rate_id`.
+
         line_items : typing.Optional[typing.Sequence[UpdateShipmentsRequestLineItemsItem]]
             The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
-
-        tracking_number : typing.Optional[str]
-            The new carrier-assigned tracking number.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -676,7 +877,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -691,6 +892,47 @@ class AsyncShipmentsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.update(
-            id, line_items=line_items, tracking_number=tracking_number, request_options=request_options
+            id, label=label, line_items=line_items, request_options=request_options
         )
+        return _response.data
+
+    async def void_label(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Shipment:
+        """
+        Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+
+        Parameters
+        ----------
+        id : str
+            The shipment id (`ship_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Shipment
+            label voided
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-13-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.shipments.void_label(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.void_label(id, request_options=request_options)
         return _response.data

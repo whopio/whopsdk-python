@@ -30,7 +30,7 @@ class CheckoutConfiguration(UniversalBaseModel):
 
     currency: typing.Optional[CheckoutConfigurationCurrency] = pydantic.Field(default=None)
     """
-    Currency used for setup-mode payment method availability; defaults to `usd` when omitted.
+    Currency used for setup-mode payment method availability. Defaults to `usd` when omitted.
     """
 
     effective_payment_method_configuration: typing.Optional[CheckoutSessionPaymentMethodConfiguration] = pydantic.Field(
@@ -68,7 +68,7 @@ class CheckoutConfiguration(UniversalBaseModel):
 
     three_ds_level: typing.Optional[CheckoutConfigurationThreeDsLevel] = pydantic.Field(default=None)
     """
-    3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+    3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
     """
 
     trial_eligibility: CheckoutConfigurationTrialEligibility = pydantic.Field()

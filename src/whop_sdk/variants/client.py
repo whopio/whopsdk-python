@@ -134,7 +134,7 @@ class VariantsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -295,7 +295,7 @@ class VariantsClient:
             The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 
         three_ds_level : typing.Optional[CreateVariantsRequestThreeDsLevel]
-            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
+            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
 
         title : typing.Optional[str]
             The display name of the variant shown to customers on the product page. Maximum 80 characters.
@@ -322,7 +322,7 @@ class VariantsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -403,7 +403,7 @@ class VariantsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -445,7 +445,7 @@ class VariantsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -580,7 +580,7 @@ class VariantsClient:
             A comparison price displayed with a strikethrough for the renewal price.
 
         three_ds_level : typing.Optional[UpdateVariantsRequestThreeDsLevel]
-            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
+            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
 
         title : typing.Optional[str]
             The display name of the variant shown to customers on the product page. Maximum 80 characters.
@@ -607,7 +607,7 @@ class VariantsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -692,7 +692,7 @@ class VariantsClient:
         from whop_sdk.variants import CalculateTaxVariantsRequestAddress
 
         client = Whop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -818,7 +818,7 @@ class AsyncVariantsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -986,7 +986,7 @@ class AsyncVariantsClient:
             The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 
         three_ds_level : typing.Optional[CreateVariantsRequestThreeDsLevel]
-            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
+            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
 
         title : typing.Optional[str]
             The display name of the variant shown to customers on the product page. Maximum 80 characters.
@@ -1015,7 +1015,7 @@ class AsyncVariantsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1104,7 +1104,7 @@ class AsyncVariantsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1156,7 +1156,7 @@ class AsyncVariantsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1297,7 +1297,7 @@ class AsyncVariantsClient:
             A comparison price displayed with a strikethrough for the renewal price.
 
         three_ds_level : typing.Optional[UpdateVariantsRequestThreeDsLevel]
-            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
+            3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
 
         title : typing.Optional[str]
             The display name of the variant shown to customers on the product page. Maximum 80 characters.
@@ -1326,7 +1326,7 @@ class AsyncVariantsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1419,7 +1419,7 @@ class AsyncVariantsClient:
         from whop_sdk.variants import CalculateTaxVariantsRequestAddress
 
         client = AsyncWhop(
-            "2026-12-13",
+            "2026-12-13-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

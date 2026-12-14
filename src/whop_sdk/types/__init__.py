@@ -1658,6 +1658,15 @@ if typing.TYPE_CHECKING:
     from .shipment import Shipment
     from .shipment_checkpoint import ShipmentCheckpoint
     from .shipment_checkpoint_status import ShipmentCheckpointStatus
+    from .shipment_label import ShipmentLabel
+    from .shipment_label_address import ShipmentLabelAddress
+    from .shipment_label_address_country import ShipmentLabelAddressCountry
+    from .shipment_label_label_format import ShipmentLabelLabelFormat
+    from .shipment_label_parcel import ShipmentLabelParcel
+    from .shipment_label_parcel_dimension_unit import ShipmentLabelParcelDimensionUnit
+    from .shipment_label_parcel_weight_unit import ShipmentLabelParcelWeightUnit
+    from .shipment_label_source import ShipmentLabelSource
+    from .shipment_label_status import ShipmentLabelStatus
     from .shipment_legacy import ShipmentLegacy
     from .shipment_legacy_payment import ShipmentLegacyPayment
     from .shipment_line_item import ShipmentLineItem
@@ -1665,6 +1674,7 @@ if typing.TYPE_CHECKING:
     from .shipment_list_item_payment import ShipmentListItemPayment
     from .shipment_lookup import ShipmentLookup
     from .shipment_product import ShipmentProduct
+    from .shipment_rate import ShipmentRate
     from .shipment_status import ShipmentStatus
     from .shipment_statuses import ShipmentStatuses
     from .shipment_substatuses import ShipmentSubstatuses
@@ -3337,6 +3347,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Shipment": ".shipment",
     "ShipmentCheckpoint": ".shipment_checkpoint",
     "ShipmentCheckpointStatus": ".shipment_checkpoint_status",
+    "ShipmentLabel": ".shipment_label",
+    "ShipmentLabelAddress": ".shipment_label_address",
+    "ShipmentLabelAddressCountry": ".shipment_label_address_country",
+    "ShipmentLabelLabelFormat": ".shipment_label_label_format",
+    "ShipmentLabelParcel": ".shipment_label_parcel",
+    "ShipmentLabelParcelDimensionUnit": ".shipment_label_parcel_dimension_unit",
+    "ShipmentLabelParcelWeightUnit": ".shipment_label_parcel_weight_unit",
+    "ShipmentLabelSource": ".shipment_label_source",
+    "ShipmentLabelStatus": ".shipment_label_status",
     "ShipmentLegacy": ".shipment_legacy",
     "ShipmentLegacyPayment": ".shipment_legacy_payment",
     "ShipmentLineItem": ".shipment_line_item",
@@ -3344,6 +3363,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ShipmentListItemPayment": ".shipment_list_item_payment",
     "ShipmentLookup": ".shipment_lookup",
     "ShipmentProduct": ".shipment_product",
+    "ShipmentRate": ".shipment_rate",
     "ShipmentStatus": ".shipment_status",
     "ShipmentStatuses": ".shipment_statuses",
     "ShipmentSubstatuses": ".shipment_substatuses",
@@ -5040,6 +5060,15 @@ __all__ = [
     "Shipment",
     "ShipmentCheckpoint",
     "ShipmentCheckpointStatus",
+    "ShipmentLabel",
+    "ShipmentLabelAddress",
+    "ShipmentLabelAddressCountry",
+    "ShipmentLabelLabelFormat",
+    "ShipmentLabelParcel",
+    "ShipmentLabelParcelDimensionUnit",
+    "ShipmentLabelParcelWeightUnit",
+    "ShipmentLabelSource",
+    "ShipmentLabelStatus",
     "ShipmentLegacy",
     "ShipmentLegacyPayment",
     "ShipmentLineItem",
@@ -5047,6 +5076,7 @@ __all__ = [
     "ShipmentListItemPayment",
     "ShipmentLookup",
     "ShipmentProduct",
+    "ShipmentRate",
     "ShipmentStatus",
     "ShipmentStatuses",
     "ShipmentSubstatuses",

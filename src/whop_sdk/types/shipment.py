@@ -5,6 +5,8 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .shipment_checkpoint import ShipmentCheckpoint
+from .shipment_label import ShipmentLabel
+from .shipment_label_parcel import ShipmentLabelParcel
 from .shipment_line_item import ShipmentLineItem
 from .shipment_product import ShipmentProduct
 from .shipment_status import ShipmentStatus
@@ -14,11 +16,6 @@ class Shipment(UniversalBaseModel):
     account_id: str = pydantic.Field()
     """
     The account that owns this shipment, prefixed `biz_`.
-    """
-
-    carrier: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    The shipping carrier detected for this shipment. Null until a tracking update identifies it.
     """
 
     checkpoints: typing.List[ShipmentCheckpoint]
@@ -32,10 +29,20 @@ class Shipment(UniversalBaseModel):
     Shipment ID, prefixed `ship_`.
     """
 
+    label: typing.Optional[ShipmentLabel] = pydantic.Field(default=None)
+    """
+    The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. `null` for a shipment with no label.
+    """
+
     line_items: typing.List[ShipmentLineItem]
     membership_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership.
+    """
+
+    parcel: typing.Optional[ShipmentLabelParcel] = pydantic.Field(default=None)
+    """
+    The parcel the shipment was packed in. `null` for a shipment with no Whop label.
     """
 
     payment_ids: typing.List[str]
@@ -47,16 +54,6 @@ class Shipment(UniversalBaseModel):
     status: ShipmentStatus = pydantic.Field()
     """
     The current delivery status of this shipment.
-    """
-
-    tracking_number: str = pydantic.Field()
-    """
-    The carrier-assigned tracking number used to look up shipment progress.
-    """
-
-    tracking_url: str = pydantic.Field()
-    """
-    A customer-facing URL to track this shipment's progress.
     """
 
     updated_at: str = pydantic.Field()

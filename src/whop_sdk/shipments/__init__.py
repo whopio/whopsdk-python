@@ -7,6 +7,14 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CreateQuoteShipmentsRequestLineItemsItem,
+        CreateQuoteShipmentsRequestParcel,
+        CreateQuoteShipmentsRequestParcelDimensionUnit,
+        CreateQuoteShipmentsRequestParcelWeightUnit,
+        CreateQuoteShipmentsRequestShipFrom,
+        CreateQuoteShipmentsRequestShipFromCountry,
+        CreateQuoteShipmentsResponse,
+        CreateShipmentsRequestLabel,
         CreateShipmentsRequestLineItemsItem,
         ListShipmentsRequestDirection,
         ListShipmentsRequestOrder,
@@ -19,9 +27,18 @@ if typing.TYPE_CHECKING:
         PostShipmentUpdatedPayload,
         PostShipmentUpdatedPayloadApiVersion,
         PostShipmentUpdatedPayloadType,
+        UpdateShipmentsRequestLabel,
         UpdateShipmentsRequestLineItemsItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateQuoteShipmentsRequestLineItemsItem": ".types",
+    "CreateQuoteShipmentsRequestParcel": ".types",
+    "CreateQuoteShipmentsRequestParcelDimensionUnit": ".types",
+    "CreateQuoteShipmentsRequestParcelWeightUnit": ".types",
+    "CreateQuoteShipmentsRequestShipFrom": ".types",
+    "CreateQuoteShipmentsRequestShipFromCountry": ".types",
+    "CreateQuoteShipmentsResponse": ".types",
+    "CreateShipmentsRequestLabel": ".types",
     "CreateShipmentsRequestLineItemsItem": ".types",
     "ListShipmentsRequestDirection": ".types",
     "ListShipmentsRequestOrder": ".types",
@@ -34,6 +51,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostShipmentUpdatedPayload": ".types",
     "PostShipmentUpdatedPayloadApiVersion": ".types",
     "PostShipmentUpdatedPayloadType": ".types",
+    "UpdateShipmentsRequestLabel": ".types",
     "UpdateShipmentsRequestLineItemsItem": ".types",
 }
 
@@ -60,6 +78,14 @@ def __dir__():
 
 
 __all__ = [
+    "CreateQuoteShipmentsRequestLineItemsItem",
+    "CreateQuoteShipmentsRequestParcel",
+    "CreateQuoteShipmentsRequestParcelDimensionUnit",
+    "CreateQuoteShipmentsRequestParcelWeightUnit",
+    "CreateQuoteShipmentsRequestShipFrom",
+    "CreateQuoteShipmentsRequestShipFromCountry",
+    "CreateQuoteShipmentsResponse",
+    "CreateShipmentsRequestLabel",
     "CreateShipmentsRequestLineItemsItem",
     "ListShipmentsRequestDirection",
     "ListShipmentsRequestOrder",
@@ -72,5 +98,6 @@ __all__ = [
     "PostShipmentUpdatedPayload",
     "PostShipmentUpdatedPayloadApiVersion",
     "PostShipmentUpdatedPayloadType",
+    "UpdateShipmentsRequestLabel",
     "UpdateShipmentsRequestLineItemsItem",
 ]

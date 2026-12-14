@@ -6,6 +6,14 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .create_quote_shipments_request_line_items_item import CreateQuoteShipmentsRequestLineItemsItem
+    from .create_quote_shipments_request_parcel import CreateQuoteShipmentsRequestParcel
+    from .create_quote_shipments_request_parcel_dimension_unit import CreateQuoteShipmentsRequestParcelDimensionUnit
+    from .create_quote_shipments_request_parcel_weight_unit import CreateQuoteShipmentsRequestParcelWeightUnit
+    from .create_quote_shipments_request_ship_from import CreateQuoteShipmentsRequestShipFrom
+    from .create_quote_shipments_request_ship_from_country import CreateQuoteShipmentsRequestShipFromCountry
+    from .create_quote_shipments_response import CreateQuoteShipmentsResponse
+    from .create_shipments_request_label import CreateShipmentsRequestLabel
     from .create_shipments_request_line_items_item import CreateShipmentsRequestLineItemsItem
     from .list_shipments_request_direction import ListShipmentsRequestDirection
     from .list_shipments_request_order import ListShipmentsRequestOrder
@@ -18,8 +26,17 @@ if typing.TYPE_CHECKING:
     from .post_shipment_updated_payload import PostShipmentUpdatedPayload
     from .post_shipment_updated_payload_api_version import PostShipmentUpdatedPayloadApiVersion
     from .post_shipment_updated_payload_type import PostShipmentUpdatedPayloadType
+    from .update_shipments_request_label import UpdateShipmentsRequestLabel
     from .update_shipments_request_line_items_item import UpdateShipmentsRequestLineItemsItem
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateQuoteShipmentsRequestLineItemsItem": ".create_quote_shipments_request_line_items_item",
+    "CreateQuoteShipmentsRequestParcel": ".create_quote_shipments_request_parcel",
+    "CreateQuoteShipmentsRequestParcelDimensionUnit": ".create_quote_shipments_request_parcel_dimension_unit",
+    "CreateQuoteShipmentsRequestParcelWeightUnit": ".create_quote_shipments_request_parcel_weight_unit",
+    "CreateQuoteShipmentsRequestShipFrom": ".create_quote_shipments_request_ship_from",
+    "CreateQuoteShipmentsRequestShipFromCountry": ".create_quote_shipments_request_ship_from_country",
+    "CreateQuoteShipmentsResponse": ".create_quote_shipments_response",
+    "CreateShipmentsRequestLabel": ".create_shipments_request_label",
     "CreateShipmentsRequestLineItemsItem": ".create_shipments_request_line_items_item",
     "ListShipmentsRequestDirection": ".list_shipments_request_direction",
     "ListShipmentsRequestOrder": ".list_shipments_request_order",
@@ -32,6 +49,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostShipmentUpdatedPayload": ".post_shipment_updated_payload",
     "PostShipmentUpdatedPayloadApiVersion": ".post_shipment_updated_payload_api_version",
     "PostShipmentUpdatedPayloadType": ".post_shipment_updated_payload_type",
+    "UpdateShipmentsRequestLabel": ".update_shipments_request_label",
     "UpdateShipmentsRequestLineItemsItem": ".update_shipments_request_line_items_item",
 }
 
@@ -58,6 +76,14 @@ def __dir__():
 
 
 __all__ = [
+    "CreateQuoteShipmentsRequestLineItemsItem",
+    "CreateQuoteShipmentsRequestParcel",
+    "CreateQuoteShipmentsRequestParcelDimensionUnit",
+    "CreateQuoteShipmentsRequestParcelWeightUnit",
+    "CreateQuoteShipmentsRequestShipFrom",
+    "CreateQuoteShipmentsRequestShipFromCountry",
+    "CreateQuoteShipmentsResponse",
+    "CreateShipmentsRequestLabel",
     "CreateShipmentsRequestLineItemsItem",
     "ListShipmentsRequestDirection",
     "ListShipmentsRequestOrder",
@@ -70,5 +96,6 @@ __all__ = [
     "PostShipmentUpdatedPayload",
     "PostShipmentUpdatedPayloadApiVersion",
     "PostShipmentUpdatedPayloadType",
+    "UpdateShipmentsRequestLabel",
     "UpdateShipmentsRequestLineItemsItem",
 ]
