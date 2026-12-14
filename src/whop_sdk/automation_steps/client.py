@@ -304,7 +304,8 @@ class AutomationStepsClient:
         self,
         id: str,
         *,
-        member_id: str,
+        account_id: typing.Optional[str] = OMIT,
+        member_id: typing.Optional[str] = OMIT,
         trigger_resource_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AutomationStepPreview:
@@ -316,11 +317,14 @@ class AutomationStepsClient:
         id : str
             Automation step ID, prefixed `atos_`.
 
-        member_id : str
-            The member to preview the step for, prefixed `mber_`.
+        account_id : typing.Optional[str]
+            The account to preview for, prefixed `biz_`. Required without `member_id`.
+
+        member_id : typing.Optional[str]
+            The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
 
         trigger_resource_id : typing.Optional[str]
-            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -341,11 +345,14 @@ class AutomationStepsClient:
         )
         client.automation_steps.preview(
             id="id",
-            member_id="mber_xxxxxxxxxxxxxx",
         )
         """
         _response = self._raw_client.preview(
-            id, member_id=member_id, trigger_resource_id=trigger_resource_id, request_options=request_options
+            id,
+            account_id=account_id,
+            member_id=member_id,
+            trigger_resource_id=trigger_resource_id,
+            request_options=request_options,
         )
         return _response.data
 
@@ -676,7 +683,8 @@ class AsyncAutomationStepsClient:
         self,
         id: str,
         *,
-        member_id: str,
+        account_id: typing.Optional[str] = OMIT,
+        member_id: typing.Optional[str] = OMIT,
         trigger_resource_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AutomationStepPreview:
@@ -688,11 +696,14 @@ class AsyncAutomationStepsClient:
         id : str
             Automation step ID, prefixed `atos_`.
 
-        member_id : str
-            The member to preview the step for, prefixed `mber_`.
+        account_id : typing.Optional[str]
+            The account to preview for, prefixed `biz_`. Required without `member_id`.
+
+        member_id : typing.Optional[str]
+            The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
 
         trigger_resource_id : typing.Optional[str]
-            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -718,13 +729,16 @@ class AsyncAutomationStepsClient:
         async def main() -> None:
             await client.automation_steps.preview(
                 id="id",
-                member_id="mber_xxxxxxxxxxxxxx",
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.preview(
-            id, member_id=member_id, trigger_resource_id=trigger_resource_id, request_options=request_options
+            id,
+            account_id=account_id,
+            member_id=member_id,
+            trigger_resource_id=trigger_resource_id,
+            request_options=request_options,
         )
         return _response.data

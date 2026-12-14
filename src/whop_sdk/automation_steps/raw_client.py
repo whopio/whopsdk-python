@@ -472,7 +472,8 @@ class RawAutomationStepsClient:
         self,
         id: str,
         *,
-        member_id: str,
+        account_id: typing.Optional[str] = OMIT,
+        member_id: typing.Optional[str] = OMIT,
         trigger_resource_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AutomationStepPreview]:
@@ -484,11 +485,14 @@ class RawAutomationStepsClient:
         id : str
             Automation step ID, prefixed `atos_`.
 
-        member_id : str
-            The member to preview the step for, prefixed `mber_`.
+        account_id : typing.Optional[str]
+            The account to preview for, prefixed `biz_`. Required without `member_id`.
+
+        member_id : typing.Optional[str]
+            The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
 
         trigger_resource_id : typing.Optional[str]
-            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -503,6 +507,7 @@ class RawAutomationStepsClient:
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
             json={
+                "account_id": account_id,
                 "member_id": member_id,
                 "trigger_resource_id": trigger_resource_id,
             },
@@ -1020,7 +1025,8 @@ class AsyncRawAutomationStepsClient:
         self,
         id: str,
         *,
-        member_id: str,
+        account_id: typing.Optional[str] = OMIT,
+        member_id: typing.Optional[str] = OMIT,
         trigger_resource_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AutomationStepPreview]:
@@ -1032,11 +1038,14 @@ class AsyncRawAutomationStepsClient:
         id : str
             Automation step ID, prefixed `atos_`.
 
-        member_id : str
-            The member to preview the step for, prefixed `mber_`.
+        account_id : typing.Optional[str]
+            The account to preview for, prefixed `biz_`. Required without `member_id`.
+
+        member_id : typing.Optional[str]
+            The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
 
         trigger_resource_id : typing.Optional[str]
-            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+            ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1051,6 +1060,7 @@ class AsyncRawAutomationStepsClient:
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
             json={
+                "account_id": account_id,
                 "member_id": member_id,
                 "trigger_resource_id": trigger_resource_id,
             },
