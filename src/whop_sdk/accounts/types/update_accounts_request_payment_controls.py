@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .update_accounts_request_payment_controls_reserve import UpdateAccountsRequestPaymentControlsReserve
 from .update_accounts_request_payment_controls_resolution_center_auto_refund import (
     UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund,
 )
@@ -11,7 +12,12 @@ from .update_accounts_request_payment_controls_resolution_center_auto_refund imp
 
 class UpdateAccountsRequestPaymentControls(UniversalBaseModel):
     """
-    Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes.
+    Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+    """
+
+    reserve: typing.Optional[UpdateAccountsRequestPaymentControlsReserve] = pydantic.Field(default=None)
+    """
+    Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
     """
 
     resolution_center_auto_refund: typing.Optional[UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund] = (

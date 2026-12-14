@@ -234,6 +234,8 @@ src/whop_sdk/accounts/types/update_accounts_request_onboarding_type.py
 src/whop_sdk/accounts/types/update_accounts_request_opengraph_image.py
 src/whop_sdk/accounts/types/update_accounts_request_opengraph_image_variant.py
 src/whop_sdk/accounts/types/update_accounts_request_payment_controls.py
+src/whop_sdk/accounts/types/update_accounts_request_payment_controls_reserve.py
+src/whop_sdk/accounts/types/update_accounts_request_payment_controls_reserve_set_by.py
 src/whop_sdk/accounts/types/update_accounts_request_payment_controls_resolution_center_auto_refund.py
 src/whop_sdk/accounts/types/update_accounts_request_privacy_policy.py
 src/whop_sdk/accounts/types/update_accounts_request_return_policy.py
@@ -2744,6 +2746,7 @@ src/whop_sdk/types/account_required_action_action.py
 src/whop_sdk/types/account_required_action_status.py
 src/whop_sdk/types/account_reserve.py
 src/whop_sdk/types/account_reserve_control.py
+src/whop_sdk/types/account_reserve_control_set_by.py
 src/whop_sdk/types/account_reserve_type.py
 src/whop_sdk/types/account_reserve_type_type.py
 src/whop_sdk/types/account_reserve_unlock.py

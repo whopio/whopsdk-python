@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .account_reserve_control_set_by import AccountReserveControlSetBy
 
 
 class AccountReserveControl(UniversalBaseModel):
@@ -15,6 +16,11 @@ class AccountReserveControl(UniversalBaseModel):
     percentage: typing.Optional[float] = pydantic.Field(default=None)
     """
     Percentage of incoming payment volume held in reserve. `null` when no reserve is applied.
+    """
+
+    set_by: AccountReserveControlSetBy = pydantic.Field()
+    """
+    Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve.
     """
 
     if IS_PYDANTIC_V2:
