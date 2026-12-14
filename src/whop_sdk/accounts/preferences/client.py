@@ -111,6 +111,7 @@ class PreferencesClient:
         ] = OMIT,
         failed_payment_emails: typing.Optional[bool] = OMIT,
         feedback_options: typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]] = OMIT,
+        invoice_reminder_emails: typing.Optional[bool] = OMIT,
         merchant_of_record: typing.Optional[UpdatePreferencesRequestMerchantOfRecord] = OMIT,
         off_session_payment_rules: typing.Optional[bool] = OMIT,
         pos_receipt: typing.Optional[UpdatePreferencesRequestPosReceipt] = OMIT,
@@ -131,7 +132,7 @@ class PreferencesClient:
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
-        - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
+        - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
 
@@ -205,6 +206,9 @@ class PreferencesClient:
         feedback_options : typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]]
             Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
 
+        invoice_reminder_emails : typing.Optional[bool]
+            Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
+
         merchant_of_record : typing.Optional[UpdatePreferencesRequestMerchantOfRecord]
             Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
 
@@ -276,6 +280,7 @@ class PreferencesClient:
             economic_intelligence_duration_key=economic_intelligence_duration_key,
             failed_payment_emails=failed_payment_emails,
             feedback_options=feedback_options,
+            invoice_reminder_emails=invoice_reminder_emails,
             merchant_of_record=merchant_of_record,
             off_session_payment_rules=off_session_payment_rules,
             pos_receipt=pos_receipt,
@@ -375,6 +380,7 @@ class AsyncPreferencesClient:
         ] = OMIT,
         failed_payment_emails: typing.Optional[bool] = OMIT,
         feedback_options: typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]] = OMIT,
+        invoice_reminder_emails: typing.Optional[bool] = OMIT,
         merchant_of_record: typing.Optional[UpdatePreferencesRequestMerchantOfRecord] = OMIT,
         off_session_payment_rules: typing.Optional[bool] = OMIT,
         pos_receipt: typing.Optional[UpdatePreferencesRequestPosReceipt] = OMIT,
@@ -395,7 +401,7 @@ class AsyncPreferencesClient:
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
-        - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
+        - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
 
@@ -468,6 +474,9 @@ class AsyncPreferencesClient:
 
         feedback_options : typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]]
             Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
+
+        invoice_reminder_emails : typing.Optional[bool]
+            Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
 
         merchant_of_record : typing.Optional[UpdatePreferencesRequestMerchantOfRecord]
             Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
@@ -548,6 +557,7 @@ class AsyncPreferencesClient:
             economic_intelligence_duration_key=economic_intelligence_duration_key,
             failed_payment_emails=failed_payment_emails,
             feedback_options=feedback_options,
+            invoice_reminder_emails=invoice_reminder_emails,
             merchant_of_record=merchant_of_record,
             off_session_payment_rules=off_session_payment_rules,
             pos_receipt=pos_receipt,

@@ -174,12 +174,17 @@ class RetrievePreferencesResponse(UniversalBaseModel):
 
     failed_payment_emails: bool = pydantic.Field()
     """
-    Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`.
+    Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
     """
 
     feedback_options: typing.List[RetrievePreferencesResponseFeedbackOptionsItem] = pydantic.Field()
     """
     The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
+    """
+
+    invoice_reminder_emails: bool = pydantic.Field()
+    """
+    Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
     """
 
     merchant_of_record: typing.Optional[RetrievePreferencesResponseMerchantOfRecord] = pydantic.Field(default=None)
