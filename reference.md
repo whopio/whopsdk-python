@@ -25831,7 +25831,7 @@ client.feedback_submissions.create(
 <dl>
 <dd>
 
-**source:** `CreateFeedbackSubmissionsRequestSource` — What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.
+**source:** `CreateFeedbackSubmissionsRequestSource` — What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.
     
 </dd>
 </dl>
@@ -25840,6 +25840,30 @@ client.feedback_submissions.create(
 <dd>
 
 **account_id:** `typing.Optional[str]` — The ID of the account the feedback is about (biz_...), if any. Recorded as context only; it does not require or grant access to that account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**app_version:** `typing.Optional[str]` — The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**device:** `typing.Optional[str]` — The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**os_version:** `typing.Optional[str]` — The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
     
 </dd>
 </dl>

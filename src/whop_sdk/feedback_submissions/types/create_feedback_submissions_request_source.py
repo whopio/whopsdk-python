@@ -12,6 +12,8 @@ CreateFeedbackSubmissionsRequestSource = typing.Union[
         "ai_chat_ask_question",
         "api_report_feedback",
         "api_ask_question",
+        "ios_report_feedback",
+        "android_report_feedback",
     ],
     typing.Any,
 ]

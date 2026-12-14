@@ -33,6 +33,9 @@ class FeedbackSubmissionsClient:
         content: str,
         source: CreateFeedbackSubmissionsRequestSource,
         account_id: typing.Optional[str] = OMIT,
+        app_version: typing.Optional[str] = OMIT,
+        device: typing.Optional[str] = OMIT,
+        os_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateFeedbackSubmissionsResponse:
         """
@@ -44,10 +47,19 @@ class FeedbackSubmissionsClient:
             The problem or question in plain text, with enough context to act on. Leave out credentials, personal data, and payment details.
 
         source : CreateFeedbackSubmissionsRequestSource
-            What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.
+            What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.
 
         account_id : typing.Optional[str]
             The ID of the account the feedback is about (biz_...), if any. Recorded as context only; it does not require or grant access to that account.
+
+        app_version : typing.Optional[str]
+            The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.
+
+        device : typing.Optional[str]
+            The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+
+        os_version : typing.Optional[str]
+            The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -72,7 +84,13 @@ class FeedbackSubmissionsClient:
         )
         """
         _response = self._raw_client.create(
-            content=content, source=source, account_id=account_id, request_options=request_options
+            content=content,
+            source=source,
+            account_id=account_id,
+            app_version=app_version,
+            device=device,
+            os_version=os_version,
+            request_options=request_options,
         )
         return _response.data
 
@@ -98,6 +116,9 @@ class AsyncFeedbackSubmissionsClient:
         content: str,
         source: CreateFeedbackSubmissionsRequestSource,
         account_id: typing.Optional[str] = OMIT,
+        app_version: typing.Optional[str] = OMIT,
+        device: typing.Optional[str] = OMIT,
+        os_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateFeedbackSubmissionsResponse:
         """
@@ -109,10 +130,19 @@ class AsyncFeedbackSubmissionsClient:
             The problem or question in plain text, with enough context to act on. Leave out credentials, personal data, and payment details.
 
         source : CreateFeedbackSubmissionsRequestSource
-            What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.
+            What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.
 
         account_id : typing.Optional[str]
             The ID of the account the feedback is about (biz_...), if any. Recorded as context only; it does not require or grant access to that account.
+
+        app_version : typing.Optional[str]
+            The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.
+
+        device : typing.Optional[str]
+            The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+
+        os_version : typing.Optional[str]
+            The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -145,6 +175,12 @@ class AsyncFeedbackSubmissionsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.create(
-            content=content, source=source, account_id=account_id, request_options=request_options
+            content=content,
+            source=source,
+            account_id=account_id,
+            app_version=app_version,
+            device=device,
+            os_version=os_version,
+            request_options=request_options,
         )
         return _response.data
