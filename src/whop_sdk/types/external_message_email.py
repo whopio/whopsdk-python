@@ -9,6 +9,11 @@ from .external_message_email_status import ExternalMessageEmailStatus
 
 
 class ExternalMessageEmail(UniversalBaseModel):
+    clicked_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the recipient first clicked a link in the email, as an ISO 8601 timestamp. `null` when no click was reported.
+    """
+
     from_address: typing.Optional[str] = pydantic.Field(default=None)
     """
     The address the email was sent from.
@@ -22,6 +27,11 @@ class ExternalMessageEmail(UniversalBaseModel):
     object: ExternalMessageEmailObject = pydantic.Field()
     """
     Always `email_message`.
+    """
+
+    opened_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported.
     """
 
     status: ExternalMessageEmailStatus = pydantic.Field()
