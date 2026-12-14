@@ -6,13 +6,8 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class AppInstallationWebsiteScript(UniversalBaseModel):
-    all_websites: bool = pydantic.Field()
-    """
-    Whether the app adds its script to every website of the account, including ones made later.
-    """
-
-    website_ids: typing.List[str]
+class AppInstallationAppScript(UniversalBaseModel):
+    allowed_app_ids: typing.List[str]
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

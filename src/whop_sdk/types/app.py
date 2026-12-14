@@ -35,6 +35,11 @@ class App(UniversalBaseModel):
     Legacy app API key used to authenticate requests on the app's behalf. `null` when no key exists or the caller lacks the `developer:manage_api_key` permission.
     """
 
+    app_script_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
+    """
+
     app_store_description: typing.Optional[str] = pydantic.Field(default=None)
     """
     Detailed description shown on the app store's in-depth app page, or `null` when none has been set.
@@ -261,11 +266,6 @@ class App(UniversalBaseModel):
     verified: bool = pydantic.Field()
     """
     Whether the app has been verified by Whop and is eligible for the featured apps section.
-    """
-
-    website_script_url: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
     """
 
     if IS_PYDANTIC_V2:

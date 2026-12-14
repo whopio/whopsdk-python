@@ -333,6 +333,7 @@ class AppsClient:
         self,
         id: str,
         *,
+        app_script_url: typing.Optional[str] = OMIT,
         app_store_description: typing.Optional[str] = OMIT,
         app_type: typing.Optional[UpdateAppsRequestAppType] = OMIT,
         base_url: typing.Optional[str] = OMIT,
@@ -357,7 +358,6 @@ class AppsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         skills_path: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAppsRequestStatus] = OMIT,
-        website_script_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> App:
         """
@@ -367,6 +367,9 @@ class AppsClient:
         ----------
         id : str
             App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
+
+        app_script_url : typing.Optional[str]
+            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
 
         app_store_description : typing.Optional[str]
             The detailed description shown on the app store's in-depth app view page.
@@ -440,9 +443,6 @@ class AppsClient:
         status : typing.Optional[UpdateAppsRequestStatus]
             Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 
-        website_script_url : typing.Optional[str]
-            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -466,6 +466,7 @@ class AppsClient:
         """
         _response = self._raw_client.update(
             id,
+            app_script_url=app_script_url,
             app_store_description=app_store_description,
             app_type=app_type,
             base_url=base_url,
@@ -490,7 +491,6 @@ class AppsClient:
             secrets=secrets,
             skills_path=skills_path,
             status=status,
-            website_script_url=website_script_url,
             request_options=request_options,
         )
         return _response.data
@@ -1008,6 +1008,7 @@ class AsyncAppsClient:
         self,
         id: str,
         *,
+        app_script_url: typing.Optional[str] = OMIT,
         app_store_description: typing.Optional[str] = OMIT,
         app_type: typing.Optional[UpdateAppsRequestAppType] = OMIT,
         base_url: typing.Optional[str] = OMIT,
@@ -1032,7 +1033,6 @@ class AsyncAppsClient:
         secrets: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         skills_path: typing.Optional[str] = OMIT,
         status: typing.Optional[UpdateAppsRequestStatus] = OMIT,
-        website_script_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> App:
         """
@@ -1042,6 +1042,9 @@ class AsyncAppsClient:
         ----------
         id : str
             App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
+
+        app_script_url : typing.Optional[str]
+            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
 
         app_store_description : typing.Optional[str]
             The detailed description shown on the app store's in-depth app view page.
@@ -1115,9 +1118,6 @@ class AsyncAppsClient:
         status : typing.Optional[UpdateAppsRequestStatus]
             Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 
-        website_script_url : typing.Optional[str]
-            The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1149,6 +1149,7 @@ class AsyncAppsClient:
         """
         _response = await self._raw_client.update(
             id,
+            app_script_url=app_script_url,
             app_store_description=app_store_description,
             app_type=app_type,
             base_url=base_url,
@@ -1173,7 +1174,6 @@ class AsyncAppsClient:
             secrets=secrets,
             skills_path=skills_path,
             status=status,
-            website_script_url=website_script_url,
             request_options=request_options,
         )
         return _response.data
