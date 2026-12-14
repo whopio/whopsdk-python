@@ -49,7 +49,7 @@ class CreatePaymentsRequestLineItemsItemVariant(UniversalBaseModel):
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Variant description.
+    Variant description. Maximum 1000 characters.
     """
 
     expiration_days: typing.Optional[int] = pydantic.Field(default=None)

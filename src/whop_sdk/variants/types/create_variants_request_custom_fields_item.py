@@ -20,7 +20,7 @@ class CreateVariantsRequestCustomFieldsItem(UniversalBaseModel):
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The name of the custom field.
+    The question shown at checkout. Required for a new field.
     """
 
     order: typing.Optional[int] = pydantic.Field(default=None)

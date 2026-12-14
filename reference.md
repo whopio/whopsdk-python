@@ -52373,7 +52373,7 @@ client.variants.create()
 <dl>
 <dd>
 
-**checkout_styling:** `typing.Optional[typing.Dict[str, typing.Any]]` — Checkout styling overrides for this variant.
+**checkout_styling:** `typing.Optional[typing.Dict[str, typing.Any]]` — Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
     
 </dd>
 </dl>
@@ -52397,7 +52397,7 @@ client.variants.create()
 <dl>
 <dd>
 
-**description:** `typing.Optional[str]` — A text description of the variant displayed to customers on the product page.
+**description:** `typing.Optional[str]` — A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
     
 </dd>
 </dl>
@@ -52421,7 +52421,7 @@ client.variants.create()
 <dl>
 <dd>
 
-**initial_price:** `typing.Optional[float]` — Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+**initial_price:** `typing.Optional[float]` — Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
     
 </dd>
 </dl>
@@ -52437,7 +52437,7 @@ client.variants.create()
 <dl>
 <dd>
 
-**metadata:** `typing.Optional[typing.Dict[str, typing.Any]]` — Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+**metadata:** `typing.Optional[typing.Dict[str, typing.Any]]` — Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
     
 </dd>
 </dl>
@@ -52485,7 +52485,7 @@ client.variants.create()
 <dl>
 <dd>
 
-**renewal_price:** `typing.Optional[float]` — The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+**renewal_price:** `typing.Optional[float]` — The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
     
 </dd>
 </dl>
@@ -52509,7 +52509,7 @@ client.variants.create()
 <dl>
 <dd>
 
-**stock:** `typing.Optional[int]` — The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+**stock:** `typing.Optional[int]` — The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
     
 </dd>
 </dl>
@@ -52851,7 +52851,7 @@ client.variants.update(
 <dl>
 <dd>
 
-**checkout_styling:** `typing.Optional[typing.Dict[str, typing.Any]]` — Checkout styling overrides for this variant.
+**checkout_styling:** `typing.Optional[typing.Dict[str, typing.Any]]` — Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
     
 </dd>
 </dl>
@@ -52875,7 +52875,7 @@ client.variants.update(
 <dl>
 <dd>
 
-**description:** `typing.Optional[str]` — A text description of the variant displayed to customers on the product page.
+**description:** `typing.Optional[str]` — A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
     
 </dd>
 </dl>
@@ -52899,7 +52899,7 @@ client.variants.update(
 <dl>
 <dd>
 
-**initial_price:** `typing.Optional[float]` — Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+**initial_price:** `typing.Optional[float]` — Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
     
 </dd>
 </dl>
@@ -52915,7 +52915,7 @@ client.variants.update(
 <dl>
 <dd>
 
-**metadata:** `typing.Optional[typing.Dict[str, typing.Any]]` — Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+**metadata:** `typing.Optional[typing.Dict[str, typing.Any]]` — Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
     
 </dd>
 </dl>
@@ -52955,7 +52955,7 @@ client.variants.update(
 <dl>
 <dd>
 
-**renewal_price:** `typing.Optional[float]` — The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+**renewal_price:** `typing.Optional[float]` — The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
     
 </dd>
 </dl>
@@ -52979,7 +52979,7 @@ client.variants.update(
 <dl>
 <dd>
 
-**stock:** `typing.Optional[int]` — The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+**stock:** `typing.Optional[int]` — The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
     
 </dd>
 </dl>

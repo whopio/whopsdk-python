@@ -288,7 +288,7 @@ class RawVariantsClient:
             Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true.
 
         checkout_styling : typing.Optional[typing.Dict[str, typing.Any]]
-            Checkout styling overrides for this variant.
+            Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
 
         currency : typing.Optional[str]
             The three-letter ISO currency code for the variant's pricing. Defaults to USD.
@@ -297,7 +297,7 @@ class RawVariantsClient:
             An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
 
         description : typing.Optional[str]
-            A text description of the variant displayed to customers on the product page.
+            A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
 
         expiration_days : typing.Optional[int]
             Access duration in days before the membership expires.
@@ -306,13 +306,13 @@ class RawVariantsClient:
             An image displayed on the product page to represent this variant.
 
         initial_price : typing.Optional[float]
-            Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+            Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
 
         internal_notes : typing.Optional[str]
             Private notes visible only to the account owner. Not shown to customers.
 
         metadata : typing.Optional[typing.Dict[str, typing.Any]]
-            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
 
         offer_cancel_discount : typing.Optional[bool]
             Whether to offer a retention discount when a customer attempts to cancel.
@@ -330,7 +330,7 @@ class RawVariantsClient:
             Sales method for this variant.
 
         renewal_price : typing.Optional[float]
-            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
 
         sku : typing.Optional[str]
             Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique.
@@ -339,7 +339,7 @@ class RawVariantsClient:
             Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants.
 
         stock : typing.Optional[int]
-            The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+            The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 
         three_ds_level : typing.Optional[CreateVariantsRequestThreeDsLevel]
             3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
@@ -663,7 +663,7 @@ class RawVariantsClient:
             Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true.
 
         checkout_styling : typing.Optional[typing.Dict[str, typing.Any]]
-            Checkout styling overrides for this variant.
+            Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
 
         currency : typing.Optional[str]
             The three-letter ISO currency code for the variant's pricing. Defaults to USD.
@@ -672,7 +672,7 @@ class RawVariantsClient:
             An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
 
         description : typing.Optional[str]
-            A text description of the variant displayed to customers on the product page.
+            A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
 
         expiration_days : typing.Optional[int]
             Access duration in days before the membership expires.
@@ -681,13 +681,13 @@ class RawVariantsClient:
             An image displayed on the product page to represent this variant.
 
         initial_price : typing.Optional[float]
-            Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+            Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
 
         internal_notes : typing.Optional[str]
             Private notes visible only to the account owner. Not shown to customers.
 
         metadata : typing.Optional[typing.Dict[str, typing.Any]]
-            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
 
         offer_cancel_discount : typing.Optional[bool]
             Whether to offer a retention discount when a customer attempts to cancel.
@@ -702,7 +702,7 @@ class RawVariantsClient:
             Sales method for this variant.
 
         renewal_price : typing.Optional[float]
-            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
 
         sku : typing.Optional[str]
             Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique.
@@ -711,7 +711,7 @@ class RawVariantsClient:
             Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants.
 
         stock : typing.Optional[int]
-            The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+            The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 
         stock_adjustment : typing.Optional[int]
             The number of units to add to the current stock. Use a negative number to remove units. The change applies after the other changes in this request, to the stock at that time. This keeps a sale made at the same time. Do not send 0, and do not send it with `stock`. A variant with unlimited stock, or a change that takes the stock below 0, returns a `409`.
@@ -1231,7 +1231,7 @@ class AsyncRawVariantsClient:
             Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true.
 
         checkout_styling : typing.Optional[typing.Dict[str, typing.Any]]
-            Checkout styling overrides for this variant.
+            Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
 
         currency : typing.Optional[str]
             The three-letter ISO currency code for the variant's pricing. Defaults to USD.
@@ -1240,7 +1240,7 @@ class AsyncRawVariantsClient:
             An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
 
         description : typing.Optional[str]
-            A text description of the variant displayed to customers on the product page.
+            A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
 
         expiration_days : typing.Optional[int]
             Access duration in days before the membership expires.
@@ -1249,13 +1249,13 @@ class AsyncRawVariantsClient:
             An image displayed on the product page to represent this variant.
 
         initial_price : typing.Optional[float]
-            Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+            Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
 
         internal_notes : typing.Optional[str]
             Private notes visible only to the account owner. Not shown to customers.
 
         metadata : typing.Optional[typing.Dict[str, typing.Any]]
-            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
 
         offer_cancel_discount : typing.Optional[bool]
             Whether to offer a retention discount when a customer attempts to cancel.
@@ -1273,7 +1273,7 @@ class AsyncRawVariantsClient:
             Sales method for this variant.
 
         renewal_price : typing.Optional[float]
-            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
 
         sku : typing.Optional[str]
             Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique.
@@ -1282,7 +1282,7 @@ class AsyncRawVariantsClient:
             Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants.
 
         stock : typing.Optional[int]
-            The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+            The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 
         three_ds_level : typing.Optional[CreateVariantsRequestThreeDsLevel]
             3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
@@ -1606,7 +1606,7 @@ class AsyncRawVariantsClient:
             Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true.
 
         checkout_styling : typing.Optional[typing.Dict[str, typing.Any]]
-            Checkout styling overrides for this variant.
+            Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
 
         currency : typing.Optional[str]
             The three-letter ISO currency code for the variant's pricing. Defaults to USD.
@@ -1615,7 +1615,7 @@ class AsyncRawVariantsClient:
             An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
 
         description : typing.Optional[str]
-            A text description of the variant displayed to customers on the product page.
+            A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
 
         expiration_days : typing.Optional[int]
             Access duration in days before the membership expires.
@@ -1624,13 +1624,13 @@ class AsyncRawVariantsClient:
             An image displayed on the product page to represent this variant.
 
         initial_price : typing.Optional[float]
-            Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+            Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
 
         internal_notes : typing.Optional[str]
             Private notes visible only to the account owner. Not shown to customers.
 
         metadata : typing.Optional[typing.Dict[str, typing.Any]]
-            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+            Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
 
         offer_cancel_discount : typing.Optional[bool]
             Whether to offer a retention discount when a customer attempts to cancel.
@@ -1645,7 +1645,7 @@ class AsyncRawVariantsClient:
             Sales method for this variant.
 
         renewal_price : typing.Optional[float]
-            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+            The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
 
         sku : typing.Optional[str]
             Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique.
@@ -1654,7 +1654,7 @@ class AsyncRawVariantsClient:
             Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants.
 
         stock : typing.Optional[int]
-            The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+            The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 
         stock_adjustment : typing.Optional[int]
             The number of units to add to the current stock. Use a negative number to remove units. The change applies after the other changes in this request, to the stock at that time. This keeps a sale made at the same time. Do not send 0, and do not send it with `stock`. A variant with unlimited stock, or a change that takes the stock below 0, returns a `409`.

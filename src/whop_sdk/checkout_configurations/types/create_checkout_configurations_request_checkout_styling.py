@@ -17,7 +17,10 @@ class CreateCheckoutConfigurationsRequestCheckoutStyling(UniversalBaseModel):
     background_color: typing.Optional[str] = None
     border_style: typing.Optional[CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle] = None
     button_color: typing.Optional[str] = None
-    font_family: typing.Optional[str] = None
+    font_family: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    One of `system`, `roboto`, `open_sans`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

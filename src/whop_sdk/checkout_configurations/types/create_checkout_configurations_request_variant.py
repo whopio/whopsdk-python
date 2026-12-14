@@ -53,7 +53,7 @@ class CreateCheckoutConfigurationsRequestVariant(UniversalBaseModel):
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Customer-visible variant description.
+    Customer-visible variant description. Maximum 1000 characters.
     """
 
     expiration_days: typing.Optional[int] = pydantic.Field(default=None)
@@ -68,7 +68,7 @@ class CreateCheckoutConfigurationsRequestVariant(UniversalBaseModel):
 
     initial_price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    Initial purchase price in the variant currency.
+    Initial purchase price in the variant currency. Omit it for 0.
     """
 
     metadata: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
@@ -102,12 +102,12 @@ class CreateCheckoutConfigurationsRequestVariant(UniversalBaseModel):
 
     renewal_price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    Recurring price charged each billing period.
+    Recurring price charged each billing period. Omit it for 0.
     """
 
     stock: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Units available for purchase.
+    Units available for purchase. Omit it for unlimited stock.
     """
 
     three_ds_level: typing.Optional[CreateCheckoutConfigurationsRequestVariantThreeDsLevel] = pydantic.Field(
