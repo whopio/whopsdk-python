@@ -146,6 +146,7 @@ UpdateApiKeysRequestApiVersionDate = typing.Union[
         "2026-12-09-1",
         "2026-12-09-2",
         "2026-12-09-3",
+        "2026-12-13",
     ],
     typing.Any,
 ]

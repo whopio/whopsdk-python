@@ -13,9 +13,15 @@ from .account_payment_controls_undated_pending_reason import AccountPaymentContr
 from .account_reserve_control import AccountReserveControl
 from .account_resolution_center_auto_refund_control import AccountResolutionCenterAutoRefundControl
 from .account_withdrawal_schedule_control import AccountWithdrawalScheduleControl
+from .money import Money
 
 
 class AccountPaymentControls(UniversalBaseModel):
+    checkout_limit: typing.Optional[Money] = pydantic.Field(default=None)
+    """
+    Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. `null` when unavailable.
+    """
+
     dispute_alert_auto_refund: AccountDisputeAlertAutoRefundControl = pydantic.Field()
     """
     Automatic refund settings for pre-chargeback dispute alerts.
