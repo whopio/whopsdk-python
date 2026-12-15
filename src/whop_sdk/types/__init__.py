@@ -74,6 +74,7 @@ if typing.TYPE_CHECKING:
     from .account_link import AccountLink
     from .account_link_use_cases import AccountLinkUseCases
     from .account_merchant_of_record import AccountMerchantOfRecord
+    from .account_negative_balance_liability import AccountNegativeBalanceLiability
     from .account_onboarding_type import AccountOnboardingType
     from .account_opengraph_image_variant import AccountOpengraphImageVariant
     from .account_parent import AccountParent
@@ -1903,6 +1904,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountLink": ".account_link",
     "AccountLinkUseCases": ".account_link_use_cases",
     "AccountMerchantOfRecord": ".account_merchant_of_record",
+    "AccountNegativeBalanceLiability": ".account_negative_balance_liability",
     "AccountOnboardingType": ".account_onboarding_type",
     "AccountOpengraphImageVariant": ".account_opengraph_image_variant",
     "AccountParent": ".account_parent",
@@ -3616,6 +3618,7 @@ __all__ = [
     "AccountLink",
     "AccountLinkUseCases",
     "AccountMerchantOfRecord",
+    "AccountNegativeBalanceLiability",
     "AccountOnboardingType",
     "AccountOpengraphImageVariant",
     "AccountParent",

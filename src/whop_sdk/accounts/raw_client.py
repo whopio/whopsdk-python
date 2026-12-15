@@ -21,6 +21,7 @@ from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.account import Account
 from ..types.account_search_result import AccountSearchResult
+from .types.create_accounts_request_negative_balance_liability import CreateAccountsRequestNegativeBalanceLiability
 from .types.delete_accounts_response import DeleteAccountsResponse
 from .types.form_company_accounts_request_business_address import FormCompanyAccountsRequestBusinessAddress
 from .types.form_company_accounts_request_entity_suffix import FormCompanyAccountsRequestEntitySuffix
@@ -257,6 +258,7 @@ class RawAccountsClient:
         email: typing.Optional[str] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        negative_balance_liability: typing.Optional[CreateAccountsRequestNegativeBalanceLiability] = OMIT,
         orchestration_enabled: typing.Optional[bool] = OMIT,
         reassign_external_id: typing.Optional[bool] = OMIT,
         send_customer_emails: typing.Optional[bool] = OMIT,
@@ -290,6 +292,9 @@ class RawAccountsClient:
 
         metadata : typing.Optional[typing.Dict[str, typing.Any]]
             Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`.
+
+        negative_balance_liability : typing.Optional[CreateAccountsRequestNegativeBalanceLiability]
+            Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
 
         orchestration_enabled : typing.Optional[bool]
             Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
@@ -329,6 +334,7 @@ class RawAccountsClient:
                 "email": email,
                 "external_id": external_id,
                 "metadata": metadata,
+                "negative_balance_liability": negative_balance_liability,
                 "orchestration_enabled": orchestration_enabled,
                 "reassign_external_id": reassign_external_id,
                 "send_customer_emails": send_customer_emails,
@@ -1812,6 +1818,7 @@ class AsyncRawAccountsClient:
         email: typing.Optional[str] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        negative_balance_liability: typing.Optional[CreateAccountsRequestNegativeBalanceLiability] = OMIT,
         orchestration_enabled: typing.Optional[bool] = OMIT,
         reassign_external_id: typing.Optional[bool] = OMIT,
         send_customer_emails: typing.Optional[bool] = OMIT,
@@ -1845,6 +1852,9 @@ class AsyncRawAccountsClient:
 
         metadata : typing.Optional[typing.Dict[str, typing.Any]]
             Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`.
+
+        negative_balance_liability : typing.Optional[CreateAccountsRequestNegativeBalanceLiability]
+            Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
 
         orchestration_enabled : typing.Optional[bool]
             Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
@@ -1884,6 +1894,7 @@ class AsyncRawAccountsClient:
                 "email": email,
                 "external_id": external_id,
                 "metadata": metadata,
+                "negative_balance_liability": negative_balance_liability,
                 "orchestration_enabled": orchestration_enabled,
                 "reassign_external_id": reassign_external_id,
                 "send_customer_emails": send_customer_emails,

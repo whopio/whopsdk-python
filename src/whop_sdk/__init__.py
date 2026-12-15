@@ -76,6 +76,7 @@ if typing.TYPE_CHECKING:
         AccountLink,
         AccountLinkUseCases,
         AccountMerchantOfRecord,
+        AccountNegativeBalanceLiability,
         AccountOnboardingType,
         AccountOpengraphImageVariant,
         AccountParent,
@@ -1819,6 +1820,7 @@ if typing.TYPE_CHECKING:
     from ._default_clients import DefaultAioHttpClient, DefaultAsyncHttpxClient
     from .access_tokens import IdentityAccessTokensResponse
     from .accounts import (
+        CreateAccountsRequestNegativeBalanceLiability,
         DeleteAccountsResponse,
         FormCompanyAccountsRequestBusinessAddress,
         FormCompanyAccountsRequestEntitySuffix,
@@ -3957,6 +3959,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountLink": ".types",
     "AccountLinkUseCases": ".types",
     "AccountMerchantOfRecord": ".types",
+    "AccountNegativeBalanceLiability": ".types",
     "AccountOnboardingType": ".types",
     "AccountOpengraphImageVariant": ".types",
     "AccountParent": ".types",
@@ -4397,6 +4400,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CourseThumbnail": ".types",
     "CourseVisibilities": ".types",
     "CoursesAssessmentQuestionTypes": ".types",
+    "CreateAccountsRequestNegativeBalanceLiability": ".accounts",
     "CreateAdCampaignsRequestBudgetOptimization": ".ad_campaigns",
     "CreateAdCampaignsRequestBudgetType": ".ad_campaigns",
     "CreateAdCampaignsRequestCampaignType": ".ad_campaigns",
@@ -7696,6 +7700,7 @@ __all__ = [
     "AccountLink",
     "AccountLinkUseCases",
     "AccountMerchantOfRecord",
+    "AccountNegativeBalanceLiability",
     "AccountOnboardingType",
     "AccountOpengraphImageVariant",
     "AccountParent",
@@ -8136,6 +8141,7 @@ __all__ = [
     "CourseThumbnail",
     "CourseVisibilities",
     "CoursesAssessmentQuestionTypes",
+    "CreateAccountsRequestNegativeBalanceLiability",
     "CreateAdCampaignsRequestBudgetOptimization",
     "CreateAdCampaignsRequestBudgetType",
     "CreateAdCampaignsRequestCampaignType",

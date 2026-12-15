@@ -15,6 +15,7 @@ from .account_financing import AccountFinancing
 from .account_home_preferences_item import AccountHomePreferencesItem
 from .account_level import AccountLevel
 from .account_merchant_of_record import AccountMerchantOfRecord
+from .account_negative_balance_liability import AccountNegativeBalanceLiability
 from .account_onboarding_type import AccountOnboardingType
 from .account_opengraph_image_variant import AccountOpengraphImageVariant
 from .account_parent import AccountParent
@@ -200,6 +201,11 @@ class Account(UniversalBaseModel):
     metadata: typing.Dict[str, typing.Any] = pydantic.Field()
     """
     Arbitrary key/value metadata supplied at account creation.
+    """
+
+    negative_balance_liability: typing.Optional[AccountNegativeBalanceLiability] = pydantic.Field(default=None)
+    """
+    Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.
     """
 
     onboarding_type: typing.Optional[AccountOnboardingType] = pydantic.Field(default=None)

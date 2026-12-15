@@ -197,6 +197,7 @@ src/whop_sdk/accounts/reserves/raw_client.py
 src/whop_sdk/accounts/reserves/types/__init__.py
 src/whop_sdk/accounts/reserves/types/list_reserves_response.py
 src/whop_sdk/accounts/types/__init__.py
+src/whop_sdk/accounts/types/create_accounts_request_negative_balance_liability.py
 src/whop_sdk/accounts/types/delete_accounts_response.py
 src/whop_sdk/accounts/types/form_company_accounts_request_business_address.py
 src/whop_sdk/accounts/types/form_company_accounts_request_entity_suffix.py
@@ -2733,6 +2734,7 @@ src/whop_sdk/types/account_level.py
 src/whop_sdk/types/account_link.py
 src/whop_sdk/types/account_link_use_cases.py
 src/whop_sdk/types/account_merchant_of_record.py
+src/whop_sdk/types/account_negative_balance_liability.py
 src/whop_sdk/types/account_onboarding_type.py
 src/whop_sdk/types/account_opengraph_image_variant.py
 src/whop_sdk/types/account_parent.py
