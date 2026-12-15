@@ -60800,7 +60800,6 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `member` | Member of the team of a partner organization, prefixed `mber_`. |
 | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
 | `payment_attribution` | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
-| `product` | Product that was sold. |
 | `product_category` | Category of the product that was sold. |
 | `psp` | Processor account associated with the payment or fee. |
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
@@ -61818,7 +61817,6 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `member` | Member of the team of a partner organization, prefixed `mber_`. |
 | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |
 | `payment_attribution` | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
-| `product` | Product that was sold. |
 | `product_category` | Category of the product that was sold. |
 | `psp` | Processor account associated with the payment or fee. |
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
