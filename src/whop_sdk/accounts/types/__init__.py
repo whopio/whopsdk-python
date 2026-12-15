@@ -44,6 +44,12 @@ if typing.TYPE_CHECKING:
     from .update_accounts_request_opengraph_image_variant import UpdateAccountsRequestOpengraphImageVariant
     from .update_accounts_request_payment_controls import UpdateAccountsRequestPaymentControls
     from .update_accounts_request_payment_controls_reserve import UpdateAccountsRequestPaymentControlsReserve
+    from .update_accounts_request_payment_controls_reserve_amount import (
+        UpdateAccountsRequestPaymentControlsReserveAmount,
+    )
+    from .update_accounts_request_payment_controls_reserve_amount_currency import (
+        UpdateAccountsRequestPaymentControlsReserveAmountCurrency,
+    )
     from .update_accounts_request_payment_controls_reserve_set_by import (
         UpdateAccountsRequestPaymentControlsReserveSetBy,
     )
@@ -109,6 +115,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAccountsRequestOpengraphImageVariant": ".update_accounts_request_opengraph_image_variant",
     "UpdateAccountsRequestPaymentControls": ".update_accounts_request_payment_controls",
     "UpdateAccountsRequestPaymentControlsReserve": ".update_accounts_request_payment_controls_reserve",
+    "UpdateAccountsRequestPaymentControlsReserveAmount": ".update_accounts_request_payment_controls_reserve_amount",
+    "UpdateAccountsRequestPaymentControlsReserveAmountCurrency": ".update_accounts_request_payment_controls_reserve_amount_currency",
     "UpdateAccountsRequestPaymentControlsReserveSetBy": ".update_accounts_request_payment_controls_reserve_set_by",
     "UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund": ".update_accounts_request_payment_controls_resolution_center_auto_refund",
     "UpdateAccountsRequestPrivacyPolicy": ".update_accounts_request_privacy_policy",
@@ -188,6 +196,8 @@ __all__ = [
     "UpdateAccountsRequestOpengraphImageVariant",
     "UpdateAccountsRequestPaymentControls",
     "UpdateAccountsRequestPaymentControlsReserve",
+    "UpdateAccountsRequestPaymentControlsReserveAmount",
+    "UpdateAccountsRequestPaymentControlsReserveAmountCurrency",
     "UpdateAccountsRequestPaymentControlsReserveSetBy",
     "UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund",
     "UpdateAccountsRequestPrivacyPolicy",

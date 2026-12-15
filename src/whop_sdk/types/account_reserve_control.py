@@ -5,9 +5,15 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .account_reserve_control_set_by import AccountReserveControlSetBy
+from .money import Money
 
 
 class AccountReserveControl(UniversalBaseModel):
+    amount: typing.Optional[Money] = pydantic.Field(default=None)
+    """
+    The total the platform asked this subaccount to hold in reserve, in USD. `null` unless `set_by` is `platform` and the platform set an amount. The amount held now is on `GET /accounts/{id}/reserves`.
+    """
+
     hold_period_days: int = pydantic.Field()
     """
     Number of days reserved funds are held before release.

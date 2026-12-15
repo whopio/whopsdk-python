@@ -4,12 +4,18 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .update_accounts_request_payment_controls_reserve_amount import UpdateAccountsRequestPaymentControlsReserveAmount
 from .update_accounts_request_payment_controls_reserve_set_by import UpdateAccountsRequestPaymentControlsReserveSetBy
 
 
 class UpdateAccountsRequestPaymentControlsReserve(UniversalBaseModel):
     """
     Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
+    """
+
+    amount: typing.Optional[UpdateAccountsRequestPaymentControlsReserveAmount] = pydantic.Field(default=None)
+    """
+    The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the `percentage`. Takes the money object `GET` returns, and Whop ignores `decimals` and `display_decimals`.
     """
 
     hold_period_days: typing.Optional[int] = pydantic.Field(default=None)
