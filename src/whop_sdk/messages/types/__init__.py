@@ -19,11 +19,6 @@ if typing.TYPE_CHECKING:
     from .list_reactions_messages_response_page_info import ListReactionsMessagesResponsePageInfo
     from .post_chat_message_created_payload import PostChatMessageCreatedPayload
     from .post_chat_message_created_payload_api_version import PostChatMessageCreatedPayloadApiVersion
-    from .post_chat_message_created_payload_data import PostChatMessageCreatedPayloadData
-    from .post_chat_message_created_payload_data_audience import PostChatMessageCreatedPayloadDataAudience
-    from .post_chat_message_created_payload_data_audience_type import PostChatMessageCreatedPayloadDataAudienceType
-    from .post_chat_message_created_payload_data_channel import PostChatMessageCreatedPayloadDataChannel
-    from .post_chat_message_created_payload_data_channel_type import PostChatMessageCreatedPayloadDataChannelType
     from .post_chat_message_created_payload_type import PostChatMessageCreatedPayloadType
     from .search_messages_request_content_types_item import SearchMessagesRequestContentTypesItem
     from .search_messages_request_direction import SearchMessagesRequestDirection
@@ -49,11 +44,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListReactionsMessagesResponsePageInfo": ".list_reactions_messages_response_page_info",
     "PostChatMessageCreatedPayload": ".post_chat_message_created_payload",
     "PostChatMessageCreatedPayloadApiVersion": ".post_chat_message_created_payload_api_version",
-    "PostChatMessageCreatedPayloadData": ".post_chat_message_created_payload_data",
-    "PostChatMessageCreatedPayloadDataAudience": ".post_chat_message_created_payload_data_audience",
-    "PostChatMessageCreatedPayloadDataAudienceType": ".post_chat_message_created_payload_data_audience_type",
-    "PostChatMessageCreatedPayloadDataChannel": ".post_chat_message_created_payload_data_channel",
-    "PostChatMessageCreatedPayloadDataChannelType": ".post_chat_message_created_payload_data_channel_type",
     "PostChatMessageCreatedPayloadType": ".post_chat_message_created_payload_type",
     "SearchMessagesRequestContentTypesItem": ".search_messages_request_content_types_item",
     "SearchMessagesRequestDirection": ".search_messages_request_direction",
@@ -103,11 +93,6 @@ __all__ = [
     "ListReactionsMessagesResponsePageInfo",
     "PostChatMessageCreatedPayload",
     "PostChatMessageCreatedPayloadApiVersion",
-    "PostChatMessageCreatedPayloadData",
-    "PostChatMessageCreatedPayloadDataAudience",
-    "PostChatMessageCreatedPayloadDataAudienceType",
-    "PostChatMessageCreatedPayloadDataChannel",
-    "PostChatMessageCreatedPayloadDataChannelType",
     "PostChatMessageCreatedPayloadType",
     "SearchMessagesRequestContentTypesItem",
     "SearchMessagesRequestDirection",
