@@ -21,6 +21,7 @@ AccountRequiredActionAction = typing.Union[
         "accept_payout_terms",
         "enable_two_factor_authentication",
         "respond_to_abuse_report",
+        "update_external_account",
     ],
     typing.Any,
 ]
