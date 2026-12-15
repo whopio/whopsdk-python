@@ -13,6 +13,11 @@ class RecommendedActionWebsitePreview(UniversalBaseModel):
     App ID of the website, prefixed `app_`.
     """
 
+    arm: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the arm the drafted build shows its change under. `null` when the change shows to every visitor.
+    """
+
     base_build_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build.
@@ -22,6 +27,11 @@ class RecommendedActionWebsitePreview(UniversalBaseModel):
     draft_build_id: str = pydantic.Field()
     """
     App build ID of the drafted build, prefixed `apbu_`.
+    """
+
+    flag_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor.
     """
 
     page_paths: typing.List[str]
