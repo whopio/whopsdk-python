@@ -74,6 +74,11 @@ class Payment(UniversalBaseModel):
     The scheme and host of the website where the buyer opened the checkout, such as `https://store.example.com`. Use it to tell apart payments from different websites on one account. Null when the website was not recorded, including for payments made without the buyer present.
     """
 
+    checkout_session_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The checkout session the buyer paid through, prefixed `chs_`. The `checkout_started` event for that session ends its `id` with this ID. Null when the payment did not come from a checkout session, such as a renewal.
+    """
+
     checkout_surface: typing.Optional[PaymentCheckoutSurface] = pydantic.Field(default=None)
     """
     The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded.
