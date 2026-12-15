@@ -1866,6 +1866,7 @@ src/whop_sdk/payments/types/summary_payments_response_groups_substatus.py
 src/whop_sdk/payments/types/update_payments_request_line_items_item.py
 src/whop_sdk/payments/types/update_payments_request_line_items_item_variant.py
 src/whop_sdk/payments/types/update_payments_request_line_items_item_variant_product.py
+src/whop_sdk/payments/types/update_payments_request_metadata_value.py
 src/whop_sdk/payments/types/update_payments_request_shipping_address.py
 src/whop_sdk/payout_accounts/__init__.py
 src/whop_sdk/payout_accounts/client.py

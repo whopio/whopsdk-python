@@ -3084,6 +3084,7 @@ if typing.TYPE_CHECKING:
         UpdatePaymentsRequestLineItemsItem,
         UpdatePaymentsRequestLineItemsItemVariant,
         UpdatePaymentsRequestLineItemsItemVariantProduct,
+        UpdatePaymentsRequestMetadataValue,
         UpdatePaymentsRequestShippingAddress,
     )
     from .payout_accounts import (
@@ -7346,6 +7347,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePaymentsRequestLineItemsItem": ".payments",
     "UpdatePaymentsRequestLineItemsItemVariant": ".payments",
     "UpdatePaymentsRequestLineItemsItemVariantProduct": ".payments",
+    "UpdatePaymentsRequestMetadataValue": ".payments",
     "UpdatePaymentsRequestShippingAddress": ".payments",
     "UpdatePermissionsAppsRequestRequestedPermissionsItem": ".apps",
     "UpdatePlansRequestCustomFieldsItem": ".plans",
@@ -11082,6 +11084,7 @@ __all__ = [
     "UpdatePaymentsRequestLineItemsItem",
     "UpdatePaymentsRequestLineItemsItemVariant",
     "UpdatePaymentsRequestLineItemsItemVariantProduct",
+    "UpdatePaymentsRequestMetadataValue",
     "UpdatePaymentsRequestShippingAddress",
     "UpdatePermissionsAppsRequestRequestedPermissionsItem",
     "UpdatePlansRequestCustomFieldsItem",

@@ -97,6 +97,7 @@ if typing.TYPE_CHECKING:
     from .update_payments_request_line_items_item_variant_product import (
         UpdatePaymentsRequestLineItemsItemVariantProduct,
     )
+    from .update_payments_request_metadata_value import UpdatePaymentsRequestMetadataValue
     from .update_payments_request_shipping_address import UpdatePaymentsRequestShippingAddress
 _dynamic_imports: typing.Dict[str, str] = {
     "CreatePaymentsRequestBillingAddress": ".create_payments_request_billing_address",
@@ -170,6 +171,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePaymentsRequestLineItemsItem": ".update_payments_request_line_items_item",
     "UpdatePaymentsRequestLineItemsItemVariant": ".update_payments_request_line_items_item_variant",
     "UpdatePaymentsRequestLineItemsItemVariantProduct": ".update_payments_request_line_items_item_variant_product",
+    "UpdatePaymentsRequestMetadataValue": ".update_payments_request_metadata_value",
     "UpdatePaymentsRequestShippingAddress": ".update_payments_request_shipping_address",
 }
 
@@ -267,5 +269,6 @@ __all__ = [
     "UpdatePaymentsRequestLineItemsItem",
     "UpdatePaymentsRequestLineItemsItemVariant",
     "UpdatePaymentsRequestLineItemsItemVariantProduct",
+    "UpdatePaymentsRequestMetadataValue",
     "UpdatePaymentsRequestShippingAddress",
 ]

@@ -78,6 +78,7 @@ if typing.TYPE_CHECKING:
         UpdatePaymentsRequestLineItemsItem,
         UpdatePaymentsRequestLineItemsItemVariant,
         UpdatePaymentsRequestLineItemsItemVariantProduct,
+        UpdatePaymentsRequestMetadataValue,
         UpdatePaymentsRequestShippingAddress,
     )
     from . import direct, levels_rebate
@@ -187,6 +188,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePaymentsRequestLineItemsItem": ".types",
     "UpdatePaymentsRequestLineItemsItemVariant": ".types",
     "UpdatePaymentsRequestLineItemsItemVariantProduct": ".types",
+    "UpdatePaymentsRequestMetadataValue": ".types",
     "UpdatePaymentsRequestShippingAddress": ".types",
     "direct": ".direct",
     "levels_rebate": ".levels_rebate",
@@ -302,6 +304,7 @@ __all__ = [
     "UpdatePaymentsRequestLineItemsItem",
     "UpdatePaymentsRequestLineItemsItemVariant",
     "UpdatePaymentsRequestLineItemsItemVariantProduct",
+    "UpdatePaymentsRequestMetadataValue",
     "UpdatePaymentsRequestShippingAddress",
     "direct",
     "levels_rebate",

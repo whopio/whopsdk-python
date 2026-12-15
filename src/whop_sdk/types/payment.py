@@ -173,7 +173,7 @@ class Payment(UniversalBaseModel):
 
     metadata: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
-    Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.
+    Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.
     """
 
     missing_tracking: typing.Optional[bool] = pydantic.Field(default=None)
