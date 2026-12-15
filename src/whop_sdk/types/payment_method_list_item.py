@@ -2,36 +2,28 @@
 
 from __future__ import annotations
 
-import datetime as dt
 import typing
 
 import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .payment_method_list_item_base_payment_method_icons import PaymentMethodListItemBasePaymentMethodIcons
-from .payment_method_list_item_card_payment_method_card import PaymentMethodListItemCardPaymentMethodCard
-from .payment_method_list_item_card_payment_method_icons import PaymentMethodListItemCardPaymentMethodIcons
-from .payment_method_list_item_cashapp_payment_method_cashapp import PaymentMethodListItemCashappPaymentMethodCashapp
-from .payment_method_list_item_cashapp_payment_method_icons import PaymentMethodListItemCashappPaymentMethodIcons
-from .payment_method_list_item_ideal_payment_method_icons import PaymentMethodListItemIdealPaymentMethodIcons
-from .payment_method_list_item_ideal_payment_method_ideal import PaymentMethodListItemIdealPaymentMethodIdeal
-from .payment_method_list_item_sepa_debit_payment_method_icons import PaymentMethodListItemSepaDebitPaymentMethodIcons
-from .payment_method_list_item_sepa_debit_payment_method_sepa_debit import (
-    PaymentMethodListItemSepaDebitPaymentMethodSepaDebit,
-)
-from .payment_method_list_item_us_bank_account_payment_method_icons import (
-    PaymentMethodListItemUsBankAccountPaymentMethodIcons,
-)
-from .payment_method_list_item_us_bank_account_payment_method_us_bank_account import (
-    PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount,
-)
+from .payment_method_card import PaymentMethodCard
+from .payment_method_cashapp import PaymentMethodCashapp
+from .payment_method_icons import PaymentMethodIcons
+from .payment_method_ideal import PaymentMethodIdeal
+from .payment_method_sepa_debit import PaymentMethodSepaDebit
 from .payment_method_types import PaymentMethodTypes
+from .payment_method_us_bank_account import PaymentMethodUsBankAccount
 
 
 class PaymentMethodListItem_BasePaymentMethod(UniversalBaseModel):
+    """
+    A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
+    """
+
     typename: typing.Literal["BasePaymentMethod"] = "BasePaymentMethod"
-    created_at: dt.datetime
-    icons: PaymentMethodListItemBasePaymentMethodIcons
+    created_at: str
+    icons: PaymentMethodIcons
     id: str
     payment_method_type: PaymentMethodTypes
 
@@ -46,31 +38,17 @@ class PaymentMethodListItem_BasePaymentMethod(UniversalBaseModel):
 
 
 class PaymentMethodListItem_CardPaymentMethod(UniversalBaseModel):
+    """
+    A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
+    """
+
     typename: typing.Literal["CardPaymentMethod"] = "CardPaymentMethod"
-    card: PaymentMethodListItemCardPaymentMethodCard
-    created_at: dt.datetime
+    card: PaymentMethodCard
+    created_at: str
     has_payer_document: bool
-    icons: PaymentMethodListItemCardPaymentMethodIcons
+    icons: PaymentMethodIcons
     id: str
     payment_method_type: PaymentMethodTypes
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
-
-
-class PaymentMethodListItem_UsBankAccountPaymentMethod(UniversalBaseModel):
-    typename: typing.Literal["UsBankAccountPaymentMethod"] = "UsBankAccountPaymentMethod"
-    created_at: dt.datetime
-    icons: PaymentMethodListItemUsBankAccountPaymentMethodIcons
-    id: str
-    payment_method_type: PaymentMethodTypes
-    us_bank_account: PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -83,10 +61,14 @@ class PaymentMethodListItem_UsBankAccountPaymentMethod(UniversalBaseModel):
 
 
 class PaymentMethodListItem_CashappPaymentMethod(UniversalBaseModel):
+    """
+    A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
+    """
+
     typename: typing.Literal["CashappPaymentMethod"] = "CashappPaymentMethod"
-    cashapp: PaymentMethodListItemCashappPaymentMethodCashapp
-    created_at: dt.datetime
-    icons: PaymentMethodListItemCashappPaymentMethodIcons
+    cashapp: PaymentMethodCashapp
+    created_at: str
+    icons: PaymentMethodIcons
     id: str
     payment_method_type: PaymentMethodTypes
 
@@ -101,11 +83,15 @@ class PaymentMethodListItem_CashappPaymentMethod(UniversalBaseModel):
 
 
 class PaymentMethodListItem_IdealPaymentMethod(UniversalBaseModel):
+    """
+    A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
+    """
+
     typename: typing.Literal["IdealPaymentMethod"] = "IdealPaymentMethod"
-    created_at: dt.datetime
-    icons: PaymentMethodListItemIdealPaymentMethodIcons
+    created_at: str
+    icons: PaymentMethodIcons
     id: str
-    ideal: PaymentMethodListItemIdealPaymentMethodIdeal
+    ideal: PaymentMethodIdeal
     payment_method_type: PaymentMethodTypes
 
     if IS_PYDANTIC_V2:
@@ -119,12 +105,38 @@ class PaymentMethodListItem_IdealPaymentMethod(UniversalBaseModel):
 
 
 class PaymentMethodListItem_SepaDebitPaymentMethod(UniversalBaseModel):
+    """
+    A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
+    """
+
     typename: typing.Literal["SepaDebitPaymentMethod"] = "SepaDebitPaymentMethod"
-    created_at: dt.datetime
-    icons: PaymentMethodListItemSepaDebitPaymentMethodIcons
+    created_at: str
+    icons: PaymentMethodIcons
     id: str
     payment_method_type: PaymentMethodTypes
-    sepa_debit: PaymentMethodListItemSepaDebitPaymentMethodSepaDebit
+    sepa_debit: PaymentMethodSepaDebit
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class PaymentMethodListItem_UsBankAccountPaymentMethod(UniversalBaseModel):
+    """
+    A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
+    """
+
+    typename: typing.Literal["UsBankAccountPaymentMethod"] = "UsBankAccountPaymentMethod"
+    created_at: str
+    icons: PaymentMethodIcons
+    id: str
+    payment_method_type: PaymentMethodTypes
+    us_bank_account: PaymentMethodUsBankAccount
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -140,10 +152,10 @@ PaymentMethodListItem = typing_extensions.Annotated[
     typing.Union[
         PaymentMethodListItem_BasePaymentMethod,
         PaymentMethodListItem_CardPaymentMethod,
-        PaymentMethodListItem_UsBankAccountPaymentMethod,
         PaymentMethodListItem_CashappPaymentMethod,
         PaymentMethodListItem_IdealPaymentMethod,
         PaymentMethodListItem_SepaDebitPaymentMethod,
+        PaymentMethodListItem_UsBankAccountPaymentMethod,
     ],
     pydantic.Field(discriminator="typename"),
 ]

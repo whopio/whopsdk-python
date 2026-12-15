@@ -84,7 +84,7 @@ class DirectClient:
         )
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -189,7 +189,7 @@ class AsyncDirectClient:
         )
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

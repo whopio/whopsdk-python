@@ -6,8 +6,20 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .delete_payment_method_response import DeletePaymentMethodResponse
+    from .list_payment_methods_request_direction import ListPaymentMethodsRequestDirection
+    from .list_payment_methods_request_future_usage import ListPaymentMethodsRequestFutureUsage
+    from .list_payment_methods_request_order import ListPaymentMethodsRequestOrder
     from .list_payment_methods_response import ListPaymentMethodsResponse
-_dynamic_imports: typing.Dict[str, str] = {"ListPaymentMethodsResponse": ".list_payment_methods_response"}
+    from .list_payment_methods_response_page_info import ListPaymentMethodsResponsePageInfo
+_dynamic_imports: typing.Dict[str, str] = {
+    "DeletePaymentMethodResponse": ".delete_payment_method_response",
+    "ListPaymentMethodsRequestDirection": ".list_payment_methods_request_direction",
+    "ListPaymentMethodsRequestFutureUsage": ".list_payment_methods_request_future_usage",
+    "ListPaymentMethodsRequestOrder": ".list_payment_methods_request_order",
+    "ListPaymentMethodsResponse": ".list_payment_methods_response",
+    "ListPaymentMethodsResponsePageInfo": ".list_payment_methods_response_page_info",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +43,11 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["ListPaymentMethodsResponse"]
+__all__ = [
+    "DeletePaymentMethodResponse",
+    "ListPaymentMethodsRequestDirection",
+    "ListPaymentMethodsRequestFutureUsage",
+    "ListPaymentMethodsRequestOrder",
+    "ListPaymentMethodsResponse",
+    "ListPaymentMethodsResponsePageInfo",
+]

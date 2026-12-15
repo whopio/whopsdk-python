@@ -4,24 +4,13 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from ...types.page_info import PageInfo
 from ...types.payment_method_list_item import PaymentMethodListItem
+from .list_payment_methods_response_page_info import ListPaymentMethodsResponsePageInfo
 
 
 class ListPaymentMethodsResponse(UniversalBaseModel):
-    """
-    The connection type for PaymentMethodInterface.
-    """
-
-    data: typing.List[PaymentMethodListItem] = pydantic.Field()
-    """
-    A list of nodes.
-    """
-
-    page_info: PageInfo = pydantic.Field()
-    """
-    Information to aid in pagination.
-    """
+    data: typing.List[PaymentMethodListItem]
+    page_info: ListPaymentMethodsResponsePageInfo
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

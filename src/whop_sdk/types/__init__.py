@@ -319,6 +319,7 @@ if typing.TYPE_CHECKING:
     from .automation_trigger_event import AutomationTriggerEvent
     from .bad_request_error_body import BadRequestErrorBody
     from .bad_request_error_body_error import BadRequestErrorBodyError
+    from .base_payment_method import BasePaymentMethod
     from .billing_reasons import BillingReasons
     from .bounty import Bounty
     from .bounty_accepted_deliverable_types_item import BountyAcceptedDeliverableTypesItem
@@ -354,6 +355,7 @@ if typing.TYPE_CHECKING:
     from .card_brands import CardBrands
     from .card_funding_types import CardFundingTypes
     from .card_issuing_transaction_status import CardIssuingTransactionStatus
+    from .card_payment_method import CardPaymentMethod
     from .card_present_onboarding import CardPresentOnboarding, CardPresentOnboarding_Android, CardPresentOnboarding_Ios
     from .card_present_onboarding_android import CardPresentOnboardingAndroid
     from .card_present_onboarding_android_object import CardPresentOnboardingAndroidObject
@@ -367,6 +369,7 @@ if typing.TYPE_CHECKING:
     from .card_transaction_list_item import CardTransactionListItem
     from .card_transaction_status import CardTransactionStatus
     from .card_transaction_transaction_type import CardTransactionTransactionType
+    from .cashapp_payment_method import CashappPaymentMethod
     from .cashback_payout import CashbackPayout
     from .cashback_payout_status import CashbackPayoutStatus
     from .cashback_rule import CashbackRule
@@ -736,6 +739,7 @@ if typing.TYPE_CHECKING:
     from .gif import Gif
     from .global_affiliate_statuses import GlobalAffiliateStatuses
     from .grantable_authorized_user_roles import GrantableAuthorizedUserRoles
+    from .ideal_payment_method import IdealPaymentMethod
     from .identity_profile import IdentityProfile
     from .identity_profile_business_address import IdentityProfileBusinessAddress
     from .identity_profile_kinds import IdentityProfileKinds
@@ -1121,36 +1125,8 @@ if typing.TYPE_CHECKING:
         PaymentMethod_SepaDebitPaymentMethod,
         PaymentMethod_UsBankAccountPaymentMethod,
     )
-    from .payment_method_base_payment_method import PaymentMethodBasePaymentMethod
-    from .payment_method_base_payment_method_icons import PaymentMethodBasePaymentMethodIcons
-    from .payment_method_base_payment_method_icons_card import PaymentMethodBasePaymentMethodIconsCard
-    from .payment_method_base_payment_method_icons_card_dark import PaymentMethodBasePaymentMethodIconsCardDark
-    from .payment_method_base_payment_method_icons_card_light import PaymentMethodBasePaymentMethodIconsCardLight
-    from .payment_method_base_payment_method_icons_square import PaymentMethodBasePaymentMethodIconsSquare
-    from .payment_method_base_payment_method_icons_square_dark import PaymentMethodBasePaymentMethodIconsSquareDark
-    from .payment_method_base_payment_method_icons_square_light import PaymentMethodBasePaymentMethodIconsSquareLight
-    from .payment_method_card_payment_method import PaymentMethodCardPaymentMethod
-    from .payment_method_card_payment_method_card import PaymentMethodCardPaymentMethodCard
-    from .payment_method_card_payment_method_icons import PaymentMethodCardPaymentMethodIcons
-    from .payment_method_card_payment_method_icons_card import PaymentMethodCardPaymentMethodIconsCard
-    from .payment_method_card_payment_method_icons_card_dark import PaymentMethodCardPaymentMethodIconsCardDark
-    from .payment_method_card_payment_method_icons_card_light import PaymentMethodCardPaymentMethodIconsCardLight
-    from .payment_method_card_payment_method_icons_square import PaymentMethodCardPaymentMethodIconsSquare
-    from .payment_method_card_payment_method_icons_square_dark import PaymentMethodCardPaymentMethodIconsSquareDark
-    from .payment_method_card_payment_method_icons_square_light import PaymentMethodCardPaymentMethodIconsSquareLight
-    from .payment_method_cashapp_payment_method import PaymentMethodCashappPaymentMethod
-    from .payment_method_cashapp_payment_method_cashapp import PaymentMethodCashappPaymentMethodCashapp
-    from .payment_method_cashapp_payment_method_icons import PaymentMethodCashappPaymentMethodIcons
-    from .payment_method_cashapp_payment_method_icons_card import PaymentMethodCashappPaymentMethodIconsCard
-    from .payment_method_cashapp_payment_method_icons_card_dark import PaymentMethodCashappPaymentMethodIconsCardDark
-    from .payment_method_cashapp_payment_method_icons_card_light import PaymentMethodCashappPaymentMethodIconsCardLight
-    from .payment_method_cashapp_payment_method_icons_square import PaymentMethodCashappPaymentMethodIconsSquare
-    from .payment_method_cashapp_payment_method_icons_square_dark import (
-        PaymentMethodCashappPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_cashapp_payment_method_icons_square_light import (
-        PaymentMethodCashappPaymentMethodIconsSquareLight,
-    )
+    from .payment_method_card import PaymentMethodCard
+    from .payment_method_cashapp import PaymentMethodCashapp
     from .payment_method_display import PaymentMethodDisplay
     from .payment_method_display_category import PaymentMethodDisplayCategory
     from .payment_method_display_preview import PaymentMethodDisplayPreview
@@ -1160,15 +1136,7 @@ if typing.TYPE_CHECKING:
     from .payment_method_icon_files import PaymentMethodIconFiles
     from .payment_method_icon_variants import PaymentMethodIconVariants
     from .payment_method_icons import PaymentMethodIcons
-    from .payment_method_ideal_payment_method import PaymentMethodIdealPaymentMethod
-    from .payment_method_ideal_payment_method_icons import PaymentMethodIdealPaymentMethodIcons
-    from .payment_method_ideal_payment_method_icons_card import PaymentMethodIdealPaymentMethodIconsCard
-    from .payment_method_ideal_payment_method_icons_card_dark import PaymentMethodIdealPaymentMethodIconsCardDark
-    from .payment_method_ideal_payment_method_icons_card_light import PaymentMethodIdealPaymentMethodIconsCardLight
-    from .payment_method_ideal_payment_method_icons_square import PaymentMethodIdealPaymentMethodIconsSquare
-    from .payment_method_ideal_payment_method_icons_square_dark import PaymentMethodIdealPaymentMethodIconsSquareDark
-    from .payment_method_ideal_payment_method_icons_square_light import PaymentMethodIdealPaymentMethodIconsSquareLight
-    from .payment_method_ideal_payment_method_ideal import PaymentMethodIdealPaymentMethodIdeal
+    from .payment_method_ideal import PaymentMethodIdeal
     from .payment_method_list_item import (
         PaymentMethodListItem,
         PaymentMethodListItem_BasePaymentMethod,
@@ -1178,183 +1146,14 @@ if typing.TYPE_CHECKING:
         PaymentMethodListItem_SepaDebitPaymentMethod,
         PaymentMethodListItem_UsBankAccountPaymentMethod,
     )
-    from .payment_method_list_item_base_payment_method import PaymentMethodListItemBasePaymentMethod
-    from .payment_method_list_item_base_payment_method_icons import PaymentMethodListItemBasePaymentMethodIcons
-    from .payment_method_list_item_base_payment_method_icons_card import PaymentMethodListItemBasePaymentMethodIconsCard
-    from .payment_method_list_item_base_payment_method_icons_card_dark import (
-        PaymentMethodListItemBasePaymentMethodIconsCardDark,
-    )
-    from .payment_method_list_item_base_payment_method_icons_card_light import (
-        PaymentMethodListItemBasePaymentMethodIconsCardLight,
-    )
-    from .payment_method_list_item_base_payment_method_icons_square import (
-        PaymentMethodListItemBasePaymentMethodIconsSquare,
-    )
-    from .payment_method_list_item_base_payment_method_icons_square_dark import (
-        PaymentMethodListItemBasePaymentMethodIconsSquareDark,
-    )
-    from .payment_method_list_item_base_payment_method_icons_square_light import (
-        PaymentMethodListItemBasePaymentMethodIconsSquareLight,
-    )
-    from .payment_method_list_item_card_payment_method import PaymentMethodListItemCardPaymentMethod
-    from .payment_method_list_item_card_payment_method_card import PaymentMethodListItemCardPaymentMethodCard
-    from .payment_method_list_item_card_payment_method_icons import PaymentMethodListItemCardPaymentMethodIcons
-    from .payment_method_list_item_card_payment_method_icons_card import PaymentMethodListItemCardPaymentMethodIconsCard
-    from .payment_method_list_item_card_payment_method_icons_card_dark import (
-        PaymentMethodListItemCardPaymentMethodIconsCardDark,
-    )
-    from .payment_method_list_item_card_payment_method_icons_card_light import (
-        PaymentMethodListItemCardPaymentMethodIconsCardLight,
-    )
-    from .payment_method_list_item_card_payment_method_icons_square import (
-        PaymentMethodListItemCardPaymentMethodIconsSquare,
-    )
-    from .payment_method_list_item_card_payment_method_icons_square_dark import (
-        PaymentMethodListItemCardPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_list_item_card_payment_method_icons_square_light import (
-        PaymentMethodListItemCardPaymentMethodIconsSquareLight,
-    )
-    from .payment_method_list_item_cashapp_payment_method import PaymentMethodListItemCashappPaymentMethod
-    from .payment_method_list_item_cashapp_payment_method_cashapp import (
-        PaymentMethodListItemCashappPaymentMethodCashapp,
-    )
-    from .payment_method_list_item_cashapp_payment_method_icons import PaymentMethodListItemCashappPaymentMethodIcons
-    from .payment_method_list_item_cashapp_payment_method_icons_card import (
-        PaymentMethodListItemCashappPaymentMethodIconsCard,
-    )
-    from .payment_method_list_item_cashapp_payment_method_icons_card_dark import (
-        PaymentMethodListItemCashappPaymentMethodIconsCardDark,
-    )
-    from .payment_method_list_item_cashapp_payment_method_icons_card_light import (
-        PaymentMethodListItemCashappPaymentMethodIconsCardLight,
-    )
-    from .payment_method_list_item_cashapp_payment_method_icons_square import (
-        PaymentMethodListItemCashappPaymentMethodIconsSquare,
-    )
-    from .payment_method_list_item_cashapp_payment_method_icons_square_dark import (
-        PaymentMethodListItemCashappPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_list_item_cashapp_payment_method_icons_square_light import (
-        PaymentMethodListItemCashappPaymentMethodIconsSquareLight,
-    )
-    from .payment_method_list_item_ideal_payment_method import PaymentMethodListItemIdealPaymentMethod
-    from .payment_method_list_item_ideal_payment_method_icons import PaymentMethodListItemIdealPaymentMethodIcons
-    from .payment_method_list_item_ideal_payment_method_icons_card import (
-        PaymentMethodListItemIdealPaymentMethodIconsCard,
-    )
-    from .payment_method_list_item_ideal_payment_method_icons_card_dark import (
-        PaymentMethodListItemIdealPaymentMethodIconsCardDark,
-    )
-    from .payment_method_list_item_ideal_payment_method_icons_card_light import (
-        PaymentMethodListItemIdealPaymentMethodIconsCardLight,
-    )
-    from .payment_method_list_item_ideal_payment_method_icons_square import (
-        PaymentMethodListItemIdealPaymentMethodIconsSquare,
-    )
-    from .payment_method_list_item_ideal_payment_method_icons_square_dark import (
-        PaymentMethodListItemIdealPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_list_item_ideal_payment_method_icons_square_light import (
-        PaymentMethodListItemIdealPaymentMethodIconsSquareLight,
-    )
-    from .payment_method_list_item_ideal_payment_method_ideal import PaymentMethodListItemIdealPaymentMethodIdeal
-    from .payment_method_list_item_sepa_debit_payment_method import PaymentMethodListItemSepaDebitPaymentMethod
-    from .payment_method_list_item_sepa_debit_payment_method_icons import (
-        PaymentMethodListItemSepaDebitPaymentMethodIcons,
-    )
-    from .payment_method_list_item_sepa_debit_payment_method_icons_card import (
-        PaymentMethodListItemSepaDebitPaymentMethodIconsCard,
-    )
-    from .payment_method_list_item_sepa_debit_payment_method_icons_card_dark import (
-        PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark,
-    )
-    from .payment_method_list_item_sepa_debit_payment_method_icons_card_light import (
-        PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight,
-    )
-    from .payment_method_list_item_sepa_debit_payment_method_icons_square import (
-        PaymentMethodListItemSepaDebitPaymentMethodIconsSquare,
-    )
-    from .payment_method_list_item_sepa_debit_payment_method_icons_square_dark import (
-        PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_list_item_sepa_debit_payment_method_icons_square_light import (
-        PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight,
-    )
-    from .payment_method_list_item_sepa_debit_payment_method_sepa_debit import (
-        PaymentMethodListItemSepaDebitPaymentMethodSepaDebit,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method import PaymentMethodListItemUsBankAccountPaymentMethod
-    from .payment_method_list_item_us_bank_account_payment_method_icons import (
-        PaymentMethodListItemUsBankAccountPaymentMethodIcons,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method_icons_card import (
-        PaymentMethodListItemUsBankAccountPaymentMethodIconsCard,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method_icons_card_dark import (
-        PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method_icons_card_light import (
-        PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method_icons_square import (
-        PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method_icons_square_dark import (
-        PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method_icons_square_light import (
-        PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight,
-    )
-    from .payment_method_list_item_us_bank_account_payment_method_us_bank_account import (
-        PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount,
-    )
-    from .payment_method_sepa_debit_payment_method import PaymentMethodSepaDebitPaymentMethod
-    from .payment_method_sepa_debit_payment_method_icons import PaymentMethodSepaDebitPaymentMethodIcons
-    from .payment_method_sepa_debit_payment_method_icons_card import PaymentMethodSepaDebitPaymentMethodIconsCard
-    from .payment_method_sepa_debit_payment_method_icons_card_dark import (
-        PaymentMethodSepaDebitPaymentMethodIconsCardDark,
-    )
-    from .payment_method_sepa_debit_payment_method_icons_card_light import (
-        PaymentMethodSepaDebitPaymentMethodIconsCardLight,
-    )
-    from .payment_method_sepa_debit_payment_method_icons_square import PaymentMethodSepaDebitPaymentMethodIconsSquare
-    from .payment_method_sepa_debit_payment_method_icons_square_dark import (
-        PaymentMethodSepaDebitPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_sepa_debit_payment_method_icons_square_light import (
-        PaymentMethodSepaDebitPaymentMethodIconsSquareLight,
-    )
-    from .payment_method_sepa_debit_payment_method_sepa_debit import PaymentMethodSepaDebitPaymentMethodSepaDebit
+    from .payment_method_sepa_debit import PaymentMethodSepaDebit
     from .payment_method_type_session_card_present import PaymentMethodTypeSessionCardPresent
     from .payment_method_type_session_card_present_reader import PaymentMethodTypeSessionCardPresentReader
     from .payment_method_type_session_card_present_reader_platform import (
         PaymentMethodTypeSessionCardPresentReaderPlatform,
     )
     from .payment_method_types import PaymentMethodTypes
-    from .payment_method_us_bank_account_payment_method import PaymentMethodUsBankAccountPaymentMethod
-    from .payment_method_us_bank_account_payment_method_icons import PaymentMethodUsBankAccountPaymentMethodIcons
-    from .payment_method_us_bank_account_payment_method_icons_card import (
-        PaymentMethodUsBankAccountPaymentMethodIconsCard,
-    )
-    from .payment_method_us_bank_account_payment_method_icons_card_dark import (
-        PaymentMethodUsBankAccountPaymentMethodIconsCardDark,
-    )
-    from .payment_method_us_bank_account_payment_method_icons_card_light import (
-        PaymentMethodUsBankAccountPaymentMethodIconsCardLight,
-    )
-    from .payment_method_us_bank_account_payment_method_icons_square import (
-        PaymentMethodUsBankAccountPaymentMethodIconsSquare,
-    )
-    from .payment_method_us_bank_account_payment_method_icons_square_dark import (
-        PaymentMethodUsBankAccountPaymentMethodIconsSquareDark,
-    )
-    from .payment_method_us_bank_account_payment_method_icons_square_light import (
-        PaymentMethodUsBankAccountPaymentMethodIconsSquareLight,
-    )
-    from .payment_method_us_bank_account_payment_method_us_bank_account import (
-        PaymentMethodUsBankAccountPaymentMethodUsBankAccount,
-    )
+    from .payment_method_us_bank_account import PaymentMethodUsBankAccount
     from .payment_next_action import (
         PaymentNextAction,
         PaymentNextAction_AwaitConfirmation,
@@ -1633,6 +1432,7 @@ if typing.TYPE_CHECKING:
     from .search_record_review import SearchRecordReview
     from .search_result import SearchResult
     from .search_result_match_reason import SearchResultMatchReason
+    from .sepa_debit_payment_method import SepaDebitPaymentMethod
     from .setup_intent import SetupIntent
     from .setup_intent_legacy import SetupIntentLegacy
     from .setup_intent_legacy_checkout_configuration import SetupIntentLegacyCheckoutConfiguration
@@ -1770,6 +1570,7 @@ if typing.TYPE_CHECKING:
     from .unprocessable_entity_error_body import UnprocessableEntityErrorBody
     from .unprocessable_entity_error_body_error import UnprocessableEntityErrorBodyError
     from .upload_statuses import UploadStatuses
+    from .us_bank_account_payment_method import UsBankAccountPaymentMethod
     from .user import User
     from .user_badge import UserBadge
     from .user_badge_type import UserBadgeType
@@ -2143,6 +1944,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AutomationTriggerEvent": ".automation_trigger_event",
     "BadRequestErrorBody": ".bad_request_error_body",
     "BadRequestErrorBodyError": ".bad_request_error_body_error",
+    "BasePaymentMethod": ".base_payment_method",
     "BillingReasons": ".billing_reasons",
     "Bounty": ".bounty",
     "BountyAcceptedDeliverableTypesItem": ".bounty_accepted_deliverable_types_item",
@@ -2178,6 +1980,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CardBrands": ".card_brands",
     "CardFundingTypes": ".card_funding_types",
     "CardIssuingTransactionStatus": ".card_issuing_transaction_status",
+    "CardPaymentMethod": ".card_payment_method",
     "CardPresentOnboarding": ".card_present_onboarding",
     "CardPresentOnboardingAndroid": ".card_present_onboarding_android",
     "CardPresentOnboardingAndroidObject": ".card_present_onboarding_android_object",
@@ -2193,6 +1996,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CardTransactionListItem": ".card_transaction_list_item",
     "CardTransactionStatus": ".card_transaction_status",
     "CardTransactionTransactionType": ".card_transaction_transaction_type",
+    "CashappPaymentMethod": ".cashapp_payment_method",
     "CashbackPayout": ".cashback_payout",
     "CashbackPayoutStatus": ".cashback_payout_status",
     "CashbackRule": ".cashback_rule",
@@ -2548,6 +2352,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Gif": ".gif",
     "GlobalAffiliateStatuses": ".global_affiliate_statuses",
     "GrantableAuthorizedUserRoles": ".grantable_authorized_user_roles",
+    "IdealPaymentMethod": ".ideal_payment_method",
     "IdentityProfile": ".identity_profile",
     "IdentityProfileBusinessAddress": ".identity_profile_business_address",
     "IdentityProfileKinds": ".identity_profile_kinds",
@@ -2919,32 +2724,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentListItemShippingAddress": ".payment_list_item_shipping_address",
     "PaymentListItemUser": ".payment_list_item_user",
     "PaymentMethod": ".payment_method",
-    "PaymentMethodBasePaymentMethod": ".payment_method_base_payment_method",
-    "PaymentMethodBasePaymentMethodIcons": ".payment_method_base_payment_method_icons",
-    "PaymentMethodBasePaymentMethodIconsCard": ".payment_method_base_payment_method_icons_card",
-    "PaymentMethodBasePaymentMethodIconsCardDark": ".payment_method_base_payment_method_icons_card_dark",
-    "PaymentMethodBasePaymentMethodIconsCardLight": ".payment_method_base_payment_method_icons_card_light",
-    "PaymentMethodBasePaymentMethodIconsSquare": ".payment_method_base_payment_method_icons_square",
-    "PaymentMethodBasePaymentMethodIconsSquareDark": ".payment_method_base_payment_method_icons_square_dark",
-    "PaymentMethodBasePaymentMethodIconsSquareLight": ".payment_method_base_payment_method_icons_square_light",
-    "PaymentMethodCardPaymentMethod": ".payment_method_card_payment_method",
-    "PaymentMethodCardPaymentMethodCard": ".payment_method_card_payment_method_card",
-    "PaymentMethodCardPaymentMethodIcons": ".payment_method_card_payment_method_icons",
-    "PaymentMethodCardPaymentMethodIconsCard": ".payment_method_card_payment_method_icons_card",
-    "PaymentMethodCardPaymentMethodIconsCardDark": ".payment_method_card_payment_method_icons_card_dark",
-    "PaymentMethodCardPaymentMethodIconsCardLight": ".payment_method_card_payment_method_icons_card_light",
-    "PaymentMethodCardPaymentMethodIconsSquare": ".payment_method_card_payment_method_icons_square",
-    "PaymentMethodCardPaymentMethodIconsSquareDark": ".payment_method_card_payment_method_icons_square_dark",
-    "PaymentMethodCardPaymentMethodIconsSquareLight": ".payment_method_card_payment_method_icons_square_light",
-    "PaymentMethodCashappPaymentMethod": ".payment_method_cashapp_payment_method",
-    "PaymentMethodCashappPaymentMethodCashapp": ".payment_method_cashapp_payment_method_cashapp",
-    "PaymentMethodCashappPaymentMethodIcons": ".payment_method_cashapp_payment_method_icons",
-    "PaymentMethodCashappPaymentMethodIconsCard": ".payment_method_cashapp_payment_method_icons_card",
-    "PaymentMethodCashappPaymentMethodIconsCardDark": ".payment_method_cashapp_payment_method_icons_card_dark",
-    "PaymentMethodCashappPaymentMethodIconsCardLight": ".payment_method_cashapp_payment_method_icons_card_light",
-    "PaymentMethodCashappPaymentMethodIconsSquare": ".payment_method_cashapp_payment_method_icons_square",
-    "PaymentMethodCashappPaymentMethodIconsSquareDark": ".payment_method_cashapp_payment_method_icons_square_dark",
-    "PaymentMethodCashappPaymentMethodIconsSquareLight": ".payment_method_cashapp_payment_method_icons_square_light",
+    "PaymentMethodCard": ".payment_method_card",
+    "PaymentMethodCashapp": ".payment_method_cashapp",
     "PaymentMethodDisplay": ".payment_method_display",
     "PaymentMethodDisplayCategory": ".payment_method_display_category",
     "PaymentMethodDisplayPreview": ".payment_method_display_preview",
@@ -2954,97 +2735,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentMethodIconFiles": ".payment_method_icon_files",
     "PaymentMethodIconVariants": ".payment_method_icon_variants",
     "PaymentMethodIcons": ".payment_method_icons",
-    "PaymentMethodIdealPaymentMethod": ".payment_method_ideal_payment_method",
-    "PaymentMethodIdealPaymentMethodIcons": ".payment_method_ideal_payment_method_icons",
-    "PaymentMethodIdealPaymentMethodIconsCard": ".payment_method_ideal_payment_method_icons_card",
-    "PaymentMethodIdealPaymentMethodIconsCardDark": ".payment_method_ideal_payment_method_icons_card_dark",
-    "PaymentMethodIdealPaymentMethodIconsCardLight": ".payment_method_ideal_payment_method_icons_card_light",
-    "PaymentMethodIdealPaymentMethodIconsSquare": ".payment_method_ideal_payment_method_icons_square",
-    "PaymentMethodIdealPaymentMethodIconsSquareDark": ".payment_method_ideal_payment_method_icons_square_dark",
-    "PaymentMethodIdealPaymentMethodIconsSquareLight": ".payment_method_ideal_payment_method_icons_square_light",
-    "PaymentMethodIdealPaymentMethodIdeal": ".payment_method_ideal_payment_method_ideal",
+    "PaymentMethodIdeal": ".payment_method_ideal",
     "PaymentMethodListItem": ".payment_method_list_item",
-    "PaymentMethodListItemBasePaymentMethod": ".payment_method_list_item_base_payment_method",
-    "PaymentMethodListItemBasePaymentMethodIcons": ".payment_method_list_item_base_payment_method_icons",
-    "PaymentMethodListItemBasePaymentMethodIconsCard": ".payment_method_list_item_base_payment_method_icons_card",
-    "PaymentMethodListItemBasePaymentMethodIconsCardDark": ".payment_method_list_item_base_payment_method_icons_card_dark",
-    "PaymentMethodListItemBasePaymentMethodIconsCardLight": ".payment_method_list_item_base_payment_method_icons_card_light",
-    "PaymentMethodListItemBasePaymentMethodIconsSquare": ".payment_method_list_item_base_payment_method_icons_square",
-    "PaymentMethodListItemBasePaymentMethodIconsSquareDark": ".payment_method_list_item_base_payment_method_icons_square_dark",
-    "PaymentMethodListItemBasePaymentMethodIconsSquareLight": ".payment_method_list_item_base_payment_method_icons_square_light",
-    "PaymentMethodListItemCardPaymentMethod": ".payment_method_list_item_card_payment_method",
-    "PaymentMethodListItemCardPaymentMethodCard": ".payment_method_list_item_card_payment_method_card",
-    "PaymentMethodListItemCardPaymentMethodIcons": ".payment_method_list_item_card_payment_method_icons",
-    "PaymentMethodListItemCardPaymentMethodIconsCard": ".payment_method_list_item_card_payment_method_icons_card",
-    "PaymentMethodListItemCardPaymentMethodIconsCardDark": ".payment_method_list_item_card_payment_method_icons_card_dark",
-    "PaymentMethodListItemCardPaymentMethodIconsCardLight": ".payment_method_list_item_card_payment_method_icons_card_light",
-    "PaymentMethodListItemCardPaymentMethodIconsSquare": ".payment_method_list_item_card_payment_method_icons_square",
-    "PaymentMethodListItemCardPaymentMethodIconsSquareDark": ".payment_method_list_item_card_payment_method_icons_square_dark",
-    "PaymentMethodListItemCardPaymentMethodIconsSquareLight": ".payment_method_list_item_card_payment_method_icons_square_light",
-    "PaymentMethodListItemCashappPaymentMethod": ".payment_method_list_item_cashapp_payment_method",
-    "PaymentMethodListItemCashappPaymentMethodCashapp": ".payment_method_list_item_cashapp_payment_method_cashapp",
-    "PaymentMethodListItemCashappPaymentMethodIcons": ".payment_method_list_item_cashapp_payment_method_icons",
-    "PaymentMethodListItemCashappPaymentMethodIconsCard": ".payment_method_list_item_cashapp_payment_method_icons_card",
-    "PaymentMethodListItemCashappPaymentMethodIconsCardDark": ".payment_method_list_item_cashapp_payment_method_icons_card_dark",
-    "PaymentMethodListItemCashappPaymentMethodIconsCardLight": ".payment_method_list_item_cashapp_payment_method_icons_card_light",
-    "PaymentMethodListItemCashappPaymentMethodIconsSquare": ".payment_method_list_item_cashapp_payment_method_icons_square",
-    "PaymentMethodListItemCashappPaymentMethodIconsSquareDark": ".payment_method_list_item_cashapp_payment_method_icons_square_dark",
-    "PaymentMethodListItemCashappPaymentMethodIconsSquareLight": ".payment_method_list_item_cashapp_payment_method_icons_square_light",
-    "PaymentMethodListItemIdealPaymentMethod": ".payment_method_list_item_ideal_payment_method",
-    "PaymentMethodListItemIdealPaymentMethodIcons": ".payment_method_list_item_ideal_payment_method_icons",
-    "PaymentMethodListItemIdealPaymentMethodIconsCard": ".payment_method_list_item_ideal_payment_method_icons_card",
-    "PaymentMethodListItemIdealPaymentMethodIconsCardDark": ".payment_method_list_item_ideal_payment_method_icons_card_dark",
-    "PaymentMethodListItemIdealPaymentMethodIconsCardLight": ".payment_method_list_item_ideal_payment_method_icons_card_light",
-    "PaymentMethodListItemIdealPaymentMethodIconsSquare": ".payment_method_list_item_ideal_payment_method_icons_square",
-    "PaymentMethodListItemIdealPaymentMethodIconsSquareDark": ".payment_method_list_item_ideal_payment_method_icons_square_dark",
-    "PaymentMethodListItemIdealPaymentMethodIconsSquareLight": ".payment_method_list_item_ideal_payment_method_icons_square_light",
-    "PaymentMethodListItemIdealPaymentMethodIdeal": ".payment_method_list_item_ideal_payment_method_ideal",
-    "PaymentMethodListItemSepaDebitPaymentMethod": ".payment_method_list_item_sepa_debit_payment_method",
-    "PaymentMethodListItemSepaDebitPaymentMethodIcons": ".payment_method_list_item_sepa_debit_payment_method_icons",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsCard": ".payment_method_list_item_sepa_debit_payment_method_icons_card",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark": ".payment_method_list_item_sepa_debit_payment_method_icons_card_dark",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight": ".payment_method_list_item_sepa_debit_payment_method_icons_card_light",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsSquare": ".payment_method_list_item_sepa_debit_payment_method_icons_square",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark": ".payment_method_list_item_sepa_debit_payment_method_icons_square_dark",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight": ".payment_method_list_item_sepa_debit_payment_method_icons_square_light",
-    "PaymentMethodListItemSepaDebitPaymentMethodSepaDebit": ".payment_method_list_item_sepa_debit_payment_method_sepa_debit",
-    "PaymentMethodListItemUsBankAccountPaymentMethod": ".payment_method_list_item_us_bank_account_payment_method",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIcons": ".payment_method_list_item_us_bank_account_payment_method_icons",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsCard": ".payment_method_list_item_us_bank_account_payment_method_icons_card",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark": ".payment_method_list_item_us_bank_account_payment_method_icons_card_dark",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight": ".payment_method_list_item_us_bank_account_payment_method_icons_card_light",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare": ".payment_method_list_item_us_bank_account_payment_method_icons_square",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark": ".payment_method_list_item_us_bank_account_payment_method_icons_square_dark",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight": ".payment_method_list_item_us_bank_account_payment_method_icons_square_light",
-    "PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount": ".payment_method_list_item_us_bank_account_payment_method_us_bank_account",
     "PaymentMethodListItem_BasePaymentMethod": ".payment_method_list_item",
     "PaymentMethodListItem_CardPaymentMethod": ".payment_method_list_item",
     "PaymentMethodListItem_CashappPaymentMethod": ".payment_method_list_item",
     "PaymentMethodListItem_IdealPaymentMethod": ".payment_method_list_item",
     "PaymentMethodListItem_SepaDebitPaymentMethod": ".payment_method_list_item",
     "PaymentMethodListItem_UsBankAccountPaymentMethod": ".payment_method_list_item",
-    "PaymentMethodSepaDebitPaymentMethod": ".payment_method_sepa_debit_payment_method",
-    "PaymentMethodSepaDebitPaymentMethodIcons": ".payment_method_sepa_debit_payment_method_icons",
-    "PaymentMethodSepaDebitPaymentMethodIconsCard": ".payment_method_sepa_debit_payment_method_icons_card",
-    "PaymentMethodSepaDebitPaymentMethodIconsCardDark": ".payment_method_sepa_debit_payment_method_icons_card_dark",
-    "PaymentMethodSepaDebitPaymentMethodIconsCardLight": ".payment_method_sepa_debit_payment_method_icons_card_light",
-    "PaymentMethodSepaDebitPaymentMethodIconsSquare": ".payment_method_sepa_debit_payment_method_icons_square",
-    "PaymentMethodSepaDebitPaymentMethodIconsSquareDark": ".payment_method_sepa_debit_payment_method_icons_square_dark",
-    "PaymentMethodSepaDebitPaymentMethodIconsSquareLight": ".payment_method_sepa_debit_payment_method_icons_square_light",
-    "PaymentMethodSepaDebitPaymentMethodSepaDebit": ".payment_method_sepa_debit_payment_method_sepa_debit",
+    "PaymentMethodSepaDebit": ".payment_method_sepa_debit",
     "PaymentMethodTypeSessionCardPresent": ".payment_method_type_session_card_present",
     "PaymentMethodTypeSessionCardPresentReader": ".payment_method_type_session_card_present_reader",
     "PaymentMethodTypeSessionCardPresentReaderPlatform": ".payment_method_type_session_card_present_reader_platform",
     "PaymentMethodTypes": ".payment_method_types",
-    "PaymentMethodUsBankAccountPaymentMethod": ".payment_method_us_bank_account_payment_method",
-    "PaymentMethodUsBankAccountPaymentMethodIcons": ".payment_method_us_bank_account_payment_method_icons",
-    "PaymentMethodUsBankAccountPaymentMethodIconsCard": ".payment_method_us_bank_account_payment_method_icons_card",
-    "PaymentMethodUsBankAccountPaymentMethodIconsCardDark": ".payment_method_us_bank_account_payment_method_icons_card_dark",
-    "PaymentMethodUsBankAccountPaymentMethodIconsCardLight": ".payment_method_us_bank_account_payment_method_icons_card_light",
-    "PaymentMethodUsBankAccountPaymentMethodIconsSquare": ".payment_method_us_bank_account_payment_method_icons_square",
-    "PaymentMethodUsBankAccountPaymentMethodIconsSquareDark": ".payment_method_us_bank_account_payment_method_icons_square_dark",
-    "PaymentMethodUsBankAccountPaymentMethodIconsSquareLight": ".payment_method_us_bank_account_payment_method_icons_square_light",
-    "PaymentMethodUsBankAccountPaymentMethodUsBankAccount": ".payment_method_us_bank_account_payment_method_us_bank_account",
+    "PaymentMethodUsBankAccount": ".payment_method_us_bank_account",
     "PaymentMethod_BasePaymentMethod": ".payment_method",
     "PaymentMethod_CardPaymentMethod": ".payment_method",
     "PaymentMethod_CashappPaymentMethod": ".payment_method",
@@ -3323,6 +3027,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SearchRecord_Review": ".search_record",
     "SearchResult": ".search_result",
     "SearchResultMatchReason": ".search_result_match_reason",
+    "SepaDebitPaymentMethod": ".sepa_debit_payment_method",
     "SetupIntent": ".setup_intent",
     "SetupIntentLegacy": ".setup_intent_legacy",
     "SetupIntentLegacyCheckoutConfiguration": ".setup_intent_legacy_checkout_configuration",
@@ -3460,6 +3165,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UnprocessableEntityErrorBody": ".unprocessable_entity_error_body",
     "UnprocessableEntityErrorBodyError": ".unprocessable_entity_error_body_error",
     "UploadStatuses": ".upload_statuses",
+    "UsBankAccountPaymentMethod": ".us_bank_account_payment_method",
     "User": ".user",
     "UserBadge": ".user_badge",
     "UserBadgeType": ".user_badge_type",
@@ -3857,6 +3563,7 @@ __all__ = [
     "AutomationTriggerEvent",
     "BadRequestErrorBody",
     "BadRequestErrorBodyError",
+    "BasePaymentMethod",
     "BillingReasons",
     "Bounty",
     "BountyAcceptedDeliverableTypesItem",
@@ -3892,6 +3599,7 @@ __all__ = [
     "CardBrands",
     "CardFundingTypes",
     "CardIssuingTransactionStatus",
+    "CardPaymentMethod",
     "CardPresentOnboarding",
     "CardPresentOnboardingAndroid",
     "CardPresentOnboardingAndroidObject",
@@ -3907,6 +3615,7 @@ __all__ = [
     "CardTransactionListItem",
     "CardTransactionStatus",
     "CardTransactionTransactionType",
+    "CashappPaymentMethod",
     "CashbackPayout",
     "CashbackPayoutStatus",
     "CashbackRule",
@@ -4262,6 +3971,7 @@ __all__ = [
     "Gif",
     "GlobalAffiliateStatuses",
     "GrantableAuthorizedUserRoles",
+    "IdealPaymentMethod",
     "IdentityProfile",
     "IdentityProfileBusinessAddress",
     "IdentityProfileKinds",
@@ -4633,32 +4343,8 @@ __all__ = [
     "PaymentListItemShippingAddress",
     "PaymentListItemUser",
     "PaymentMethod",
-    "PaymentMethodBasePaymentMethod",
-    "PaymentMethodBasePaymentMethodIcons",
-    "PaymentMethodBasePaymentMethodIconsCard",
-    "PaymentMethodBasePaymentMethodIconsCardDark",
-    "PaymentMethodBasePaymentMethodIconsCardLight",
-    "PaymentMethodBasePaymentMethodIconsSquare",
-    "PaymentMethodBasePaymentMethodIconsSquareDark",
-    "PaymentMethodBasePaymentMethodIconsSquareLight",
-    "PaymentMethodCardPaymentMethod",
-    "PaymentMethodCardPaymentMethodCard",
-    "PaymentMethodCardPaymentMethodIcons",
-    "PaymentMethodCardPaymentMethodIconsCard",
-    "PaymentMethodCardPaymentMethodIconsCardDark",
-    "PaymentMethodCardPaymentMethodIconsCardLight",
-    "PaymentMethodCardPaymentMethodIconsSquare",
-    "PaymentMethodCardPaymentMethodIconsSquareDark",
-    "PaymentMethodCardPaymentMethodIconsSquareLight",
-    "PaymentMethodCashappPaymentMethod",
-    "PaymentMethodCashappPaymentMethodCashapp",
-    "PaymentMethodCashappPaymentMethodIcons",
-    "PaymentMethodCashappPaymentMethodIconsCard",
-    "PaymentMethodCashappPaymentMethodIconsCardDark",
-    "PaymentMethodCashappPaymentMethodIconsCardLight",
-    "PaymentMethodCashappPaymentMethodIconsSquare",
-    "PaymentMethodCashappPaymentMethodIconsSquareDark",
-    "PaymentMethodCashappPaymentMethodIconsSquareLight",
+    "PaymentMethodCard",
+    "PaymentMethodCashapp",
     "PaymentMethodDisplay",
     "PaymentMethodDisplayCategory",
     "PaymentMethodDisplayPreview",
@@ -4668,97 +4354,20 @@ __all__ = [
     "PaymentMethodIconFiles",
     "PaymentMethodIconVariants",
     "PaymentMethodIcons",
-    "PaymentMethodIdealPaymentMethod",
-    "PaymentMethodIdealPaymentMethodIcons",
-    "PaymentMethodIdealPaymentMethodIconsCard",
-    "PaymentMethodIdealPaymentMethodIconsCardDark",
-    "PaymentMethodIdealPaymentMethodIconsCardLight",
-    "PaymentMethodIdealPaymentMethodIconsSquare",
-    "PaymentMethodIdealPaymentMethodIconsSquareDark",
-    "PaymentMethodIdealPaymentMethodIconsSquareLight",
-    "PaymentMethodIdealPaymentMethodIdeal",
+    "PaymentMethodIdeal",
     "PaymentMethodListItem",
-    "PaymentMethodListItemBasePaymentMethod",
-    "PaymentMethodListItemBasePaymentMethodIcons",
-    "PaymentMethodListItemBasePaymentMethodIconsCard",
-    "PaymentMethodListItemBasePaymentMethodIconsCardDark",
-    "PaymentMethodListItemBasePaymentMethodIconsCardLight",
-    "PaymentMethodListItemBasePaymentMethodIconsSquare",
-    "PaymentMethodListItemBasePaymentMethodIconsSquareDark",
-    "PaymentMethodListItemBasePaymentMethodIconsSquareLight",
-    "PaymentMethodListItemCardPaymentMethod",
-    "PaymentMethodListItemCardPaymentMethodCard",
-    "PaymentMethodListItemCardPaymentMethodIcons",
-    "PaymentMethodListItemCardPaymentMethodIconsCard",
-    "PaymentMethodListItemCardPaymentMethodIconsCardDark",
-    "PaymentMethodListItemCardPaymentMethodIconsCardLight",
-    "PaymentMethodListItemCardPaymentMethodIconsSquare",
-    "PaymentMethodListItemCardPaymentMethodIconsSquareDark",
-    "PaymentMethodListItemCardPaymentMethodIconsSquareLight",
-    "PaymentMethodListItemCashappPaymentMethod",
-    "PaymentMethodListItemCashappPaymentMethodCashapp",
-    "PaymentMethodListItemCashappPaymentMethodIcons",
-    "PaymentMethodListItemCashappPaymentMethodIconsCard",
-    "PaymentMethodListItemCashappPaymentMethodIconsCardDark",
-    "PaymentMethodListItemCashappPaymentMethodIconsCardLight",
-    "PaymentMethodListItemCashappPaymentMethodIconsSquare",
-    "PaymentMethodListItemCashappPaymentMethodIconsSquareDark",
-    "PaymentMethodListItemCashappPaymentMethodIconsSquareLight",
-    "PaymentMethodListItemIdealPaymentMethod",
-    "PaymentMethodListItemIdealPaymentMethodIcons",
-    "PaymentMethodListItemIdealPaymentMethodIconsCard",
-    "PaymentMethodListItemIdealPaymentMethodIconsCardDark",
-    "PaymentMethodListItemIdealPaymentMethodIconsCardLight",
-    "PaymentMethodListItemIdealPaymentMethodIconsSquare",
-    "PaymentMethodListItemIdealPaymentMethodIconsSquareDark",
-    "PaymentMethodListItemIdealPaymentMethodIconsSquareLight",
-    "PaymentMethodListItemIdealPaymentMethodIdeal",
-    "PaymentMethodListItemSepaDebitPaymentMethod",
-    "PaymentMethodListItemSepaDebitPaymentMethodIcons",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsCard",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsSquare",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark",
-    "PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight",
-    "PaymentMethodListItemSepaDebitPaymentMethodSepaDebit",
-    "PaymentMethodListItemUsBankAccountPaymentMethod",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIcons",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsCard",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark",
-    "PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight",
-    "PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount",
     "PaymentMethodListItem_BasePaymentMethod",
     "PaymentMethodListItem_CardPaymentMethod",
     "PaymentMethodListItem_CashappPaymentMethod",
     "PaymentMethodListItem_IdealPaymentMethod",
     "PaymentMethodListItem_SepaDebitPaymentMethod",
     "PaymentMethodListItem_UsBankAccountPaymentMethod",
-    "PaymentMethodSepaDebitPaymentMethod",
-    "PaymentMethodSepaDebitPaymentMethodIcons",
-    "PaymentMethodSepaDebitPaymentMethodIconsCard",
-    "PaymentMethodSepaDebitPaymentMethodIconsCardDark",
-    "PaymentMethodSepaDebitPaymentMethodIconsCardLight",
-    "PaymentMethodSepaDebitPaymentMethodIconsSquare",
-    "PaymentMethodSepaDebitPaymentMethodIconsSquareDark",
-    "PaymentMethodSepaDebitPaymentMethodIconsSquareLight",
-    "PaymentMethodSepaDebitPaymentMethodSepaDebit",
+    "PaymentMethodSepaDebit",
     "PaymentMethodTypeSessionCardPresent",
     "PaymentMethodTypeSessionCardPresentReader",
     "PaymentMethodTypeSessionCardPresentReaderPlatform",
     "PaymentMethodTypes",
-    "PaymentMethodUsBankAccountPaymentMethod",
-    "PaymentMethodUsBankAccountPaymentMethodIcons",
-    "PaymentMethodUsBankAccountPaymentMethodIconsCard",
-    "PaymentMethodUsBankAccountPaymentMethodIconsCardDark",
-    "PaymentMethodUsBankAccountPaymentMethodIconsCardLight",
-    "PaymentMethodUsBankAccountPaymentMethodIconsSquare",
-    "PaymentMethodUsBankAccountPaymentMethodIconsSquareDark",
-    "PaymentMethodUsBankAccountPaymentMethodIconsSquareLight",
-    "PaymentMethodUsBankAccountPaymentMethodUsBankAccount",
+    "PaymentMethodUsBankAccount",
     "PaymentMethod_BasePaymentMethod",
     "PaymentMethod_CardPaymentMethod",
     "PaymentMethod_CashappPaymentMethod",
@@ -5037,6 +4646,7 @@ __all__ = [
     "SearchRecord_Review",
     "SearchResult",
     "SearchResultMatchReason",
+    "SepaDebitPaymentMethod",
     "SetupIntent",
     "SetupIntentLegacy",
     "SetupIntentLegacyCheckoutConfiguration",
@@ -5174,6 +4784,7 @@ __all__ = [
     "UnprocessableEntityErrorBody",
     "UnprocessableEntityErrorBodyError",
     "UploadStatuses",
+    "UsBankAccountPaymentMethod",
     "User",
     "UserBadge",
     "UserBadgeType",

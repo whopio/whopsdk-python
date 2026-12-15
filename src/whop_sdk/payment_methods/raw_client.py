@@ -15,20 +15,17 @@ from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..errors.bad_request_error import BadRequestError
 from ..errors.forbidden_error import ForbiddenError
-from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
-from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
-from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.card_brands import CardBrands
 from ..types.card_funding_types import CardFundingTypes
-from ..types.direction import Direction
-from ..types.future_usage_types import FutureUsageTypes
-from ..types.internal_server_error_body import InternalServerErrorBody
 from ..types.payment_method import PaymentMethod
 from ..types.payment_method_list_item import PaymentMethodListItem
 from ..types.payment_method_types import PaymentMethodTypes
-from ..types.unprocessable_entity_error_body import UnprocessableEntityErrorBody
+from .types.delete_payment_method_response import DeletePaymentMethodResponse
+from .types.list_payment_methods_request_direction import ListPaymentMethodsRequestDirection
+from .types.list_payment_methods_request_future_usage import ListPaymentMethodsRequestFutureUsage
+from .types.list_payment_methods_request_order import ListPaymentMethodsRequestOrder
 from .types.list_payment_methods_response import ListPaymentMethodsResponse
 from pydantic import ValidationError
 
@@ -40,15 +37,11 @@ class RawPaymentMethodsClient:
     def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
-        first: typing.Optional[int] = None,
-        last: typing.Optional[int] = None,
         member_id: typing.Optional[str] = None,
-        direction: typing.Optional[Direction] = None,
+        account_id: typing.Optional[str] = None,
         created_before: typing.Optional[dt.datetime] = None,
         created_after: typing.Optional[dt.datetime] = None,
-        future_usage: typing.Optional[FutureUsageTypes] = None,
+        future_usage: typing.Optional[ListPaymentMethodsRequestFutureUsage] = None,
         payment_method_types: typing.Optional[
             typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]
         ] = None,
@@ -57,62 +50,69 @@ class RawPaymentMethodsClient:
         has_payer_document: typing.Optional[bool] = None,
         expired: typing.Optional[bool] = None,
         broken: typing.Optional[bool] = None,
-        account_id: typing.Optional[str] = None,
+        order: typing.Optional[ListPaymentMethodsRequestOrder] = None,
+        direction: typing.Optional[ListPaymentMethodsRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]:
         """
-        Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
-        first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
-
-        last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
-
         member_id : typing.Optional[str]
-            The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
-
-        direction : typing.Optional[Direction]
-
-        created_before : typing.Optional[dt.datetime]
-            Only return payment methods created before this timestamp.
-
-        created_after : typing.Optional[dt.datetime]
-            Only return payment methods created after this timestamp.
-
-        future_usage : typing.Optional[FutureUsageTypes]
-
-        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
-            Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
-
-        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
-            Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
-
-        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
-            Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
-
-        has_payer_document : typing.Optional[bool]
-            Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
-
-        expired : typing.Optional[bool]
-            Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
-
-        broken : typing.Optional[bool]
-            Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+            The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
+
+        created_before : typing.Optional[dt.datetime]
+            Only payment methods saved before this ISO 8601 timestamp.
+
+        created_after : typing.Optional[dt.datetime]
+            Only payment methods saved after this ISO 8601 timestamp.
+
+        future_usage : typing.Optional[ListPaymentMethodsRequestFutureUsage]
+            Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
+
+        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
+            Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
+
+        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
+            Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
+
+        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
+            Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
+
+        has_payer_document : typing.Optional[bool]
+            Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+
+        expired : typing.Optional[bool]
+            Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
+
+        broken : typing.Optional[bool]
+            Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
+
+        order : typing.Optional[ListPaymentMethodsRequestOrder]
+            The field to sort by.
+
+        direction : typing.Optional[ListPaymentMethodsRequestDirection]
+            The sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        last : typing.Optional[int]
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -120,19 +120,15 @@ class RawPaymentMethodsClient:
         Returns
         -------
         SyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]
-            A successful response
+            a member's saved payment methods
         """
         _response = self._client_wrapper.httpx_client.request(
             "payment_methods",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
             params={
-                "after": after,
-                "before": before,
-                "first": first,
-                "last": last,
                 "member_id": member_id,
-                "direction": direction,
+                "account_id": account_id,
                 "created_before": serialize_datetime(created_before) if created_before is not None else None,
                 "created_after": serialize_datetime(created_after) if created_after is not None else None,
                 "future_usage": future_usage,
@@ -142,7 +138,12 @@ class RawPaymentMethodsClient:
                 "has_payer_document": has_payer_document,
                 "expired": expired,
                 "broken": broken,
-                "account_id": account_id,
+                "order": order,
+                "direction": direction,
+                "first": first,
+                "after": after,
+                "last": last,
+                "before": before,
             },
             request_options=request_options,
         )
@@ -162,12 +163,8 @@ class RawPaymentMethodsClient:
                     _parsed_next = _parsed_response.page_info.end_cursor
                     _has_next = _parsed_next is not None and _parsed_next != ""
                     _get_next = lambda: self.list(
-                        after=_parsed_next,
-                        before=before,
-                        first=first,
-                        last=last,
                         member_id=member_id,
-                        direction=direction,
+                        account_id=account_id,
                         created_before=created_before,
                         created_after=created_after,
                         future_usage=future_usage,
@@ -177,7 +174,12 @@ class RawPaymentMethodsClient:
                         has_payer_document=has_payer_document,
                         expired=expired,
                         broken=broken,
-                        account_id=account_id,
+                        order=order,
+                        direction=direction,
+                        first=first,
+                        after=_parsed_next,
+                        last=last,
+                        before=before,
                         request_options=request_options,
                     )
                 return SyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
@@ -214,50 +216,6 @@ class RawPaymentMethodsClient:
                         ),
                     ),
                 )
-            if _response.status_code == 404:
-                raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -276,21 +234,18 @@ class RawPaymentMethodsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[PaymentMethod]:
         """
-        Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -298,7 +253,7 @@ class RawPaymentMethodsClient:
         Returns
         -------
         HttpResponse[PaymentMethod]
-            A successful response
+            a saved payment method
         """
         _response = self._client_wrapper.httpx_client.request(
             f"payment_methods/{encode_path_param(id)}",
@@ -320,39 +275,6 @@ class RawPaymentMethodsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
-            if _response.status_code == 400:
-                raise BadRequestError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 401:
-                raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
             if _response.status_code == 404:
                 raise NotFoundError(
                     headers=dict(_response.headers),
@@ -360,39 +282,6 @@ class RawPaymentMethodsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -411,33 +300,26 @@ class RawPaymentMethodsClient:
         id: str,
         *,
         member_id: typing.Optional[str] = None,
-        account_id: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[bool]:
+    ) -> HttpResponse[DeletePaymentMethodResponse]:
         """
-        Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-        Required permissions:
-         - `member:payment_methods:manage`
+        Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method to delete.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-
-        account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet to remove the payment method from, prefixed `mber_`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[bool]
-            A successful response
+        HttpResponse[DeletePaymentMethodResponse]
+            removed from the member's wallet
         """
         _response = self._client_wrapper.httpx_client.request(
             f"payment_methods/{encode_path_param(id)}",
@@ -445,16 +327,15 @@ class RawPaymentMethodsClient:
             method="DELETE",
             params={
                 "member_id": member_id,
-                "account_id": account_id,
             },
             request_options=request_options,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    bool,
+                    DeletePaymentMethodResponse,
                     parse_obj_as(
-                        type_=bool,  # type: ignore
+                        type_=DeletePaymentMethodResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -466,72 +347,6 @@ class RawPaymentMethodsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 401:
-                raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 404:
-                raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -553,15 +368,11 @@ class AsyncRawPaymentMethodsClient:
     async def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
-        first: typing.Optional[int] = None,
-        last: typing.Optional[int] = None,
         member_id: typing.Optional[str] = None,
-        direction: typing.Optional[Direction] = None,
+        account_id: typing.Optional[str] = None,
         created_before: typing.Optional[dt.datetime] = None,
         created_after: typing.Optional[dt.datetime] = None,
-        future_usage: typing.Optional[FutureUsageTypes] = None,
+        future_usage: typing.Optional[ListPaymentMethodsRequestFutureUsage] = None,
         payment_method_types: typing.Optional[
             typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]
         ] = None,
@@ -570,62 +381,69 @@ class AsyncRawPaymentMethodsClient:
         has_payer_document: typing.Optional[bool] = None,
         expired: typing.Optional[bool] = None,
         broken: typing.Optional[bool] = None,
-        account_id: typing.Optional[str] = None,
+        order: typing.Optional[ListPaymentMethodsRequestOrder] = None,
+        direction: typing.Optional[ListPaymentMethodsRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]:
         """
-        Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
-        first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
-
-        last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
-
         member_id : typing.Optional[str]
-            The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
-
-        direction : typing.Optional[Direction]
-
-        created_before : typing.Optional[dt.datetime]
-            Only return payment methods created before this timestamp.
-
-        created_after : typing.Optional[dt.datetime]
-            Only return payment methods created after this timestamp.
-
-        future_usage : typing.Optional[FutureUsageTypes]
-
-        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
-            Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
-
-        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
-            Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
-
-        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
-            Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
-
-        has_payer_document : typing.Optional[bool]
-            Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
-
-        expired : typing.Optional[bool]
-            Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
-
-        broken : typing.Optional[bool]
-            Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+            The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
+
+        created_before : typing.Optional[dt.datetime]
+            Only payment methods saved before this ISO 8601 timestamp.
+
+        created_after : typing.Optional[dt.datetime]
+            Only payment methods saved after this ISO 8601 timestamp.
+
+        future_usage : typing.Optional[ListPaymentMethodsRequestFutureUsage]
+            Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
+
+        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
+            Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
+
+        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
+            Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
+
+        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
+            Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
+
+        has_payer_document : typing.Optional[bool]
+            Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+
+        expired : typing.Optional[bool]
+            Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
+
+        broken : typing.Optional[bool]
+            Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
+
+        order : typing.Optional[ListPaymentMethodsRequestOrder]
+            The field to sort by.
+
+        direction : typing.Optional[ListPaymentMethodsRequestDirection]
+            The sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        last : typing.Optional[int]
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -633,19 +451,15 @@ class AsyncRawPaymentMethodsClient:
         Returns
         -------
         AsyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]
-            A successful response
+            a member's saved payment methods
         """
         _response = await self._client_wrapper.httpx_client.request(
             "payment_methods",
             base_url=self._client_wrapper.get_environment().api,
             method="GET",
             params={
-                "after": after,
-                "before": before,
-                "first": first,
-                "last": last,
                 "member_id": member_id,
-                "direction": direction,
+                "account_id": account_id,
                 "created_before": serialize_datetime(created_before) if created_before is not None else None,
                 "created_after": serialize_datetime(created_after) if created_after is not None else None,
                 "future_usage": future_usage,
@@ -655,7 +469,12 @@ class AsyncRawPaymentMethodsClient:
                 "has_payer_document": has_payer_document,
                 "expired": expired,
                 "broken": broken,
-                "account_id": account_id,
+                "order": order,
+                "direction": direction,
+                "first": first,
+                "after": after,
+                "last": last,
+                "before": before,
             },
             request_options=request_options,
         )
@@ -677,12 +496,8 @@ class AsyncRawPaymentMethodsClient:
 
                     async def _get_next():
                         return await self.list(
-                            after=_parsed_next,
-                            before=before,
-                            first=first,
-                            last=last,
                             member_id=member_id,
-                            direction=direction,
+                            account_id=account_id,
                             created_before=created_before,
                             created_after=created_after,
                             future_usage=future_usage,
@@ -692,7 +507,12 @@ class AsyncRawPaymentMethodsClient:
                             has_payer_document=has_payer_document,
                             expired=expired,
                             broken=broken,
-                            account_id=account_id,
+                            order=order,
+                            direction=direction,
+                            first=first,
+                            after=_parsed_next,
+                            last=last,
+                            before=before,
                             request_options=request_options,
                         )
 
@@ -730,50 +550,6 @@ class AsyncRawPaymentMethodsClient:
                         ),
                     ),
                 )
-            if _response.status_code == 404:
-                raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -792,21 +568,18 @@ class AsyncRawPaymentMethodsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[PaymentMethod]:
         """
-        Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -814,7 +587,7 @@ class AsyncRawPaymentMethodsClient:
         Returns
         -------
         AsyncHttpResponse[PaymentMethod]
-            A successful response
+            a saved payment method
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"payment_methods/{encode_path_param(id)}",
@@ -836,39 +609,6 @@ class AsyncRawPaymentMethodsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
-            if _response.status_code == 400:
-                raise BadRequestError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 401:
-                raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
             if _response.status_code == 404:
                 raise NotFoundError(
                     headers=dict(_response.headers),
@@ -876,39 +616,6 @@ class AsyncRawPaymentMethodsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -927,33 +634,26 @@ class AsyncRawPaymentMethodsClient:
         id: str,
         *,
         member_id: typing.Optional[str] = None,
-        account_id: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[bool]:
+    ) -> AsyncHttpResponse[DeletePaymentMethodResponse]:
         """
-        Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-        Required permissions:
-         - `member:payment_methods:manage`
+        Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method to delete.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-
-        account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet to remove the payment method from, prefixed `mber_`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[bool]
-            A successful response
+        AsyncHttpResponse[DeletePaymentMethodResponse]
+            removed from the member's wallet
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"payment_methods/{encode_path_param(id)}",
@@ -961,16 +661,15 @@ class AsyncRawPaymentMethodsClient:
             method="DELETE",
             params={
                 "member_id": member_id,
-                "account_id": account_id,
             },
             request_options=request_options,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    bool,
+                    DeletePaymentMethodResponse,
                     parse_obj_as(
-                        type_=bool,  # type: ignore
+                        type_=DeletePaymentMethodResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -982,72 +681,6 @@ class AsyncRawPaymentMethodsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 401:
-                raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 404:
-                raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 422:
-                raise UnprocessableEntityError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        UnprocessableEntityErrorBody,
-                        parse_obj_as(
-                            type_=UnprocessableEntityErrorBody,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 500:
-                raise InternalServerError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        InternalServerErrorBody,
-                        parse_obj_as(
-                            type_=InternalServerErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

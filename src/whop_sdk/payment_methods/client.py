@@ -8,12 +8,14 @@ from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..types.card_brands import CardBrands
 from ..types.card_funding_types import CardFundingTypes
-from ..types.direction import Direction
-from ..types.future_usage_types import FutureUsageTypes
 from ..types.payment_method import PaymentMethod
 from ..types.payment_method_list_item import PaymentMethodListItem
 from ..types.payment_method_types import PaymentMethodTypes
 from .raw_client import AsyncRawPaymentMethodsClient, RawPaymentMethodsClient
+from .types.delete_payment_method_response import DeletePaymentMethodResponse
+from .types.list_payment_methods_request_direction import ListPaymentMethodsRequestDirection
+from .types.list_payment_methods_request_future_usage import ListPaymentMethodsRequestFutureUsage
+from .types.list_payment_methods_request_order import ListPaymentMethodsRequestOrder
 from .types.list_payment_methods_response import ListPaymentMethodsResponse
 
 
@@ -35,15 +37,11 @@ class PaymentMethodsClient:
     def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
-        first: typing.Optional[int] = None,
-        last: typing.Optional[int] = None,
         member_id: typing.Optional[str] = None,
-        direction: typing.Optional[Direction] = None,
+        account_id: typing.Optional[str] = None,
         created_before: typing.Optional[dt.datetime] = None,
         created_after: typing.Optional[dt.datetime] = None,
-        future_usage: typing.Optional[FutureUsageTypes] = None,
+        future_usage: typing.Optional[ListPaymentMethodsRequestFutureUsage] = None,
         payment_method_types: typing.Optional[
             typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]
         ] = None,
@@ -52,62 +50,69 @@ class PaymentMethodsClient:
         has_payer_document: typing.Optional[bool] = None,
         expired: typing.Optional[bool] = None,
         broken: typing.Optional[bool] = None,
-        account_id: typing.Optional[str] = None,
+        order: typing.Optional[ListPaymentMethodsRequestOrder] = None,
+        direction: typing.Optional[ListPaymentMethodsRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]:
         """
-        Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
-        first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
-
-        last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
-
         member_id : typing.Optional[str]
-            The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
-
-        direction : typing.Optional[Direction]
-
-        created_before : typing.Optional[dt.datetime]
-            Only return payment methods created before this timestamp.
-
-        created_after : typing.Optional[dt.datetime]
-            Only return payment methods created after this timestamp.
-
-        future_usage : typing.Optional[FutureUsageTypes]
-
-        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
-            Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
-
-        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
-            Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
-
-        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
-            Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
-
-        has_payer_document : typing.Optional[bool]
-            Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
-
-        expired : typing.Optional[bool]
-            Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
-
-        broken : typing.Optional[bool]
-            Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+            The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
+
+        created_before : typing.Optional[dt.datetime]
+            Only payment methods saved before this ISO 8601 timestamp.
+
+        created_after : typing.Optional[dt.datetime]
+            Only payment methods saved after this ISO 8601 timestamp.
+
+        future_usage : typing.Optional[ListPaymentMethodsRequestFutureUsage]
+            Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
+
+        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
+            Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
+
+        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
+            Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
+
+        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
+            Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
+
+        has_payer_document : typing.Optional[bool]
+            Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+
+        expired : typing.Optional[bool]
+            Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
+
+        broken : typing.Optional[bool]
+            Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
+
+        order : typing.Optional[ListPaymentMethodsRequestOrder]
+            The field to sort by.
+
+        direction : typing.Optional[ListPaymentMethodsRequestDirection]
+            The sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        last : typing.Optional[int]
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -115,31 +120,18 @@ class PaymentMethodsClient:
         Returns
         -------
         SyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]
-            A successful response
+            a member's saved payment methods
 
         Examples
         --------
-        import datetime
-
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
-        response = client.payment_methods.list(
-            first=42,
-            last=42,
-            member_id="mber_xxxxxxxxxxxxx",
-            created_before=datetime.datetime.fromisoformat(
-                "2023-12-01 05:00:00+00:00",
-            ),
-            created_after=datetime.datetime.fromisoformat(
-                "2023-12-01 05:00:00+00:00",
-            ),
-            account_id="biz_xxxxxxxxxxxxxx",
-        )
+        response = client.payment_methods.list()
         for item in response:
             yield item
         # alternatively, you can paginate page-by-page
@@ -147,12 +139,8 @@ class PaymentMethodsClient:
             yield page
         """
         return self._raw_client.list(
-            after=after,
-            before=before,
-            first=first,
-            last=last,
             member_id=member_id,
-            direction=direction,
+            account_id=account_id,
             created_before=created_before,
             created_after=created_after,
             future_usage=future_usage,
@@ -162,7 +150,12 @@ class PaymentMethodsClient:
             has_payer_document=has_payer_document,
             expired=expired,
             broken=broken,
-            account_id=account_id,
+            order=order,
+            direction=direction,
+            first=first,
+            after=after,
+            last=last,
+            before=before,
             request_options=request_options,
         )
 
@@ -175,21 +168,18 @@ class PaymentMethodsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PaymentMethod:
         """
-        Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -197,21 +187,19 @@ class PaymentMethodsClient:
         Returns
         -------
         PaymentMethod
-            A successful response
+            a saved payment method
 
         Examples
         --------
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.payment_methods.retrieve(
-            id="payt_xxxxxxxxxxxxx",
-            member_id="mber_xxxxxxxxxxxxx",
-            account_id="biz_xxxxxxxxxxxxxx",
+            id="id",
         )
         """
         _response = self._raw_client.retrieve(
@@ -224,52 +212,41 @@ class PaymentMethodsClient:
         id: str,
         *,
         member_id: typing.Optional[str] = None,
-        account_id: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> bool:
+    ) -> DeletePaymentMethodResponse:
         """
-        Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-        Required permissions:
-         - `member:payment_methods:manage`
+        Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method to delete.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-
-        account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet to remove the payment method from, prefixed `mber_`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        bool
-            A successful response
+        DeletePaymentMethodResponse
+            removed from the member's wallet
 
         Examples
         --------
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
         client.payment_methods.delete_payment_method(
-            id="payt_xxxxxxxxxxxxx",
-            member_id="mber_xxxxxxxxxxxxx",
-            account_id="biz_xxxxxxxxxxxxxx",
+            id="id",
         )
         """
-        _response = self._raw_client.delete_payment_method(
-            id, member_id=member_id, account_id=account_id, request_options=request_options
-        )
+        _response = self._raw_client.delete_payment_method(id, member_id=member_id, request_options=request_options)
         return _response.data
 
 
@@ -291,15 +268,11 @@ class AsyncPaymentMethodsClient:
     async def list(
         self,
         *,
-        after: typing.Optional[str] = None,
-        before: typing.Optional[str] = None,
-        first: typing.Optional[int] = None,
-        last: typing.Optional[int] = None,
         member_id: typing.Optional[str] = None,
-        direction: typing.Optional[Direction] = None,
+        account_id: typing.Optional[str] = None,
         created_before: typing.Optional[dt.datetime] = None,
         created_after: typing.Optional[dt.datetime] = None,
-        future_usage: typing.Optional[FutureUsageTypes] = None,
+        future_usage: typing.Optional[ListPaymentMethodsRequestFutureUsage] = None,
         payment_method_types: typing.Optional[
             typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]
         ] = None,
@@ -308,62 +281,69 @@ class AsyncPaymentMethodsClient:
         has_payer_document: typing.Optional[bool] = None,
         expired: typing.Optional[bool] = None,
         broken: typing.Optional[bool] = None,
-        account_id: typing.Optional[str] = None,
+        order: typing.Optional[ListPaymentMethodsRequestOrder] = None,
+        direction: typing.Optional[ListPaymentMethodsRequestDirection] = None,
+        first: typing.Optional[int] = None,
+        after: typing.Optional[str] = None,
+        last: typing.Optional[int] = None,
+        before: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]:
         """
-        Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 
         Parameters
         ----------
-        after : typing.Optional[str]
-            Returns the elements in the list that come after the specified cursor.
-
-        before : typing.Optional[str]
-            Returns the elements in the list that come before the specified cursor.
-
-        first : typing.Optional[int]
-            Returns the first _n_ elements from the list.
-
-        last : typing.Optional[int]
-            Returns the last _n_ elements from the list.
-
         member_id : typing.Optional[str]
-            The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
-
-        direction : typing.Optional[Direction]
-
-        created_before : typing.Optional[dt.datetime]
-            Only return payment methods created before this timestamp.
-
-        created_after : typing.Optional[dt.datetime]
-            Only return payment methods created after this timestamp.
-
-        future_usage : typing.Optional[FutureUsageTypes]
-
-        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
-            Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
-
-        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
-            Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
-
-        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
-            Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
-
-        has_payer_document : typing.Optional[bool]
-            Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
-
-        expired : typing.Optional[bool]
-            Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
-
-        broken : typing.Optional[bool]
-            Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+            The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
+
+        created_before : typing.Optional[dt.datetime]
+            Only payment methods saved before this ISO 8601 timestamp.
+
+        created_after : typing.Optional[dt.datetime]
+            Only payment methods saved after this ISO 8601 timestamp.
+
+        future_usage : typing.Optional[ListPaymentMethodsRequestFutureUsage]
+            Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
+
+        payment_method_types : typing.Optional[typing.Union[PaymentMethodTypes, typing.Sequence[PaymentMethodTypes]]]
+            Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
+
+        card_brands : typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]]
+            Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
+
+        card_funding_types : typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]]
+            Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
+
+        has_payer_document : typing.Optional[bool]
+            Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+
+        expired : typing.Optional[bool]
+            Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
+
+        broken : typing.Optional[bool]
+            Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
+
+        order : typing.Optional[ListPaymentMethodsRequestOrder]
+            The field to sort by.
+
+        direction : typing.Optional[ListPaymentMethodsRequestDirection]
+            The sort direction.
+
+        first : typing.Optional[int]
+            Number of results to return from the start of the range.
+
+        after : typing.Optional[str]
+            Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+
+        last : typing.Optional[int]
+            Number of results to return from the end of the range.
+
+        before : typing.Optional[str]
+            Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -371,35 +351,23 @@ class AsyncPaymentMethodsClient:
         Returns
         -------
         AsyncPager[PaymentMethodListItem, ListPaymentMethodsResponse]
-            A successful response
+            a member's saved payment methods
 
         Examples
         --------
         import asyncio
-        import datetime
 
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
 
 
         async def main() -> None:
-            response = await client.payment_methods.list(
-                first=42,
-                last=42,
-                member_id="mber_xxxxxxxxxxxxx",
-                created_before=datetime.datetime.fromisoformat(
-                    "2023-12-01 05:00:00+00:00",
-                ),
-                created_after=datetime.datetime.fromisoformat(
-                    "2023-12-01 05:00:00+00:00",
-                ),
-                account_id="biz_xxxxxxxxxxxxxx",
-            )
+            response = await client.payment_methods.list()
             async for item in response:
                 yield item
 
@@ -411,12 +379,8 @@ class AsyncPaymentMethodsClient:
         asyncio.run(main())
         """
         return await self._raw_client.list(
-            after=after,
-            before=before,
-            first=first,
-            last=last,
             member_id=member_id,
-            direction=direction,
+            account_id=account_id,
             created_before=created_before,
             created_after=created_after,
             future_usage=future_usage,
@@ -426,7 +390,12 @@ class AsyncPaymentMethodsClient:
             has_payer_document=has_payer_document,
             expired=expired,
             broken=broken,
-            account_id=account_id,
+            order=order,
+            direction=direction,
+            first=first,
+            after=after,
+            last=last,
+            before=before,
             request_options=request_options,
         )
 
@@ -439,21 +408,18 @@ class AsyncPaymentMethodsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PaymentMethod:
         """
-        Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-        Required permissions:
-         - `member:payment_methods:read`
+        Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
 
         account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -461,7 +427,7 @@ class AsyncPaymentMethodsClient:
         Returns
         -------
         PaymentMethod
-            A successful response
+            a saved payment method
 
         Examples
         --------
@@ -470,7 +436,7 @@ class AsyncPaymentMethodsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -478,9 +444,7 @@ class AsyncPaymentMethodsClient:
 
         async def main() -> None:
             await client.payment_methods.retrieve(
-                id="payt_xxxxxxxxxxxxx",
-                member_id="mber_xxxxxxxxxxxxx",
-                account_id="biz_xxxxxxxxxxxxxx",
+                id="id",
             )
 
 
@@ -496,33 +460,26 @@ class AsyncPaymentMethodsClient:
         id: str,
         *,
         member_id: typing.Optional[str] = None,
-        account_id: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> bool:
+    ) -> DeletePaymentMethodResponse:
         """
-        Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-        Required permissions:
-         - `member:payment_methods:manage`
+        Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 
         Parameters
         ----------
         id : str
-            The unique identifier of the payment method to delete.
+            The ID of the payment method, prefixed `payt_`.
 
         member_id : typing.Optional[str]
-            The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-
-        account_id : typing.Optional[str]
-            The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+            The member whose wallet to remove the payment method from, prefixed `mber_`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        bool
-            A successful response
+        DeletePaymentMethodResponse
+            removed from the member's wallet
 
         Examples
         --------
@@ -531,7 +488,7 @@ class AsyncPaymentMethodsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -539,15 +496,13 @@ class AsyncPaymentMethodsClient:
 
         async def main() -> None:
             await client.payment_methods.delete_payment_method(
-                id="payt_xxxxxxxxxxxxx",
-                member_id="mber_xxxxxxxxxxxxx",
-                account_id="biz_xxxxxxxxxxxxxx",
+                id="id",
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.delete_payment_method(
-            id, member_id=member_id, account_id=account_id, request_options=request_options
+            id, member_id=member_id, request_options=request_options
         )
         return _response.data

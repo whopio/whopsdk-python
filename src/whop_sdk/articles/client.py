@@ -98,7 +98,7 @@ class ArticlesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -190,7 +190,7 @@ class ArticlesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -237,7 +237,7 @@ class ArticlesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -270,7 +270,7 @@ class ArticlesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -348,7 +348,7 @@ class ArticlesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -453,7 +453,7 @@ class AsyncArticlesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -554,7 +554,7 @@ class AsyncArticlesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -609,7 +609,7 @@ class AsyncArticlesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -652,7 +652,7 @@ class AsyncArticlesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -738,7 +738,7 @@ class AsyncArticlesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-14",
+            "2026-12-15",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
