@@ -204,7 +204,7 @@ class WebhooksClient:
         Returns
         -------
         Webhook
-            legacy webhook testable events use dot-form names
+            webhook Whop disabled after three days of failed deliveries
 
         Examples
         --------
@@ -763,7 +763,7 @@ class AsyncWebhooksClient:
         Returns
         -------
         Webhook
-            legacy webhook testable events use dot-form names
+            webhook Whop disabled after three days of failed deliveries
 
         Examples
         --------

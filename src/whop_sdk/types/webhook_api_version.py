@@ -2,4 +2,4 @@
 
 import typing
 
-WebhookApiVersion = typing.Union[typing.Literal["v1", "v2", "v5"], typing.Any]
+WebhookApiVersion = typing.Union[typing.Literal["v1"], typing.Any]

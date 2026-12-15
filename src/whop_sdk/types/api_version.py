@@ -2,4 +2,4 @@
 
 import typing
 
-ApiVersion = typing.Union[typing.Literal["v1", "v2", "v5"], typing.Any]
+ApiVersion = typing.Union[typing.Literal["v1"], typing.Any]

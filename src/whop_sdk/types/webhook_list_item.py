@@ -17,7 +17,7 @@ class WebhookListItem(UniversalBaseModel):
 
     api_version_date: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.
+    The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version.
     """
 
     child_resource_events: bool = pydantic.Field()
