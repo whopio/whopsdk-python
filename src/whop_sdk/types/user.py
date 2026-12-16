@@ -15,6 +15,7 @@ from .user_earnings import UserEarnings
 from .user_level import UserLevel
 from .user_profile_picture import UserProfilePicture
 from .user_social_link import UserSocialLink
+from .user_suspension_code import UserSuspensionCode
 
 
 class User(UniversalBaseModel):
@@ -104,6 +105,16 @@ class User(UniversalBaseModel):
     state: typing.Optional[str] = pydantic.Field(default=None)
     """
     The user's state or region, derived from their IP address. `null` when unknown or the user turned off location sharing.
+    """
+
+    suspended: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise.
+    """
+
+    suspension_code: typing.Optional[UserSuspensionCode] = pydantic.Field(default=None)
+    """
+    Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code.
     """
 
     total_usd: typing.Optional[str] = pydantic.Field(default=None)

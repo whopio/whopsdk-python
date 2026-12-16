@@ -4183,6 +4183,7 @@ src/whop_sdk/types/user_recommended_action_status.py
 src/whop_sdk/types/user_social_link.py
 src/whop_sdk/types/user_social_link_website.py
 src/whop_sdk/types/user_summary.py
+src/whop_sdk/types/user_suspension_code.py
 src/whop_sdk/types/v1error_response.py
 src/whop_sdk/types/v1error_response_error.py
 src/whop_sdk/types/variant.py
