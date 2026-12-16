@@ -12,12 +12,12 @@ from .money import Money
 class AccountFeeRegionalRate(UniversalBaseModel):
     default: AccountFeeRate = pydantic.Field()
     """
-    The platform rate for this region before custom or inherited pricing is applied.
+    The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are `null`.
     """
 
     fixed: typing.Optional[Money] = pydantic.Field(default=None)
     """
-    The amount charged per event in effect. `null` when the fee has no fixed component.
+    The amount charged per event in effect. `null` when unavailable or when the payout destination sets the amount.
     """
 
     maximum: typing.Optional[AccountFeeRate] = pydantic.Field(default=None)
@@ -32,12 +32,12 @@ class AccountFeeRegionalRate(UniversalBaseModel):
 
     percentage: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component.
+    The percentage of the transaction in effect, where `2` means 2%. `null` when unavailable or when the payout destination sets the rate.
     """
 
     reset: AccountFeeRate = pydantic.Field()
     """
-    The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing.
+    The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are `null`.
     """
 
     source: typing.Optional[AccountFeeRegionalRateSource] = pydantic.Field(default=None)
