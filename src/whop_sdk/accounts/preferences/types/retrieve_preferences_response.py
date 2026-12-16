@@ -78,6 +78,16 @@ class RetrievePreferencesResponse(UniversalBaseModel):
     Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
     """
 
+    card_application_image_account_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card.
+    """
+
+    card_application_image_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card.
+    """
+
     card_present_enabled: bool = pydantic.Field()
     """
     Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform.

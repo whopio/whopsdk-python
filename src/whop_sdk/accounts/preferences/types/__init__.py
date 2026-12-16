@@ -86,6 +86,7 @@ if typing.TYPE_CHECKING:
         UpdatePreferencesRequestAffiliateProgramApplicationQuestionsItemFieldType,
     )
     from .update_preferences_request_apple_iap_fee_payer import UpdatePreferencesRequestAppleIapFeePayer
+    from .update_preferences_request_card_application_image import UpdatePreferencesRequestCardApplicationImage
     from .update_preferences_request_card_surcharge import UpdatePreferencesRequestCardSurcharge
     from .update_preferences_request_customer_tracking import UpdatePreferencesRequestCustomerTracking
     from .update_preferences_request_dispute_insurance import UpdatePreferencesRequestDisputeInsurance
@@ -203,6 +204,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePreferencesRequestAffiliateProgramApplicationQuestionsItem": ".update_preferences_request_affiliate_program_application_questions_item",
     "UpdatePreferencesRequestAffiliateProgramApplicationQuestionsItemFieldType": ".update_preferences_request_affiliate_program_application_questions_item_field_type",
     "UpdatePreferencesRequestAppleIapFeePayer": ".update_preferences_request_apple_iap_fee_payer",
+    "UpdatePreferencesRequestCardApplicationImage": ".update_preferences_request_card_application_image",
     "UpdatePreferencesRequestCardSurcharge": ".update_preferences_request_card_surcharge",
     "UpdatePreferencesRequestCustomerTracking": ".update_preferences_request_customer_tracking",
     "UpdatePreferencesRequestDisputeInsurance": ".update_preferences_request_dispute_insurance",
@@ -304,6 +306,7 @@ __all__ = [
     "UpdatePreferencesRequestAffiliateProgramApplicationQuestionsItem",
     "UpdatePreferencesRequestAffiliateProgramApplicationQuestionsItemFieldType",
     "UpdatePreferencesRequestAppleIapFeePayer",
+    "UpdatePreferencesRequestCardApplicationImage",
     "UpdatePreferencesRequestCardSurcharge",
     "UpdatePreferencesRequestCustomerTracking",
     "UpdatePreferencesRequestDisputeInsurance",

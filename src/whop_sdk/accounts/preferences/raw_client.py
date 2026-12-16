@@ -24,6 +24,7 @@ from .types.update_preferences_request_ads_triple_whale_integration import (
 )
 from .types.update_preferences_request_affiliate_program import UpdatePreferencesRequestAffiliateProgram
 from .types.update_preferences_request_apple_iap_fee_payer import UpdatePreferencesRequestAppleIapFeePayer
+from .types.update_preferences_request_card_application_image import UpdatePreferencesRequestCardApplicationImage
 from .types.update_preferences_request_card_surcharge import UpdatePreferencesRequestCardSurcharge
 from .types.update_preferences_request_customer_tracking import UpdatePreferencesRequestCustomerTracking
 from .types.update_preferences_request_dispute_insurance import UpdatePreferencesRequestDisputeInsurance
@@ -128,6 +129,7 @@ class RawPreferencesClient:
         affiliate_program: typing.Optional[UpdatePreferencesRequestAffiliateProgram] = OMIT,
         apple_iap_fee_payer: typing.Optional[UpdatePreferencesRequestAppleIapFeePayer] = OMIT,
         cancellation_emails: typing.Optional[bool] = OMIT,
+        card_application_image: typing.Optional[UpdatePreferencesRequestCardApplicationImage] = OMIT,
         card_present_enabled: typing.Optional[bool] = OMIT,
         card_surcharge: typing.Optional[UpdatePreferencesRequestCardSurcharge] = OMIT,
         cards_auto_top_up: typing.Optional[bool] = OMIT,
@@ -161,7 +163,7 @@ class RawPreferencesClient:
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
-        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
+        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
@@ -198,6 +200,9 @@ class RawPreferencesClient:
 
         cancellation_emails : typing.Optional[bool]
             Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
+
+        card_application_image : typing.Optional[UpdatePreferencesRequestCardApplicationImage]
+            The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key.
 
         card_present_enabled : typing.Optional[bool]
             Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
@@ -301,6 +306,11 @@ class RawPreferencesClient:
                 ),
                 "apple_iap_fee_payer": apple_iap_fee_payer,
                 "cancellation_emails": cancellation_emails,
+                "card_application_image": convert_and_respect_annotation_metadata(
+                    object_=card_application_image,
+                    annotation=typing.Optional[UpdatePreferencesRequestCardApplicationImage],
+                    direction="write",
+                ),
                 "card_present_enabled": card_present_enabled,
                 "card_surcharge": convert_and_respect_annotation_metadata(
                     object_=card_surcharge, annotation=UpdatePreferencesRequestCardSurcharge, direction="write"
@@ -502,6 +512,7 @@ class AsyncRawPreferencesClient:
         affiliate_program: typing.Optional[UpdatePreferencesRequestAffiliateProgram] = OMIT,
         apple_iap_fee_payer: typing.Optional[UpdatePreferencesRequestAppleIapFeePayer] = OMIT,
         cancellation_emails: typing.Optional[bool] = OMIT,
+        card_application_image: typing.Optional[UpdatePreferencesRequestCardApplicationImage] = OMIT,
         card_present_enabled: typing.Optional[bool] = OMIT,
         card_surcharge: typing.Optional[UpdatePreferencesRequestCardSurcharge] = OMIT,
         cards_auto_top_up: typing.Optional[bool] = OMIT,
@@ -535,7 +546,7 @@ class AsyncRawPreferencesClient:
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
-        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
+        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
@@ -572,6 +583,9 @@ class AsyncRawPreferencesClient:
 
         cancellation_emails : typing.Optional[bool]
             Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
+
+        card_application_image : typing.Optional[UpdatePreferencesRequestCardApplicationImage]
+            The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key.
 
         card_present_enabled : typing.Optional[bool]
             Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
@@ -675,6 +689,11 @@ class AsyncRawPreferencesClient:
                 ),
                 "apple_iap_fee_payer": apple_iap_fee_payer,
                 "cancellation_emails": cancellation_emails,
+                "card_application_image": convert_and_respect_annotation_metadata(
+                    object_=card_application_image,
+                    annotation=typing.Optional[UpdatePreferencesRequestCardApplicationImage],
+                    direction="write",
+                ),
                 "card_present_enabled": card_present_enabled,
                 "card_surcharge": convert_and_respect_annotation_metadata(
                     object_=card_surcharge, annotation=UpdatePreferencesRequestCardSurcharge, direction="write"
