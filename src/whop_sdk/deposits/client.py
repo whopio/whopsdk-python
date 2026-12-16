@@ -53,7 +53,7 @@ class DepositsClient:
             Amount to prefill on hosted deposit page. Crypto deposits require a $10 minimum. With `payment_method_id`, the amount in USD to charge, and required.
 
         currency : typing.Optional[CreateDepositsRequestCurrency]
-            Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+            Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[CreateDepositsRequestMetadataValue]]]
             Custom metadata to attach to the payment the charge creates. Ignored unless `payment_method_id` is provided.
@@ -190,7 +190,7 @@ class AsyncDepositsClient:
             Amount to prefill on hosted deposit page. Crypto deposits require a $10 minimum. With `payment_method_id`, the amount in USD to charge, and required.
 
         currency : typing.Optional[CreateDepositsRequestCurrency]
-            Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+            Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.
 
         metadata : typing.Optional[typing.Dict[str, typing.Optional[CreateDepositsRequestMetadataValue]]]
             Custom metadata to attach to the payment the charge creates. Ignored unless `payment_method_id` is provided.

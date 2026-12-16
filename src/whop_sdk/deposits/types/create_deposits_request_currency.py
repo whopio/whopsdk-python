@@ -2,4 +2,4 @@
 
 import typing
 
-CreateDepositsRequestCurrency = typing.Union[typing.Literal["usd", "cad"], typing.Any]
+CreateDepositsRequestCurrency = typing.Union[typing.Literal["usd", "cad", "mxn"], typing.Any]

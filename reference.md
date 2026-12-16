@@ -19774,7 +19774,7 @@ client.deposits.create(
 <dl>
 <dd>
 
-**currency:** `typing.Optional[CreateDepositsRequestCurrency]` — Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+**currency:** `typing.Optional[CreateDepositsRequestCurrency]` — Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.
     
 </dd>
 </dl>
