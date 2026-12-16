@@ -39,7 +39,7 @@ class ExperimentArmResults(UniversalBaseModel):
 
     statistically_significant: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
+    Whether the change is statistically significant. If the control has no conversions, this tests the absolute change in conversion rate. Otherwise, `lift_confidence_interval` must exclude zero. `false` for insufficient data. `null` on the control.
     """
 
     value: typing.Optional[float] = pydantic.Field(default=None)
