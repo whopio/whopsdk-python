@@ -13,6 +13,7 @@ from ..types.payment_method_list_item import PaymentMethodListItem
 from ..types.payment_method_types import PaymentMethodTypes
 from .raw_client import AsyncRawPaymentMethodsClient, RawPaymentMethodsClient
 from .types.delete_payment_method_response import DeletePaymentMethodResponse
+from .types.list_payment_methods_request_billing_address_level import ListPaymentMethodsRequestBillingAddressLevel
 from .types.list_payment_methods_request_direction import ListPaymentMethodsRequestDirection
 from .types.list_payment_methods_request_future_usage import ListPaymentMethodsRequestFutureUsage
 from .types.list_payment_methods_request_order import ListPaymentMethodsRequestOrder
@@ -48,6 +49,7 @@ class PaymentMethodsClient:
         card_brands: typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]] = None,
         card_funding_types: typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]] = None,
         has_payer_document: typing.Optional[bool] = None,
+        billing_address_level: typing.Optional[ListPaymentMethodsRequestBillingAddressLevel] = None,
         expired: typing.Optional[bool] = None,
         broken: typing.Optional[bool] = None,
         order: typing.Optional[ListPaymentMethodsRequestOrder] = None,
@@ -89,6 +91,9 @@ class PaymentMethodsClient:
 
         has_payer_document : typing.Optional[bool]
             Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+
+        billing_address_level : typing.Optional[ListPaymentMethodsRequestBillingAddressLevel]
+            Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
 
         expired : typing.Optional[bool]
             Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
@@ -148,6 +153,7 @@ class PaymentMethodsClient:
             card_brands=card_brands,
             card_funding_types=card_funding_types,
             has_payer_document=has_payer_document,
+            billing_address_level=billing_address_level,
             expired=expired,
             broken=broken,
             order=order,
@@ -279,6 +285,7 @@ class AsyncPaymentMethodsClient:
         card_brands: typing.Optional[typing.Union[CardBrands, typing.Sequence[CardBrands]]] = None,
         card_funding_types: typing.Optional[typing.Union[CardFundingTypes, typing.Sequence[CardFundingTypes]]] = None,
         has_payer_document: typing.Optional[bool] = None,
+        billing_address_level: typing.Optional[ListPaymentMethodsRequestBillingAddressLevel] = None,
         expired: typing.Optional[bool] = None,
         broken: typing.Optional[bool] = None,
         order: typing.Optional[ListPaymentMethodsRequestOrder] = None,
@@ -320,6 +327,9 @@ class AsyncPaymentMethodsClient:
 
         has_payer_document : typing.Optional[bool]
             Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+
+        billing_address_level : typing.Optional[ListPaymentMethodsRequestBillingAddressLevel]
+            Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
 
         expired : typing.Optional[bool]
             Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
@@ -388,6 +398,7 @@ class AsyncPaymentMethodsClient:
             card_brands=card_brands,
             card_funding_types=card_funding_types,
             has_payer_document=has_payer_document,
+            billing_address_level=billing_address_level,
             expired=expired,
             broken=broken,
             order=order,

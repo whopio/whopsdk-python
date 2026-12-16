@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         DeletePaymentMethodResponse,
+        ListPaymentMethodsRequestBillingAddressLevel,
         ListPaymentMethodsRequestDirection,
         ListPaymentMethodsRequestFutureUsage,
         ListPaymentMethodsRequestOrder,
@@ -16,6 +17,7 @@ if typing.TYPE_CHECKING:
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "DeletePaymentMethodResponse": ".types",
+    "ListPaymentMethodsRequestBillingAddressLevel": ".types",
     "ListPaymentMethodsRequestDirection": ".types",
     "ListPaymentMethodsRequestFutureUsage": ".types",
     "ListPaymentMethodsRequestOrder": ".types",
@@ -47,6 +49,7 @@ def __dir__():
 
 __all__ = [
     "DeletePaymentMethodResponse",
+    "ListPaymentMethodsRequestBillingAddressLevel",
     "ListPaymentMethodsRequestDirection",
     "ListPaymentMethodsRequestFutureUsage",
     "ListPaymentMethodsRequestOrder",
