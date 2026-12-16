@@ -117,6 +117,7 @@ class PreferencesClient:
         pos_receipt: typing.Optional[UpdatePreferencesRequestPosReceipt] = OMIT,
         preferred_settlement_currency: typing.Optional[UpdatePreferencesRequestPreferredSettlementCurrency] = OMIT,
         renewal_reminder_emails: typing.Optional[bool] = OMIT,
+        require_paypal_payout_name_match: typing.Optional[bool] = OMIT,
         review_request_emails: typing.Optional[bool] = OMIT,
         subaccount_notifications: typing.Optional[bool] = OMIT,
         subaccount_team_view_only: typing.Optional[bool] = OMIT,
@@ -129,7 +130,7 @@ class PreferencesClient:
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
-        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
+        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`, `require_paypal_payout_name_match`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
@@ -224,6 +225,9 @@ class PreferencesClient:
         renewal_reminder_emails : typing.Optional[bool]
             Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key.
 
+        require_paypal_payout_name_match : typing.Optional[bool]
+            Require matching names when connecting payout methods with PayPal login. Set this preference on the platform account. It applies to the platform and its subaccounts. Requires the `payout:account:update` scope.
+
         review_request_emails : typing.Optional[bool]
             Whether Whop emails customers after a purchase asking them to leave a review. Set it to `false` to stop these emails, including ones already scheduled. Requires the `company:update` scope on your API key.
 
@@ -286,6 +290,7 @@ class PreferencesClient:
             pos_receipt=pos_receipt,
             preferred_settlement_currency=preferred_settlement_currency,
             renewal_reminder_emails=renewal_reminder_emails,
+            require_paypal_payout_name_match=require_paypal_payout_name_match,
             review_request_emails=review_request_emails,
             subaccount_notifications=subaccount_notifications,
             subaccount_team_view_only=subaccount_team_view_only,
@@ -386,6 +391,7 @@ class AsyncPreferencesClient:
         pos_receipt: typing.Optional[UpdatePreferencesRequestPosReceipt] = OMIT,
         preferred_settlement_currency: typing.Optional[UpdatePreferencesRequestPreferredSettlementCurrency] = OMIT,
         renewal_reminder_emails: typing.Optional[bool] = OMIT,
+        require_paypal_payout_name_match: typing.Optional[bool] = OMIT,
         review_request_emails: typing.Optional[bool] = OMIT,
         subaccount_notifications: typing.Optional[bool] = OMIT,
         subaccount_team_view_only: typing.Optional[bool] = OMIT,
@@ -398,7 +404,7 @@ class AsyncPreferencesClient:
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
-        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
+        - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`, `require_paypal_payout_name_match`.
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
@@ -493,6 +499,9 @@ class AsyncPreferencesClient:
         renewal_reminder_emails : typing.Optional[bool]
             Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key.
 
+        require_paypal_payout_name_match : typing.Optional[bool]
+            Require matching names when connecting payout methods with PayPal login. Set this preference on the platform account. It applies to the platform and its subaccounts. Requires the `payout:account:update` scope.
+
         review_request_emails : typing.Optional[bool]
             Whether Whop emails customers after a purchase asking them to leave a review. Set it to `false` to stop these emails, including ones already scheduled. Requires the `company:update` scope on your API key.
 
@@ -563,6 +572,7 @@ class AsyncPreferencesClient:
             pos_receipt=pos_receipt,
             preferred_settlement_currency=preferred_settlement_currency,
             renewal_reminder_emails=renewal_reminder_emails,
+            require_paypal_payout_name_match=require_paypal_payout_name_match,
             review_request_emails=review_request_emails,
             subaccount_notifications=subaccount_notifications,
             subaccount_team_view_only=subaccount_team_view_only,
