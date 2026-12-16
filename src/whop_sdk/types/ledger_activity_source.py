@@ -87,6 +87,11 @@ class LedgerActivitySource(UniversalBaseModel):
     Lowercase currency code converted from (swap sources only).
     """
 
+    has_more_payment_ids: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the settlement moved more payments than `payment_ids` lists. Present only on settlement sources in `financial_activity.funds_available`.
+    """
+
     id: str
     notes: typing.Optional[str] = pydantic.Field(default=None)
     """
@@ -102,6 +107,11 @@ class LedgerActivitySource(UniversalBaseModel):
     payment_amount: typing.Optional[Money] = pydantic.Field(default=None)
     """
     Total charged by the payment source.
+    """
+
+    payment_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`.
     """
 
     payment_method_type: typing.Optional[str] = pydantic.Field(default=None)
