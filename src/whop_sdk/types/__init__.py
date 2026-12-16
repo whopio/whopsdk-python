@@ -782,6 +782,7 @@ if typing.TYPE_CHECKING:
     from .invoice_pdf import InvoicePdf
     from .invoice_quote import InvoiceQuote
     from .invoice_scheduled_collection_method import InvoiceScheduledCollectionMethod
+    from .invoice_scheduled_send_error import InvoiceScheduledSendError
     from .invoice_send import InvoiceSend
     from .invoice_send_kind import InvoiceSendKind
     from .invoice_status import InvoiceStatus
@@ -2396,6 +2397,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InvoicePdf": ".invoice_pdf",
     "InvoiceQuote": ".invoice_quote",
     "InvoiceScheduledCollectionMethod": ".invoice_scheduled_collection_method",
+    "InvoiceScheduledSendError": ".invoice_scheduled_send_error",
     "InvoiceSend": ".invoice_send",
     "InvoiceSendKind": ".invoice_send_kind",
     "InvoiceStatus": ".invoice_status",
@@ -4016,6 +4018,7 @@ __all__ = [
     "InvoicePdf",
     "InvoiceQuote",
     "InvoiceScheduledCollectionMethod",
+    "InvoiceScheduledSendError",
     "InvoiceSend",
     "InvoiceSendKind",
     "InvoiceStatus",

@@ -3425,6 +3425,7 @@ src/whop_sdk/types/invoice_object.py
 src/whop_sdk/types/invoice_pdf.py
 src/whop_sdk/types/invoice_quote.py
 src/whop_sdk/types/invoice_scheduled_collection_method.py
+src/whop_sdk/types/invoice_scheduled_send_error.py
 src/whop_sdk/types/invoice_send.py
 src/whop_sdk/types/invoice_send_kind.py
 src/whop_sdk/types/invoice_status.py

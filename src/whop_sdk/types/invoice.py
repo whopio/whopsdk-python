@@ -10,6 +10,7 @@ from .invoice_line_item import InvoiceLineItem
 from .invoice_object import InvoiceObject
 from .invoice_quote import InvoiceQuote
 from .invoice_scheduled_collection_method import InvoiceScheduledCollectionMethod
+from .invoice_scheduled_send_error import InvoiceScheduledSendError
 from .invoice_status import InvoiceStatus
 from .invoice_totals_status import InvoiceTotalsStatus
 from .money import Money
@@ -105,9 +106,14 @@ class Invoice(UniversalBaseModel):
     """
 
     scheduled_send_at: typing.Optional[str] = None
+    scheduled_send_error: typing.Optional[InvoiceScheduledSendError] = pydantic.Field(default=None)
+    """
+    Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.
+    """
+
     sends_on_due_date: bool = pydantic.Field()
     """
-    Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
+    Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` after a scheduled send fails, until you send the draft or schedule it again. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
     """
 
     status: InvoiceStatus
