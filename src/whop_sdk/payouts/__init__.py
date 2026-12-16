@@ -193,7 +193,11 @@ if typing.TYPE_CHECKING:
         UpdateMethodsResponseType,
         UpdateMethodsResponseUnavailableReason,
     )
-    from .paypal_link_sessions import CreatePaypalLinkSessionsResponse
+    from .paypal_link_sessions import (
+        CreatePaypalLinkSessionsRequestNameMatch,
+        CreatePaypalLinkSessionsRequestNameMatchOnMismatch,
+        CreatePaypalLinkSessionsResponse,
+    )
     from .supported_methods import (
         ListSupportedMethodsRequestPartyType,
         ListSupportedMethodsResponse,
@@ -249,6 +253,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreatePayoutsResponseSource": ".types",
     "CreatePayoutsResponseSpeed": ".types",
     "CreatePayoutsResponseStatus": ".types",
+    "CreatePaypalLinkSessionsRequestNameMatch": ".paypal_link_sessions",
+    "CreatePaypalLinkSessionsRequestNameMatchOnMismatch": ".paypal_link_sessions",
     "CreatePaypalLinkSessionsResponse": ".paypal_link_sessions",
     "CreateQuotePayoutsRequestSpeed": ".types",
     "CreateQuotePayoutsResponse": ".types",
@@ -473,6 +479,8 @@ __all__ = [
     "CreatePayoutsResponseSource",
     "CreatePayoutsResponseSpeed",
     "CreatePayoutsResponseStatus",
+    "CreatePaypalLinkSessionsRequestNameMatch",
+    "CreatePaypalLinkSessionsRequestNameMatchOnMismatch",
     "CreatePaypalLinkSessionsResponse",
     "CreateQuotePayoutsRequestSpeed",
     "CreateQuotePayoutsResponse",

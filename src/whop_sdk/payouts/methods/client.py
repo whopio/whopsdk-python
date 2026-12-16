@@ -101,7 +101,7 @@ class MethodsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -165,7 +165,7 @@ class MethodsClient:
             A label for the payout method, unique per destination.
 
         paypal_link_token : typing.Optional[str]
-            The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and accounts with `require_paypal_payout_name_match` on. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.
+            The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and business sessions created with `name_match.on_mismatch` set to `reject`. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.
 
         recipient : typing.Optional[CreateMethodsRequestRecipient]
             Creates a recipient payout account linked to the funding ledger as a non-default account, then saves the bank method on it. No Whop user, Whop account, or recipient ledger is created. A valid recipient email is required. Recipient methods cannot be default or recurring methods and cannot use Plaid.
@@ -186,7 +186,7 @@ class MethodsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -230,7 +230,7 @@ class MethodsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -280,7 +280,7 @@ class MethodsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -378,7 +378,7 @@ class AsyncMethodsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -449,7 +449,7 @@ class AsyncMethodsClient:
             A label for the payout method, unique per destination.
 
         paypal_link_token : typing.Optional[str]
-            The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and accounts with `require_paypal_payout_name_match` on. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.
+            The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and business sessions created with `name_match.on_mismatch` set to `reject`. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.
 
         recipient : typing.Optional[CreateMethodsRequestRecipient]
             Creates a recipient payout account linked to the funding ledger as a non-default account, then saves the bank method on it. No Whop user, Whop account, or recipient ledger is created. A valid recipient email is required. Recipient methods cannot be default or recurring methods and cannot use Plaid.
@@ -472,7 +472,7 @@ class AsyncMethodsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -526,7 +526,7 @@ class AsyncMethodsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -584,7 +584,7 @@ class AsyncMethodsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-16-1",
+            "2026-12-16-2",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

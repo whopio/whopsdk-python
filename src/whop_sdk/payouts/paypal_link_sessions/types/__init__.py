@@ -6,8 +6,16 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .create_paypal_link_sessions_request_name_match import CreatePaypalLinkSessionsRequestNameMatch
+    from .create_paypal_link_sessions_request_name_match_on_mismatch import (
+        CreatePaypalLinkSessionsRequestNameMatchOnMismatch,
+    )
     from .create_paypal_link_sessions_response import CreatePaypalLinkSessionsResponse
-_dynamic_imports: typing.Dict[str, str] = {"CreatePaypalLinkSessionsResponse": ".create_paypal_link_sessions_response"}
+_dynamic_imports: typing.Dict[str, str] = {
+    "CreatePaypalLinkSessionsRequestNameMatch": ".create_paypal_link_sessions_request_name_match",
+    "CreatePaypalLinkSessionsRequestNameMatchOnMismatch": ".create_paypal_link_sessions_request_name_match_on_mismatch",
+    "CreatePaypalLinkSessionsResponse": ".create_paypal_link_sessions_response",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +39,8 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["CreatePaypalLinkSessionsResponse"]
+__all__ = [
+    "CreatePaypalLinkSessionsRequestNameMatch",
+    "CreatePaypalLinkSessionsRequestNameMatchOnMismatch",
+    "CreatePaypalLinkSessionsResponse",
+]

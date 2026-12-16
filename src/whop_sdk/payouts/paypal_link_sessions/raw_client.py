@@ -9,11 +9,13 @@ from ...core.http_response import AsyncHttpResponse, HttpResponse
 from ...core.parse_error import ParsingError
 from ...core.pydantic_utilities import parse_obj_as
 from ...core.request_options import RequestOptions
+from ...core.serialization import convert_and_respect_annotation_metadata
 from ...errors.bad_request_error import BadRequestError
 from ...errors.conflict_error import ConflictError
 from ...errors.forbidden_error import ForbiddenError
 from ...errors.not_found_error import NotFoundError
 from ...errors.unauthorized_error import UnauthorizedError
+from .types.create_paypal_link_sessions_request_name_match import CreatePaypalLinkSessionsRequestNameMatch
 from .types.create_paypal_link_sessions_response import CreatePaypalLinkSessionsResponse
 from pydantic import ValidationError
 
@@ -32,11 +34,12 @@ class RawPaypalLinkSessionsClient:
         supported_payout_method_id: str,
         account_id: typing.Optional[str] = OMIT,
         destination_currency: typing.Optional[str] = OMIT,
+        name_match: typing.Optional[CreatePaypalLinkSessionsRequestNameMatch] = OMIT,
         user_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreatePaypalLinkSessionsResponse]:
         """
-        Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. A name match is required for personal balances and accounts with `require_paypal_payout_name_match` on.
+        Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. Personal balances always require a name match. For business accounts, set `name_match` to require a match for the session. Omitting `name_match` skips the name check.
 
         Parameters
         ----------
@@ -51,6 +54,9 @@ class RawPaypalLinkSessionsClient:
 
         destination_currency : typing.Optional[str]
             Currency the PayPal payout method will deliver payouts in.
+
+        name_match : typing.Optional[CreatePaypalLinkSessionsRequestNameMatch]
+            Name matching for this PayPal login session on a business account.
 
         user_id : typing.Optional[str]
             The user who will own the PayPal payout method, prefixed `user_`. Provide this or `account_id`.
@@ -70,6 +76,9 @@ class RawPaypalLinkSessionsClient:
             json={
                 "account_id": account_id,
                 "destination_currency": destination_currency,
+                "name_match": convert_and_respect_annotation_metadata(
+                    object_=name_match, annotation=CreatePaypalLinkSessionsRequestNameMatch, direction="write"
+                ),
                 "return_url": return_url,
                 "supported_payout_method_id": supported_payout_method_id,
                 "user_id": user_id,
@@ -166,11 +175,12 @@ class AsyncRawPaypalLinkSessionsClient:
         supported_payout_method_id: str,
         account_id: typing.Optional[str] = OMIT,
         destination_currency: typing.Optional[str] = OMIT,
+        name_match: typing.Optional[CreatePaypalLinkSessionsRequestNameMatch] = OMIT,
         user_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreatePaypalLinkSessionsResponse]:
         """
-        Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. A name match is required for personal balances and accounts with `require_paypal_payout_name_match` on.
+        Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. Personal balances always require a name match. For business accounts, set `name_match` to require a match for the session. Omitting `name_match` skips the name check.
 
         Parameters
         ----------
@@ -185,6 +195,9 @@ class AsyncRawPaypalLinkSessionsClient:
 
         destination_currency : typing.Optional[str]
             Currency the PayPal payout method will deliver payouts in.
+
+        name_match : typing.Optional[CreatePaypalLinkSessionsRequestNameMatch]
+            Name matching for this PayPal login session on a business account.
 
         user_id : typing.Optional[str]
             The user who will own the PayPal payout method, prefixed `user_`. Provide this or `account_id`.
@@ -204,6 +217,9 @@ class AsyncRawPaypalLinkSessionsClient:
             json={
                 "account_id": account_id,
                 "destination_currency": destination_currency,
+                "name_match": convert_and_respect_annotation_metadata(
+                    object_=name_match, annotation=CreatePaypalLinkSessionsRequestNameMatch, direction="write"
+                ),
                 "return_url": return_url,
                 "supported_payout_method_id": supported_payout_method_id,
                 "user_id": user_id,

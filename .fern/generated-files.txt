@@ -1947,6 +1947,8 @@ src/whop_sdk/payouts/paypal_link_sessions/__init__.py
 src/whop_sdk/payouts/paypal_link_sessions/client.py
 src/whop_sdk/payouts/paypal_link_sessions/raw_client.py
 src/whop_sdk/payouts/paypal_link_sessions/types/__init__.py
+src/whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_request_name_match.py
+src/whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_request_name_match_on_mismatch.py
 src/whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_response.py
 src/whop_sdk/payouts/raw_client.py
 src/whop_sdk/payouts/supported_methods/__init__.py
