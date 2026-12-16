@@ -282,7 +282,7 @@ class RawAdCampaignsClient:
             Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`.
 
         budget_type : typing.Optional[CreateAdCampaignsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
+            Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches.
 
         campaign_type : typing.Optional[CreateAdCampaignsRequestCampaignType]
             The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
@@ -556,7 +556,7 @@ class RawAdCampaignsClient:
             Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget.
 
         budget_type : typing.Optional[UpdateAdCampaignsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
+            Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget.
 
         campaign_type : typing.Optional[UpdateAdCampaignsRequestCampaignType]
             Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
@@ -706,7 +706,7 @@ class RawAdCampaignsClient:
         self, id: str, *, count: typing.Optional[int] = OMIT, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[DuplicateAdCampaignsResponse]:
         """
-        Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+        Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404.
 
         Parameters
         ----------
@@ -1132,7 +1132,7 @@ class AsyncRawAdCampaignsClient:
             Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`.
 
         budget_type : typing.Optional[CreateAdCampaignsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
+            Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches.
 
         campaign_type : typing.Optional[CreateAdCampaignsRequestCampaignType]
             The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
@@ -1406,7 +1406,7 @@ class AsyncRawAdCampaignsClient:
             Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget.
 
         budget_type : typing.Optional[UpdateAdCampaignsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
+            Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget.
 
         campaign_type : typing.Optional[UpdateAdCampaignsRequestCampaignType]
             Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
@@ -1558,7 +1558,7 @@ class AsyncRawAdCampaignsClient:
         self, id: str, *, count: typing.Optional[int] = OMIT, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[DuplicateAdCampaignsResponse]:
         """
-        Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+        Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404.
 
         Parameters
         ----------

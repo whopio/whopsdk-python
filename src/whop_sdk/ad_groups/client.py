@@ -227,7 +227,7 @@ class AdGroupsClient:
             This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
 
         budget_type : typing.Optional[CreateAdGroupsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+            Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 
         conversion_event : typing.Optional[ConversionEvent]
 
@@ -451,7 +451,7 @@ class AdGroupsClient:
             This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
 
         budget_type : typing.Optional[UpdateAdGroupsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+            Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 
         conversion_event : typing.Optional[ConversionEvent]
 
@@ -545,7 +545,7 @@ class AdGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> DuplicateAdGroupsResponse:
         """
-        Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404. An ad group with a lifetime budget can't be duplicated.
+        Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404.
 
         Parameters
         ----------
@@ -850,7 +850,7 @@ class AsyncAdGroupsClient:
             This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
 
         budget_type : typing.Optional[CreateAdGroupsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+            Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 
         conversion_event : typing.Optional[ConversionEvent]
 
@@ -1100,7 +1100,7 @@ class AsyncAdGroupsClient:
             This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
 
         budget_type : typing.Optional[UpdateAdGroupsRequestBudgetType]
-            Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+            Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 
         conversion_event : typing.Optional[ConversionEvent]
 
@@ -1202,7 +1202,7 @@ class AsyncAdGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> DuplicateAdGroupsResponse:
         """
-        Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404. An ad group with a lifetime budget can't be duplicated.
+        Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404.
 
         Parameters
         ----------
