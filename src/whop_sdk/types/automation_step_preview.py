@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .automation_step_preview_action_type import AutomationStepPreviewActionType
 from .automation_step_preview_outcome import AutomationStepPreviewOutcome
+from .file import File
 
 
 class AutomationStepPreview(UniversalBaseModel):
@@ -14,6 +15,7 @@ class AutomationStepPreview(UniversalBaseModel):
     The step's action type: `email`, `message` or `logic_branch`.
     """
 
+    attachments: typing.List[File]
     branch: typing.Optional[str] = pydantic.Field(default=None)
     """
     The branch the member takes. `null` unless a `logic_branch` step branched.
