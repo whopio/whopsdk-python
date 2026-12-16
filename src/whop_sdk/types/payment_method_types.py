@@ -142,6 +142,7 @@ PaymentMethodTypes = typing.Union[
         "vipps",
         "webpay",
         "wechat_pay",
+        "wero",
         "whop_pay",
         "yape",
         "zip",
