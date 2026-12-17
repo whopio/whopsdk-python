@@ -891,6 +891,7 @@ if typing.TYPE_CHECKING:
     from .media_assets_ad_video import MediaAssetsAdVideo
     from .member import Member
     from .member_access_level import MemberAccessLevel
+    from .member_ban_reason import MemberBanReason
     from .member_external_resource import MemberExternalResource
     from .member_external_resource_type import MemberExternalResourceType
     from .member_last_activity import MemberLastActivity, MemberLastActivity_Event, MemberLastActivity_Message
@@ -2502,6 +2503,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MediaAssetsAdVideo": ".media_assets_ad_video",
     "Member": ".member",
     "MemberAccessLevel": ".member_access_level",
+    "MemberBanReason": ".member_ban_reason",
     "MemberExternalResource": ".member_external_resource",
     "MemberExternalResourceType": ".member_external_resource_type",
     "MemberLastActivity": ".member_last_activity",
@@ -4123,6 +4125,7 @@ __all__ = [
     "MediaAssetsAdVideo",
     "Member",
     "MemberAccessLevel",
+    "MemberBanReason",
     "MemberExternalResource",
     "MemberExternalResourceType",
     "MemberLastActivity",

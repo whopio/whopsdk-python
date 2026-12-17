@@ -18,6 +18,7 @@ from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.member import Member
+from .types.ban_members_request_reason import BanMembersRequestReason
 from .types.list_members_request_access_level import ListMembersRequestAccessLevel
 from .types.list_members_request_direction import ListMembersRequestDirection
 from .types.list_members_request_membership_status import ListMembersRequestMembershipStatus
@@ -59,6 +60,7 @@ class RawMembersClient:
         buyer_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         metadata: typing.Optional[str] = None,
         support_status: typing.Optional[ListMembersRequestSupportStatus] = None,
+        banned: typing.Optional[bool] = None,
         query: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
@@ -114,6 +116,9 @@ class RawMembersClient:
 
         support_status : typing.Optional[ListMembersRequestSupportStatus]
             Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+
+        banned : typing.Optional[bool]
+            `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
 
         query : typing.Optional[str]
             Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
@@ -171,6 +176,7 @@ class RawMembersClient:
                 "buyer_account_ids": buyer_account_ids,
                 "metadata": metadata,
                 "support_status": support_status,
+                "banned": banned,
                 "query": query,
                 "created_after": created_after,
                 "created_before": created_before,
@@ -213,6 +219,7 @@ class RawMembersClient:
                         buyer_account_ids=buyer_account_ids,
                         metadata=metadata,
                         support_status=support_status,
+                        banned=banned,
                         query=query,
                         created_after=created_after,
                         created_before=created_before,
@@ -565,6 +572,247 @@ class RawMembersClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def ban(
+        self,
+        id: str,
+        *,
+        custom_reason: typing.Optional[str] = OMIT,
+        delete_posts: typing.Optional[bool] = OMIT,
+        product_id: typing.Optional[str] = OMIT,
+        reason: typing.Optional[BanMembersRequestReason] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[Member]:
+        """
+        Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        custom_reason : typing.Optional[str]
+            A note about the ban, in your own words.
+
+        delete_posts : typing.Optional[bool]
+            Whether to delete the member's posts on the account.
+
+        product_id : typing.Optional[str]
+            Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+
+        reason : typing.Optional[BanMembersRequestReason]
+            Why the member is banned.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[Member]
+            member banned
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"members/{encode_path_param(id)}/ban",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "custom_reason": custom_reason,
+                "delete_posts": delete_posts,
+                "product_id": product_id,
+                "reason": reason,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Member,
+                    parse_obj_as(
+                        type_=Member,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def unban(
+        self,
+        id: str,
+        *,
+        product_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[Member]:
+        """
+        Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        product_id : typing.Optional[str]
+            Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[Member]
+            member unbanned
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"members/{encode_path_param(id)}/unban",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "product_id": product_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Member,
+                    parse_obj_as(
+                        type_=Member,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def unsubscribe(
         self, id: str, *, token: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[None]:
@@ -654,6 +902,7 @@ class AsyncRawMembersClient:
         buyer_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         metadata: typing.Optional[str] = None,
         support_status: typing.Optional[ListMembersRequestSupportStatus] = None,
+        banned: typing.Optional[bool] = None,
         query: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
@@ -709,6 +958,9 @@ class AsyncRawMembersClient:
 
         support_status : typing.Optional[ListMembersRequestSupportStatus]
             Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+
+        banned : typing.Optional[bool]
+            `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
 
         query : typing.Optional[str]
             Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
@@ -766,6 +1018,7 @@ class AsyncRawMembersClient:
                 "buyer_account_ids": buyer_account_ids,
                 "metadata": metadata,
                 "support_status": support_status,
+                "banned": banned,
                 "query": query,
                 "created_after": created_after,
                 "created_before": created_before,
@@ -810,6 +1063,7 @@ class AsyncRawMembersClient:
                             buyer_account_ids=buyer_account_ids,
                             metadata=metadata,
                             support_status=support_status,
+                            banned=banned,
                             query=query,
                             created_after=created_after,
                             created_before=created_before,
@@ -1147,6 +1401,247 @@ class AsyncRawMembersClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def ban(
+        self,
+        id: str,
+        *,
+        custom_reason: typing.Optional[str] = OMIT,
+        delete_posts: typing.Optional[bool] = OMIT,
+        product_id: typing.Optional[str] = OMIT,
+        reason: typing.Optional[BanMembersRequestReason] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[Member]:
+        """
+        Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        custom_reason : typing.Optional[str]
+            A note about the ban, in your own words.
+
+        delete_posts : typing.Optional[bool]
+            Whether to delete the member's posts on the account.
+
+        product_id : typing.Optional[str]
+            Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+
+        reason : typing.Optional[BanMembersRequestReason]
+            Why the member is banned.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[Member]
+            member banned
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"members/{encode_path_param(id)}/ban",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "custom_reason": custom_reason,
+                "delete_posts": delete_posts,
+                "product_id": product_id,
+                "reason": reason,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Member,
+                    parse_obj_as(
+                        type_=Member,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def unban(
+        self,
+        id: str,
+        *,
+        product_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[Member]:
+        """
+        Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        product_id : typing.Optional[str]
+            Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[Member]
+            member unbanned
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"members/{encode_path_param(id)}/unban",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "product_id": product_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Member,
+                    parse_obj_as(
+                        type_=Member,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

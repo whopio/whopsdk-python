@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        BanMembersRequestReason,
         ListMembersRequestAccessLevel,
         ListMembersRequestDirection,
         ListMembersRequestMembershipStatus,
@@ -36,6 +37,7 @@ if typing.TYPE_CHECKING:
     )
     from .notes import DeleteNotesResponse, ListNotesResponse, ListNotesResponsePageInfo
 _dynamic_imports: typing.Dict[str, str] = {
+    "BanMembersRequestReason": ".types",
     "DeleteNotesResponse": ".notes",
     "ListLogsResponse": ".logs",
     "ListLogsResponseDataItem": ".logs",
@@ -89,6 +91,7 @@ def __dir__():
 
 
 __all__ = [
+    "BanMembersRequestReason",
     "DeleteNotesResponse",
     "ListLogsResponse",
     "ListLogsResponseDataItem",

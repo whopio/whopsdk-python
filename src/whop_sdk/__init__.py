@@ -871,6 +871,7 @@ if typing.TYPE_CHECKING:
         MediaAssetsAdVideo,
         Member,
         MemberAccessLevel,
+        MemberBanReason,
         MemberExternalResource,
         MemberExternalResourceType,
         MemberLastActivity,
@@ -2762,6 +2763,7 @@ if typing.TYPE_CHECKING:
     from .livestreams import ListLivestreamsResponse, ListLivestreamsResponsePageInfo
     from .media import GenerateMediaRequestAdVideo, GenerateMediaRequestResolution, GenerateMediaRequestType
     from .members import (
+        BanMembersRequestReason,
         ListMembersRequestAccessLevel,
         ListMembersRequestDirection,
         ListMembersRequestMembershipStatus,
@@ -4116,6 +4118,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BadRequestErrorBody": ".types",
     "BadRequestErrorBodyError": ".types",
     "BadgesNotificationsResponse": ".notifications",
+    "BanMembersRequestReason": ".members",
     "BasePaymentMethod": ".types",
     "BillingReasons": ".types",
     "Bounty": ".types",
@@ -5685,6 +5688,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MediaAssetsAdVideo": ".types",
     "Member": ".types",
     "MemberAccessLevel": ".types",
+    "MemberBanReason": ".types",
     "MemberExternalResource": ".types",
     "MemberExternalResourceType": ".types",
     "MemberLastActivity": ".types",
@@ -7766,6 +7770,7 @@ __all__ = [
     "BadRequestErrorBody",
     "BadRequestErrorBodyError",
     "BadgesNotificationsResponse",
+    "BanMembersRequestReason",
     "BasePaymentMethod",
     "BillingReasons",
     "Bounty",
@@ -9335,6 +9340,7 @@ __all__ = [
     "MediaAssetsAdVideo",
     "Member",
     "MemberAccessLevel",
+    "MemberBanReason",
     "MemberExternalResource",
     "MemberExternalResourceType",
     "MemberLastActivity",

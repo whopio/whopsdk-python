@@ -9,6 +9,7 @@ from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..types.member import Member
 from .raw_client import AsyncRawMembersClient, RawMembersClient
+from .types.ban_members_request_reason import BanMembersRequestReason
 from .types.list_members_request_access_level import ListMembersRequestAccessLevel
 from .types.list_members_request_direction import ListMembersRequestDirection
 from .types.list_members_request_membership_status import ListMembersRequestMembershipStatus
@@ -66,6 +67,7 @@ class MembersClient:
         buyer_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         metadata: typing.Optional[str] = None,
         support_status: typing.Optional[ListMembersRequestSupportStatus] = None,
+        banned: typing.Optional[bool] = None,
         query: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
@@ -121,6 +123,9 @@ class MembersClient:
 
         support_status : typing.Optional[ListMembersRequestSupportStatus]
             Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+
+        banned : typing.Optional[bool]
+            `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
 
         query : typing.Optional[str]
             Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
@@ -197,6 +202,7 @@ class MembersClient:
             buyer_account_ids=buyer_account_ids,
             metadata=metadata,
             support_status=support_status,
+            banned=banned,
             query=query,
             created_after=created_after,
             created_before=created_before,
@@ -352,6 +358,111 @@ class MembersClient:
         )
         return _response.data
 
+    def ban(
+        self,
+        id: str,
+        *,
+        custom_reason: typing.Optional[str] = OMIT,
+        delete_posts: typing.Optional[bool] = OMIT,
+        product_id: typing.Optional[str] = OMIT,
+        reason: typing.Optional[BanMembersRequestReason] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Member:
+        """
+        Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        custom_reason : typing.Optional[str]
+            A note about the ban, in your own words.
+
+        delete_posts : typing.Optional[bool]
+            Whether to delete the member's posts on the account.
+
+        product_id : typing.Optional[str]
+            Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+
+        reason : typing.Optional[BanMembersRequestReason]
+            Why the member is banned.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Member
+            member banned
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-16-2",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.members.ban(
+            id="id",
+            custom_reason="Posted the same link in every channel.",
+            reason="spamming",
+        )
+        """
+        _response = self._raw_client.ban(
+            id,
+            custom_reason=custom_reason,
+            delete_posts=delete_posts,
+            product_id=product_id,
+            reason=reason,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def unban(
+        self,
+        id: str,
+        *,
+        product_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Member:
+        """
+        Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        product_id : typing.Optional[str]
+            Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Member
+            member unbanned
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-16-2",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.members.unban(
+            id="id",
+        )
+        """
+        _response = self._raw_client.unban(id, product_id=product_id, request_options=request_options)
+        return _response.data
+
     def unsubscribe(self, id: str, *, token: str, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
         Unsubscribes a member from the account's marketing communications with the token from their unsubscribe link. Inboxes post here directly for one-click unsubscribe (RFC 8058).
@@ -443,6 +554,7 @@ class AsyncMembersClient:
         buyer_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         metadata: typing.Optional[str] = None,
         support_status: typing.Optional[ListMembersRequestSupportStatus] = None,
+        banned: typing.Optional[bool] = None,
         query: typing.Optional[str] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
@@ -498,6 +610,9 @@ class AsyncMembersClient:
 
         support_status : typing.Optional[ListMembersRequestSupportStatus]
             Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+
+        banned : typing.Optional[bool]
+            `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
 
         query : typing.Optional[str]
             Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
@@ -583,6 +698,7 @@ class AsyncMembersClient:
             buyer_account_ids=buyer_account_ids,
             metadata=metadata,
             support_status=support_status,
+            banned=banned,
             query=query,
             created_after=created_after,
             created_before=created_before,
@@ -760,6 +876,127 @@ class AsyncMembersClient:
             unsubscribe_status=unsubscribe_status,
             request_options=request_options,
         )
+        return _response.data
+
+    async def ban(
+        self,
+        id: str,
+        *,
+        custom_reason: typing.Optional[str] = OMIT,
+        delete_posts: typing.Optional[bool] = OMIT,
+        product_id: typing.Optional[str] = OMIT,
+        reason: typing.Optional[BanMembersRequestReason] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Member:
+        """
+        Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        custom_reason : typing.Optional[str]
+            A note about the ban, in your own words.
+
+        delete_posts : typing.Optional[bool]
+            Whether to delete the member's posts on the account.
+
+        product_id : typing.Optional[str]
+            Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+
+        reason : typing.Optional[BanMembersRequestReason]
+            Why the member is banned.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Member
+            member banned
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-16-2",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.members.ban(
+                id="id",
+                custom_reason="Posted the same link in every channel.",
+                reason="spamming",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.ban(
+            id,
+            custom_reason=custom_reason,
+            delete_posts=delete_posts,
+            product_id=product_id,
+            reason=reason,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def unban(
+        self,
+        id: str,
+        *,
+        product_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Member:
+        """
+        Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+
+        Parameters
+        ----------
+        id : str
+            Member ID, prefixed `mber_`.
+
+        product_id : typing.Optional[str]
+            Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Member
+            member unbanned
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-16-2",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.members.unban(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.unban(id, product_id=product_id, request_options=request_options)
         return _response.data
 
     async def unsubscribe(

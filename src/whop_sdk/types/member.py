@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .member_access_level import MemberAccessLevel
+from .member_ban_reason import MemberBanReason
 from .member_external_resource import MemberExternalResource
 from .member_last_activity import MemberLastActivity
 from .member_most_recent_action import MemberMostRecentAction
@@ -26,6 +27,17 @@ class Member(UniversalBaseModel):
     The account this member belongs to, prefixed `biz_`.
     """
 
+    ban_reason: typing.Optional[MemberBanReason] = pydantic.Field(default=None)
+    """
+    Why the account banned this member. `null` when `banned_at` is `null`.
+    """
+
+    banned_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the account banned this member, as an ISO 8601 timestamp. `null` when the member is not banned from the whole account. A ban from one product does not set it.
+    """
+
+    banned_product_ids: typing.List[str]
     buyer_account_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     The business that bought, prefixed `biz_`. `null` when the buyer is a person.

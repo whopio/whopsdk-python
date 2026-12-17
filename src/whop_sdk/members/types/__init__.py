@@ -6,6 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .ban_members_request_reason import BanMembersRequestReason
     from .list_members_request_access_level import ListMembersRequestAccessLevel
     from .list_members_request_direction import ListMembersRequestDirection
     from .list_members_request_membership_status import ListMembersRequestMembershipStatus
@@ -26,6 +27,7 @@ if typing.TYPE_CHECKING:
     from .update_members_request_metadata_value import UpdateMembersRequestMetadataValue
     from .update_members_request_unsubscribe_status import UpdateMembersRequestUnsubscribeStatus
 _dynamic_imports: typing.Dict[str, str] = {
+    "BanMembersRequestReason": ".ban_members_request_reason",
     "ListMembersRequestAccessLevel": ".list_members_request_access_level",
     "ListMembersRequestDirection": ".list_members_request_direction",
     "ListMembersRequestMembershipStatus": ".list_members_request_membership_status",
@@ -70,6 +72,7 @@ def __dir__():
 
 
 __all__ = [
+    "BanMembersRequestReason",
     "ListMembersRequestAccessLevel",
     "ListMembersRequestDirection",
     "ListMembersRequestMembershipStatus",
