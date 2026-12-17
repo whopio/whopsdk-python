@@ -23,6 +23,7 @@ AccountRequiredActionAction = typing.Union[
         "respond_to_abuse_report",
         "update_external_account",
         "negative_balance_repayment",
+        "review_sales_tax_thresholds",
     ],
     typing.Any,
 ]
