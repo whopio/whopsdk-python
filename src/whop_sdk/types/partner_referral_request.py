@@ -60,6 +60,11 @@ class PartnerReferralRequest(UniversalBaseModel):
     The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise.
     """
 
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message.
+    """
+
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
     Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.

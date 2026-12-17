@@ -22,6 +22,11 @@ class CreatePartnerReferralRequestsRequestBodyAccountUrl(UniversalBaseModel):
     Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.
     """
 
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:
