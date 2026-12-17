@@ -3,5 +3,5 @@
 import typing
 
 PlatformTrendsReportsResponseDataColumnsItemUnit = typing.Union[
-    typing.Literal["money", "count", "rate", "months", "years"], typing.Any
+    typing.Literal["money", "count", "rate", "seconds", "days", "weeks", "months", "years"], typing.Any
 ]
