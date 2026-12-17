@@ -14,7 +14,9 @@ from .payment_decline_codes import PaymentDeclineCodes
 from .payment_hold import PaymentHold
 from .payment_instrument import PaymentInstrument
 from .payment_method_types import PaymentMethodTypes
+from .payment_payment_method_details import PaymentPaymentMethodDetails
 from .payment_resolution_center_ineligible_reason import PaymentResolutionCenterIneligibleReason
+from .payment_risk_analysis import PaymentRiskAnalysis
 from .payment_rule_match import PaymentRuleMatch
 from .payment_tax import PaymentTax
 from .payment_verification_checks import PaymentVerificationChecks
@@ -201,6 +203,11 @@ class Payment(UniversalBaseModel):
     The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card. The network transaction id is null when you read the payment as its buyer.
     """
 
+    payment_method_details: typing.Optional[PaymentPaymentMethodDetails] = pydantic.Field(default=None)
+    """
+    Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+    """
+
     payment_method_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved.
@@ -277,6 +284,11 @@ class Payment(UniversalBaseModel):
     retryable: bool = pydantic.Field()
     """
     True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments.
+    """
+
+    risk_analysis: typing.Optional[PaymentRiskAnalysis] = pydantic.Field(default=None)
+    """
+    This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
     """
 
     risk_score: typing.Optional[float] = pydantic.Field(default=None)

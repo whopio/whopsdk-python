@@ -3778,6 +3778,7 @@ src/whop_sdk/types/payment_next_action_display_instructions_render_item.py
 src/whop_sdk/types/payment_next_action_redirect.py
 src/whop_sdk/types/payment_next_action_redirect_data.py
 src/whop_sdk/types/payment_next_action_redirect_render_item.py
+src/whop_sdk/types/payment_payment_method_details.py
 src/whop_sdk/types/payment_pdf.py
 src/whop_sdk/types/payment_processing_details.py
 src/whop_sdk/types/payment_providers.py
@@ -3797,6 +3798,7 @@ src/whop_sdk/types/payment_required_error_body.py
 src/whop_sdk/types/payment_required_error_body_error.py
 src/whop_sdk/types/payment_required_error_body_error_type.py
 src/whop_sdk/types/payment_resolution_center_ineligible_reason.py
+src/whop_sdk/types/payment_risk_analysis.py
 src/whop_sdk/types/payment_rule.py
 src/whop_sdk/types/payment_rule_action.py
 src/whop_sdk/types/payment_rule_condition.py

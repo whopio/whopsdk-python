@@ -1173,6 +1173,7 @@ if typing.TYPE_CHECKING:
     from .payment_next_action_redirect import PaymentNextActionRedirect
     from .payment_next_action_redirect_data import PaymentNextActionRedirectData
     from .payment_next_action_redirect_render_item import PaymentNextActionRedirectRenderItem
+    from .payment_payment_method_details import PaymentPaymentMethodDetails
     from .payment_pdf import PaymentPdf
     from .payment_processing_details import PaymentProcessingDetails
     from .payment_providers import PaymentProviders
@@ -1198,6 +1199,7 @@ if typing.TYPE_CHECKING:
     from .payment_required_error_body_error import PaymentRequiredErrorBodyError
     from .payment_required_error_body_error_type import PaymentRequiredErrorBodyErrorType
     from .payment_resolution_center_ineligible_reason import PaymentResolutionCenterIneligibleReason
+    from .payment_risk_analysis import PaymentRiskAnalysis
     from .payment_rule import PaymentRule
     from .payment_rule_action import PaymentRuleAction
     from .payment_rule_condition import PaymentRuleCondition
@@ -2775,6 +2777,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentNextAction_CollectCardPresent": ".payment_next_action",
     "PaymentNextAction_DisplayInstructions": ".payment_next_action",
     "PaymentNextAction_Redirect": ".payment_next_action",
+    "PaymentPaymentMethodDetails": ".payment_payment_method_details",
     "PaymentPdf": ".payment_pdf",
     "PaymentProcessingDetails": ".payment_processing_details",
     "PaymentProviders": ".payment_providers",
@@ -2796,6 +2799,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentRequiredErrorBodyError": ".payment_required_error_body_error",
     "PaymentRequiredErrorBodyErrorType": ".payment_required_error_body_error_type",
     "PaymentResolutionCenterIneligibleReason": ".payment_resolution_center_ineligible_reason",
+    "PaymentRiskAnalysis": ".payment_risk_analysis",
     "PaymentRule": ".payment_rule",
     "PaymentRuleAction": ".payment_rule_action",
     "PaymentRuleCondition": ".payment_rule_condition",
@@ -4397,6 +4401,7 @@ __all__ = [
     "PaymentNextAction_CollectCardPresent",
     "PaymentNextAction_DisplayInstructions",
     "PaymentNextAction_Redirect",
+    "PaymentPaymentMethodDetails",
     "PaymentPdf",
     "PaymentProcessingDetails",
     "PaymentProviders",
@@ -4418,6 +4423,7 @@ __all__ = [
     "PaymentRequiredErrorBodyError",
     "PaymentRequiredErrorBodyErrorType",
     "PaymentResolutionCenterIneligibleReason",
+    "PaymentRiskAnalysis",
     "PaymentRule",
     "PaymentRuleAction",
     "PaymentRuleCondition",
