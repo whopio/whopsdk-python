@@ -182,6 +182,7 @@ class InvoicesClient:
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
         customer_name: typing.Optional[str] = OMIT,
+        discount_amount: typing.Optional[float] = OMIT,
         due_at: typing.Optional[dt.datetime] = OMIT,
         email_address: typing.Optional[str] = OMIT,
         mailing_address_id: typing.Optional[str] = OMIT,
@@ -218,6 +219,9 @@ class InvoicesClient:
 
         customer_name : typing.Optional[str]
             The contact name when creating an email-only member.
+
+        discount_amount : typing.Optional[float]
+            An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
 
         due_at : typing.Optional[dt.datetime]
             When payment is due, as an ISO 8601 timestamp.
@@ -285,6 +289,7 @@ class InvoicesClient:
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
             customer_name=customer_name,
+            discount_amount=discount_amount,
             due_at=due_at,
             email_address=email_address,
             mailing_address_id=mailing_address_id,
@@ -374,6 +379,7 @@ class InvoicesClient:
         billing_address: typing.Optional[UpdateInvoicesRequestBillingAddress] = OMIT,
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
+        discount_amount: typing.Optional[float] = OMIT,
         due_at: typing.Optional[dt.datetime] = OMIT,
         items: typing.Optional[typing.Sequence[UpdateInvoicesRequestItemsItem]] = OMIT,
         mailing_address_id: typing.Optional[str] = OMIT,
@@ -404,6 +410,9 @@ class InvoicesClient:
 
         charge_at_subscription_start : typing.Optional[bool]
             When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts.
+
+        discount_amount : typing.Optional[float]
+            An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
 
         due_at : typing.Optional[dt.datetime]
             When payment is due, as an ISO 8601 timestamp.
@@ -467,6 +476,7 @@ class InvoicesClient:
             billing_address=billing_address,
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
+            discount_amount=discount_amount,
             due_at=due_at,
             items=items,
             mailing_address_id=mailing_address_id,
@@ -953,6 +963,7 @@ class AsyncInvoicesClient:
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
         customer_name: typing.Optional[str] = OMIT,
+        discount_amount: typing.Optional[float] = OMIT,
         due_at: typing.Optional[dt.datetime] = OMIT,
         email_address: typing.Optional[str] = OMIT,
         mailing_address_id: typing.Optional[str] = OMIT,
@@ -989,6 +1000,9 @@ class AsyncInvoicesClient:
 
         customer_name : typing.Optional[str]
             The contact name when creating an email-only member.
+
+        discount_amount : typing.Optional[float]
+            An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
 
         due_at : typing.Optional[dt.datetime]
             When payment is due, as an ISO 8601 timestamp.
@@ -1064,6 +1078,7 @@ class AsyncInvoicesClient:
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
             customer_name=customer_name,
+            discount_amount=discount_amount,
             due_at=due_at,
             email_address=email_address,
             mailing_address_id=mailing_address_id,
@@ -1171,6 +1186,7 @@ class AsyncInvoicesClient:
         billing_address: typing.Optional[UpdateInvoicesRequestBillingAddress] = OMIT,
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
+        discount_amount: typing.Optional[float] = OMIT,
         due_at: typing.Optional[dt.datetime] = OMIT,
         items: typing.Optional[typing.Sequence[UpdateInvoicesRequestItemsItem]] = OMIT,
         mailing_address_id: typing.Optional[str] = OMIT,
@@ -1201,6 +1217,9 @@ class AsyncInvoicesClient:
 
         charge_at_subscription_start : typing.Optional[bool]
             When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts.
+
+        discount_amount : typing.Optional[float]
+            An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
 
         due_at : typing.Optional[dt.datetime]
             When payment is due, as an ISO 8601 timestamp.
@@ -1272,6 +1291,7 @@ class AsyncInvoicesClient:
             billing_address=billing_address,
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
+            discount_amount=discount_amount,
             due_at=due_at,
             items=items,
             mailing_address_id=mailing_address_id,

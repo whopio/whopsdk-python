@@ -15,7 +15,7 @@ class InvoiceLineItem(UniversalBaseModel):
 
     discount_amount: typing.Optional[Money] = pydantic.Field(default=None)
     """
-    The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded.
+    Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded.
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
@@ -26,6 +26,11 @@ class InvoiceLineItem(UniversalBaseModel):
     initial_price: typing.Optional[Money] = pydantic.Field(default=None)
     """
     The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced.
+    """
+
+    item_discount_amount: Money = pydantic.Field()
+    """
+    The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none.
     """
 
     label: typing.Optional[str] = pydantic.Field(default=None)
