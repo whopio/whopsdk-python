@@ -191,6 +191,7 @@ class InvoicesClient:
         payment_method_configuration: typing.Optional[CreateInvoicesRequestPaymentMethodConfiguration] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
         recipient_emails: typing.Optional[typing.Sequence[str]] = OMIT,
+        reminders_enabled: typing.Optional[bool] = OMIT,
         subscription_starts_at: typing.Optional[dt.datetime] = OMIT,
         time_zone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -245,6 +246,9 @@ class InvoicesClient:
         recipient_emails : typing.Optional[typing.Sequence[str]]
             Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
 
+        reminders_enabled : typing.Optional[bool]
+            Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+
         subscription_starts_at : typing.Optional[dt.datetime]
             When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
 
@@ -290,6 +294,7 @@ class InvoicesClient:
             payment_method_configuration=payment_method_configuration,
             payment_method_id=payment_method_id,
             recipient_emails=recipient_emails,
+            reminders_enabled=reminders_enabled,
             subscription_starts_at=subscription_starts_at,
             time_zone=time_zone,
             request_options=request_options,
@@ -378,12 +383,13 @@ class InvoicesClient:
         payment_method_configuration: typing.Optional[UpdateInvoicesRequestPaymentMethodConfiguration] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
         recipient_emails: typing.Optional[typing.Sequence[str]] = OMIT,
+        reminders_enabled: typing.Optional[bool] = OMIT,
         subscription_starts_at: typing.Optional[dt.datetime] = OMIT,
         time_zone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Invoice:
         """
-        Updates draft invoice items and billing fields. Updates of only `recipient_emails` and `memo` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`; every other update, and setting `payment_method_id`, needs `payment:charge`.
+        Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
 
         Parameters
         ----------
@@ -426,6 +432,9 @@ class InvoicesClient:
         recipient_emails : typing.Optional[typing.Sequence[str]]
             Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
 
+        reminders_enabled : typing.Optional[bool]
+            Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+
         subscription_starts_at : typing.Optional[dt.datetime]
             When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
 
@@ -467,6 +476,7 @@ class InvoicesClient:
             payment_method_configuration=payment_method_configuration,
             payment_method_id=payment_method_id,
             recipient_emails=recipient_emails,
+            reminders_enabled=reminders_enabled,
             subscription_starts_at=subscription_starts_at,
             time_zone=time_zone,
             request_options=request_options,
@@ -952,6 +962,7 @@ class AsyncInvoicesClient:
         payment_method_configuration: typing.Optional[CreateInvoicesRequestPaymentMethodConfiguration] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
         recipient_emails: typing.Optional[typing.Sequence[str]] = OMIT,
+        reminders_enabled: typing.Optional[bool] = OMIT,
         subscription_starts_at: typing.Optional[dt.datetime] = OMIT,
         time_zone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1006,6 +1017,9 @@ class AsyncInvoicesClient:
         recipient_emails : typing.Optional[typing.Sequence[str]]
             Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
 
+        reminders_enabled : typing.Optional[bool]
+            Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+
         subscription_starts_at : typing.Optional[dt.datetime]
             When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
 
@@ -1059,6 +1073,7 @@ class AsyncInvoicesClient:
             payment_method_configuration=payment_method_configuration,
             payment_method_id=payment_method_id,
             recipient_emails=recipient_emails,
+            reminders_enabled=reminders_enabled,
             subscription_starts_at=subscription_starts_at,
             time_zone=time_zone,
             request_options=request_options,
@@ -1165,12 +1180,13 @@ class AsyncInvoicesClient:
         payment_method_configuration: typing.Optional[UpdateInvoicesRequestPaymentMethodConfiguration] = OMIT,
         payment_method_id: typing.Optional[str] = OMIT,
         recipient_emails: typing.Optional[typing.Sequence[str]] = OMIT,
+        reminders_enabled: typing.Optional[bool] = OMIT,
         subscription_starts_at: typing.Optional[dt.datetime] = OMIT,
         time_zone: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Invoice:
         """
-        Updates draft invoice items and billing fields. Updates of only `recipient_emails` and `memo` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`; every other update, and setting `payment_method_id`, needs `payment:charge`.
+        Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
 
         Parameters
         ----------
@@ -1212,6 +1228,9 @@ class AsyncInvoicesClient:
 
         recipient_emails : typing.Optional[typing.Sequence[str]]
             Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
+
+        reminders_enabled : typing.Optional[bool]
+            Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
 
         subscription_starts_at : typing.Optional[dt.datetime]
             When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
@@ -1262,6 +1281,7 @@ class AsyncInvoicesClient:
             payment_method_configuration=payment_method_configuration,
             payment_method_id=payment_method_id,
             recipient_emails=recipient_emails,
+            reminders_enabled=reminders_enabled,
             subscription_starts_at=subscription_starts_at,
             time_zone=time_zone,
             request_options=request_options,
