@@ -261,6 +261,116 @@ class RawMembershipsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def create(
+        self, *, user_id: str, variant_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[Membership]:
+        """
+        Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+
+        Parameters
+        ----------
+        user_id : str
+            The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+
+        variant_id : str
+            The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[Membership]
+            membership created
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "memberships",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "user_id": user_id,
+                "variant_id": variant_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Membership,
+                    parse_obj_as(
+                        type_=Membership,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def invite(
         self,
         *,
@@ -819,6 +929,7 @@ class RawMembershipsClient:
         cancel_at_period_end: typing.Optional[bool] = OMIT,
         feedback_option_id: typing.Optional[str] = OMIT,
         reason: typing.Optional[str] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Membership]:
         """
@@ -838,6 +949,9 @@ class RawMembershipsClient:
         reason : typing.Optional[str]
             Free-form note recording why the membership was canceled.
 
+        send_email : typing.Optional[bool]
+            Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -854,6 +968,7 @@ class RawMembershipsClient:
                 "cancel_at_period_end": cancel_at_period_end,
                 "feedback_option_id": feedback_option_id,
                 "reason": reason,
+                "send_email": send_email,
             },
             headers={
                 "content-type": "application/json",
@@ -1760,6 +1875,116 @@ class AsyncRawMembershipsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def create(
+        self, *, user_id: str, variant_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[Membership]:
+        """
+        Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+
+        Parameters
+        ----------
+        user_id : str
+            The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+
+        variant_id : str
+            The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[Membership]
+            membership created
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "memberships",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "user_id": user_id,
+                "variant_id": variant_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Membership,
+                    parse_obj_as(
+                        type_=Membership,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def invite(
         self,
         *,
@@ -2320,6 +2545,7 @@ class AsyncRawMembershipsClient:
         cancel_at_period_end: typing.Optional[bool] = OMIT,
         feedback_option_id: typing.Optional[str] = OMIT,
         reason: typing.Optional[str] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Membership]:
         """
@@ -2339,6 +2565,9 @@ class AsyncRawMembershipsClient:
         reason : typing.Optional[str]
             Free-form note recording why the membership was canceled.
 
+        send_email : typing.Optional[bool]
+            Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -2355,6 +2584,7 @@ class AsyncRawMembershipsClient:
                 "cancel_at_period_end": cancel_at_period_end,
                 "feedback_option_id": feedback_option_id,
                 "reason": reason,
+                "send_email": send_email,
             },
             headers={
                 "content-type": "application/json",

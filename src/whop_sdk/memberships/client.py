@@ -184,6 +184,45 @@ class MembershipsClient:
             request_options=request_options,
         )
 
+    def create(
+        self, *, user_id: str, variant_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> Membership:
+        """
+        Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+
+        Parameters
+        ----------
+        user_id : str
+            The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+
+        variant_id : str
+            The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Membership
+            membership created
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-16-2",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.memberships.create(
+            user_id="user_xxxxxxxxxxxxxx",
+            variant_id="plan_xxxxxxxxxxxxxx",
+        )
+        """
+        _response = self._raw_client.create(user_id=user_id, variant_id=variant_id, request_options=request_options)
+        return _response.data
+
     def invite(
         self,
         *,
@@ -462,6 +501,7 @@ class MembershipsClient:
         cancel_at_period_end: typing.Optional[bool] = OMIT,
         feedback_option_id: typing.Optional[str] = OMIT,
         reason: typing.Optional[str] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Membership:
         """
@@ -480,6 +520,9 @@ class MembershipsClient:
 
         reason : typing.Optional[str]
             Free-form note recording why the membership was canceled.
+
+        send_email : typing.Optional[bool]
+            Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -507,6 +550,7 @@ class MembershipsClient:
             cancel_at_period_end=cancel_at_period_end,
             feedback_option_id=feedback_option_id,
             reason=reason,
+            send_email=send_email,
             request_options=request_options,
         )
         return _response.data
@@ -944,6 +988,55 @@ class AsyncMembershipsClient:
             request_options=request_options,
         )
 
+    async def create(
+        self, *, user_id: str, variant_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> Membership:
+        """
+        Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+
+        Parameters
+        ----------
+        user_id : str
+            The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+
+        variant_id : str
+            The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Membership
+            membership created
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-16-2",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.memberships.create(
+                user_id="user_xxxxxxxxxxxxxx",
+                variant_id="plan_xxxxxxxxxxxxxx",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create(
+            user_id=user_id, variant_id=variant_id, request_options=request_options
+        )
+        return _response.data
+
     async def invite(
         self,
         *,
@@ -1262,6 +1355,7 @@ class AsyncMembershipsClient:
         cancel_at_period_end: typing.Optional[bool] = OMIT,
         feedback_option_id: typing.Optional[str] = OMIT,
         reason: typing.Optional[str] = OMIT,
+        send_email: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Membership:
         """
@@ -1280,6 +1374,9 @@ class AsyncMembershipsClient:
 
         reason : typing.Optional[str]
             Free-form note recording why the membership was canceled.
+
+        send_email : typing.Optional[bool]
+            Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1315,6 +1412,7 @@ class AsyncMembershipsClient:
             cancel_at_period_end=cancel_at_period_end,
             feedback_option_id=feedback_option_id,
             reason=reason,
+            send_email=send_email,
             request_options=request_options,
         )
         return _response.data

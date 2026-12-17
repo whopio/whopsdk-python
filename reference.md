@@ -31792,6 +31792,88 @@ client.memberships.list(
 </dl>
 </details>
 
+<details><summary><code>client.memberships.<a href="src/whop_sdk/memberships/client.py">create</a>(...) -> Membership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.memberships.create(
+    user_id="user_xxxxxxxxxxxxxx",
+    variant_id="plan_xxxxxxxxxxxxxx",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `str` — The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variant_id:** `str` — The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.memberships.<a href="src/whop_sdk/memberships/client.py">invite</a>(...) -> InviteMembershipsResponse</code></summary>
 <dl>
 <dd>
@@ -32368,6 +32450,14 @@ client.memberships.cancel(
 <dd>
 
 **reason:** `typing.Optional[str]` — Free-form note recording why the membership was canceled.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**send_email:** `typing.Optional[bool]` — Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
     
 </dd>
 </dl>
