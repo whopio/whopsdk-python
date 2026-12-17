@@ -14322,6 +14322,14 @@ client.cards.update(
 <dl>
 <dd>
 
+**pin_token:** `typing.Optional[str]` — The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **remove_limit:** `typing.Optional[bool]` — Pass `true` to remove the spending limit (make the card unlimited).
     
 </dd>

@@ -375,6 +375,7 @@ class RawCardsClient:
         frozen: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
         pin: typing.Optional[str] = OMIT,
+        pin_token: typing.Optional[str] = OMIT,
         remove_limit: typing.Optional[bool] = OMIT,
         spend_limit: typing.Optional[float] = OMIT,
         spend_limit_frequency: typing.Optional[UpdateCardsRequestSpendLimitFrequency] = OMIT,
@@ -410,6 +411,9 @@ class RawCardsClient:
 
         pin : typing.Optional[str]
             New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
+
+        pin_token : typing.Optional[str]
+            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
 
         remove_limit : typing.Optional[bool]
             Pass `true` to remove the spending limit (make the card unlimited).
@@ -450,6 +454,7 @@ class RawCardsClient:
                 "frozen": frozen,
                 "name": name,
                 "pin": pin,
+                "pin_token": pin_token,
                 "remove_limit": remove_limit,
                 "spend_limit": spend_limit,
                 "spend_limit_frequency": spend_limit_frequency,
@@ -868,6 +873,7 @@ class AsyncRawCardsClient:
         frozen: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
         pin: typing.Optional[str] = OMIT,
+        pin_token: typing.Optional[str] = OMIT,
         remove_limit: typing.Optional[bool] = OMIT,
         spend_limit: typing.Optional[float] = OMIT,
         spend_limit_frequency: typing.Optional[UpdateCardsRequestSpendLimitFrequency] = OMIT,
@@ -903,6 +909,9 @@ class AsyncRawCardsClient:
 
         pin : typing.Optional[str]
             New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
+
+        pin_token : typing.Optional[str]
+            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
 
         remove_limit : typing.Optional[bool]
             Pass `true` to remove the spending limit (make the card unlimited).
@@ -943,6 +952,7 @@ class AsyncRawCardsClient:
                 "frozen": frozen,
                 "name": name,
                 "pin": pin,
+                "pin_token": pin_token,
                 "remove_limit": remove_limit,
                 "spend_limit": spend_limit,
                 "spend_limit_frequency": spend_limit_frequency,
