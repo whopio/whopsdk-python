@@ -11,7 +11,7 @@
       "exported_filename": "client.py"
     }
   },
-  "originGitCommit": "6ffc8f14c81ea3ec45bddd88e85ff00cc61e3964",
+  "originGitCommit": "2d2e6b0a96db9dd49f19083b6e3739555271069f",
   "invokedBy": "ci",
   "requestedVersion": "2.9.0",
   "ciProvider": "unknown"
