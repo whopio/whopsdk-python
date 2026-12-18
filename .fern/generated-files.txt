@@ -259,6 +259,7 @@ src/whop_sdk/ad_campaigns/__init__.py
 src/whop_sdk/ad_campaigns/client.py
 src/whop_sdk/ad_campaigns/raw_client.py
 src/whop_sdk/ad_campaigns/types/__init__.py
+src/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_bid_type.py
 src/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_budget_optimization.py
 src/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_budget_type.py
 src/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_campaign_type.py
@@ -284,6 +285,7 @@ src/whop_sdk/ad_campaigns/types/list_ad_campaigns_response_page_info.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_api_version.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data.py
+src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_bid_type.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_budget_optimization.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_budget_type.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_campaign_type.py
@@ -295,6 +297,7 @@ src/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_type.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_api_version.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data.py
+src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_bid_type.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_budget_optimization.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_budget_type.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_campaign_type.py
@@ -304,6 +307,7 @@ src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_special_ad
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_status.py
 src/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_type.py
 src/whop_sdk/ad_campaigns/types/retrieve_ad_campaigns_request_attribution_model.py
+src/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_bid_type.py
 src/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_budget_optimization.py
 src/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_budget_type.py
 src/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_campaign_type.py
@@ -411,10 +415,12 @@ src/whop_sdk/ads/types/report_issues_ads_request_issues_item.py
 src/whop_sdk/ads/types/report_issues_ads_request_issues_item_policy.py
 src/whop_sdk/ads/types/report_issues_ads_request_issues_item_reason.py
 src/whop_sdk/ads/types/report_issues_ads_response.py
+src/whop_sdk/ads/types/report_stats_ads_request_bid_cap.py
 src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item.py
 src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_dimension.py
 src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_impressions.py
 src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_spend.py
+src/whop_sdk/ads/types/report_stats_ads_request_cost_cap.py
 src/whop_sdk/ads/types/report_stats_ads_request_impressions.py
 src/whop_sdk/ads/types/report_stats_ads_request_spend.py
 src/whop_sdk/ads/types/retrieve_ads_request_attribution_model.py
@@ -2799,6 +2805,7 @@ src/whop_sdk/types/account_withdrawal_schedule_control_frequency.py
 src/whop_sdk/types/ad.py
 src/whop_sdk/types/ad_call_to_action.py
 src/whop_sdk/types/ad_campaign.py
+src/whop_sdk/types/ad_campaign_bid_type.py
 src/whop_sdk/types/ad_campaign_budget_optimization.py
 src/whop_sdk/types/ad_campaign_budget_type.py
 src/whop_sdk/types/ad_campaign_campaign_type.py

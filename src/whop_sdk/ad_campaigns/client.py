@@ -7,6 +7,7 @@ from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..types.ad_campaign import AdCampaign
 from .raw_client import AsyncRawAdCampaignsClient, RawAdCampaignsClient
+from .types.create_ad_campaigns_request_bid_type import CreateAdCampaignsRequestBidType
 from .types.create_ad_campaigns_request_budget_optimization import CreateAdCampaignsRequestBudgetOptimization
 from .types.create_ad_campaigns_request_budget_type import CreateAdCampaignsRequestBudgetType
 from .types.create_ad_campaigns_request_campaign_type import CreateAdCampaignsRequestCampaignType
@@ -24,6 +25,7 @@ from .types.list_ad_campaigns_request_order import ListAdCampaignsRequestOrder
 from .types.list_ad_campaigns_request_status import ListAdCampaignsRequestStatus
 from .types.list_ad_campaigns_response import ListAdCampaignsResponse
 from .types.retrieve_ad_campaigns_request_attribution_model import RetrieveAdCampaignsRequestAttributionModel
+from .types.update_ad_campaigns_request_bid_type import UpdateAdCampaignsRequestBidType
 from .types.update_ad_campaigns_request_budget_optimization import UpdateAdCampaignsRequestBudgetOptimization
 from .types.update_ad_campaigns_request_budget_type import UpdateAdCampaignsRequestBudgetType
 from .types.update_ad_campaigns_request_campaign_type import UpdateAdCampaignsRequestCampaignType
@@ -177,6 +179,7 @@ class AdCampaignsClient:
         title: str,
         account_id: typing.Optional[str] = OMIT,
         allows_optimizations: typing.Optional[bool] = OMIT,
+        bid_type: typing.Optional[CreateAdCampaignsRequestBidType] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[CreateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -206,6 +209,9 @@ class AdCampaignsClient:
         allows_optimizations : typing.Optional[bool]
             Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 
+        bid_type : typing.Optional[CreateAdCampaignsRequestBidType]
+            How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+
         budget_amount : typing.Optional[float]
             The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
 
@@ -225,7 +231,7 @@ class AdCampaignsClient:
             Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 
         desired_cost_per_result : typing.Optional[float]
-            The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
+            The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
 
         ends_at : typing.Optional[str]
             When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -263,6 +269,7 @@ class AdCampaignsClient:
             title=title,
             account_id=account_id,
             allows_optimizations=allows_optimizations,
+            bid_type=bid_type,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,
@@ -376,6 +383,7 @@ class AdCampaignsClient:
         id: str,
         *,
         allows_optimizations: typing.Optional[bool] = OMIT,
+        bid_type: typing.Optional[UpdateAdCampaignsRequestBidType] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[UpdateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -401,6 +409,9 @@ class AdCampaignsClient:
         allows_optimizations : typing.Optional[bool]
             Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 
+        bid_type : typing.Optional[UpdateAdCampaignsRequestBidType]
+            How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+
         budget_amount : typing.Optional[float]
             The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
 
@@ -420,7 +431,7 @@ class AdCampaignsClient:
             Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 
         desired_cost_per_result : typing.Optional[float]
-            The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
+            The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
 
         ends_at : typing.Optional[str]
             When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -461,6 +472,7 @@ class AdCampaignsClient:
         _response = self._raw_client.update(
             id,
             allows_optimizations=allows_optimizations,
+            bid_type=bid_type,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,
@@ -764,6 +776,7 @@ class AsyncAdCampaignsClient:
         title: str,
         account_id: typing.Optional[str] = OMIT,
         allows_optimizations: typing.Optional[bool] = OMIT,
+        bid_type: typing.Optional[CreateAdCampaignsRequestBidType] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[CreateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -793,6 +806,9 @@ class AsyncAdCampaignsClient:
         allows_optimizations : typing.Optional[bool]
             Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 
+        bid_type : typing.Optional[CreateAdCampaignsRequestBidType]
+            How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+
         budget_amount : typing.Optional[float]
             The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
 
@@ -812,7 +828,7 @@ class AsyncAdCampaignsClient:
             Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 
         desired_cost_per_result : typing.Optional[float]
-            The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
+            The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
 
         ends_at : typing.Optional[str]
             When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -858,6 +874,7 @@ class AsyncAdCampaignsClient:
             title=title,
             account_id=account_id,
             allows_optimizations=allows_optimizations,
+            bid_type=bid_type,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,
@@ -989,6 +1006,7 @@ class AsyncAdCampaignsClient:
         id: str,
         *,
         allows_optimizations: typing.Optional[bool] = OMIT,
+        bid_type: typing.Optional[UpdateAdCampaignsRequestBidType] = OMIT,
         budget_amount: typing.Optional[float] = OMIT,
         budget_amount_local: typing.Optional[float] = OMIT,
         budget_optimization: typing.Optional[UpdateAdCampaignsRequestBudgetOptimization] = OMIT,
@@ -1014,6 +1032,9 @@ class AsyncAdCampaignsClient:
         allows_optimizations : typing.Optional[bool]
             Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 
+        bid_type : typing.Optional[UpdateAdCampaignsRequestBidType]
+            How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+
         budget_amount : typing.Optional[float]
             The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
 
@@ -1033,7 +1054,7 @@ class AsyncAdCampaignsClient:
             Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 
         desired_cost_per_result : typing.Optional[float]
-            The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
+            The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
 
         ends_at : typing.Optional[str]
             When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -1082,6 +1103,7 @@ class AsyncAdCampaignsClient:
         _response = await self._raw_client.update(
             id,
             allows_optimizations=allows_optimizations,
+            bid_type=bid_type,
             budget_amount=budget_amount,
             budget_amount_local=budget_amount_local,
             budget_optimization=budget_optimization,

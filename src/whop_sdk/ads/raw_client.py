@@ -38,7 +38,9 @@ from .types.list_ads_request_status import ListAdsRequestStatus
 from .types.list_ads_response import ListAdsResponse
 from .types.report_issues_ads_request_issues_item import ReportIssuesAdsRequestIssuesItem
 from .types.report_issues_ads_response import ReportIssuesAdsResponse
+from .types.report_stats_ads_request_bid_cap import ReportStatsAdsRequestBidCap
 from .types.report_stats_ads_request_breakdowns_item import ReportStatsAdsRequestBreakdownsItem
+from .types.report_stats_ads_request_cost_cap import ReportStatsAdsRequestCostCap
 from .types.report_stats_ads_request_impressions import ReportStatsAdsRequestImpressions
 from .types.report_stats_ads_request_spend import ReportStatsAdsRequestSpend
 from .types.retrieve_ads_request_attribution_model import RetrieveAdsRequestAttributionModel
@@ -185,7 +187,9 @@ class RawAdsClient:
         ad_id: str,
         hour_started_at: dt.datetime,
         spend: ReportStatsAdsRequestSpend,
+        bid_cap: typing.Optional[ReportStatsAdsRequestBidCap] = OMIT,
         breakdowns: typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]] = OMIT,
+        cost_cap: typing.Optional[ReportStatsAdsRequestCostCap] = OMIT,
         impressions: typing.Optional[ReportStatsAdsRequestImpressions] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AdStat]:
@@ -203,8 +207,14 @@ class RawAdsClient:
         spend : ReportStatsAdsRequestSpend
             The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
 
+        bid_cap : typing.Optional[ReportStatsAdsRequestBidCap]
+            The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
+
         breakdowns : typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]]
             The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
+
+        cost_cap : typing.Optional[ReportStatsAdsRequestCostCap]
+            The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
 
         impressions : typing.Optional[ReportStatsAdsRequestImpressions]
             The ad's impressions in the hour so far. Zero when left out.
@@ -223,10 +233,16 @@ class RawAdsClient:
             method="POST",
             json={
                 "ad_id": ad_id,
+                "bid_cap": convert_and_respect_annotation_metadata(
+                    object_=bid_cap, annotation=typing.Optional[ReportStatsAdsRequestBidCap], direction="write"
+                ),
                 "breakdowns": convert_and_respect_annotation_metadata(
                     object_=breakdowns,
                     annotation=typing.Sequence[ReportStatsAdsRequestBreakdownsItem],
                     direction="write",
+                ),
+                "cost_cap": convert_and_respect_annotation_metadata(
+                    object_=cost_cap, annotation=typing.Optional[ReportStatsAdsRequestCostCap], direction="write"
                 ),
                 "hour_started_at": hour_started_at,
                 "impressions": convert_and_respect_annotation_metadata(
@@ -1500,7 +1516,9 @@ class AsyncRawAdsClient:
         ad_id: str,
         hour_started_at: dt.datetime,
         spend: ReportStatsAdsRequestSpend,
+        bid_cap: typing.Optional[ReportStatsAdsRequestBidCap] = OMIT,
         breakdowns: typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]] = OMIT,
+        cost_cap: typing.Optional[ReportStatsAdsRequestCostCap] = OMIT,
         impressions: typing.Optional[ReportStatsAdsRequestImpressions] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AdStat]:
@@ -1518,8 +1536,14 @@ class AsyncRawAdsClient:
         spend : ReportStatsAdsRequestSpend
             The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
 
+        bid_cap : typing.Optional[ReportStatsAdsRequestBidCap]
+            The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
+
         breakdowns : typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]]
             The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
+
+        cost_cap : typing.Optional[ReportStatsAdsRequestCostCap]
+            The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
 
         impressions : typing.Optional[ReportStatsAdsRequestImpressions]
             The ad's impressions in the hour so far. Zero when left out.
@@ -1538,10 +1562,16 @@ class AsyncRawAdsClient:
             method="POST",
             json={
                 "ad_id": ad_id,
+                "bid_cap": convert_and_respect_annotation_metadata(
+                    object_=bid_cap, annotation=typing.Optional[ReportStatsAdsRequestBidCap], direction="write"
+                ),
                 "breakdowns": convert_and_respect_annotation_metadata(
                     object_=breakdowns,
                     annotation=typing.Sequence[ReportStatsAdsRequestBreakdownsItem],
                     direction="write",
+                ),
+                "cost_cap": convert_and_respect_annotation_metadata(
+                    object_=cost_cap, annotation=typing.Optional[ReportStatsAdsRequestCostCap], direction="write"
                 ),
                 "hour_started_at": hour_started_at,
                 "impressions": convert_and_respect_annotation_metadata(

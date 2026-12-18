@@ -2190,6 +2190,14 @@ client.ad_campaigns.create(
 <dl>
 <dd>
 
+**bid_type:** `typing.Optional[CreateAdCampaignsRequestBidType]` — How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **budget_amount:** `typing.Optional[float]` — The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
     
 </dd>
@@ -2238,7 +2246,7 @@ client.ad_campaigns.create(
 <dl>
 <dd>
 
-**desired_cost_per_result:** `typing.Optional[float]` — The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
+**desired_cost_per_result:** `typing.Optional[float]` — The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
     
 </dd>
 </dl>
@@ -2529,6 +2537,14 @@ client.ad_campaigns.update(
 <dl>
 <dd>
 
+**bid_type:** `typing.Optional[UpdateAdCampaignsRequestBidType]` — How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **budget_amount:** `typing.Optional[float]` — The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
     
 </dd>
@@ -2577,7 +2593,7 @@ client.ad_campaigns.update(
 <dl>
 <dd>
 
-**desired_cost_per_result:** `typing.Optional[float]` — The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
+**desired_cost_per_result:** `typing.Optional[float]` — The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
     
 </dd>
 </dl>
@@ -4171,7 +4187,23 @@ client.ads.report_stats(
 <dl>
 <dd>
 
+**bid_cap:** `typing.Optional[ReportStatsAdsRequestBidCap]` — The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **breakdowns:** `typing.Optional[typing.List[ReportStatsAdsRequestBreakdownsItem]]` — The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cost_cap:** `typing.Optional[ReportStatsAdsRequestCostCap]` — The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
     
 </dd>
 </dl>

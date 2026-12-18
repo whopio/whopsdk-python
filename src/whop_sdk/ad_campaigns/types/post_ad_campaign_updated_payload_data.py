@@ -8,6 +8,7 @@ from ...types.ad_group_delivery_schedule import AdGroupDeliverySchedule
 from ...types.ad_platform_issue import AdPlatformIssue
 from ...types.ads_certification import AdsCertification
 from ...types.storefront_account import StorefrontAccount
+from .post_ad_campaign_updated_payload_data_bid_type import PostAdCampaignUpdatedPayloadDataBidType
 from .post_ad_campaign_updated_payload_data_budget_optimization import (
     PostAdCampaignUpdatedPayloadDataBudgetOptimization,
 )
@@ -31,6 +32,11 @@ class PostAdCampaignUpdatedPayloadData(UniversalBaseModel):
     allows_optimizations: bool = pydantic.Field()
     """
     Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
+    """
+
+    bid_type: typing.Optional[PostAdCampaignUpdatedPayloadDataBidType] = pydantic.Field(default=None)
+    """
+    How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
     """
 
     budget_amount: typing.Optional[float] = pydantic.Field(default=None)
@@ -82,7 +88,7 @@ class PostAdCampaignUpdatedPayloadData(UniversalBaseModel):
 
     desired_cost_per_result: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
+    The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
     """
 
     ends_at: typing.Optional[str] = pydantic.Field(default=None)

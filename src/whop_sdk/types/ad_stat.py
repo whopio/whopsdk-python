@@ -24,10 +24,20 @@ class AdStat(UniversalBaseModel):
     The ad's ID, prefixed `ad_`, as sent.
     """
 
+    bid_cap: typing.Optional[Money] = pydantic.Field(default=None)
+    """
+    The bid cap the runner last reported for the ad. `null` when it reported none.
+    """
+
     breakdowns: typing.List[AdStatBreakdown]
     clicks: int = pydantic.Field()
     """
     Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
+    """
+
+    cost_cap: typing.Optional[Money] = pydantic.Field(default=None)
+    """
+    The cost cap the runner last reported for the ad. `null` when it reported none.
     """
 
     hour_started_at: str = pydantic.Field()
