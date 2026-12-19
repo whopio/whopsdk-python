@@ -3349,6 +3349,7 @@ src/whop_sdk/types/financing_access_change_object.py
 src/whop_sdk/types/financing_access_change_provider.py
 src/whop_sdk/types/financing_access_change_reason.py
 src/whop_sdk/types/financing_application.py
+src/whop_sdk/types/financing_application_also_applied_for_item.py
 src/whop_sdk/types/financing_application_status.py
 src/whop_sdk/types/financing_provider.py
 src/whop_sdk/types/financing_provider_action.py

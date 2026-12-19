@@ -699,6 +699,7 @@ if typing.TYPE_CHECKING:
     from .financing_access_change_provider import FinancingAccessChangeProvider
     from .financing_access_change_reason import FinancingAccessChangeReason
     from .financing_application import FinancingApplication
+    from .financing_application_also_applied_for_item import FinancingApplicationAlsoAppliedForItem
     from .financing_application_status import FinancingApplicationStatus
     from .financing_provider import FinancingProvider
     from .financing_provider_action import FinancingProviderAction
@@ -2318,6 +2319,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FinancingAccessChangeProvider": ".financing_access_change_provider",
     "FinancingAccessChangeReason": ".financing_access_change_reason",
     "FinancingApplication": ".financing_application",
+    "FinancingApplicationAlsoAppliedForItem": ".financing_application_also_applied_for_item",
     "FinancingApplicationStatus": ".financing_application_status",
     "FinancingProvider": ".financing_provider",
     "FinancingProviderAction": ".financing_provider_action",
@@ -3943,6 +3945,7 @@ __all__ = [
     "FinancingAccessChangeProvider",
     "FinancingAccessChangeReason",
     "FinancingApplication",
+    "FinancingApplicationAlsoAppliedForItem",
     "FinancingApplicationStatus",
     "FinancingProvider",
     "FinancingProviderAction",

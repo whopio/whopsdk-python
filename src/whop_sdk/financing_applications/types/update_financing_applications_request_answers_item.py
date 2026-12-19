@@ -15,7 +15,7 @@ class UpdateFinancingApplicationsRequestAnswersItem(UniversalBaseModel):
 
     money: typing.Optional[UpdateFinancingApplicationsRequestAnswersItemMoney] = pydantic.Field(default=None)
     """
-    Price answer, such as `max_product_price`. `null` clears the price.
+    Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
     """
 
     requirement_id: str = pydantic.Field()

@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .financing_application_also_applied_for_item import FinancingApplicationAlsoAppliedForItem
 from .financing_application_status import FinancingApplicationStatus
 from .financing_requirement import FinancingRequirement
 from .financing_terms import FinancingTerms
@@ -15,6 +16,7 @@ class FinancingApplication(UniversalBaseModel):
     The ID of the merchant account applying for payment financing, starting with biz_.
     """
 
+    also_applied_for: typing.Optional[typing.List[FinancingApplicationAlsoAppliedForItem]] = None
     created_at: str = pydantic.Field()
     """
     When the application was created, as an ISO 8601 timestamp.

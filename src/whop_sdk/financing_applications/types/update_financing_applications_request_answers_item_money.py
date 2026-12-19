@@ -11,7 +11,7 @@ from .update_financing_applications_request_answers_item_money_currency import (
 
 class UpdateFinancingApplicationsRequestAnswersItemMoney(UniversalBaseModel):
     """
-    Price answer, such as `max_product_price`. `null` clears the price.
+    Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
     """
 
     amount: str = pydantic.Field()
