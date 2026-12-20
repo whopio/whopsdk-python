@@ -278,6 +278,7 @@ class RawProductsClient:
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
         tax_category: typing.Optional[CreateProductsRequestTaxCategory] = OMIT,
+        transferable: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -350,6 +351,9 @@ class RawProductsClient:
         tax_category : typing.Optional[CreateProductsRequestTaxCategory]
             Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`.
 
+        transferable : typing.Optional[bool]
+            Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
@@ -396,6 +400,7 @@ class RawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "tax_category": tax_category,
                 "title": title,
+                "transferable": transferable,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
                     object_=weight, annotation=typing.Optional[CreateProductsRequestWeight], direction="write"
@@ -593,6 +598,7 @@ class RawProductsClient:
         send_welcome_message: typing.Optional[bool] = OMIT,
         tax_category: typing.Optional[UpdateProductsRequestTaxCategory] = OMIT,
         title: typing.Optional[str] = OMIT,
+        transferable: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -638,6 +644,9 @@ class RawProductsClient:
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
 
+        transferable : typing.Optional[bool]
+            Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
@@ -678,6 +687,7 @@ class RawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "tax_category": tax_category,
                 "title": title,
+                "transferable": transferable,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
                     object_=weight, annotation=typing.Optional[UpdateProductsRequestWeight], direction="write"
@@ -1142,6 +1152,7 @@ class AsyncRawProductsClient:
         route: typing.Optional[str] = OMIT,
         send_welcome_message: typing.Optional[bool] = OMIT,
         tax_category: typing.Optional[CreateProductsRequestTaxCategory] = OMIT,
+        transferable: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[CreateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1214,6 +1225,9 @@ class AsyncRawProductsClient:
         tax_category : typing.Optional[CreateProductsRequestTaxCategory]
             Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`.
 
+        transferable : typing.Optional[bool]
+            Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
@@ -1260,6 +1274,7 @@ class AsyncRawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "tax_category": tax_category,
                 "title": title,
+                "transferable": transferable,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
                     object_=weight, annotation=typing.Optional[CreateProductsRequestWeight], direction="write"
@@ -1459,6 +1474,7 @@ class AsyncRawProductsClient:
         send_welcome_message: typing.Optional[bool] = OMIT,
         tax_category: typing.Optional[UpdateProductsRequestTaxCategory] = OMIT,
         title: typing.Optional[str] = OMIT,
+        transferable: typing.Optional[bool] = OMIT,
         visibility: typing.Optional[str] = OMIT,
         weight: typing.Optional[UpdateProductsRequestWeight] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1504,6 +1520,9 @@ class AsyncRawProductsClient:
         title : typing.Optional[str]
             The display name of the product. Maximum 80 characters.
 
+        transferable : typing.Optional[bool]
+            Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+
         visibility : typing.Optional[str]
             Whether the product is visible to customers.
 
@@ -1544,6 +1563,7 @@ class AsyncRawProductsClient:
                 "send_welcome_message": send_welcome_message,
                 "tax_category": tax_category,
                 "title": title,
+                "transferable": transferable,
                 "visibility": visibility,
                 "weight": convert_and_respect_annotation_metadata(
                     object_=weight, annotation=typing.Optional[UpdateProductsRequestWeight], direction="write"

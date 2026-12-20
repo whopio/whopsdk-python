@@ -180,6 +180,11 @@ class Product(UniversalBaseModel):
     Product display name shown to customers.
     """
 
+    transferable: bool = pydantic.Field()
+    """
+    Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+    """
+
     updated_at: str = pydantic.Field()
     """
     When the product was last updated, as an ISO 8601 timestamp.
