@@ -113,7 +113,7 @@ class ExportsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Export:
         """
-        Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet.
+        Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`.
 
         Parameters
         ----------
@@ -305,7 +305,7 @@ class AsyncExportsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Export:
         """
-        Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet.
+        Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`.
 
         Parameters
         ----------
