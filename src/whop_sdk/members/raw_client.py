@@ -47,6 +47,14 @@ class RawMembersClient:
         access_level: typing.Optional[ListMembersRequestAccessLevel] = None,
         status: typing.Optional[ListMembersRequestStatus] = None,
         user_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        countries: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        states: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        cities: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        time_zone: typing.Optional[str] = None,
+        locale: typing.Optional[str] = None,
+        usd_total_spent: typing.Optional[float] = None,
+        usd_total_spent_min: typing.Optional[float] = None,
+        usd_total_spent_max: typing.Optional[float] = None,
         most_recent_actions: typing.Optional[
             typing.Union[
                 ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]
@@ -74,7 +82,7 @@ class RawMembersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[Member, ListMembersResponse]:
         """
-        Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+        Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
 
         Parameters
         ----------
@@ -89,6 +97,30 @@ class RawMembersClient:
 
         user_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only return members whose users match these `user_` identifiers.
+
+        countries : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+
+        states : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Match any of these state or region codes. Use `countries` to narrow the match.
+
+        cities : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+
+        time_zone : typing.Optional[str]
+            Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+
+        locale : typing.Optional[str]
+            Match the user's saved Whop language code, such as `es` for Spanish.
+
+        usd_total_spent : typing.Optional[float]
+            Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+
+        usd_total_spent_min : typing.Optional[float]
+            Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+
+        usd_total_spent_max : typing.Optional[float]
+            Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
 
         most_recent_actions : typing.Optional[typing.Union[ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]]]
             Only return members whose `most_recent_action` is one of these values.
@@ -167,6 +199,14 @@ class RawMembersClient:
                 "access_level": access_level,
                 "status": status,
                 "user_ids": user_ids,
+                "countries": countries,
+                "states": states,
+                "cities": cities,
+                "time_zone": time_zone,
+                "locale": locale,
+                "usd_total_spent": usd_total_spent,
+                "usd_total_spent_min": usd_total_spent_min,
+                "usd_total_spent_max": usd_total_spent_max,
                 "most_recent_actions": most_recent_actions,
                 "membership_status": membership_status,
                 "product_ids": product_ids,
@@ -210,6 +250,14 @@ class RawMembersClient:
                         access_level=access_level,
                         status=status,
                         user_ids=user_ids,
+                        countries=countries,
+                        states=states,
+                        cities=cities,
+                        time_zone=time_zone,
+                        locale=locale,
+                        usd_total_spent=usd_total_spent,
+                        usd_total_spent_min=usd_total_spent_min,
+                        usd_total_spent_max=usd_total_spent_max,
                         most_recent_actions=most_recent_actions,
                         membership_status=membership_status,
                         product_ids=product_ids,
@@ -889,6 +937,14 @@ class AsyncRawMembersClient:
         access_level: typing.Optional[ListMembersRequestAccessLevel] = None,
         status: typing.Optional[ListMembersRequestStatus] = None,
         user_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        countries: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        states: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        cities: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        time_zone: typing.Optional[str] = None,
+        locale: typing.Optional[str] = None,
+        usd_total_spent: typing.Optional[float] = None,
+        usd_total_spent_min: typing.Optional[float] = None,
+        usd_total_spent_max: typing.Optional[float] = None,
         most_recent_actions: typing.Optional[
             typing.Union[
                 ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]
@@ -916,7 +972,7 @@ class AsyncRawMembersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[Member, ListMembersResponse]:
         """
-        Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+        Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
 
         Parameters
         ----------
@@ -931,6 +987,30 @@ class AsyncRawMembersClient:
 
         user_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Only return members whose users match these `user_` identifiers.
+
+        countries : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+
+        states : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Match any of these state or region codes. Use `countries` to narrow the match.
+
+        cities : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+
+        time_zone : typing.Optional[str]
+            Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+
+        locale : typing.Optional[str]
+            Match the user's saved Whop language code, such as `es` for Spanish.
+
+        usd_total_spent : typing.Optional[float]
+            Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+
+        usd_total_spent_min : typing.Optional[float]
+            Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+
+        usd_total_spent_max : typing.Optional[float]
+            Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
 
         most_recent_actions : typing.Optional[typing.Union[ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]]]
             Only return members whose `most_recent_action` is one of these values.
@@ -1009,6 +1089,14 @@ class AsyncRawMembersClient:
                 "access_level": access_level,
                 "status": status,
                 "user_ids": user_ids,
+                "countries": countries,
+                "states": states,
+                "cities": cities,
+                "time_zone": time_zone,
+                "locale": locale,
+                "usd_total_spent": usd_total_spent,
+                "usd_total_spent_min": usd_total_spent_min,
+                "usd_total_spent_max": usd_total_spent_max,
                 "most_recent_actions": most_recent_actions,
                 "membership_status": membership_status,
                 "product_ids": product_ids,
@@ -1054,6 +1142,14 @@ class AsyncRawMembersClient:
                             access_level=access_level,
                             status=status,
                             user_ids=user_ids,
+                            countries=countries,
+                            states=states,
+                            cities=cities,
+                            time_zone=time_zone,
+                            locale=locale,
+                            usd_total_spent=usd_total_spent,
+                            usd_total_spent_min=usd_total_spent_min,
+                            usd_total_spent_max=usd_total_spent_max,
                             most_recent_actions=most_recent_actions,
                             membership_status=membership_status,
                             product_ids=product_ids,

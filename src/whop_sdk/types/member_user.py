@@ -25,6 +25,11 @@ class MemberUser(UniversalBaseModel):
     User ID, prefixed `user_`.
     """
 
+    locale: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The user's saved Whop language code, such as `es`. `null` when unset. Omitted in webhooks and without `member:basic:read` on the account.
+    """
+
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
     Display name.
@@ -38,6 +43,11 @@ class MemberUser(UniversalBaseModel):
     state: typing.Optional[str] = pydantic.Field(default=None)
     """
     The user's state or region code, like `CA`, derived from their IP address. `null` when unknown or the user turned off location sharing.
+    """
+
+    time_zone: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The user's IP-based IANA time zone, such as `America/Costa_Rica`. `null` when unknown or the user hides their location. Omitted in webhooks and without `member:basic:read` on the account.
     """
 
     username: str = pydantic.Field()
