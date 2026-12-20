@@ -26,9 +26,7 @@ from .account_recommended_action import AccountRecommendedAction
 from .account_required_action import AccountRequiredAction
 from .account_social_link import AccountSocialLink
 from .account_store_page_config import AccountStorePageConfig
-from .account_tax_identifier import AccountTaxIdentifier
-from .account_tax_remitted_by import AccountTaxRemittedBy
-from .account_tax_type import AccountTaxType
+from .account_tax import AccountTax
 from .account_three_ds_level import AccountThreeDsLevel
 from .account_wallet import AccountWallet
 from .checkout_session_payment_method_configuration import CheckoutSessionPaymentMethodConfiguration
@@ -90,11 +88,6 @@ class Account(UniversalBaseModel):
     cards: typing.Optional[AccountCards] = pydantic.Field(default=None)
     """
     Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
-    """
-
-    collect_vat_id: bool = pydantic.Field()
-    """
-    The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
     """
 
     company_formation: AccountCompanyFormation = pydantic.Field()
@@ -271,11 +264,6 @@ class Account(UniversalBaseModel):
     The account's privacy policy document, or `null` if they have not published one.
     """
 
-    product_tax_code: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
-    """
-    Default tax code for the account's products. `null` when the account has no default tax code.
-    """
-
     published_reviews_count: int = pydantic.Field()
     """
     Published customer reviews across this account's products.
@@ -365,16 +353,9 @@ class Account(UniversalBaseModel):
     Target audience for this account.
     """
 
-    tax_collection_enabled_states: typing.List[str]
-    tax_identifiers: typing.List[AccountTaxIdentifier]
-    tax_remitted_by: typing.Optional[AccountTaxRemittedBy] = pydantic.Field(default=None)
+    tax: AccountTax = pydantic.Field()
     """
-    Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet.
-    """
-
-    tax_type: typing.Optional[AccountTaxType] = pydantic.Field(default=None)
-    """
-    How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection.
+    Tax settings and registrations for this account.
     """
 
     terms_of_service: typing.Optional[File] = pydantic.Field(default=None)

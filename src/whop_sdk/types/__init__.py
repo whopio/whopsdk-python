@@ -47,6 +47,8 @@ if typing.TYPE_CHECKING:
     from .account_covered_payout_fees import AccountCoveredPayoutFees
     from .account_customer_tracking import AccountCustomerTracking
     from .account_customer_tracking_button_text_color import AccountCustomerTrackingButtonTextColor
+    from .account_default_product_tax_code import AccountDefaultProductTaxCode
+    from .account_default_product_tax_code_product_type import AccountDefaultProductTaxCodeProductType
     from .account_dispute_alert_auto_refund_control import AccountDisputeAlertAutoRefundControl
     from .account_dispute_insurance import AccountDisputeInsurance
     from .account_dispute_insurance_status import AccountDisputeInsuranceStatus
@@ -120,13 +122,15 @@ if typing.TYPE_CHECKING:
     from .account_subaccount_fee_mode_mode import AccountSubaccountFeeModeMode
     from .account_subaccount_fee_mode_unadjustable_reason import AccountSubaccountFeeModeUnadjustableReason
     from .account_summary import AccountSummary
-    from .account_tax_identifier import AccountTaxIdentifier
-    from .account_tax_identifier_tax_id_type import AccountTaxIdentifierTaxIdType
+    from .account_tax import AccountTax
+    from .account_tax_price_behavior import AccountTaxPriceBehavior
+    from .account_tax_registration import AccountTaxRegistration
+    from .account_tax_registration_type import AccountTaxRegistrationType
     from .account_tax_remitted_by import AccountTaxRemittedBy
-    from .account_tax_type import AccountTaxType
     from .account_tax_validation import AccountTaxValidation
     from .account_tax_validation_reason import AccountTaxValidationReason
     from .account_tax_validation_status import AccountTaxValidationStatus
+    from .account_tax_vat_registration_status import AccountTaxVatRegistrationStatus
     from .account_three_ds_level import AccountThreeDsLevel
     from .account_wallet import AccountWallet
     from .account_wallet_network import AccountWalletNetwork
@@ -1687,6 +1691,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountCoveredPayoutFees": ".account_covered_payout_fees",
     "AccountCustomerTracking": ".account_customer_tracking",
     "AccountCustomerTrackingButtonTextColor": ".account_customer_tracking_button_text_color",
+    "AccountDefaultProductTaxCode": ".account_default_product_tax_code",
+    "AccountDefaultProductTaxCodeProductType": ".account_default_product_tax_code_product_type",
     "AccountDisputeAlertAutoRefundControl": ".account_dispute_alert_auto_refund_control",
     "AccountDisputeInsurance": ".account_dispute_insurance",
     "AccountDisputeInsuranceStatus": ".account_dispute_insurance_status",
@@ -1758,13 +1764,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountSubaccountFeeModeMode": ".account_subaccount_fee_mode_mode",
     "AccountSubaccountFeeModeUnadjustableReason": ".account_subaccount_fee_mode_unadjustable_reason",
     "AccountSummary": ".account_summary",
-    "AccountTaxIdentifier": ".account_tax_identifier",
-    "AccountTaxIdentifierTaxIdType": ".account_tax_identifier_tax_id_type",
+    "AccountTax": ".account_tax",
+    "AccountTaxPriceBehavior": ".account_tax_price_behavior",
+    "AccountTaxRegistration": ".account_tax_registration",
+    "AccountTaxRegistrationType": ".account_tax_registration_type",
     "AccountTaxRemittedBy": ".account_tax_remitted_by",
-    "AccountTaxType": ".account_tax_type",
     "AccountTaxValidation": ".account_tax_validation",
     "AccountTaxValidationReason": ".account_tax_validation_reason",
     "AccountTaxValidationStatus": ".account_tax_validation_status",
+    "AccountTaxVatRegistrationStatus": ".account_tax_vat_registration_status",
     "AccountThreeDsLevel": ".account_three_ds_level",
     "AccountWallet": ".account_wallet",
     "AccountWalletNetwork": ".account_wallet_network",
@@ -3315,6 +3323,8 @@ __all__ = [
     "AccountCoveredPayoutFees",
     "AccountCustomerTracking",
     "AccountCustomerTrackingButtonTextColor",
+    "AccountDefaultProductTaxCode",
+    "AccountDefaultProductTaxCodeProductType",
     "AccountDisputeAlertAutoRefundControl",
     "AccountDisputeInsurance",
     "AccountDisputeInsuranceStatus",
@@ -3386,13 +3396,15 @@ __all__ = [
     "AccountSubaccountFeeModeMode",
     "AccountSubaccountFeeModeUnadjustableReason",
     "AccountSummary",
-    "AccountTaxIdentifier",
-    "AccountTaxIdentifierTaxIdType",
+    "AccountTax",
+    "AccountTaxPriceBehavior",
+    "AccountTaxRegistration",
+    "AccountTaxRegistrationType",
     "AccountTaxRemittedBy",
-    "AccountTaxType",
     "AccountTaxValidation",
     "AccountTaxValidationReason",
     "AccountTaxValidationStatus",
+    "AccountTaxVatRegistrationStatus",
     "AccountThreeDsLevel",
     "AccountWallet",
     "AccountWalletNetwork",

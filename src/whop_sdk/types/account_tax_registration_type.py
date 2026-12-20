@@ -2,7 +2,7 @@
 
 import typing
 
-AccountTaxIdentifierTaxIdType = typing.Union[
+AccountTaxRegistrationType = typing.Union[
     typing.Literal[
         "ad_nrt",
         "ao_tin",

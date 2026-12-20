@@ -4,27 +4,24 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .account_tax_identifier_tax_id_type import AccountTaxIdentifierTaxIdType
-from .account_tax_validation import AccountTaxValidation
+from .account_default_product_tax_code_product_type import AccountDefaultProductTaxCodeProductType
 
 
-class AccountTaxIdentifier(UniversalBaseModel):
+class AccountDefaultProductTaxCode(UniversalBaseModel):
     id: str = pydantic.Field()
     """
-    Tax identifier ID.
+    Product tax code ID, prefixed `ptc_`.
     """
 
-    tax_id_type: AccountTaxIdentifierTaxIdType = pydantic.Field()
+    name: str = pydantic.Field()
     """
-    Tax ID type.
-    """
-
-    tax_id_value: str = pydantic.Field()
-    """
-    Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids).
+    Name of the tax code.
     """
 
-    validation: AccountTaxValidation
+    product_type: AccountDefaultProductTaxCodeProductType = pydantic.Field()
+    """
+    Kind of product the tax code applies to.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -2719,6 +2719,8 @@ src/whop_sdk/types/account_company_formation_status.py
 src/whop_sdk/types/account_covered_payout_fees.py
 src/whop_sdk/types/account_customer_tracking.py
 src/whop_sdk/types/account_customer_tracking_button_text_color.py
+src/whop_sdk/types/account_default_product_tax_code.py
+src/whop_sdk/types/account_default_product_tax_code_product_type.py
 src/whop_sdk/types/account_dispute_alert_auto_refund_control.py
 src/whop_sdk/types/account_dispute_insurance.py
 src/whop_sdk/types/account_dispute_insurance_status.py
@@ -2790,13 +2792,15 @@ src/whop_sdk/types/account_subaccount_fee_mode_available_modes_item.py
 src/whop_sdk/types/account_subaccount_fee_mode_mode.py
 src/whop_sdk/types/account_subaccount_fee_mode_unadjustable_reason.py
 src/whop_sdk/types/account_summary.py
-src/whop_sdk/types/account_tax_identifier.py
-src/whop_sdk/types/account_tax_identifier_tax_id_type.py
+src/whop_sdk/types/account_tax.py
+src/whop_sdk/types/account_tax_price_behavior.py
+src/whop_sdk/types/account_tax_registration.py
+src/whop_sdk/types/account_tax_registration_type.py
 src/whop_sdk/types/account_tax_remitted_by.py
-src/whop_sdk/types/account_tax_type.py
 src/whop_sdk/types/account_tax_validation.py
 src/whop_sdk/types/account_tax_validation_reason.py
 src/whop_sdk/types/account_tax_validation_status.py
+src/whop_sdk/types/account_tax_vat_registration_status.py
 src/whop_sdk/types/account_three_ds_level.py
 src/whop_sdk/types/account_wallet.py
 src/whop_sdk/types/account_wallet_network.py
