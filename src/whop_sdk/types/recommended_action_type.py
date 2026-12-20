@@ -46,6 +46,7 @@ RecommendedActionType = typing.Union[
         "make_checkout_onbrand",
         "create_and_launch_ad_campaign",
         "refresh_ad_creative",
+        "change_ad_conversion_event",
     ],
     typing.Any,
 ]
