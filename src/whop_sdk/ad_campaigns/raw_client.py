@@ -14,6 +14,7 @@ from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
+from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
@@ -652,7 +653,7 @@ class RawAdCampaignsClient:
 
     def claim(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[AdCampaign]:
         """
-        Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.
+        Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity, signs the Runner Agreement on Whop, and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.
 
         Parameters
         ----------
@@ -683,6 +684,17 @@ class RawAdCampaignsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 409:
                 raise ConflictError(
                     headers=dict(_response.headers),
@@ -1514,7 +1526,7 @@ class AsyncRawAdCampaignsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[AdCampaign]:
         """
-        Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.
+        Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity, signs the Runner Agreement on Whop, and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.
 
         Parameters
         ----------
@@ -1545,6 +1557,17 @@ class AsyncRawAdCampaignsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 409:
                 raise ConflictError(
                     headers=dict(_response.headers),
