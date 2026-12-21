@@ -29,7 +29,11 @@ class Channel(UniversalBaseModel):
     When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
     """
 
-    experience_id: typing.Optional[str] = None
+    experience_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
+    """
+
     external_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
@@ -37,7 +41,7 @@ class Channel(UniversalBaseModel):
 
     icon: typing.Optional[File] = pydantic.Field(default=None)
     """
-    The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
+    The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
     """
 
     id: str = pydantic.Field()
@@ -48,16 +52,24 @@ class Channel(UniversalBaseModel):
     kind: ChannelKind
     last_message_at: typing.Optional[str] = pydantic.Field(default=None)
     """
-    When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.
+    When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity.
     """
 
     last_message_id: typing.Optional[str] = None
     membership: typing.Optional[ChannelMember] = None
-    moderation: typing.Optional[ChannelModeration] = None
-    name: typing.Optional[str] = None
+    moderation: typing.Optional[ChannelModeration] = pydantic.Field(default=None)
+    """
+    Moderation settings of a community or livestream channel. `null` for private and support channels.
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
+    """
+
     notifications_enabled: bool = pydantic.Field()
     """
-    Whether app notifications are on. Webhooks fire either way.
+    Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.
     """
 
     support: typing.Optional[ChannelSupportState] = None

@@ -2,4 +2,4 @@
 
 import typing
 
-ChannelKind = typing.Union[typing.Literal["private", "community", "support"], typing.Any]
+ChannelKind = typing.Union[typing.Literal["private", "community", "support", "livestream"], typing.Any]

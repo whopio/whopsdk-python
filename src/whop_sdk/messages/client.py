@@ -74,7 +74,7 @@ class MessagesClient:
         Parameters
         ----------
         channel_id : str
-            Filter by public channel ID. An experience ID is also accepted for experience chat.
+            Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
 
         replying_to_message_id : typing.Optional[str]
             Return replies to this message.
@@ -196,7 +196,7 @@ class MessagesClient:
         Parameters
         ----------
         channel_id : str
-            Public channel ID, or an experience ID for experience chat.
+            Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.
 
         content : str
             Markdown content. May be empty when the message contains media or a poll.
@@ -808,7 +808,7 @@ class AsyncMessagesClient:
         Parameters
         ----------
         channel_id : str
-            Filter by public channel ID. An experience ID is also accepted for experience chat.
+            Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
 
         replying_to_message_id : typing.Optional[str]
             Return replies to this message.
@@ -939,7 +939,7 @@ class AsyncMessagesClient:
         Parameters
         ----------
         channel_id : str
-            Public channel ID, or an experience ID for experience chat.
+            Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.
 
         content : str
             Markdown content. May be empty when the message contains media or a poll.

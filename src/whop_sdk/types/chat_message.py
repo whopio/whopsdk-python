@@ -24,7 +24,7 @@ class ChatMessage(UniversalBaseModel):
     author: typing.Optional[UserSummary] = None
     author_is_team_member: bool = pydantic.Field()
     """
-    `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages.
+    `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels.
     """
 
     author_user_id: typing.Optional[str] = None
@@ -97,7 +97,7 @@ class ChatMessage(UniversalBaseModel):
 
     view_count: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Experience view count. `null` for DM-backed channels.
+    Experience view count. `null` for private, support, and livestream channels.
     """
 
     if IS_PYDANTIC_V2:

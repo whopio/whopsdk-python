@@ -15698,7 +15698,7 @@ client.channels.create(
 <dl>
 <dd>
 
-Retrieve a channel.
+Retrieve a channel. Pass a livestream ID, prefixed `lfeed_`, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
 </dd>
 </dl>
 </dd>
@@ -33430,7 +33430,7 @@ client.messages.list(
 <dl>
 <dd>
 
-**channel_id:** `str` — Filter by public channel ID. An experience ID is also accepted for experience chat.
+**channel_id:** `str` — Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
     
 </dd>
 </dl>
@@ -33640,7 +33640,7 @@ client.messages.create(
 <dl>
 <dd>
 
-**channel_id:** `str` — Public channel ID, or an experience ID for experience chat.
+**channel_id:** `str` — Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.
     
 </dd>
 </dl>
