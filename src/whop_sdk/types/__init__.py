@@ -571,6 +571,8 @@ if typing.TYPE_CHECKING:
     from .domain_pixel import DomainPixel
     from .domain_pixel_audit import DomainPixelAudit
     from .domain_pixel_audit_fix import DomainPixelAuditFix
+    from .domain_pixel_audit_fix_action import DomainPixelAuditFixAction
+    from .domain_pixel_audit_fix_action_type import DomainPixelAuditFixActionType
     from .domain_pixel_audit_recording import DomainPixelAuditRecording
     from .domain_pixel_audit_status import DomainPixelAuditStatus
     from .domain_pixel_audit_verdict import DomainPixelAuditVerdict
@@ -2199,6 +2201,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DomainPixel": ".domain_pixel",
     "DomainPixelAudit": ".domain_pixel_audit",
     "DomainPixelAuditFix": ".domain_pixel_audit_fix",
+    "DomainPixelAuditFixAction": ".domain_pixel_audit_fix_action",
+    "DomainPixelAuditFixActionType": ".domain_pixel_audit_fix_action_type",
     "DomainPixelAuditRecording": ".domain_pixel_audit_recording",
     "DomainPixelAuditStatus": ".domain_pixel_audit_status",
     "DomainPixelAuditVerdict": ".domain_pixel_audit_verdict",
@@ -3831,6 +3835,8 @@ __all__ = [
     "DomainPixel",
     "DomainPixelAudit",
     "DomainPixelAuditFix",
+    "DomainPixelAuditFixAction",
+    "DomainPixelAuditFixActionType",
     "DomainPixelAuditRecording",
     "DomainPixelAuditStatus",
     "DomainPixelAuditVerdict",
