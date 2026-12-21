@@ -194,7 +194,7 @@ class RawAdsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AdStat]:
         """
-        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. The spend is recorded and credited as sent, with no markup added. Send it with any markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
+        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
 
         Parameters
         ----------
@@ -205,7 +205,7 @@ class RawAdsClient:
             Start of the hour, on the hour, for an hour that has already started.
 
         spend : ReportStatsAdsRequestSpend
-            The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+            Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
 
         bid_cap : typing.Optional[ReportStatsAdsRequestBidCap]
             The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
@@ -1523,7 +1523,7 @@ class AsyncRawAdsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AdStat]:
         """
-        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. The spend is recorded and credited as sent, with no markup added. Send it with any markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
+        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
 
         Parameters
         ----------
@@ -1534,7 +1534,7 @@ class AsyncRawAdsClient:
             Start of the hour, on the hour, for an hour that has already started.
 
         spend : ReportStatsAdsRequestSpend
-            The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+            Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
 
         bid_cap : typing.Optional[ReportStatsAdsRequestBidCap]
             The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
