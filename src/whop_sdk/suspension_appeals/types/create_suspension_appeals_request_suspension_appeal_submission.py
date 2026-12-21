@@ -40,7 +40,7 @@ class CreateSuspensionAppealsRequestSuspensionAppealSubmission(UniversalBaseMode
 
     evidence_file_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Private file IDs uploaded by the caller, at most 10 MB each.
+    Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts.
     """
 
     evidence_links: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
@@ -52,7 +52,7 @@ class CreateSuspensionAppealsRequestSuspensionAppealSubmission(UniversalBaseMode
         pydantic.Field(default=None)
     )
     """
-    Optional fulfillment proofs for receipts returned by the context. May be empty.
+    Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them.
     """
 
     video_file_id: typing.Optional[str] = pydantic.Field(default=None)
