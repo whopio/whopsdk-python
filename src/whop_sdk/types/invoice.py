@@ -25,6 +25,11 @@ class Invoice(UniversalBaseModel):
 
     account_id: str
     amount_due: Money
+    bill_to_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission.
+    """
+
     billing_address: typing.Optional[PaymentAddress] = None
     buyer_fee_amount: Money
     buyer_fee_percentage: float

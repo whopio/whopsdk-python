@@ -178,6 +178,7 @@ class InvoicesClient:
         *,
         account_id: str,
         items: typing.Sequence[CreateInvoicesRequestItemsItem],
+        bill_to_name: typing.Optional[str] = OMIT,
         billing_address: typing.Optional[CreateInvoicesRequestBillingAddress] = OMIT,
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
@@ -207,6 +208,9 @@ class InvoicesClient:
 
         items : typing.Sequence[CreateInvoicesRequestItemsItem]
             The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings.
+
+        bill_to_name : typing.Optional[str]
+            Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
 
         billing_address : typing.Optional[CreateInvoicesRequestBillingAddress]
             Create a billing address linked to this member.
@@ -285,6 +289,7 @@ class InvoicesClient:
         _response = self._raw_client.create(
             account_id=account_id,
             items=items,
+            bill_to_name=bill_to_name,
             billing_address=billing_address,
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
@@ -376,6 +381,7 @@ class InvoicesClient:
         self,
         id: str,
         *,
+        bill_to_name: typing.Optional[str] = OMIT,
         billing_address: typing.Optional[UpdateInvoicesRequestBillingAddress] = OMIT,
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
@@ -395,12 +401,15 @@ class InvoicesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Invoice:
         """
-        Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
+        Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
 
         Parameters
         ----------
         id : str
             The invoice's pay_ ID.
+
+        bill_to_name : typing.Optional[str]
+            Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
 
         billing_address : typing.Optional[UpdateInvoicesRequestBillingAddress]
             Create a billing address linked to this member.
@@ -473,6 +482,7 @@ class InvoicesClient:
         """
         _response = self._raw_client.update(
             id,
+            bill_to_name=bill_to_name,
             billing_address=billing_address,
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
@@ -959,6 +969,7 @@ class AsyncInvoicesClient:
         *,
         account_id: str,
         items: typing.Sequence[CreateInvoicesRequestItemsItem],
+        bill_to_name: typing.Optional[str] = OMIT,
         billing_address: typing.Optional[CreateInvoicesRequestBillingAddress] = OMIT,
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
@@ -988,6 +999,9 @@ class AsyncInvoicesClient:
 
         items : typing.Sequence[CreateInvoicesRequestItemsItem]
             The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings.
+
+        bill_to_name : typing.Optional[str]
+            Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
 
         billing_address : typing.Optional[CreateInvoicesRequestBillingAddress]
             Create a billing address linked to this member.
@@ -1074,6 +1088,7 @@ class AsyncInvoicesClient:
         _response = await self._raw_client.create(
             account_id=account_id,
             items=items,
+            bill_to_name=bill_to_name,
             billing_address=billing_address,
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
@@ -1183,6 +1198,7 @@ class AsyncInvoicesClient:
         self,
         id: str,
         *,
+        bill_to_name: typing.Optional[str] = OMIT,
         billing_address: typing.Optional[UpdateInvoicesRequestBillingAddress] = OMIT,
         buyer_fee_percentage: typing.Optional[float] = OMIT,
         charge_at_subscription_start: typing.Optional[bool] = OMIT,
@@ -1202,12 +1218,15 @@ class AsyncInvoicesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Invoice:
         """
-        Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
+        Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
 
         Parameters
         ----------
         id : str
             The invoice's pay_ ID.
+
+        bill_to_name : typing.Optional[str]
+            Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
 
         billing_address : typing.Optional[UpdateInvoicesRequestBillingAddress]
             Create a billing address linked to this member.
@@ -1288,6 +1307,7 @@ class AsyncInvoicesClient:
         """
         _response = await self._raw_client.update(
             id,
+            bill_to_name=bill_to_name,
             billing_address=billing_address,
             buyer_fee_percentage=buyer_fee_percentage,
             charge_at_subscription_start=charge_at_subscription_start,
