@@ -258,6 +258,11 @@ class Account(UniversalBaseModel):
     The account's default payment methods at checkout. A variant's or checkout configuration's own `payment_method_configuration` takes precedence. `null` when the account uses Whop's platform defaults.
     """
 
+    payouts_enabled: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise.
+    """
+
     platform_credits: typing.List[Money]
     privacy_policy: typing.Optional[File] = pydantic.Field(default=None)
     """
