@@ -287,6 +287,12 @@ if typing.TYPE_CHECKING:
     from .article import Article
     from .audience import Audience
     from .audience_audience_type import AudienceAudienceType
+    from .audience_hashed_file import AudienceHashedFile
+    from .audience_hashed_file_download import AudienceHashedFileDownload
+    from .audience_hashed_file_download_format import AudienceHashedFileDownloadFormat
+    from .audience_hashed_file_download_purpose import AudienceHashedFileDownloadPurpose
+    from .audience_hashed_file_format import AudienceHashedFileFormat
+    from .audience_hashed_file_purpose import AudienceHashedFilePurpose
     from .audience_source_type import AudienceSourceType
     from .audience_status import AudienceStatus
     from .authorized_user import AuthorizedUser
@@ -1936,6 +1942,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Article": ".article",
     "Audience": ".audience",
     "AudienceAudienceType": ".audience_audience_type",
+    "AudienceHashedFile": ".audience_hashed_file",
+    "AudienceHashedFileDownload": ".audience_hashed_file_download",
+    "AudienceHashedFileDownloadFormat": ".audience_hashed_file_download_format",
+    "AudienceHashedFileDownloadPurpose": ".audience_hashed_file_download_purpose",
+    "AudienceHashedFileFormat": ".audience_hashed_file_format",
+    "AudienceHashedFilePurpose": ".audience_hashed_file_purpose",
     "AudienceSourceType": ".audience_source_type",
     "AudienceStatus": ".audience_status",
     "AuthorizedUser": ".authorized_user",
@@ -3577,6 +3589,12 @@ __all__ = [
     "Article",
     "Audience",
     "AudienceAudienceType",
+    "AudienceHashedFile",
+    "AudienceHashedFileDownload",
+    "AudienceHashedFileDownloadFormat",
+    "AudienceHashedFileDownloadPurpose",
+    "AudienceHashedFileFormat",
+    "AudienceHashedFilePurpose",
     "AudienceSourceType",
     "AudienceStatus",
     "AuthorizedUser",

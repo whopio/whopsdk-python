@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .audience_audience_type import AudienceAudienceType
+from .audience_hashed_file import AudienceHashedFile
 from .audience_source_type import AudienceSourceType
 from .audience_status import AudienceStatus
 
@@ -33,6 +34,11 @@ class Audience(UniversalBaseModel):
     filters: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
     Saved Whop People filters that define membership, using the same keys as `GET /people`. `null` for uploaded lists, engagement audiences, and lookalikes.
+    """
+
+    hashed_file: typing.Optional[AudienceHashedFile] = pydantic.Field(default=None)
+    """
+    Metadata for the SHA-256 hashed customer list CSV (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call `POST /audiences/{id}/download` to mint a short-lived download URL.
     """
 
     id: str = pydantic.Field()

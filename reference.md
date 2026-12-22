@@ -10079,9 +10079,7 @@ client = Whop(
     environment=WhopEnvironment.PRODUCTION,
 )
 
-client.audiences.list(
-    account_id="account_id",
-)
+client.audiences.list()
 
 ```
 </dd>
@@ -10097,7 +10095,7 @@ client.audiences.list(
 <dl>
 <dd>
 
-**account_id:** `str` — Account ID, prefixed `biz_`.
+**account_id:** `typing.Optional[str]` — Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     
 </dd>
 </dl>
@@ -10122,6 +10120,14 @@ client.audiences.list(
 <dd>
 
 **source_type:** `typing.Optional[ListAudiencesRequestSourceType]` — Filter by uploaded customer lists, Whop People filters, or social engagement.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ad_campaign_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     
 </dd>
 </dl>
@@ -10535,6 +10541,88 @@ client.audiences.add_people(
 <dd>
 
 **file_id:** `str` — The new customer CSV — a file id (`file_...`) returned by `POST /files`. Its headers must match the audience's saved column mapping.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="src/whop_sdk/audiences/client.py">download</a>(...) -> AudienceHashedFileDownload</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.audiences.download(
+    id="id",
+    ad_campaign_id="adcamp_xxxxxxxxxxxxxx",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — Audience ID, prefixed `adaud_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ad_campaign_id:** `str` — The claimed ad campaign ID, prefixed `adcamp_`.
     
 </dd>
 </dl>

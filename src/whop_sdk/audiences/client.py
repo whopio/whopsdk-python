@@ -6,6 +6,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..types.audience import Audience
+from ..types.audience_hashed_file_download import AudienceHashedFileDownload
 from .raw_client import AsyncRawAudiencesClient, RawAudiencesClient
 from .types.create_audiences_request_audience_type import CreateAudiencesRequestAudienceType
 from .types.create_audiences_request_column_mapping import CreateAudiencesRequestColumnMapping
@@ -38,10 +39,11 @@ class AudiencesClient:
     def list(
         self,
         *,
-        account_id: str,
+        account_id: typing.Optional[str] = None,
         audience_id: typing.Optional[str] = None,
         audience_type: typing.Optional[ListAudiencesRequestAudienceType] = None,
         source_type: typing.Optional[ListAudiencesRequestSourceType] = None,
+        ad_campaign_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -51,8 +53,8 @@ class AudiencesClient:
 
         Parameters
         ----------
-        account_id : str
-            Account ID, prefixed `biz_`.
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
 
         audience_id : typing.Optional[str]
             Audience ID, prefixed `adaud_`, used to filter the response to one audience.
@@ -62,6 +64,9 @@ class AudiencesClient:
 
         source_type : typing.Optional[ListAudiencesRequestSourceType]
             Filter by uploaded customer lists, Whop People filters, or social engagement.
+
+        ad_campaign_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -86,9 +91,7 @@ class AudiencesClient:
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
-        response = client.audiences.list(
-            account_id="account_id",
-        )
+        response = client.audiences.list()
         for item in response:
             yield item
         # alternatively, you can paginate page-by-page
@@ -100,6 +103,7 @@ class AudiencesClient:
             audience_id=audience_id,
             audience_type=audience_type,
             source_type=source_type,
+            ad_campaign_ids=ad_campaign_ids,
             first=first,
             after=after,
             request_options=request_options,
@@ -312,6 +316,45 @@ class AudiencesClient:
         _response = self._raw_client.add_people(id, file_id=file_id, request_options=request_options)
         return _response.data
 
+    def download(
+        self, id: str, *, ad_campaign_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AudienceHashedFileDownload:
+        """
+        Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+
+        Parameters
+        ----------
+        id : str
+            Audience ID, prefixed `adaud_`.
+
+        ad_campaign_id : str
+            The claimed ad campaign ID, prefixed `adcamp_`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AudienceHashedFileDownload
+            Short-lived download URL minted.
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-19",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.audiences.download(
+            id="id",
+            ad_campaign_id="adcamp_xxxxxxxxxxxxxx",
+        )
+        """
+        _response = self._raw_client.download(id, ad_campaign_id=ad_campaign_id, request_options=request_options)
+        return _response.data
+
 
 class AsyncAudiencesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -331,10 +374,11 @@ class AsyncAudiencesClient:
     async def list(
         self,
         *,
-        account_id: str,
+        account_id: typing.Optional[str] = None,
         audience_id: typing.Optional[str] = None,
         audience_type: typing.Optional[ListAudiencesRequestAudienceType] = None,
         source_type: typing.Optional[ListAudiencesRequestSourceType] = None,
+        ad_campaign_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         first: typing.Optional[int] = None,
         after: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -344,8 +388,8 @@ class AsyncAudiencesClient:
 
         Parameters
         ----------
-        account_id : str
-            Account ID, prefixed `biz_`.
+        account_id : typing.Optional[str]
+            Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
 
         audience_id : typing.Optional[str]
             Audience ID, prefixed `adaud_`, used to filter the response to one audience.
@@ -355,6 +399,9 @@ class AsyncAudiencesClient:
 
         source_type : typing.Optional[ListAudiencesRequestSourceType]
             Filter by uploaded customer lists, Whop People filters, or social engagement.
+
+        ad_campaign_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+            Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -384,9 +431,7 @@ class AsyncAudiencesClient:
 
 
         async def main() -> None:
-            response = await client.audiences.list(
-                account_id="account_id",
-            )
+            response = await client.audiences.list()
             async for item in response:
                 yield item
 
@@ -402,6 +447,7 @@ class AsyncAudiencesClient:
             audience_id=audience_id,
             audience_type=audience_type,
             source_type=source_type,
+            ad_campaign_ids=ad_campaign_ids,
             first=first,
             after=after,
             request_options=request_options,
@@ -648,4 +694,51 @@ class AsyncAudiencesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.add_people(id, file_id=file_id, request_options=request_options)
+        return _response.data
+
+    async def download(
+        self, id: str, *, ad_campaign_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AudienceHashedFileDownload:
+        """
+        Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+
+        Parameters
+        ----------
+        id : str
+            Audience ID, prefixed `adaud_`.
+
+        ad_campaign_id : str
+            The claimed ad campaign ID, prefixed `adcamp_`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AudienceHashedFileDownload
+            Short-lived download URL minted.
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-19",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.audiences.download(
+                id="id",
+                ad_campaign_id="adcamp_xxxxxxxxxxxxxx",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.download(id, ad_campaign_id=ad_campaign_id, request_options=request_options)
         return _response.data

@@ -2955,6 +2955,12 @@ src/whop_sdk/types/app_view_types.py
 src/whop_sdk/types/article.py
 src/whop_sdk/types/audience.py
 src/whop_sdk/types/audience_audience_type.py
+src/whop_sdk/types/audience_hashed_file.py
+src/whop_sdk/types/audience_hashed_file_download.py
+src/whop_sdk/types/audience_hashed_file_download_format.py
+src/whop_sdk/types/audience_hashed_file_download_purpose.py
+src/whop_sdk/types/audience_hashed_file_format.py
+src/whop_sdk/types/audience_hashed_file_purpose.py
 src/whop_sdk/types/audience_source_type.py
 src/whop_sdk/types/audience_status.py
 src/whop_sdk/types/authorized_user.py
