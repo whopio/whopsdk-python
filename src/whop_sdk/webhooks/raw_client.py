@@ -60,7 +60,7 @@ class RawWebhooksClient:
         Parameters
         ----------
         account_id : typing.Optional[str]
-            The unique identifier of the account to list webhooks for.
+            The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
 
         app_id : typing.Optional[str]
             Only return webhooks attached to this app. Omit to list the account's own webhooks.
@@ -220,7 +220,7 @@ class RawWebhooksClient:
             The events to send the webhook for, in dot form (for example `payment.succeeded`).
 
         resource_id : typing.Optional[str]
-            The account or app to create the webhook for. Defaults to the current account.
+            The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.
 
         title : typing.Optional[str]
             A label for the webhook, shown in the dashboard. Up to 255 characters.
@@ -1126,7 +1126,7 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         account_id : typing.Optional[str]
-            The unique identifier of the account to list webhooks for.
+            The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
 
         app_id : typing.Optional[str]
             Only return webhooks attached to this app. Omit to list the account's own webhooks.
@@ -1289,7 +1289,7 @@ class AsyncRawWebhooksClient:
             The events to send the webhook for, in dot form (for example `payment.succeeded`).
 
         resource_id : typing.Optional[str]
-            The account or app to create the webhook for. Defaults to the current account.
+            The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.
 
         title : typing.Optional[str]
             A label for the webhook, shown in the dashboard. Up to 255 characters.

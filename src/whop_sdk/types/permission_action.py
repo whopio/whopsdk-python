@@ -277,6 +277,7 @@ PermissionAction = typing.Union[
         "user:payment:charge",
         "user:profile:update",
         "user:staff:read",
+        "user:webhook:create",
         "waitlist_entry:cancel",
         "waitlist_entry:create",
         "waitlist_entry:read",

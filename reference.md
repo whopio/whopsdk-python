@@ -55002,7 +55002,7 @@ client.webhooks.list()
 <dl>
 <dd>
 
-**account_id:** `typing.Optional[str]` — The unique identifier of the account to list webhooks for.
+**account_id:** `typing.Optional[str]` — The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
     
 </dd>
 </dl>
@@ -55171,7 +55171,7 @@ client.webhooks.create(
 <dl>
 <dd>
 
-**resource_id:** `typing.Optional[str]` — The account or app to create the webhook for. Defaults to the current account.
+**resource_id:** `typing.Optional[str]` — The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.
     
 </dd>
 </dl>

@@ -68,7 +68,12 @@ class WebhookListItem(UniversalBaseModel):
 
     resource_id: str = pydantic.Field()
     """
-    ID of the resource (account or app) this webhook is attached to.
+    ID of the resource (account, app or user) this webhook is attached to.
+    """
+
+    test_passed_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`.
     """
 
     title: typing.Optional[str] = pydantic.Field(default=None)
