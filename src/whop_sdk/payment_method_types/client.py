@@ -43,7 +43,7 @@ class PaymentMethodTypesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CardPresentOnboarding:
         """
-        Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. Tap to Pay is offered in different countries on each platform.
+        Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. When it is `unsupported`, `unsupported_reason` tells why. Tap to Pay is offered in different countries on each platform.
 
         Parameters
         ----------
@@ -148,7 +148,7 @@ class AsyncPaymentMethodTypesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CardPresentOnboarding:
         """
-        Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. Tap to Pay is offered in different countries on each platform.
+        Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. When it is `unsupported`, `unsupported_reason` tells why. Tap to Pay is offered in different countries on each platform.
 
         Parameters
         ----------

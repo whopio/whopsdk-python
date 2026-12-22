@@ -365,9 +365,11 @@ if typing.TYPE_CHECKING:
     from .card_present_onboarding_android import CardPresentOnboardingAndroid
     from .card_present_onboarding_android_object import CardPresentOnboardingAndroidObject
     from .card_present_onboarding_android_status import CardPresentOnboardingAndroidStatus
+    from .card_present_onboarding_android_unsupported_reason import CardPresentOnboardingAndroidUnsupportedReason
     from .card_present_onboarding_ios import CardPresentOnboardingIos
     from .card_present_onboarding_ios_object import CardPresentOnboardingIosObject
     from .card_present_onboarding_ios_status import CardPresentOnboardingIosStatus
+    from .card_present_onboarding_ios_unsupported_reason import CardPresentOnboardingIosUnsupportedReason
     from .card_surcharge_preferences import CardSurchargePreferences
     from .card_transaction import CardTransaction
     from .card_transaction_legacy import CardTransactionLegacy
@@ -2007,9 +2009,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CardPresentOnboardingAndroid": ".card_present_onboarding_android",
     "CardPresentOnboardingAndroidObject": ".card_present_onboarding_android_object",
     "CardPresentOnboardingAndroidStatus": ".card_present_onboarding_android_status",
+    "CardPresentOnboardingAndroidUnsupportedReason": ".card_present_onboarding_android_unsupported_reason",
     "CardPresentOnboardingIos": ".card_present_onboarding_ios",
     "CardPresentOnboardingIosObject": ".card_present_onboarding_ios_object",
     "CardPresentOnboardingIosStatus": ".card_present_onboarding_ios_status",
+    "CardPresentOnboardingIosUnsupportedReason": ".card_present_onboarding_ios_unsupported_reason",
     "CardPresentOnboarding_Android": ".card_present_onboarding",
     "CardPresentOnboarding_Ios": ".card_present_onboarding",
     "CardSurchargePreferences": ".card_surcharge_preferences",
@@ -3643,9 +3647,11 @@ __all__ = [
     "CardPresentOnboardingAndroid",
     "CardPresentOnboardingAndroidObject",
     "CardPresentOnboardingAndroidStatus",
+    "CardPresentOnboardingAndroidUnsupportedReason",
     "CardPresentOnboardingIos",
     "CardPresentOnboardingIosObject",
     "CardPresentOnboardingIosStatus",
+    "CardPresentOnboardingIosUnsupportedReason",
     "CardPresentOnboarding_Android",
     "CardPresentOnboarding_Ios",
     "CardSurchargePreferences",

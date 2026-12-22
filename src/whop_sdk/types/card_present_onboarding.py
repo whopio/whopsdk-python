@@ -9,8 +9,10 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .card_present_onboarding_android_object import CardPresentOnboardingAndroidObject
 from .card_present_onboarding_android_status import CardPresentOnboardingAndroidStatus
+from .card_present_onboarding_android_unsupported_reason import CardPresentOnboardingAndroidUnsupportedReason
 from .card_present_onboarding_ios_object import CardPresentOnboardingIosObject
 from .card_present_onboarding_ios_status import CardPresentOnboardingIosStatus
+from .card_present_onboarding_ios_unsupported_reason import CardPresentOnboardingIosUnsupportedReason
 
 
 class CardPresentOnboarding_Android(UniversalBaseModel):
@@ -19,9 +21,11 @@ class CardPresentOnboarding_Android(UniversalBaseModel):
     """
 
     platform: typing.Literal["android"] = "android"
+    business_country: typing.Optional[str] = None
     object: CardPresentOnboardingAndroidObject
     status: CardPresentOnboardingAndroidStatus
     supported_countries: typing.List[str]
+    unsupported_reason: typing.Optional[CardPresentOnboardingAndroidUnsupportedReason] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -39,9 +43,11 @@ class CardPresentOnboarding_Ios(UniversalBaseModel):
     """
 
     platform: typing.Literal["ios"] = "ios"
+    business_country: typing.Optional[str] = None
     object: CardPresentOnboardingIosObject
     status: CardPresentOnboardingIosStatus
     supported_countries: typing.List[str]
+    unsupported_reason: typing.Optional[CardPresentOnboardingIosUnsupportedReason] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

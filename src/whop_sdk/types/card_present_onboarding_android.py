@@ -6,9 +6,15 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .card_present_onboarding_android_object import CardPresentOnboardingAndroidObject
 from .card_present_onboarding_android_status import CardPresentOnboardingAndroidStatus
+from .card_present_onboarding_android_unsupported_reason import CardPresentOnboardingAndroidUnsupportedReason
 
 
 class CardPresentOnboardingAndroid(UniversalBaseModel):
+    business_country: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.
+    """
+
     object: CardPresentOnboardingAndroidObject = pydantic.Field()
     """
     Always `card_present_onboarding`.
@@ -20,6 +26,10 @@ class CardPresentOnboardingAndroid(UniversalBaseModel):
     """
 
     supported_countries: typing.List[str]
+    unsupported_reason: typing.Optional[CardPresentOnboardingAndroidUnsupportedReason] = pydantic.Field(default=None)
+    """
+    Why the status is `unsupported`. `country_unsupported`: Tap to Pay on Android is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

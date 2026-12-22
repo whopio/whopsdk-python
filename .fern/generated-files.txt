@@ -3029,9 +3029,11 @@ src/whop_sdk/types/card_present_onboarding.py
 src/whop_sdk/types/card_present_onboarding_android.py
 src/whop_sdk/types/card_present_onboarding_android_object.py
 src/whop_sdk/types/card_present_onboarding_android_status.py
+src/whop_sdk/types/card_present_onboarding_android_unsupported_reason.py
 src/whop_sdk/types/card_present_onboarding_ios.py
 src/whop_sdk/types/card_present_onboarding_ios_object.py
 src/whop_sdk/types/card_present_onboarding_ios_status.py
+src/whop_sdk/types/card_present_onboarding_ios_unsupported_reason.py
 src/whop_sdk/types/card_surcharge_preferences.py
 src/whop_sdk/types/card_transaction.py
 src/whop_sdk/types/card_transaction_legacy.py
