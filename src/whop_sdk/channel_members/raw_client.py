@@ -151,7 +151,7 @@ class RawChannelMembersClient:
         self, *, channel_id: str, user_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[ChannelMember]:
         """
-        Add a member to a direct or support channel.
+        Add a member to a private, support, or standalone community channel.
 
         Parameters
         ----------
@@ -159,7 +159,7 @@ class RawChannelMembersClient:
             The channel to add the user to.
 
         user_id : str
-            The user to add.
+            The user to add. A community channel accepts only members of the account that owns the channel.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -281,7 +281,7 @@ class RawChannelMembersClient:
 
     def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[None]:
         """
-        Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+        Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
 
         Parameters
         ----------
@@ -332,7 +332,7 @@ class RawChannelMembersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ChannelMember]:
         """
-        Update your notification preference using your stored membership ID in a private or support channel.
+        Update your notification preference using your stored membership ID.
 
         Parameters
         ----------
@@ -522,7 +522,7 @@ class AsyncRawChannelMembersClient:
         self, *, channel_id: str, user_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[ChannelMember]:
         """
-        Add a member to a direct or support channel.
+        Add a member to a private, support, or standalone community channel.
 
         Parameters
         ----------
@@ -530,7 +530,7 @@ class AsyncRawChannelMembersClient:
             The channel to add the user to.
 
         user_id : str
-            The user to add.
+            The user to add. A community channel accepts only members of the account that owns the channel.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -654,7 +654,7 @@ class AsyncRawChannelMembersClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[None]:
         """
-        Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+        Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
 
         Parameters
         ----------
@@ -705,7 +705,7 @@ class AsyncRawChannelMembersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ChannelMember]:
         """
-        Update your notification preference using your stored membership ID in a private or support channel.
+        Update your notification preference using your stored membership ID.
 
         Parameters
         ----------

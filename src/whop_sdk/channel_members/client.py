@@ -82,7 +82,7 @@ class ChannelMembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -110,7 +110,7 @@ class ChannelMembersClient:
         self, *, channel_id: str, user_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> ChannelMember:
         """
-        Add a member to a direct or support channel.
+        Add a member to a private, support, or standalone community channel.
 
         Parameters
         ----------
@@ -118,7 +118,7 @@ class ChannelMembersClient:
             The channel to add the user to.
 
         user_id : str
-            The user to add.
+            The user to add. A community channel accepts only members of the account that owns the channel.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -133,7 +133,7 @@ class ChannelMembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -167,7 +167,7 @@ class ChannelMembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -180,7 +180,7 @@ class ChannelMembersClient:
 
     def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+        Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
 
         Parameters
         ----------
@@ -199,7 +199,7 @@ class ChannelMembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -218,7 +218,7 @@ class ChannelMembersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ChannelMember:
         """
-        Update your notification preference using your stored membership ID in a private or support channel.
+        Update your notification preference using your stored membership ID.
 
         Parameters
         ----------
@@ -240,7 +240,7 @@ class ChannelMembersClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -323,7 +323,7 @@ class AsyncChannelMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -358,7 +358,7 @@ class AsyncChannelMembersClient:
         self, *, channel_id: str, user_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> ChannelMember:
         """
-        Add a member to a direct or support channel.
+        Add a member to a private, support, or standalone community channel.
 
         Parameters
         ----------
@@ -366,7 +366,7 @@ class AsyncChannelMembersClient:
             The channel to add the user to.
 
         user_id : str
-            The user to add.
+            The user to add. A community channel accepts only members of the account that owns the channel.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -383,7 +383,7 @@ class AsyncChannelMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -427,7 +427,7 @@ class AsyncChannelMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -446,7 +446,7 @@ class AsyncChannelMembersClient:
 
     async def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+        Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
 
         Parameters
         ----------
@@ -467,7 +467,7 @@ class AsyncChannelMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -492,7 +492,7 @@ class AsyncChannelMembersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ChannelMember:
         """
-        Update your notification preference using your stored membership ID in a private or support channel.
+        Update your notification preference using your stored membership ID.
 
         Parameters
         ----------
@@ -516,7 +516,7 @@ class AsyncChannelMembersClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

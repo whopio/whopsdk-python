@@ -31,7 +31,7 @@ class Channel(UniversalBaseModel):
 
     experience_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
+    Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience.
     """
 
     external_id: typing.Optional[str] = pydantic.Field(default=None)
@@ -41,7 +41,7 @@ class Channel(UniversalBaseModel):
 
     icon: typing.Optional[File] = pydantic.Field(default=None)
     """
-    The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
+    The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
     """
 
     id: str = pydantic.Field()
@@ -64,7 +64,7 @@ class Channel(UniversalBaseModel):
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
+    Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
     """
 
     notifications_enabled: bool = pydantic.Field()

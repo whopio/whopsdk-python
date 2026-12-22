@@ -166,7 +166,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -213,6 +213,7 @@ class ChannelsClient:
         *,
         kind: CreateChannelsRequestKind,
         account_id: typing.Optional[str] = OMIT,
+        create_experience: typing.Optional[bool] = OMIT,
         customer_user_id: typing.Optional[str] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         icon: typing.Optional[CreateChannelsRequestIcon] = OMIT,
@@ -229,10 +230,13 @@ class ChannelsClient:
         Parameters
         ----------
         kind : CreateChannelsRequestKind
-            Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
+            Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation.
 
         account_id : typing.Optional[str]
             Owning account ID, prefixed `biz_`. Accepted for all channel kinds. Required for community and support channels unless supplied by the credential's account context.
+
+        create_experience : typing.Optional[bool]
+            Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.
 
         customer_user_id : typing.Optional[str]
             Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
@@ -241,10 +245,10 @@ class ChannelsClient:
             Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
 
         icon : typing.Optional[CreateChannelsRequestIcon]
-            Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+            Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
 
         name : typing.Optional[str]
-            Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.
+            Display name for a new channel and its Chat experience, if any.
 
         notifications_enabled : typing.Optional[bool]
             Whether app notifications are on for any channel kind. Webhooks fire either way. Defaults to `true`. Used only when a channel is created; change an existing channel with `PATCH /channels/:id`.
@@ -253,7 +257,7 @@ class ChannelsClient:
             Other participant IDs, prefixed `user_`, excluding the sender. Required for private channels and accepted only for them. One ID creates a one-to-one conversation; more create a group.
 
         product_id : typing.Optional[str]
-            Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached.
+            Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment.
 
         sender_user_id : typing.Optional[str]
             Sender ID, prefixed `user_`. Private channels only. Required for account API keys; omit when authenticating as a user. Requires channel management permission on the account.
@@ -271,7 +275,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -282,6 +286,7 @@ class ChannelsClient:
         _response = self._raw_client.create(
             kind=kind,
             account_id=account_id,
+            create_experience=create_experience,
             customer_user_id=customer_user_id,
             external_id=external_id,
             icon=icon,
@@ -316,7 +321,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -329,7 +334,7 @@ class ChannelsClient:
 
     def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Delete a channel. Deleting a support channel requires `support_chat:create` on the account. Community channels delete their backing experience and accept account API keys with the `experience:delete` permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+        Delete a channel. Standalone community channels require `chat:moderate` on the owning account. Experience-backed channels delete their backing experience and require `experience:delete`. Deleting a support channel requires `support_chat:create` on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
 
         Parameters
         ----------
@@ -348,7 +353,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -371,7 +376,7 @@ class ChannelsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Channel:
         """
-        Update a channel. Community icon changes update the experience logo and require `experience:update`. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+        Update a channel. Standalone community changes require `chat:moderate`. Experience-backed icon changes update the experience logo and require `experience:update`. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity. Account API keys can update community channels only.
 
         Parameters
         ----------
@@ -382,13 +387,13 @@ class ChannelsClient:
             Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
 
         icon : typing.Optional[UpdateChannelsRequestIcon]
-            Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
+            Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon.
 
         moderation : typing.Optional[UpdateChannelsRequestModeration]
             Moderation settings, accepted only for community channels. Requires chat moderation permission. Omitted settings are preserved.
 
         name : typing.Optional[str]
-            Replacement display name for any channel kind. Send `null` to clear a private or support channel name. Community channels require a name and also rename the experience.
+            Display name for any channel kind. Also renames the experience, if any. Use `null` to clear. Experience-backed channels require a name.
 
         notifications_enabled : typing.Optional[bool]
             Whether app notifications are on for any channel kind. Webhooks fire either way. Omit to preserve the current setting.
@@ -406,7 +411,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -447,7 +452,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -480,7 +485,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -526,7 +531,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -561,7 +566,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -598,7 +603,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -631,7 +636,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -664,7 +669,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -696,7 +701,7 @@ class ChannelsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -850,7 +855,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -904,6 +909,7 @@ class AsyncChannelsClient:
         *,
         kind: CreateChannelsRequestKind,
         account_id: typing.Optional[str] = OMIT,
+        create_experience: typing.Optional[bool] = OMIT,
         customer_user_id: typing.Optional[str] = OMIT,
         external_id: typing.Optional[str] = OMIT,
         icon: typing.Optional[CreateChannelsRequestIcon] = OMIT,
@@ -920,10 +926,13 @@ class AsyncChannelsClient:
         Parameters
         ----------
         kind : CreateChannelsRequestKind
-            Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
+            Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation.
 
         account_id : typing.Optional[str]
             Owning account ID, prefixed `biz_`. Accepted for all channel kinds. Required for community and support channels unless supplied by the credential's account context.
+
+        create_experience : typing.Optional[bool]
+            Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.
 
         customer_user_id : typing.Optional[str]
             Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
@@ -932,10 +941,10 @@ class AsyncChannelsClient:
             Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
 
         icon : typing.Optional[CreateChannelsRequestIcon]
-            Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+            Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
 
         name : typing.Optional[str]
-            Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.
+            Display name for a new channel and its Chat experience, if any.
 
         notifications_enabled : typing.Optional[bool]
             Whether app notifications are on for any channel kind. Webhooks fire either way. Defaults to `true`. Used only when a channel is created; change an existing channel with `PATCH /channels/:id`.
@@ -944,7 +953,7 @@ class AsyncChannelsClient:
             Other participant IDs, prefixed `user_`, excluding the sender. Required for private channels and accepted only for them. One ID creates a one-to-one conversation; more create a group.
 
         product_id : typing.Optional[str]
-            Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached.
+            Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment.
 
         sender_user_id : typing.Optional[str]
             Sender ID, prefixed `user_`. Private channels only. Required for account API keys; omit when authenticating as a user. Requires channel management permission on the account.
@@ -964,7 +973,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -981,6 +990,7 @@ class AsyncChannelsClient:
         _response = await self._raw_client.create(
             kind=kind,
             account_id=account_id,
+            create_experience=create_experience,
             customer_user_id=customer_user_id,
             external_id=external_id,
             icon=icon,
@@ -1017,7 +1027,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1036,7 +1046,7 @@ class AsyncChannelsClient:
 
     async def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Delete a channel. Deleting a support channel requires `support_chat:create` on the account. Community channels delete their backing experience and accept account API keys with the `experience:delete` permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+        Delete a channel. Standalone community channels require `chat:moderate` on the owning account. Experience-backed channels delete their backing experience and require `experience:delete`. Deleting a support channel requires `support_chat:create` on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
 
         Parameters
         ----------
@@ -1057,7 +1067,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1086,7 +1096,7 @@ class AsyncChannelsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Channel:
         """
-        Update a channel. Community icon changes update the experience logo and require `experience:update`. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+        Update a channel. Standalone community changes require `chat:moderate`. Experience-backed icon changes update the experience logo and require `experience:update`. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity. Account API keys can update community channels only.
 
         Parameters
         ----------
@@ -1097,13 +1107,13 @@ class AsyncChannelsClient:
             Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
 
         icon : typing.Optional[UpdateChannelsRequestIcon]
-            Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
+            Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon.
 
         moderation : typing.Optional[UpdateChannelsRequestModeration]
             Moderation settings, accepted only for community channels. Requires chat moderation permission. Omitted settings are preserved.
 
         name : typing.Optional[str]
-            Replacement display name for any channel kind. Send `null` to clear a private or support channel name. Community channels require a name and also rename the experience.
+            Display name for any channel kind. Also renames the experience, if any. Use `null` to clear. Experience-backed channels require a name.
 
         notifications_enabled : typing.Optional[bool]
             Whether app notifications are on for any channel kind. Webhooks fire either way. Omit to preserve the current setting.
@@ -1123,7 +1133,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1172,7 +1182,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1213,7 +1223,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1267,7 +1277,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1310,7 +1320,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1355,7 +1365,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1396,7 +1406,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1437,7 +1447,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1477,7 +1487,7 @@ class AsyncChannelsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-19",
+            "2026-12-22",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
