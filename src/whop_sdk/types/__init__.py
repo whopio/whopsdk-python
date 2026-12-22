@@ -1338,6 +1338,8 @@ if typing.TYPE_CHECKING:
     from .recommended_action import RecommendedAction
     from .recommended_action_ad_conversion_event_funnel_step import RecommendedActionAdConversionEventFunnelStep
     from .recommended_action_ad_conversion_event_preview import RecommendedActionAdConversionEventPreview
+    from .recommended_action_ad_image_preview import RecommendedActionAdImagePreview
+    from .recommended_action_ad_image_preview_call_to_action import RecommendedActionAdImagePreviewCallToAction
     from .recommended_action_ad_video_preview import RecommendedActionAdVideoPreview
     from .recommended_action_ad_video_preview_call_to_action import RecommendedActionAdVideoPreviewCallToAction
     from .recommended_action_automation_preview import RecommendedActionAutomationPreview
@@ -2950,6 +2952,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecommendedAction": ".recommended_action",
     "RecommendedActionAdConversionEventFunnelStep": ".recommended_action_ad_conversion_event_funnel_step",
     "RecommendedActionAdConversionEventPreview": ".recommended_action_ad_conversion_event_preview",
+    "RecommendedActionAdImagePreview": ".recommended_action_ad_image_preview",
+    "RecommendedActionAdImagePreviewCallToAction": ".recommended_action_ad_image_preview_call_to_action",
     "RecommendedActionAdVideoPreview": ".recommended_action_ad_video_preview",
     "RecommendedActionAdVideoPreviewCallToAction": ".recommended_action_ad_video_preview_call_to_action",
     "RecommendedActionAutomationPreview": ".recommended_action_automation_preview",
@@ -4584,6 +4588,8 @@ __all__ = [
     "RecommendedAction",
     "RecommendedActionAdConversionEventFunnelStep",
     "RecommendedActionAdConversionEventPreview",
+    "RecommendedActionAdImagePreview",
+    "RecommendedActionAdImagePreviewCallToAction",
     "RecommendedActionAdVideoPreview",
     "RecommendedActionAdVideoPreviewCallToAction",
     "RecommendedActionAutomationPreview",
