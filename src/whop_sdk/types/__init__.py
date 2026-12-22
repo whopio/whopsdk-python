@@ -1221,6 +1221,8 @@ if typing.TYPE_CHECKING:
     from .payment_risk_analysis import PaymentRiskAnalysis
     from .payment_rule import PaymentRule
     from .payment_rule_action import PaymentRuleAction
+    from .payment_rule_check_share import PaymentRuleCheckShare
+    from .payment_rule_check_shares import PaymentRuleCheckShares
     from .payment_rule_condition import PaymentRuleCondition
     from .payment_rule_condition_field import PaymentRuleConditionField
     from .payment_rule_condition_operator import PaymentRuleConditionOperator
@@ -2844,6 +2846,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentRiskAnalysis": ".payment_risk_analysis",
     "PaymentRule": ".payment_rule",
     "PaymentRuleAction": ".payment_rule_action",
+    "PaymentRuleCheckShare": ".payment_rule_check_share",
+    "PaymentRuleCheckShares": ".payment_rule_check_shares",
     "PaymentRuleCondition": ".payment_rule_condition",
     "PaymentRuleConditionField": ".payment_rule_condition_field",
     "PaymentRuleConditionOperator": ".payment_rule_condition_operator",
@@ -4491,6 +4495,8 @@ __all__ = [
     "PaymentRiskAnalysis",
     "PaymentRule",
     "PaymentRuleAction",
+    "PaymentRuleCheckShare",
+    "PaymentRuleCheckShares",
     "PaymentRuleCondition",
     "PaymentRuleConditionField",
     "PaymentRuleConditionOperator",

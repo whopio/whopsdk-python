@@ -37693,6 +37693,77 @@ client.payment_rules.create(
 </dl>
 </details>
 
+<details><summary><code>client.payment_rules.<a href="src/whop_sdk/payment_rules/client.py">retrieve_check_shares</a>(...) -> PaymentRuleCheckShares</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.payment_rules.retrieve_check_shares()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `typing.Optional[str]` — The account to read. Defaults to the account the request is acting for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.payment_rules.<a href="src/whop_sdk/payment_rules/client.py">list_fields</a>(...) -> ListFieldsPaymentRulesResponse</code></summary>
 <dl>
 <dd>

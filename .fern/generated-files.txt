@@ -3826,6 +3826,8 @@ src/whop_sdk/types/payment_resolution_center_ineligible_reason.py
 src/whop_sdk/types/payment_risk_analysis.py
 src/whop_sdk/types/payment_rule.py
 src/whop_sdk/types/payment_rule_action.py
+src/whop_sdk/types/payment_rule_check_share.py
+src/whop_sdk/types/payment_rule_check_shares.py
 src/whop_sdk/types/payment_rule_condition.py
 src/whop_sdk/types/payment_rule_condition_field.py
 src/whop_sdk/types/payment_rule_condition_operator.py

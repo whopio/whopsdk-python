@@ -6,6 +6,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..types.payment_rule import PaymentRule
+from ..types.payment_rule_check_shares import PaymentRuleCheckShares
 from .raw_client import AsyncRawPaymentRulesClient, RawPaymentRulesClient
 from .types.create_payment_rules_request_action import CreatePaymentRulesRequestAction
 from .types.create_payment_rules_request_conditions import CreatePaymentRulesRequestConditions
@@ -193,6 +194,39 @@ class PaymentRulesClient:
             metadata=metadata,
             request_options=request_options,
         )
+        return _response.data
+
+    def retrieve_check_shares(
+        self, *, account_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> PaymentRuleCheckShares:
+        """
+        Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+
+        Parameters
+        ----------
+        account_id : typing.Optional[str]
+            The account to read. Defaults to the account the request is acting for.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PaymentRuleCheckShares
+            A sample large enough to estimate
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-19",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.payment_rules.retrieve_check_shares()
+        """
+        _response = self._raw_client.retrieve_check_shares(account_id=account_id, request_options=request_options)
         return _response.data
 
     def list_fields(
@@ -654,6 +688,47 @@ class AsyncPaymentRulesClient:
             metadata=metadata,
             request_options=request_options,
         )
+        return _response.data
+
+    async def retrieve_check_shares(
+        self, *, account_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> PaymentRuleCheckShares:
+        """
+        Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+
+        Parameters
+        ----------
+        account_id : typing.Optional[str]
+            The account to read. Defaults to the account the request is acting for.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PaymentRuleCheckShares
+            A sample large enough to estimate
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-19",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.payment_rules.retrieve_check_shares()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.retrieve_check_shares(account_id=account_id, request_options=request_options)
         return _response.data
 
     async def list_fields(

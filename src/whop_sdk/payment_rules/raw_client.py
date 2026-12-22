@@ -17,6 +17,7 @@ from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..types.payment_rule import PaymentRule
+from ..types.payment_rule_check_shares import PaymentRuleCheckShares
 from .types.create_payment_rules_request_action import CreatePaymentRulesRequestAction
 from .types.create_payment_rules_request_conditions import CreatePaymentRulesRequestConditions
 from .types.list_fields_payment_rules_response import ListFieldsPaymentRulesResponse
@@ -256,6 +257,53 @@ class RawPaymentRulesClient:
                         ),
                     ),
                 )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def retrieve_check_shares(
+        self, *, account_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[PaymentRuleCheckShares]:
+        """
+        Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+
+        Parameters
+        ----------
+        account_id : typing.Optional[str]
+            The account to read. Defaults to the account the request is acting for.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[PaymentRuleCheckShares]
+            A sample large enough to estimate
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "payment_rules/check_shares",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "account_id": account_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PaymentRuleCheckShares,
+                    parse_obj_as(
+                        type_=PaymentRuleCheckShares,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -877,6 +925,53 @@ class AsyncRawPaymentRulesClient:
                         ),
                     ),
                 )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def retrieve_check_shares(
+        self, *, account_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[PaymentRuleCheckShares]:
+        """
+        Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+
+        Parameters
+        ----------
+        account_id : typing.Optional[str]
+            The account to read. Defaults to the account the request is acting for.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[PaymentRuleCheckShares]
+            A sample large enough to estimate
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "payment_rules/check_shares",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "account_id": account_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PaymentRuleCheckShares,
+                    parse_obj_as(
+                        type_=PaymentRuleCheckShares,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
