@@ -16,7 +16,7 @@ class PaymentRuleField(UniversalBaseModel):
     actions: typing.List[PaymentRuleFieldActionsItem]
     field: PaymentRuleFieldField = pydantic.Field()
     """
-    The payment attribute this condition reads.
+    The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
     """
 
     maximum: typing.Optional[int] = pydantic.Field(default=None)

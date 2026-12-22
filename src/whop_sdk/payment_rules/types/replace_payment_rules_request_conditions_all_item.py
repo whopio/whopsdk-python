@@ -14,7 +14,7 @@ from .replace_payment_rules_request_conditions_all_item_operator import (
 class ReplacePaymentRulesRequestConditionsAllItem(UniversalBaseModel):
     field: ReplacePaymentRulesRequestConditionsAllItemField = pydantic.Field()
     """
-    The payment attribute this condition reads.
+    The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
     """
 
     operator: ReplacePaymentRulesRequestConditionsAllItemOperator = pydantic.Field()

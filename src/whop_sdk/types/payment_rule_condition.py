@@ -12,7 +12,7 @@ from .payment_rule_condition_value import PaymentRuleConditionValue
 class PaymentRuleCondition(UniversalBaseModel):
     field: PaymentRuleConditionField = pydantic.Field()
     """
-    The payment attribute this condition reads.
+    The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
     """
 
     operator: PaymentRuleConditionOperator = pydantic.Field()
