@@ -3655,6 +3655,9 @@ src/whop_sdk/types/partner_payout_tier.py
 src/whop_sdk/types/partner_payout_tier_tier.py
 src/whop_sdk/types/partner_referral_request.py
 src/whop_sdk/types/partner_referral_request_lead.py
+src/whop_sdk/types/partner_referral_request_lead_setup_step.py
+src/whop_sdk/types/partner_referral_request_lead_setup_step_action.py
+src/whop_sdk/types/partner_referral_request_lead_setup_step_status.py
 src/whop_sdk/types/partner_referral_request_request_type.py
 src/whop_sdk/types/partner_referral_request_status.py
 src/whop_sdk/types/partner_referral_request_status_reason.py

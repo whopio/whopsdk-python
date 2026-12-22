@@ -1013,6 +1013,9 @@ if typing.TYPE_CHECKING:
     from .partner_payout_tier_tier import PartnerPayoutTierTier
     from .partner_referral_request import PartnerReferralRequest
     from .partner_referral_request_lead import PartnerReferralRequestLead
+    from .partner_referral_request_lead_setup_step import PartnerReferralRequestLeadSetupStep
+    from .partner_referral_request_lead_setup_step_action import PartnerReferralRequestLeadSetupStepAction
+    from .partner_referral_request_lead_setup_step_status import PartnerReferralRequestLeadSetupStepStatus
     from .partner_referral_request_request_type import PartnerReferralRequestRequestType
     from .partner_referral_request_status import PartnerReferralRequestStatus
     from .partner_referral_request_status_reason import PartnerReferralRequestStatusReason
@@ -2643,6 +2646,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PartnerPayoutTierTier": ".partner_payout_tier_tier",
     "PartnerReferralRequest": ".partner_referral_request",
     "PartnerReferralRequestLead": ".partner_referral_request_lead",
+    "PartnerReferralRequestLeadSetupStep": ".partner_referral_request_lead_setup_step",
+    "PartnerReferralRequestLeadSetupStepAction": ".partner_referral_request_lead_setup_step_action",
+    "PartnerReferralRequestLeadSetupStepStatus": ".partner_referral_request_lead_setup_step_status",
     "PartnerReferralRequestRequestType": ".partner_referral_request_request_type",
     "PartnerReferralRequestStatus": ".partner_referral_request_status",
     "PartnerReferralRequestStatusReason": ".partner_referral_request_status_reason",
@@ -4281,6 +4287,9 @@ __all__ = [
     "PartnerPayoutTierTier",
     "PartnerReferralRequest",
     "PartnerReferralRequestLead",
+    "PartnerReferralRequestLeadSetupStep",
+    "PartnerReferralRequestLeadSetupStepAction",
+    "PartnerReferralRequestLeadSetupStepStatus",
     "PartnerReferralRequestRequestType",
     "PartnerReferralRequestStatus",
     "PartnerReferralRequestStatusReason",

@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .industry_type_reference import IndustryTypeReference
+from .partner_referral_request_lead_setup_step import PartnerReferralRequestLeadSetupStep
 from .user_summary import UserSummary
 
 
@@ -49,6 +50,7 @@ class PartnerReferralRequestLead(UniversalBaseModel):
     The revenue range the owner picked at signup, such as `0-50k` or `50-250k`. `null` when they skipped it.
     """
 
+    setup_steps: typing.List[PartnerReferralRequestLeadSetupStep]
     signed_up_at: str = pydantic.Field()
     """
     When the business was created, as an ISO 8601 timestamp.

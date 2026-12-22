@@ -47,7 +47,7 @@ class PartnerReferralRequest(UniversalBaseModel):
 
     lead: typing.Optional[PartnerReferralRequestLead] = pydantic.Field(default=None)
     """
-    The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
+    The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
     """
 
     max_redemptions: typing.Optional[int] = pydantic.Field(default=None)
@@ -88,7 +88,7 @@ class PartnerReferralRequest(UniversalBaseModel):
     rewards: typing.List[PartnerReferralReward]
     status: typing.Optional[PartnerReferralRequestStatus] = pydantic.Field(default=None)
     """
-    The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.
+    The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales.
     """
 
     status_reason: typing.Optional[PartnerReferralRequestStatusReason] = pydantic.Field(default=None)

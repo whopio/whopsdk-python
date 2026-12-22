@@ -2,4 +2,6 @@
 
 import typing
 
-PartnerReferralRequestStatus = typing.Union[typing.Literal["pending", "accepted", "denied", "cancelled"], typing.Any]
+PartnerReferralRequestStatus = typing.Union[
+    typing.Literal["not_started", "pending", "accepted", "denied", "cancelled"], typing.Any
+]
