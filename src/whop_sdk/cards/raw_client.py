@@ -15,12 +15,15 @@ from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
+from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.unauthorized_error import UnauthorizedError
+from ..types.v1error_response import V1ErrorResponse
 from .types.create_cards_request_billing import CreateCardsRequestBilling
 from .types.create_cards_request_cardholder import CreateCardsRequestCardholder
 from .types.create_cards_request_kind import CreateCardsRequestKind
 from .types.create_cards_request_spend_limit_frequency import CreateCardsRequestSpendLimitFrequency
 from .types.create_cards_response import CreateCardsResponse
+from .types.create_session_cards_response import CreateSessionCardsResponse
 from .types.list_cards_response import ListCardsResponse
 from .types.retrieve_cards_response import RetrieveCardsResponse
 from .types.update_cards_request_billing import UpdateCardsRequestBilling
@@ -303,7 +306,7 @@ class RawCardsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[RetrieveCardsResponse]:
         """
-        Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+        Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 
         Parameters
         ----------
@@ -322,7 +325,7 @@ class RawCardsClient:
         Returns
         -------
         HttpResponse[RetrieveCardsResponse]
-            card retrieved with its PIN by the assigned cardholder
+            card retrieved
         """
         _response = self._client_wrapper.httpx_client.request(
             f"cards/{encode_path_param(id)}",
@@ -374,7 +377,6 @@ class RawCardsClient:
         cardholder: typing.Optional[UpdateCardsRequestCardholder] = OMIT,
         frozen: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
-        pin: typing.Optional[str] = OMIT,
         pin_token: typing.Optional[str] = OMIT,
         remove_limit: typing.Optional[bool] = OMIT,
         spend_limit: typing.Optional[float] = OMIT,
@@ -409,11 +411,8 @@ class RawCardsClient:
         name : typing.Optional[str]
             A display name for the card.
 
-        pin : typing.Optional[str]
-            New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-
         pin_token : typing.Optional[str]
-            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
 
         remove_limit : typing.Optional[bool]
             Pass `true` to remove the spending limit (make the card unlimited).
@@ -453,7 +452,6 @@ class RawCardsClient:
                 ),
                 "frozen": frozen,
                 "name": name,
-                "pin": pin,
                 "pin_token": pin_token,
                 "remove_limit": remove_limit,
                 "spend_limit": spend_limit,
@@ -517,6 +515,129 @@ class RawCardsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create_session(
+        self,
+        id: str,
+        *,
+        nonce: str,
+        account_id: typing.Optional[str] = OMIT,
+        user_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CreateSessionCardsResponse]:
+        """
+        Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the card, prefixed `icrd_`.
+
+        nonce : str
+            The nonce of a Basis Theory session that your Elements client created.
+
+        account_id : typing.Optional[str]
+            The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
+
+        user_id : typing.Optional[str]
+            The owning user ID (a user_ identifier). Provide this or account_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CreateSessionCardsResponse]
+            card session created
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"cards/{encode_path_param(id)}/session",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "account_id": account_id,
+                "nonce": nonce,
+                "user_id": user_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateSessionCardsResponse,
+                    parse_obj_as(
+                        type_=CreateSessionCardsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        V1ErrorResponse,
+                        parse_obj_as(
+                            type_=V1ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -801,7 +922,7 @@ class AsyncRawCardsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[RetrieveCardsResponse]:
         """
-        Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+        Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 
         Parameters
         ----------
@@ -820,7 +941,7 @@ class AsyncRawCardsClient:
         Returns
         -------
         AsyncHttpResponse[RetrieveCardsResponse]
-            card retrieved with its PIN by the assigned cardholder
+            card retrieved
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"cards/{encode_path_param(id)}",
@@ -872,7 +993,6 @@ class AsyncRawCardsClient:
         cardholder: typing.Optional[UpdateCardsRequestCardholder] = OMIT,
         frozen: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
-        pin: typing.Optional[str] = OMIT,
         pin_token: typing.Optional[str] = OMIT,
         remove_limit: typing.Optional[bool] = OMIT,
         spend_limit: typing.Optional[float] = OMIT,
@@ -907,11 +1027,8 @@ class AsyncRawCardsClient:
         name : typing.Optional[str]
             A display name for the card.
 
-        pin : typing.Optional[str]
-            New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-
         pin_token : typing.Optional[str]
-            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
 
         remove_limit : typing.Optional[bool]
             Pass `true` to remove the spending limit (make the card unlimited).
@@ -951,7 +1068,6 @@ class AsyncRawCardsClient:
                 ),
                 "frozen": frozen,
                 "name": name,
-                "pin": pin,
                 "pin_token": pin_token,
                 "remove_limit": remove_limit,
                 "spend_limit": spend_limit,
@@ -1015,6 +1131,129 @@ class AsyncRawCardsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_session(
+        self,
+        id: str,
+        *,
+        nonce: str,
+        account_id: typing.Optional[str] = OMIT,
+        user_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CreateSessionCardsResponse]:
+        """
+        Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the card, prefixed `icrd_`.
+
+        nonce : str
+            The nonce of a Basis Theory session that your Elements client created.
+
+        account_id : typing.Optional[str]
+            The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
+
+        user_id : typing.Optional[str]
+            The owning user ID (a user_ identifier). Provide this or account_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CreateSessionCardsResponse]
+            card session created
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"cards/{encode_path_param(id)}/session",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "account_id": account_id,
+                "nonce": nonce,
+                "user_id": user_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateSessionCardsResponse,
+                    parse_obj_as(
+                        type_=CreateSessionCardsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        V1ErrorResponse,
+                        parse_obj_as(
+                            type_=V1ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

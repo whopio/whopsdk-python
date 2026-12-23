@@ -10,6 +10,7 @@ from .types.create_cards_request_cardholder import CreateCardsRequestCardholder
 from .types.create_cards_request_kind import CreateCardsRequestKind
 from .types.create_cards_request_spend_limit_frequency import CreateCardsRequestSpendLimitFrequency
 from .types.create_cards_response import CreateCardsResponse
+from .types.create_session_cards_response import CreateSessionCardsResponse
 from .types.list_cards_response import ListCardsResponse
 from .types.retrieve_cards_response import RetrieveCardsResponse
 from .types.update_cards_request_billing import UpdateCardsRequestBilling
@@ -67,7 +68,7 @@ class CardsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -139,7 +140,7 @@ class CardsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -169,7 +170,7 @@ class CardsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RetrieveCardsResponse:
         """
-        Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+        Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 
         Parameters
         ----------
@@ -188,14 +189,14 @@ class CardsClient:
         Returns
         -------
         RetrieveCardsResponse
-            card retrieved with its PIN by the assigned cardholder
+            card retrieved
 
         Examples
         --------
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -218,7 +219,6 @@ class CardsClient:
         cardholder: typing.Optional[UpdateCardsRequestCardholder] = OMIT,
         frozen: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
-        pin: typing.Optional[str] = OMIT,
         pin_token: typing.Optional[str] = OMIT,
         remove_limit: typing.Optional[bool] = OMIT,
         spend_limit: typing.Optional[float] = OMIT,
@@ -253,11 +253,8 @@ class CardsClient:
         name : typing.Optional[str]
             A display name for the card.
 
-        pin : typing.Optional[str]
-            New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-
         pin_token : typing.Optional[str]
-            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
 
         remove_limit : typing.Optional[bool]
             Pass `true` to remove the spending limit (make the card unlimited).
@@ -287,7 +284,7 @@ class CardsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -303,7 +300,6 @@ class CardsClient:
             cardholder=cardholder,
             frozen=frozen,
             name=name,
-            pin=pin,
             pin_token=pin_token,
             remove_limit=remove_limit,
             spend_limit=spend_limit,
@@ -311,6 +307,59 @@ class CardsClient:
             transaction_limit=transaction_limit,
             user_id=user_id,
             request_options=request_options,
+        )
+        return _response.data
+
+    def create_session(
+        self,
+        id: str,
+        *,
+        nonce: str,
+        account_id: typing.Optional[str] = OMIT,
+        user_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateSessionCardsResponse:
+        """
+        Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the card, prefixed `icrd_`.
+
+        nonce : str
+            The nonce of a Basis Theory session that your Elements client created.
+
+        account_id : typing.Optional[str]
+            The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
+
+        user_id : typing.Optional[str]
+            The owning user ID (a user_ identifier). Provide this or account_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateSessionCardsResponse
+            card session created
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-23",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.cards.create_session(
+            id="id",
+            nonce="bt-session-nonce",
+        )
+        """
+        _response = self._raw_client.create_session(
+            id, nonce=nonce, account_id=account_id, user_id=user_id, request_options=request_options
         )
         return _response.data
 
@@ -363,7 +412,7 @@ class AsyncCardsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -443,7 +492,7 @@ class AsyncCardsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -479,7 +528,7 @@ class AsyncCardsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RetrieveCardsResponse:
         """
-        Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+        Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 
         Parameters
         ----------
@@ -498,7 +547,7 @@ class AsyncCardsClient:
         Returns
         -------
         RetrieveCardsResponse
-            card retrieved with its PIN by the assigned cardholder
+            card retrieved
 
         Examples
         --------
@@ -507,7 +556,7 @@ class AsyncCardsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -536,7 +585,6 @@ class AsyncCardsClient:
         cardholder: typing.Optional[UpdateCardsRequestCardholder] = OMIT,
         frozen: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
-        pin: typing.Optional[str] = OMIT,
         pin_token: typing.Optional[str] = OMIT,
         remove_limit: typing.Optional[bool] = OMIT,
         spend_limit: typing.Optional[float] = OMIT,
@@ -571,11 +619,8 @@ class AsyncCardsClient:
         name : typing.Optional[str]
             A display name for the card.
 
-        pin : typing.Optional[str]
-            New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-
         pin_token : typing.Optional[str]
-            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+            The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
 
         remove_limit : typing.Optional[bool]
             Pass `true` to remove the spending limit (make the card unlimited).
@@ -607,7 +652,7 @@ class AsyncCardsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22-1",
+            "2026-12-23",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -629,7 +674,6 @@ class AsyncCardsClient:
             cardholder=cardholder,
             frozen=frozen,
             name=name,
-            pin=pin,
             pin_token=pin_token,
             remove_limit=remove_limit,
             spend_limit=spend_limit,
@@ -637,5 +681,66 @@ class AsyncCardsClient:
             transaction_limit=transaction_limit,
             user_id=user_id,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def create_session(
+        self,
+        id: str,
+        *,
+        nonce: str,
+        account_id: typing.Optional[str] = OMIT,
+        user_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateSessionCardsResponse:
+        """
+        Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the card, prefixed `icrd_`.
+
+        nonce : str
+            The nonce of a Basis Theory session that your Elements client created.
+
+        account_id : typing.Optional[str]
+            The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
+
+        user_id : typing.Optional[str]
+            The owning user ID (a user_ identifier). Provide this or account_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateSessionCardsResponse
+            card session created
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-23",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.cards.create_session(
+                id="id",
+                nonce="bt-session-nonce",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_session(
+            id, nonce=nonce, account_id=account_id, user_id=user_id, request_options=request_options
         )
         return _response.data

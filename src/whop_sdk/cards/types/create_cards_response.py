@@ -9,7 +9,6 @@ from .create_cards_response_billing import CreateCardsResponseBilling
 from .create_cards_response_digital_wallets_item import CreateCardsResponseDigitalWalletsItem
 from .create_cards_response_limit import CreateCardsResponseLimit
 from .create_cards_response_object import CreateCardsResponseObject
-from .create_cards_response_secrets import CreateCardsResponseSecrets
 from .create_cards_response_status import CreateCardsResponseStatus
 from .create_cards_response_type import CreateCardsResponseType
 
@@ -71,11 +70,6 @@ class CreateCardsResponse(UniversalBaseModel):
     """
 
     object: CreateCardsResponseObject
-    secrets: typing.Optional[CreateCardsResponseSecrets] = pydantic.Field(default=None)
-    """
-    Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-    """
-
     spent_last_month: typing.Optional[int] = pydantic.Field(default=None)
     """
     Total spend in the last 30 days, in cents.

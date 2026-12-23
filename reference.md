@@ -14248,7 +14248,7 @@ client.cards.create()
 <dl>
 <dd>
 
-Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 </dd>
 </dl>
 </dd>
@@ -14434,15 +14434,7 @@ client.cards.update(
 <dl>
 <dd>
 
-**pin:** `typing.Optional[str]` — New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**pin_token:** `typing.Optional[str]` — The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+**pin_token:** `typing.Optional[str]` — The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
     
 </dd>
 </dl>
@@ -14475,6 +14467,104 @@ client.cards.update(
 <dd>
 
 **transaction_limit:** `typing.Optional[float]` — Per-transaction limit amount, in dollars.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `typing.Optional[str]` — The owning user ID (a user_ identifier). Provide this or account_id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cards.<a href="src/whop_sdk/cards/client.py">create_session</a>(...) -> CreateSessionCardsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.cards.create_session(
+    id="id",
+    nonce="bt-session-nonce",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the card, prefixed `icrd_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**nonce:** `str` — The nonce of a Basis Theory session that your Elements client created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `typing.Optional[str]` — The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
     
 </dd>
 </dl>

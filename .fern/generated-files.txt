@@ -680,9 +680,11 @@ src/whop_sdk/cards/types/create_cards_response_digital_wallets_item.py
 src/whop_sdk/cards/types/create_cards_response_limit.py
 src/whop_sdk/cards/types/create_cards_response_limit_frequency.py
 src/whop_sdk/cards/types/create_cards_response_object.py
-src/whop_sdk/cards/types/create_cards_response_secrets.py
 src/whop_sdk/cards/types/create_cards_response_status.py
 src/whop_sdk/cards/types/create_cards_response_type.py
+src/whop_sdk/cards/types/create_session_cards_response.py
+src/whop_sdk/cards/types/create_session_cards_response_object.py
+src/whop_sdk/cards/types/create_session_cards_response_session.py
 src/whop_sdk/cards/types/list_cards_response.py
 src/whop_sdk/cards/types/list_cards_response_data_item.py
 src/whop_sdk/cards/types/list_cards_response_data_item_billing.py
@@ -690,7 +692,6 @@ src/whop_sdk/cards/types/list_cards_response_data_item_digital_wallets_item.py
 src/whop_sdk/cards/types/list_cards_response_data_item_limit.py
 src/whop_sdk/cards/types/list_cards_response_data_item_limit_frequency.py
 src/whop_sdk/cards/types/list_cards_response_data_item_object.py
-src/whop_sdk/cards/types/list_cards_response_data_item_secrets.py
 src/whop_sdk/cards/types/list_cards_response_data_item_status.py
 src/whop_sdk/cards/types/list_cards_response_data_item_type.py
 src/whop_sdk/cards/types/post_card_application_approved_payload.py
@@ -725,7 +726,6 @@ src/whop_sdk/cards/types/post_card_canceled_payload_data_digital_wallets_item.py
 src/whop_sdk/cards/types/post_card_canceled_payload_data_limit.py
 src/whop_sdk/cards/types/post_card_canceled_payload_data_limit_frequency.py
 src/whop_sdk/cards/types/post_card_canceled_payload_data_object.py
-src/whop_sdk/cards/types/post_card_canceled_payload_data_secrets.py
 src/whop_sdk/cards/types/post_card_canceled_payload_data_status.py
 src/whop_sdk/cards/types/post_card_canceled_payload_data_type.py
 src/whop_sdk/cards/types/post_card_canceled_payload_type.py
@@ -737,7 +737,6 @@ src/whop_sdk/cards/types/post_card_created_payload_data_digital_wallets_item.py
 src/whop_sdk/cards/types/post_card_created_payload_data_limit.py
 src/whop_sdk/cards/types/post_card_created_payload_data_limit_frequency.py
 src/whop_sdk/cards/types/post_card_created_payload_data_object.py
-src/whop_sdk/cards/types/post_card_created_payload_data_secrets.py
 src/whop_sdk/cards/types/post_card_created_payload_data_status.py
 src/whop_sdk/cards/types/post_card_created_payload_data_type.py
 src/whop_sdk/cards/types/post_card_created_payload_type.py
@@ -749,7 +748,6 @@ src/whop_sdk/cards/types/post_card_frozen_payload_data_digital_wallets_item.py
 src/whop_sdk/cards/types/post_card_frozen_payload_data_limit.py
 src/whop_sdk/cards/types/post_card_frozen_payload_data_limit_frequency.py
 src/whop_sdk/cards/types/post_card_frozen_payload_data_object.py
-src/whop_sdk/cards/types/post_card_frozen_payload_data_secrets.py
 src/whop_sdk/cards/types/post_card_frozen_payload_data_status.py
 src/whop_sdk/cards/types/post_card_frozen_payload_data_type.py
 src/whop_sdk/cards/types/post_card_frozen_payload_type.py
@@ -776,7 +774,6 @@ src/whop_sdk/cards/types/post_card_updated_payload_data_digital_wallets_item.py
 src/whop_sdk/cards/types/post_card_updated_payload_data_limit.py
 src/whop_sdk/cards/types/post_card_updated_payload_data_limit_frequency.py
 src/whop_sdk/cards/types/post_card_updated_payload_data_object.py
-src/whop_sdk/cards/types/post_card_updated_payload_data_secrets.py
 src/whop_sdk/cards/types/post_card_updated_payload_data_status.py
 src/whop_sdk/cards/types/post_card_updated_payload_data_type.py
 src/whop_sdk/cards/types/post_card_updated_payload_type.py
@@ -786,7 +783,6 @@ src/whop_sdk/cards/types/retrieve_cards_response_digital_wallets_item.py
 src/whop_sdk/cards/types/retrieve_cards_response_limit.py
 src/whop_sdk/cards/types/retrieve_cards_response_limit_frequency.py
 src/whop_sdk/cards/types/retrieve_cards_response_object.py
-src/whop_sdk/cards/types/retrieve_cards_response_secrets.py
 src/whop_sdk/cards/types/retrieve_cards_response_status.py
 src/whop_sdk/cards/types/retrieve_cards_response_type.py
 src/whop_sdk/cards/types/update_cards_request_billing.py
@@ -798,7 +794,6 @@ src/whop_sdk/cards/types/update_cards_response_digital_wallets_item.py
 src/whop_sdk/cards/types/update_cards_response_limit.py
 src/whop_sdk/cards/types/update_cards_response_limit_frequency.py
 src/whop_sdk/cards/types/update_cards_response_object.py
-src/whop_sdk/cards/types/update_cards_response_secrets.py
 src/whop_sdk/cards/types/update_cards_response_status.py
 src/whop_sdk/cards/types/update_cards_response_type.py
 src/whop_sdk/cashback_rules/__init__.py

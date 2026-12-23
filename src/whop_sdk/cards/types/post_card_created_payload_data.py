@@ -9,7 +9,6 @@ from .post_card_created_payload_data_billing import PostCardCreatedPayloadDataBi
 from .post_card_created_payload_data_digital_wallets_item import PostCardCreatedPayloadDataDigitalWalletsItem
 from .post_card_created_payload_data_limit import PostCardCreatedPayloadDataLimit
 from .post_card_created_payload_data_object import PostCardCreatedPayloadDataObject
-from .post_card_created_payload_data_secrets import PostCardCreatedPayloadDataSecrets
 from .post_card_created_payload_data_status import PostCardCreatedPayloadDataStatus
 from .post_card_created_payload_data_type import PostCardCreatedPayloadDataType
 
@@ -73,11 +72,6 @@ class PostCardCreatedPayloadData(UniversalBaseModel):
     """
 
     object: PostCardCreatedPayloadDataObject
-    secrets: typing.Optional[PostCardCreatedPayloadDataSecrets] = pydantic.Field(default=None)
-    """
-    Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-    """
-
     spent_last_month: typing.Optional[int] = pydantic.Field(default=None)
     """
     Total spend in the last 30 days, in cents.

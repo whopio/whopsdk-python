@@ -9,7 +9,6 @@ from .list_cards_response_data_item_billing import ListCardsResponseDataItemBill
 from .list_cards_response_data_item_digital_wallets_item import ListCardsResponseDataItemDigitalWalletsItem
 from .list_cards_response_data_item_limit import ListCardsResponseDataItemLimit
 from .list_cards_response_data_item_object import ListCardsResponseDataItemObject
-from .list_cards_response_data_item_secrets import ListCardsResponseDataItemSecrets
 from .list_cards_response_data_item_status import ListCardsResponseDataItemStatus
 from .list_cards_response_data_item_type import ListCardsResponseDataItemType
 
@@ -73,11 +72,6 @@ class ListCardsResponseDataItem(UniversalBaseModel):
     """
 
     object: ListCardsResponseDataItemObject
-    secrets: typing.Optional[ListCardsResponseDataItemSecrets] = pydantic.Field(default=None)
-    """
-    Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-    """
-
     spent_last_month: typing.Optional[int] = pydantic.Field(default=None)
     """
     Total spend in the last 30 days, in cents.

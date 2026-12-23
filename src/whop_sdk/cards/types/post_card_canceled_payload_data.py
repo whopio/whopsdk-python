@@ -9,7 +9,6 @@ from .post_card_canceled_payload_data_billing import PostCardCanceledPayloadData
 from .post_card_canceled_payload_data_digital_wallets_item import PostCardCanceledPayloadDataDigitalWalletsItem
 from .post_card_canceled_payload_data_limit import PostCardCanceledPayloadDataLimit
 from .post_card_canceled_payload_data_object import PostCardCanceledPayloadDataObject
-from .post_card_canceled_payload_data_secrets import PostCardCanceledPayloadDataSecrets
 from .post_card_canceled_payload_data_status import PostCardCanceledPayloadDataStatus
 from .post_card_canceled_payload_data_type import PostCardCanceledPayloadDataType
 
@@ -73,11 +72,6 @@ class PostCardCanceledPayloadData(UniversalBaseModel):
     """
 
     object: PostCardCanceledPayloadDataObject
-    secrets: typing.Optional[PostCardCanceledPayloadDataSecrets] = pydantic.Field(default=None)
-    """
-    Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-    """
-
     spent_last_month: typing.Optional[int] = pydantic.Field(default=None)
     """
     Total spend in the last 30 days, in cents.
