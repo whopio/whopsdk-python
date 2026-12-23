@@ -46,6 +46,7 @@ class RawPartnerReferralRequestsClient:
         authorized_user_id: typing.Optional[str] = None,
         member_id: typing.Optional[str] = None,
         personal: typing.Optional[bool] = None,
+        include_last_message: typing.Optional[bool] = None,
         order: typing.Optional[ListPartnerReferralRequestsRequestOrder] = None,
         direction: typing.Optional[ListPartnerReferralRequestsRequestDirection] = None,
         first: typing.Optional[int] = None,
@@ -85,6 +86,9 @@ class RawPartnerReferralRequestsClient:
 
         personal : typing.Optional[bool]
             When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
+
+        include_last_message : typing.Optional[bool]
+            Whether to include `last_message` in the `lead` of each lead offer.
 
         order : typing.Optional[ListPartnerReferralRequestsRequestOrder]
             Field used to sort requests.
@@ -126,6 +130,7 @@ class RawPartnerReferralRequestsClient:
                 "authorized_user_id": authorized_user_id,
                 "member_id": member_id,
                 "personal": personal,
+                "include_last_message": include_last_message,
                 "order": order,
                 "direction": direction,
                 "first": first,
@@ -160,6 +165,7 @@ class RawPartnerReferralRequestsClient:
                         authorized_user_id=authorized_user_id,
                         member_id=member_id,
                         personal=personal,
+                        include_last_message=include_last_message,
                         order=order,
                         direction=direction,
                         first=first,
@@ -772,6 +778,7 @@ class AsyncRawPartnerReferralRequestsClient:
         authorized_user_id: typing.Optional[str] = None,
         member_id: typing.Optional[str] = None,
         personal: typing.Optional[bool] = None,
+        include_last_message: typing.Optional[bool] = None,
         order: typing.Optional[ListPartnerReferralRequestsRequestOrder] = None,
         direction: typing.Optional[ListPartnerReferralRequestsRequestDirection] = None,
         first: typing.Optional[int] = None,
@@ -811,6 +818,9 @@ class AsyncRawPartnerReferralRequestsClient:
 
         personal : typing.Optional[bool]
             When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
+
+        include_last_message : typing.Optional[bool]
+            Whether to include `last_message` in the `lead` of each lead offer.
 
         order : typing.Optional[ListPartnerReferralRequestsRequestOrder]
             Field used to sort requests.
@@ -852,6 +862,7 @@ class AsyncRawPartnerReferralRequestsClient:
                 "authorized_user_id": authorized_user_id,
                 "member_id": member_id,
                 "personal": personal,
+                "include_last_message": include_last_message,
                 "order": order,
                 "direction": direction,
                 "first": first,
@@ -888,6 +899,7 @@ class AsyncRawPartnerReferralRequestsClient:
                             authorized_user_id=authorized_user_id,
                             member_id=member_id,
                             personal=personal,
+                            include_last_message=include_last_message,
                             order=order,
                             direction=direction,
                             first=first,

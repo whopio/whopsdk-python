@@ -35434,6 +35434,14 @@ client.partner_referral_requests.list()
 <dl>
 <dd>
 
+**include_last_message:** `typing.Optional[bool]` — Whether to include `last_message` in the `lead` of each lead offer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `typing.Optional[ListPartnerReferralRequestsRequestOrder]` — Field used to sort requests.
     
 </dd>
