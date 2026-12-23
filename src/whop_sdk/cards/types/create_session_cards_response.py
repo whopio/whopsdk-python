@@ -14,6 +14,11 @@ class CreateSessionCardsResponse(UniversalBaseModel):
     The ID of the card, prefixed `icrd_`.
     """
 
+    name_on_card: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The cardholder name on the card. It is `null` when the card issuer could not return the name.
+    """
+
     object: CreateSessionCardsResponseObject = pydantic.Field()
     """
     The type of this object. Always `card_session`.
