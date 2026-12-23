@@ -297,19 +297,35 @@ class TeamMembersClient:
         self,
         id: str,
         *,
+        authorized_role_id: typing.Optional[str] = OMIT,
+        partner_org_payout_percentage: typing.Optional[float] = OMIT,
+        reports_to_id: typing.Optional[str] = OMIT,
         role: typing.Optional[UpdateTeamMembersRequestRole] = OMIT,
+        team_name: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> TeamMember:
         """
-        Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.
+        Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: `member:role:update`, `member:reports_to:update`, `member:payout_share:update` or `member:team_name:update`.
 
         Parameters
         ----------
         id : str
             Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque.
 
+        authorized_role_id : typing.Optional[str]
+            The custom role to grant, prefixed `aurl_`. Mutually exclusive with `role`. The caller must be allowed to assign custom roles on the account. An OAuth token needs the `member:role:update` scope. Account API keys cannot send it.
+
+        partner_org_payout_percentage : typing.Optional[float]
+            The member's share of the business's partner payouts, as a percent from 0 to 100. Cannot exceed the share of the member they report to or fall below any of their direct reports. A member with no manager can hold up to 100. May be sent without `role`. An OAuth token needs the `member:payout_share:update` scope. Account API keys cannot send it.
+
+        reports_to_id : typing.Optional[str]
+            The ID of the team member this member reports to, starting with `ausr_` or `mber_`. Treat it as opaque. The caller must be allowed to edit every reporting line on the account, or be above the member. An OAuth token needs the `member:reports_to:update` scope. Account API keys cannot send it. May be sent without `role`.
+
         role : typing.Optional[UpdateTeamMembersRequestRole]
-            The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.
+            The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope.
+
+        team_name : typing.Optional[str]
+            The name of the team this member leads, up to 64 characters. Blank or `null` removes it. The caller must be the account owner, the member, or above the member. May be sent without `role`. An OAuth token needs the `member:team_name:update` scope. Account API keys cannot send it.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -332,7 +348,15 @@ class TeamMembersClient:
             id="id",
         )
         """
-        _response = self._raw_client.update(id, role=role, request_options=request_options)
+        _response = self._raw_client.update(
+            id,
+            authorized_role_id=authorized_role_id,
+            partner_org_payout_percentage=partner_org_payout_percentage,
+            reports_to_id=reports_to_id,
+            role=role,
+            team_name=team_name,
+            request_options=request_options,
+        )
         return _response.data
 
 
@@ -648,19 +672,35 @@ class AsyncTeamMembersClient:
         self,
         id: str,
         *,
+        authorized_role_id: typing.Optional[str] = OMIT,
+        partner_org_payout_percentage: typing.Optional[float] = OMIT,
+        reports_to_id: typing.Optional[str] = OMIT,
         role: typing.Optional[UpdateTeamMembersRequestRole] = OMIT,
+        team_name: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> TeamMember:
         """
-        Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.
+        Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: `member:role:update`, `member:reports_to:update`, `member:payout_share:update` or `member:team_name:update`.
 
         Parameters
         ----------
         id : str
             Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque.
 
+        authorized_role_id : typing.Optional[str]
+            The custom role to grant, prefixed `aurl_`. Mutually exclusive with `role`. The caller must be allowed to assign custom roles on the account. An OAuth token needs the `member:role:update` scope. Account API keys cannot send it.
+
+        partner_org_payout_percentage : typing.Optional[float]
+            The member's share of the business's partner payouts, as a percent from 0 to 100. Cannot exceed the share of the member they report to or fall below any of their direct reports. A member with no manager can hold up to 100. May be sent without `role`. An OAuth token needs the `member:payout_share:update` scope. Account API keys cannot send it.
+
+        reports_to_id : typing.Optional[str]
+            The ID of the team member this member reports to, starting with `ausr_` or `mber_`. Treat it as opaque. The caller must be allowed to edit every reporting line on the account, or be above the member. An OAuth token needs the `member:reports_to:update` scope. Account API keys cannot send it. May be sent without `role`.
+
         role : typing.Optional[UpdateTeamMembersRequestRole]
-            The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.
+            The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope.
+
+        team_name : typing.Optional[str]
+            The name of the team this member leads, up to 64 characters. Blank or `null` removes it. The caller must be the account owner, the member, or above the member. May be sent without `role`. An OAuth token needs the `member:team_name:update` scope. Account API keys cannot send it.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -691,5 +731,13 @@ class AsyncTeamMembersClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.update(id, role=role, request_options=request_options)
+        _response = await self._raw_client.update(
+            id,
+            authorized_role_id=authorized_role_id,
+            partner_org_payout_percentage=partner_org_payout_percentage,
+            reports_to_id=reports_to_id,
+            role=role,
+            team_name=team_name,
+            request_options=request_options,
+        )
         return _response.data

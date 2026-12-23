@@ -54,6 +54,11 @@ class TeamMember(UniversalBaseModel):
     The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
     """
 
+    partner_org_payout_percentage: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    The member's share of the business's partner payouts, as a percent from 0 to 100. `null` until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the `member:payout_share:update` scope.
+    """
+
     reports: typing.Optional[TeamReports] = pydantic.Field(default=None)
     """
     How many team members report to this member, directly and at every level. `null` for invites.

@@ -295,6 +295,9 @@ if typing.TYPE_CHECKING:
     from .audience_hashed_file_purpose import AudienceHashedFilePurpose
     from .audience_source_type import AudienceSourceType
     from .audience_status import AudienceStatus
+    from .authorized_role import AuthorizedRole
+    from .authorized_role_permissions import AuthorizedRolePermissions
+    from .authorized_role_permissions_system_role import AuthorizedRolePermissionsSystemRole
     from .authorized_user import AuthorizedUser
     from .authorized_user_company import AuthorizedUserCompany
     from .authorized_user_list_item import AuthorizedUserListItem
@@ -1269,6 +1272,7 @@ if typing.TYPE_CHECKING:
     from .permission_action import PermissionAction
     from .permission_grant import PermissionGrant
     from .permission_granted_to_system_roles_item import PermissionGrantedToSystemRolesItem
+    from .permission_statement import PermissionStatement
     from .pixel_validation import PixelValidation
     from .plan import Plan
     from .plan_billing_type import PlanBillingType
@@ -1954,6 +1958,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AudienceHashedFilePurpose": ".audience_hashed_file_purpose",
     "AudienceSourceType": ".audience_source_type",
     "AudienceStatus": ".audience_status",
+    "AuthorizedRole": ".authorized_role",
+    "AuthorizedRolePermissions": ".authorized_role_permissions",
+    "AuthorizedRolePermissionsSystemRole": ".authorized_role_permissions_system_role",
     "AuthorizedUser": ".authorized_user",
     "AuthorizedUserCompany": ".authorized_user_company",
     "AuthorizedUserListItem": ".authorized_user_list_item",
@@ -2898,6 +2905,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PermissionAction": ".permission_action",
     "PermissionGrant": ".permission_grant",
     "PermissionGrantedToSystemRolesItem": ".permission_granted_to_system_roles_item",
+    "PermissionStatement": ".permission_statement",
     "PixelValidation": ".pixel_validation",
     "Plan": ".plan",
     "PlanBillingType": ".plan_billing_type",
@@ -3605,6 +3613,9 @@ __all__ = [
     "AudienceHashedFilePurpose",
     "AudienceSourceType",
     "AudienceStatus",
+    "AuthorizedRole",
+    "AuthorizedRolePermissions",
+    "AuthorizedRolePermissionsSystemRole",
     "AuthorizedUser",
     "AuthorizedUserCompany",
     "AuthorizedUserListItem",
@@ -4549,6 +4560,7 @@ __all__ = [
     "PermissionAction",
     "PermissionGrant",
     "PermissionGrantedToSystemRolesItem",
+    "PermissionStatement",
     "PixelValidation",
     "Plan",
     "PlanBillingType",

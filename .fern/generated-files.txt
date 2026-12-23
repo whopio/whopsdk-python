@@ -574,6 +574,19 @@ src/whop_sdk/audiences/types/list_audiences_request_audience_type.py
 src/whop_sdk/audiences/types/list_audiences_request_source_type.py
 src/whop_sdk/audiences/types/list_audiences_response.py
 src/whop_sdk/audiences/types/list_audiences_response_page_info.py
+src/whop_sdk/authorized_roles/__init__.py
+src/whop_sdk/authorized_roles/client.py
+src/whop_sdk/authorized_roles/raw_client.py
+src/whop_sdk/authorized_roles/types/__init__.py
+src/whop_sdk/authorized_roles/types/create_authorized_roles_request_permissions.py
+src/whop_sdk/authorized_roles/types/create_authorized_roles_request_permissions_statements_item.py
+src/whop_sdk/authorized_roles/types/create_authorized_roles_request_permissions_system_role.py
+src/whop_sdk/authorized_roles/types/delete_authorized_roles_response.py
+src/whop_sdk/authorized_roles/types/list_authorized_roles_response.py
+src/whop_sdk/authorized_roles/types/list_authorized_roles_response_page_info.py
+src/whop_sdk/authorized_roles/types/update_authorized_roles_request_permissions.py
+src/whop_sdk/authorized_roles/types/update_authorized_roles_request_permissions_statements_item.py
+src/whop_sdk/authorized_roles/types/update_authorized_roles_request_permissions_system_role.py
 src/whop_sdk/authorized_users/__init__.py
 src/whop_sdk/authorized_users/client.py
 src/whop_sdk/authorized_users/raw_client.py
@@ -2960,6 +2973,9 @@ src/whop_sdk/types/audience_hashed_file_format.py
 src/whop_sdk/types/audience_hashed_file_purpose.py
 src/whop_sdk/types/audience_source_type.py
 src/whop_sdk/types/audience_status.py
+src/whop_sdk/types/authorized_role.py
+src/whop_sdk/types/authorized_role_permissions.py
+src/whop_sdk/types/authorized_role_permissions_system_role.py
 src/whop_sdk/types/authorized_user.py
 src/whop_sdk/types/authorized_user_company.py
 src/whop_sdk/types/authorized_user_list_item.py
@@ -3871,6 +3887,7 @@ src/whop_sdk/types/permission.py
 src/whop_sdk/types/permission_action.py
 src/whop_sdk/types/permission_grant.py
 src/whop_sdk/types/permission_granted_to_system_roles_item.py
+src/whop_sdk/types/permission_statement.py
 src/whop_sdk/types/pixel_validation.py
 src/whop_sdk/types/plan.py
 src/whop_sdk/types/plan_billing_type.py

@@ -26,6 +26,7 @@ if typing.TYPE_CHECKING:
     from .apps.client import AppsClient, AsyncAppsClient
     from .articles.client import ArticlesClient, AsyncArticlesClient
     from .audiences.client import AsyncAudiencesClient, AudiencesClient
+    from .authorized_roles.client import AsyncAuthorizedRolesClient, AuthorizedRolesClient
     from .authorized_users.client import AsyncAuthorizedUsersClient, AuthorizedUsersClient
     from .automation_enrollments.client import AsyncAutomationEnrollmentsClient, AutomationEnrollmentsClient
     from .automation_steps.client import AsyncAutomationStepsClient, AutomationStepsClient
@@ -219,6 +220,7 @@ class BaseWhop:
         self._apps: typing.Optional[AppsClient] = None
         self._articles: typing.Optional[ArticlesClient] = None
         self._audiences: typing.Optional[AudiencesClient] = None
+        self._authorized_roles: typing.Optional[AuthorizedRolesClient] = None
         self._authorized_users: typing.Optional[AuthorizedUsersClient] = None
         self._automation_enrollments: typing.Optional[AutomationEnrollmentsClient] = None
         self._automation_steps: typing.Optional[AutomationStepsClient] = None
@@ -434,6 +436,14 @@ class BaseWhop:
 
             self._audiences = AudiencesClient(client_wrapper=self._client_wrapper)
         return self._audiences
+
+    @property
+    def authorized_roles(self):
+        if self._authorized_roles is None:
+            from .authorized_roles.client import AuthorizedRolesClient  # noqa: E402
+
+            self._authorized_roles = AuthorizedRolesClient(client_wrapper=self._client_wrapper)
+        return self._authorized_roles
 
     @property
     def authorized_users(self):
@@ -1257,6 +1267,7 @@ class AsyncBaseWhop:
         self._apps: typing.Optional[AsyncAppsClient] = None
         self._articles: typing.Optional[AsyncArticlesClient] = None
         self._audiences: typing.Optional[AsyncAudiencesClient] = None
+        self._authorized_roles: typing.Optional[AsyncAuthorizedRolesClient] = None
         self._authorized_users: typing.Optional[AsyncAuthorizedUsersClient] = None
         self._automation_enrollments: typing.Optional[AsyncAutomationEnrollmentsClient] = None
         self._automation_steps: typing.Optional[AsyncAutomationStepsClient] = None
@@ -1472,6 +1483,14 @@ class AsyncBaseWhop:
 
             self._audiences = AsyncAudiencesClient(client_wrapper=self._client_wrapper)
         return self._audiences
+
+    @property
+    def authorized_roles(self):
+        if self._authorized_roles is None:
+            from .authorized_roles.client import AsyncAuthorizedRolesClient  # noqa: E402
+
+            self._authorized_roles = AsyncAuthorizedRolesClient(client_wrapper=self._client_wrapper)
+        return self._authorized_roles
 
     @property
     def authorized_users(self):
