@@ -2392,6 +2392,7 @@ src/whop_sdk/shipments/types/__init__.py
 src/whop_sdk/shipments/types/create_quote_shipments_request_line_items_item.py
 src/whop_sdk/shipments/types/create_quote_shipments_request_parcel.py
 src/whop_sdk/shipments/types/create_quote_shipments_request_parcel_dimension_unit.py
+src/whop_sdk/shipments/types/create_quote_shipments_request_parcel_package_type.py
 src/whop_sdk/shipments/types/create_quote_shipments_request_parcel_weight_unit.py
 src/whop_sdk/shipments/types/create_quote_shipments_request_ship_from.py
 src/whop_sdk/shipments/types/create_quote_shipments_request_ship_from_country.py
@@ -4085,6 +4086,7 @@ src/whop_sdk/types/shipment_label_address_country.py
 src/whop_sdk/types/shipment_label_label_format.py
 src/whop_sdk/types/shipment_label_parcel.py
 src/whop_sdk/types/shipment_label_parcel_dimension_unit.py
+src/whop_sdk/types/shipment_label_parcel_package_type.py
 src/whop_sdk/types/shipment_label_parcel_weight_unit.py
 src/whop_sdk/types/shipment_label_source.py
 src/whop_sdk/types/shipment_label_status.py

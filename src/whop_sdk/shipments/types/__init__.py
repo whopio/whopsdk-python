@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .create_quote_shipments_request_line_items_item import CreateQuoteShipmentsRequestLineItemsItem
     from .create_quote_shipments_request_parcel import CreateQuoteShipmentsRequestParcel
     from .create_quote_shipments_request_parcel_dimension_unit import CreateQuoteShipmentsRequestParcelDimensionUnit
+    from .create_quote_shipments_request_parcel_package_type import CreateQuoteShipmentsRequestParcelPackageType
     from .create_quote_shipments_request_parcel_weight_unit import CreateQuoteShipmentsRequestParcelWeightUnit
     from .create_quote_shipments_request_ship_from import CreateQuoteShipmentsRequestShipFrom
     from .create_quote_shipments_request_ship_from_country import CreateQuoteShipmentsRequestShipFromCountry
@@ -32,6 +33,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateQuoteShipmentsRequestLineItemsItem": ".create_quote_shipments_request_line_items_item",
     "CreateQuoteShipmentsRequestParcel": ".create_quote_shipments_request_parcel",
     "CreateQuoteShipmentsRequestParcelDimensionUnit": ".create_quote_shipments_request_parcel_dimension_unit",
+    "CreateQuoteShipmentsRequestParcelPackageType": ".create_quote_shipments_request_parcel_package_type",
     "CreateQuoteShipmentsRequestParcelWeightUnit": ".create_quote_shipments_request_parcel_weight_unit",
     "CreateQuoteShipmentsRequestShipFrom": ".create_quote_shipments_request_ship_from",
     "CreateQuoteShipmentsRequestShipFromCountry": ".create_quote_shipments_request_ship_from_country",
@@ -79,6 +81,7 @@ __all__ = [
     "CreateQuoteShipmentsRequestLineItemsItem",
     "CreateQuoteShipmentsRequestParcel",
     "CreateQuoteShipmentsRequestParcelDimensionUnit",
+    "CreateQuoteShipmentsRequestParcelPackageType",
     "CreateQuoteShipmentsRequestParcelWeightUnit",
     "CreateQuoteShipmentsRequestShipFrom",
     "CreateQuoteShipmentsRequestShipFromCountry",

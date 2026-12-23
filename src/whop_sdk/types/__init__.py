@@ -1494,6 +1494,7 @@ if typing.TYPE_CHECKING:
     from .shipment_label_label_format import ShipmentLabelLabelFormat
     from .shipment_label_parcel import ShipmentLabelParcel
     from .shipment_label_parcel_dimension_unit import ShipmentLabelParcelDimensionUnit
+    from .shipment_label_parcel_package_type import ShipmentLabelParcelPackageType
     from .shipment_label_parcel_weight_unit import ShipmentLabelParcelWeightUnit
     from .shipment_label_source import ShipmentLabelSource
     from .shipment_label_status import ShipmentLabelStatus
@@ -3119,6 +3120,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ShipmentLabelLabelFormat": ".shipment_label_label_format",
     "ShipmentLabelParcel": ".shipment_label_parcel",
     "ShipmentLabelParcelDimensionUnit": ".shipment_label_parcel_dimension_unit",
+    "ShipmentLabelParcelPackageType": ".shipment_label_parcel_package_type",
     "ShipmentLabelParcelWeightUnit": ".shipment_label_parcel_weight_unit",
     "ShipmentLabelSource": ".shipment_label_source",
     "ShipmentLabelStatus": ".shipment_label_status",
@@ -4768,6 +4770,7 @@ __all__ = [
     "ShipmentLabelLabelFormat",
     "ShipmentLabelParcel",
     "ShipmentLabelParcelDimensionUnit",
+    "ShipmentLabelParcelPackageType",
     "ShipmentLabelParcelWeightUnit",
     "ShipmentLabelSource",
     "ShipmentLabelStatus",

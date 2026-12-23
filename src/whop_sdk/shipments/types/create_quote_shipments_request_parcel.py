@@ -5,13 +5,19 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .create_quote_shipments_request_parcel_dimension_unit import CreateQuoteShipmentsRequestParcelDimensionUnit
+from .create_quote_shipments_request_parcel_package_type import CreateQuoteShipmentsRequestParcelPackageType
 from .create_quote_shipments_request_parcel_weight_unit import CreateQuoteShipmentsRequestParcelWeightUnit
 
 
 class CreateQuoteShipmentsRequestParcel(UniversalBaseModel):
     dimension_unit: CreateQuoteShipmentsRequestParcelDimensionUnit
-    height: float
+    height: typing.Optional[float] = None
     length: float
+    package_type: typing.Optional[CreateQuoteShipmentsRequestParcelPackageType] = pydantic.Field(default=None)
+    """
+    Defaults to `box`. A `poly_mailer` needs no `height`.
+    """
+
     weight: float
     weight_unit: CreateQuoteShipmentsRequestParcelWeightUnit
     width: float

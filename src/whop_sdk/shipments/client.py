@@ -313,7 +313,6 @@ class ShipmentsClient:
         client.shipments.create_quote(
             parcel=CreateQuoteShipmentsRequestParcel(
                 dimension_unit="in",
-                height=4.0,
                 length=6.0,
                 weight=16.0,
                 weight_unit="oz",
@@ -770,7 +769,6 @@ class AsyncShipmentsClient:
             await client.shipments.create_quote(
                 parcel=CreateQuoteShipmentsRequestParcel(
                     dimension_unit="in",
-                    height=4.0,
                     length=6.0,
                     weight=16.0,
                     weight_unit="oz",

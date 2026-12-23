@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .shipment_label_parcel_dimension_unit import ShipmentLabelParcelDimensionUnit
+from .shipment_label_parcel_package_type import ShipmentLabelParcelPackageType
 from .shipment_label_parcel_weight_unit import ShipmentLabelParcelWeightUnit
 
 
@@ -22,6 +23,11 @@ class ShipmentLabelParcel(UniversalBaseModel):
     length: float = pydantic.Field()
     """
     The parcel's length.
+    """
+
+    package_type: ShipmentLabelParcelPackageType = pydantic.Field()
+    """
+    How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height.
     """
 
     weight: float = pydantic.Field()

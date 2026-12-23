@@ -48446,7 +48446,6 @@ client = Whop(
 client.shipments.create_quote(
     parcel=CreateQuoteShipmentsRequestParcel(
         dimension_unit="in",
-        height=4,
         length=6,
         weight=16,
         weight_unit="oz",
