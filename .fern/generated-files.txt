@@ -1391,6 +1391,7 @@ src/whop_sdk/invoices/sends/types/__init__.py
 src/whop_sdk/invoices/sends/types/list_sends_response.py
 src/whop_sdk/invoices/sends/types/list_sends_response_page_info.py
 src/whop_sdk/invoices/types/__init__.py
+src/whop_sdk/invoices/types/cancel_invoices_request_cancellation_mode.py
 src/whop_sdk/invoices/types/create_invoices_request_billing_address.py
 src/whop_sdk/invoices/types/create_invoices_request_items_item.py
 src/whop_sdk/invoices/types/create_invoices_request_items_item_variant.py

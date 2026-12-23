@@ -43,6 +43,16 @@ class Invoice(UniversalBaseModel):
     A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as `link` to `POST /checkout_sessions`. Present while the invoice is open. `null` in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also `null` unless you have `payment:charge`, or `invoice:create` or `invoice:update` on an invoice with no `payment_method_id`.
     """
 
+    closable: bool = pydantic.Field()
+    """
+    True when `POST /invoices/{id}/cancel` with `cancellation_mode` set to `close` can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.
+    """
+
+    closed_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its `status`. The customer can still pay it with its payment link. `null` for an invoice that was never closed.
+    """
+
     created_at: str
     customer_name: typing.Optional[str] = None
     deletable: bool = pydantic.Field()
@@ -107,7 +117,7 @@ class Invoice(UniversalBaseModel):
     recipient_emails: typing.List[str]
     reminders_enabled: bool = pydantic.Field()
     """
-    Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.
+    Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. A closed invoice gets no reminders. The invoice itself is still sent.
     """
 
     scheduled_charge_at: typing.Optional[str] = pydantic.Field(default=None)

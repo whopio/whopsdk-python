@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CancelInvoicesRequestCancellationMode,
         CreateInvoicesRequestBillingAddress,
         CreateInvoicesRequestItemsItem,
         CreateInvoicesRequestItemsItemVariant,
@@ -59,6 +60,7 @@ if typing.TYPE_CHECKING:
     from . import sends
     from .sends import ListSendsResponse, ListSendsResponsePageInfo
 _dynamic_imports: typing.Dict[str, str] = {
+    "CancelInvoicesRequestCancellationMode": ".types",
     "CreateInvoicesRequestBillingAddress": ".types",
     "CreateInvoicesRequestItemsItem": ".types",
     "CreateInvoicesRequestItemsItemVariant": ".types",
@@ -135,6 +137,7 @@ def __dir__():
 
 
 __all__ = [
+    "CancelInvoicesRequestCancellationMode",
     "CreateInvoicesRequestBillingAddress",
     "CreateInvoicesRequestItemsItem",
     "CreateInvoicesRequestItemsItemVariant",

@@ -11,6 +11,7 @@ from ..core.request_options import RequestOptions
 from ..types.invoice import Invoice
 from ..types.invoice_pdf import InvoicePdf
 from .raw_client import AsyncRawInvoicesClient, RawInvoicesClient
+from .types.cancel_invoices_request_cancellation_mode import CancelInvoicesRequestCancellationMode
 from .types.create_invoices_request_billing_address import CreateInvoicesRequestBillingAddress
 from .types.create_invoices_request_items_item import CreateInvoicesRequestItemsItem
 from .types.create_invoices_request_payment_method_configuration import CreateInvoicesRequestPaymentMethodConfiguration
@@ -140,7 +141,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -277,7 +278,7 @@ class InvoicesClient:
         from whop_sdk.invoices import CreateInvoicesRequestItemsItem
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -333,7 +334,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -366,7 +367,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -472,7 +473,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -503,6 +504,49 @@ class InvoicesClient:
         )
         return _response.data
 
+    def cancel(
+        self,
+        id: str,
+        *,
+        cancellation_mode: CancelInvoicesRequestCancellationMode,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Invoice:
+        """
+        Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+
+        Parameters
+        ----------
+        id : str
+            The invoice's pay_ ID.
+
+        cancellation_mode : CancelInvoicesRequestCancellationMode
+            How to cancel the invoice: `void`, `uncollectible`, or `close`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Invoice
+            invoice canceled
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-22-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.invoices.cancel(
+            id="id",
+            cancellation_mode="void",
+        )
+        """
+        _response = self._raw_client.cancel(id, cancellation_mode=cancellation_mode, request_options=request_options)
+        return _response.data
+
     def charge(
         self,
         id: str,
@@ -511,7 +555,7 @@ class InvoicesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Invoice:
         """
-        Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+        Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.
 
         Parameters
         ----------
@@ -534,7 +578,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -576,7 +620,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -624,7 +668,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -635,39 +679,6 @@ class InvoicesClient:
         _response = self._raw_client.issue(
             id, charge_at=charge_at, collection_method=collection_method, request_options=request_options
         )
-        return _response.data
-
-    def mark_uncollectible(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Invoice:
-        """
-        Marks an open invoice as uncollectible. Its checkout link stops working.
-
-        Parameters
-        ----------
-        id : str
-            The invoice's pay_ ID.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        Invoice
-            invoice updated
-
-        Examples
-        --------
-        from whop_sdk import Whop
-
-        client = Whop(
-            "2026-12-22",
-            idempotency_key="YOUR_IDEMPOTENCY_KEY",
-            token="YOUR_TOKEN",
-        )
-        client.invoices.mark_uncollectible(
-            id="id",
-        )
-        """
-        _response = self._raw_client.mark_uncollectible(id, request_options=request_options)
         return _response.data
 
     def send(
@@ -721,7 +732,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -763,7 +774,7 @@ class InvoicesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -772,39 +783,6 @@ class InvoicesClient:
         )
         """
         _response = self._raw_client.unschedule(id, request_options=request_options)
-        return _response.data
-
-    def void(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Invoice:
-        """
-        Voids a draft or unpaid invoice.
-
-        Parameters
-        ----------
-        id : str
-            The invoice's pay_ ID.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        Invoice
-            invoice updated
-
-        Examples
-        --------
-        from whop_sdk import Whop
-
-        client = Whop(
-            "2026-12-22",
-            idempotency_key="YOUR_IDEMPOTENCY_KEY",
-            token="YOUR_TOKEN",
-        )
-        client.invoices.void(
-            id="id",
-        )
-        """
-        _response = self._raw_client.void(id, request_options=request_options)
         return _response.data
 
     @property
@@ -924,7 +902,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1070,7 +1048,7 @@ class AsyncInvoicesClient:
         from whop_sdk.invoices import CreateInvoicesRequestItemsItem
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1134,7 +1112,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1177,7 +1155,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1291,7 +1269,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1328,6 +1306,59 @@ class AsyncInvoicesClient:
         )
         return _response.data
 
+    async def cancel(
+        self,
+        id: str,
+        *,
+        cancellation_mode: CancelInvoicesRequestCancellationMode,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Invoice:
+        """
+        Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+
+        Parameters
+        ----------
+        id : str
+            The invoice's pay_ ID.
+
+        cancellation_mode : CancelInvoicesRequestCancellationMode
+            How to cancel the invoice: `void`, `uncollectible`, or `close`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Invoice
+            invoice canceled
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-22-1",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.invoices.cancel(
+                id="id",
+                cancellation_mode="void",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.cancel(
+            id, cancellation_mode=cancellation_mode, request_options=request_options
+        )
+        return _response.data
+
     async def charge(
         self,
         id: str,
@@ -1336,7 +1367,7 @@ class AsyncInvoicesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Invoice:
         """
-        Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+        Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.
 
         Parameters
         ----------
@@ -1361,7 +1392,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1413,7 +1444,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1469,7 +1500,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1486,47 +1517,6 @@ class AsyncInvoicesClient:
         _response = await self._raw_client.issue(
             id, charge_at=charge_at, collection_method=collection_method, request_options=request_options
         )
-        return _response.data
-
-    async def mark_uncollectible(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Invoice:
-        """
-        Marks an open invoice as uncollectible. Its checkout link stops working.
-
-        Parameters
-        ----------
-        id : str
-            The invoice's pay_ ID.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        Invoice
-            invoice updated
-
-        Examples
-        --------
-        import asyncio
-
-        from whop_sdk import AsyncWhop
-
-        client = AsyncWhop(
-            "2026-12-22",
-            idempotency_key="YOUR_IDEMPOTENCY_KEY",
-            token="YOUR_TOKEN",
-        )
-
-
-        async def main() -> None:
-            await client.invoices.mark_uncollectible(
-                id="id",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.mark_uncollectible(id, request_options=request_options)
         return _response.data
 
     async def send(
@@ -1582,7 +1572,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1632,7 +1622,7 @@ class AsyncInvoicesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-22",
+            "2026-12-22-1",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1647,47 +1637,6 @@ class AsyncInvoicesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.unschedule(id, request_options=request_options)
-        return _response.data
-
-    async def void(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Invoice:
-        """
-        Voids a draft or unpaid invoice.
-
-        Parameters
-        ----------
-        id : str
-            The invoice's pay_ ID.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        Invoice
-            invoice updated
-
-        Examples
-        --------
-        import asyncio
-
-        from whop_sdk import AsyncWhop
-
-        client = AsyncWhop(
-            "2026-12-22",
-            idempotency_key="YOUR_IDEMPOTENCY_KEY",
-            token="YOUR_TOKEN",
-        )
-
-
-        async def main() -> None:
-            await client.invoices.void(
-                id="id",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.void(id, request_options=request_options)
         return _response.data
 
     @property

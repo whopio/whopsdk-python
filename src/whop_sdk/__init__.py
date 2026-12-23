@@ -2734,6 +2734,7 @@ if typing.TYPE_CHECKING:
         ListImportsResponsePageInfo,
     )
     from .invoices import (
+        CancelInvoicesRequestCancellationMode,
         CreateInvoicesRequestBillingAddress,
         CreateInvoicesRequestItemsItem,
         CreateInvoicesRequestItemsItemVariant,
@@ -4201,6 +4202,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CalculateTaxVariantsResponse": ".variants",
     "CalculateTaxVariantsResponseStatus": ".variants",
     "CalculateTaxVariantsResponseTaxBehavior": ".variants",
+    "CancelInvoicesRequestCancellationMode": ".invoices",
     "CancelOptions": ".types",
     "CancelPayoutsResponse": ".payouts",
     "CancelPayoutsResponseConversion": ".payouts",
@@ -7886,6 +7888,7 @@ __all__ = [
     "CalculateTaxVariantsResponse",
     "CalculateTaxVariantsResponseStatus",
     "CalculateTaxVariantsResponseTaxBehavior",
+    "CancelInvoicesRequestCancellationMode",
     "CancelOptions",
     "CancelPayoutsResponse",
     "CancelPayoutsResponseConversion",
