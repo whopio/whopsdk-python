@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .domain_pixel_audit_fix_action import DomainPixelAuditFixAction
+from .domain_pixel_audit_fix_kinds_item import DomainPixelAuditFixKindsItem
 from .money import Money
 
 
@@ -20,6 +21,7 @@ class DomainPixelAuditFix(UniversalBaseModel):
     Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.
     """
 
+    kinds: typing.List[DomainPixelAuditFixKindsItem]
     last_spend_date: typing.Optional[str] = pydantic.Field(default=None)
     """
     The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.
