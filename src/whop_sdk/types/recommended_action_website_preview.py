@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .recommended_action_changed_resource import RecommendedActionChangedResource
+from .recommended_action_seo_change import RecommendedActionSeoChange
 
 
 class RecommendedActionWebsitePreview(UniversalBaseModel):
@@ -35,6 +36,7 @@ class RecommendedActionWebsitePreview(UniversalBaseModel):
     """
 
     page_paths: typing.List[str]
+    seo_changes: typing.List[RecommendedActionSeoChange]
     traffic_percent: typing.Optional[int] = pydantic.Field(default=None)
     """
     Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.

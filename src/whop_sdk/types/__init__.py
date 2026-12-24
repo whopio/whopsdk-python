@@ -1371,6 +1371,8 @@ if typing.TYPE_CHECKING:
     from .recommended_action_checkout_preview_side import RecommendedActionCheckoutPreviewSide
     from .recommended_action_email_preview import RecommendedActionEmailPreview
     from .recommended_action_preview import RecommendedActionPreview
+    from .recommended_action_seo_change import RecommendedActionSeoChange
+    from .recommended_action_seo_page import RecommendedActionSeoPage
     from .recommended_action_stat import RecommendedActionStat
     from .recommended_action_stat_direction import RecommendedActionStatDirection
     from .recommended_action_status import RecommendedActionStatus
@@ -3005,6 +3007,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecommendedActionCheckoutPreviewSide": ".recommended_action_checkout_preview_side",
     "RecommendedActionEmailPreview": ".recommended_action_email_preview",
     "RecommendedActionPreview": ".recommended_action_preview",
+    "RecommendedActionSeoChange": ".recommended_action_seo_change",
+    "RecommendedActionSeoPage": ".recommended_action_seo_page",
     "RecommendedActionStat": ".recommended_action_stat",
     "RecommendedActionStatDirection": ".recommended_action_stat_direction",
     "RecommendedActionStatus": ".recommended_action_status",
@@ -4661,6 +4665,8 @@ __all__ = [
     "RecommendedActionCheckoutPreviewSide",
     "RecommendedActionEmailPreview",
     "RecommendedActionPreview",
+    "RecommendedActionSeoChange",
+    "RecommendedActionSeoPage",
     "RecommendedActionStat",
     "RecommendedActionStatDirection",
     "RecommendedActionStatus",
