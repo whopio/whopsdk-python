@@ -5,9 +5,15 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .experiment_exposure import ExperimentExposure
+from .experiment_exposure_batch_errors_value import ExperimentExposureBatchErrorsValue
 
 
 class ExperimentExposureBatch(UniversalBaseModel):
+    errors: typing.Optional[typing.Dict[str, ExperimentExposureBatchErrorsValue]] = pydantic.Field(default=None)
+    """
+    Why a listed key was left out of `exposures`, by key: the error evaluating that key alone with `flag_key` returns. Present only when a key was left out.
+    """
+
     exposures: typing.Dict[str, ExperimentExposure]
 
     if IS_PYDANTIC_V2:

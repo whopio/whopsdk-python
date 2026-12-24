@@ -671,6 +671,7 @@ if typing.TYPE_CHECKING:
     from .experiment_decision_mode import ExperimentDecisionMode
     from .experiment_exposure import ExperimentExposure
     from .experiment_exposure_batch import ExperimentExposureBatch
+    from .experiment_exposure_batch_errors_value import ExperimentExposureBatchErrorsValue
     from .experiment_kind import ExperimentKind
     from .experiment_reading import ExperimentReading
     from .experiment_reading_direction import ExperimentReadingDirection
@@ -2322,6 +2323,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExperimentDecisionMode": ".experiment_decision_mode",
     "ExperimentExposure": ".experiment_exposure",
     "ExperimentExposureBatch": ".experiment_exposure_batch",
+    "ExperimentExposureBatchErrorsValue": ".experiment_exposure_batch_errors_value",
     "ExperimentKind": ".experiment_kind",
     "ExperimentReading": ".experiment_reading",
     "ExperimentReadingDirection": ".experiment_reading_direction",
@@ -3977,6 +3979,7 @@ __all__ = [
     "ExperimentDecisionMode",
     "ExperimentExposure",
     "ExperimentExposureBatch",
+    "ExperimentExposureBatchErrorsValue",
     "ExperimentKind",
     "ExperimentReading",
     "ExperimentReadingDirection",

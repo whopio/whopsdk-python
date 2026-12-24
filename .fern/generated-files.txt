@@ -3333,6 +3333,7 @@ src/whop_sdk/types/experiment_control.py
 src/whop_sdk/types/experiment_decision_mode.py
 src/whop_sdk/types/experiment_exposure.py
 src/whop_sdk/types/experiment_exposure_batch.py
+src/whop_sdk/types/experiment_exposure_batch_errors_value.py
 src/whop_sdk/types/experiment_kind.py
 src/whop_sdk/types/experiment_reading.py
 src/whop_sdk/types/experiment_reading_direction.py

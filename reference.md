@@ -24699,7 +24699,7 @@ client.experiments.exposures()
 <dl>
 <dd>
 
-**subject:** `typing.Optional[ExposuresExperimentsRequestSubject]` — Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
+**subject:** `typing.Optional[ExposuresExperimentsRequestSubject]` — Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a `flag_keys` batch moves that experiment to `errors`. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
     
 </dd>
 </dl>
@@ -24723,7 +24723,7 @@ client.experiments.exposures()
 <dl>
 <dd>
 
-**flag_keys:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
+**flag_keys:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out of `exposures` a key it cannot assign to the subject and says why in `errors`. Do not send it with `flag_key`.
     
 </dd>
 </dl>
