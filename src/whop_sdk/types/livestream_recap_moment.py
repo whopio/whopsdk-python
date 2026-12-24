@@ -28,6 +28,11 @@ class LivestreamRecapMoment(UniversalBaseModel):
     Where the moment starts, shortly before chat reacted, in seconds from `recording_started_at`, or from `started_at` when the livestream was not recorded.
     """
 
+    thumbnail_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. `null` when no image was saved, or when the recording was deleted.
+    """
+
     title: str = pydantic.Field()
     """
     What happened on stream, in at most 60 characters.

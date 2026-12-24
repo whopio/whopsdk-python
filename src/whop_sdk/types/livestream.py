@@ -31,7 +31,7 @@ class Livestream(UniversalBaseModel):
 
     recap: typing.Optional[LivestreamRecap] = pydantic.Field(default=None)
     """
-    Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission.
+    Top moments AI picked from chat, and chat activity. Only `retrieve` returns it.
     """
 
     recording_started_at: typing.Optional[str] = pydantic.Field(default=None)

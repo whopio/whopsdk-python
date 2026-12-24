@@ -12,7 +12,7 @@ from .livestream_recap_status import LivestreamRecapStatus
 class LivestreamRecap(UniversalBaseModel):
     chat: typing.Optional[LivestreamRecapChat] = pydantic.Field(default=None)
     """
-    Chat activity during the livestream. `null` while `status` is `pending`, before the livestream ends, or when the recap could not be started.
+    Chat activity during the livestream. Only callers with the `livestream:moderate` permission get it. `null` for other callers, while `status` is `pending`, before the livestream ends, or when the recap could not be started.
     """
 
     moments: typing.List[LivestreamRecapMoment]
