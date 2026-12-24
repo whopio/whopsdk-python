@@ -51,12 +51,12 @@ class RawRecommendedActionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[RecommendedAction, ListRecommendedActionsResponse]:
         """
-        Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+        Lists recommended actions, newest first.
 
         Parameters
         ----------
         account_id : typing.Optional[str]
-            Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+            Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account.
 
         statuses : typing.Optional[typing.Union[ListRecommendedActionsRequestStatusesItem, typing.Sequence[ListRecommendedActionsRequestStatusesItem]]]
             Only actions in any of these statuses. Repeat the parameter to pass several.
@@ -143,17 +143,6 @@ class RawRecommendedActionsClient:
                 )
             if _response.status_code == 401:
                 raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -304,17 +293,6 @@ class RawRecommendedActionsClient:
                 return HttpResponse(response=_response, data=_data)
             if _response.status_code == 401:
                 raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -658,12 +636,12 @@ class AsyncRawRecommendedActionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[RecommendedAction, ListRecommendedActionsResponse]:
         """
-        Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+        Lists recommended actions, newest first.
 
         Parameters
         ----------
         account_id : typing.Optional[str]
-            Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+            Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account.
 
         statuses : typing.Optional[typing.Union[ListRecommendedActionsRequestStatusesItem, typing.Sequence[ListRecommendedActionsRequestStatusesItem]]]
             Only actions in any of these statuses. Repeat the parameter to pass several.
@@ -753,17 +731,6 @@ class AsyncRawRecommendedActionsClient:
                 )
             if _response.status_code == 401:
                 raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -914,17 +881,6 @@ class AsyncRawRecommendedActionsClient:
                 return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 401:
                 raise UnauthorizedError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
