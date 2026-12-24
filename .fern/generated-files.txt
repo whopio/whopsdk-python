@@ -449,6 +449,12 @@ src/whop_sdk/affiliates/overrides/types/update_overrides_response.py
 src/whop_sdk/affiliates/raw_client.py
 src/whop_sdk/affiliates/types/__init__.py
 src/whop_sdk/affiliates/types/list_affiliates_response.py
+src/whop_sdk/ai_chat_messages/__init__.py
+src/whop_sdk/ai_chat_messages/client.py
+src/whop_sdk/ai_chat_messages/raw_client.py
+src/whop_sdk/ai_chat_messages/types/__init__.py
+src/whop_sdk/ai_chat_messages/types/list_ai_chat_messages_response.py
+src/whop_sdk/ai_chat_messages/types/list_ai_chat_messages_response_page_info.py
 src/whop_sdk/ai_chats/__init__.py
 src/whop_sdk/ai_chats/client.py
 src/whop_sdk/ai_chats/raw_client.py
@@ -2911,6 +2917,8 @@ src/whop_sdk/types/ai_chat.py
 src/whop_sdk/types/ai_chat_agent_identifiers.py
 src/whop_sdk/types/ai_chat_list_item.py
 src/whop_sdk/types/ai_chat_list_item_user.py
+src/whop_sdk/types/ai_chat_message.py
+src/whop_sdk/types/ai_chat_message_role.py
 src/whop_sdk/types/ai_chat_message_source_types.py
 src/whop_sdk/types/ai_chat_notification_preferences.py
 src/whop_sdk/types/ai_chat_user.py

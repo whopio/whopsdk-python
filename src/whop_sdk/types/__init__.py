@@ -233,6 +233,8 @@ if typing.TYPE_CHECKING:
     from .ai_chat_agent_identifiers import AiChatAgentIdentifiers
     from .ai_chat_list_item import AiChatListItem
     from .ai_chat_list_item_user import AiChatListItemUser
+    from .ai_chat_message import AiChatMessage
+    from .ai_chat_message_role import AiChatMessageRole
     from .ai_chat_message_source_types import AiChatMessageSourceTypes
     from .ai_chat_notification_preferences import AiChatNotificationPreferences
     from .ai_chat_user import AiChatUser
@@ -1899,6 +1901,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AiChatAgentIdentifiers": ".ai_chat_agent_identifiers",
     "AiChatListItem": ".ai_chat_list_item",
     "AiChatListItemUser": ".ai_chat_list_item_user",
+    "AiChatMessage": ".ai_chat_message",
+    "AiChatMessageRole": ".ai_chat_message_role",
     "AiChatMessageSourceTypes": ".ai_chat_message_source_types",
     "AiChatNotificationPreferences": ".ai_chat_notification_preferences",
     "AiChatUser": ".ai_chat_user",
@@ -3557,6 +3561,8 @@ __all__ = [
     "AiChatAgentIdentifiers",
     "AiChatListItem",
     "AiChatListItemUser",
+    "AiChatMessage",
+    "AiChatMessageRole",
     "AiChatMessageSourceTypes",
     "AiChatNotificationPreferences",
     "AiChatUser",

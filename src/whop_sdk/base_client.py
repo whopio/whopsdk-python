@@ -18,6 +18,7 @@ if typing.TYPE_CHECKING:
     from .ad_pixels.client import AdPixelsClient, AsyncAdPixelsClient
     from .ads.client import AdsClient, AsyncAdsClient
     from .affiliates.client import AffiliatesClient, AsyncAffiliatesClient
+    from .ai_chat_messages.client import AiChatMessagesClient, AsyncAiChatMessagesClient
     from .ai_chats.client import AiChatsClient, AsyncAiChatsClient
     from .api_keys.client import ApiKeysClient, AsyncApiKeysClient
     from .api_logs.client import ApiLogsClient, AsyncApiLogsClient
@@ -212,6 +213,7 @@ class BaseWhop:
         self._ads: typing.Optional[AdsClient] = None
         self._ad_pixels: typing.Optional[AdPixelsClient] = None
         self._affiliates: typing.Optional[AffiliatesClient] = None
+        self._ai_chat_messages: typing.Optional[AiChatMessagesClient] = None
         self._ai_chats: typing.Optional[AiChatsClient] = None
         self._api_keys: typing.Optional[ApiKeysClient] = None
         self._api_logs: typing.Optional[ApiLogsClient] = None
@@ -372,6 +374,14 @@ class BaseWhop:
 
             self._affiliates = AffiliatesClient(client_wrapper=self._client_wrapper)
         return self._affiliates
+
+    @property
+    def ai_chat_messages(self):
+        if self._ai_chat_messages is None:
+            from .ai_chat_messages.client import AiChatMessagesClient  # noqa: E402
+
+            self._ai_chat_messages = AiChatMessagesClient(client_wrapper=self._client_wrapper)
+        return self._ai_chat_messages
 
     @property
     def ai_chats(self):
@@ -1259,6 +1269,7 @@ class AsyncBaseWhop:
         self._ads: typing.Optional[AsyncAdsClient] = None
         self._ad_pixels: typing.Optional[AsyncAdPixelsClient] = None
         self._affiliates: typing.Optional[AsyncAffiliatesClient] = None
+        self._ai_chat_messages: typing.Optional[AsyncAiChatMessagesClient] = None
         self._ai_chats: typing.Optional[AsyncAiChatsClient] = None
         self._api_keys: typing.Optional[AsyncApiKeysClient] = None
         self._api_logs: typing.Optional[AsyncApiLogsClient] = None
@@ -1419,6 +1430,14 @@ class AsyncBaseWhop:
 
             self._affiliates = AsyncAffiliatesClient(client_wrapper=self._client_wrapper)
         return self._affiliates
+
+    @property
+    def ai_chat_messages(self):
+        if self._ai_chat_messages is None:
+            from .ai_chat_messages.client import AsyncAiChatMessagesClient  # noqa: E402
+
+            self._ai_chat_messages = AsyncAiChatMessagesClient(client_wrapper=self._client_wrapper)
+        return self._ai_chat_messages
 
     @property
     def ai_chats(self):
