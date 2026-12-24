@@ -10,6 +10,7 @@ RecommendedActionType = typing.Union[
         "send_email_blast",
         "test_revised_chat_automation",
         "test_revised_email_automation",
+        "test_revised_automation",
         "request_card_update_after_failed_renewal",
         "send_trial_ending_reminder",
         "ask_why_subscribers_are_cancelling",
