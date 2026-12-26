@@ -80,7 +80,7 @@ class RecommendedAction(UniversalBaseModel):
 
     workflow: typing.Optional[RecommendedActionWorkflow] = pydantic.Field(default=None)
     """
-    The API calls the action makes when it runs. `null` while the action is `preparing`, or when it has no steps.
+    The API calls the action makes when it runs. `null` while the action is `preparing`, when it was retired before that finished, or when it has no steps.
     """
 
     if IS_PYDANTIC_V2:
