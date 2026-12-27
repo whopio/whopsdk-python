@@ -881,6 +881,7 @@ if typing.TYPE_CHECKING:
         LivestreamRecordingStatus,
         LivestreamViewersPoint,
         LivestreamViewership,
+        MailingAddress,
         Market,
         MarketInstrumentType,
         MarketplaceStatuses,
@@ -1721,6 +1722,7 @@ if typing.TYPE_CHECKING:
         ledger_accounts,
         ledgers,
         livestreams,
+        mailing_addresses,
         media,
         members,
         memberships,
@@ -2815,6 +2817,7 @@ if typing.TYPE_CHECKING:
         PostFinancialActivityFundsAvailablePayloadType,
     )
     from .livestreams import ListLivestreamsResponse, ListLivestreamsResponsePageInfo
+    from .mailing_addresses import ListMailingAddressesResponse, ListMailingAddressesResponsePageInfo
     from .media import GenerateMediaRequestAdVideo, GenerateMediaRequestResolution, GenerateMediaRequestType
     from .members import (
         BanMembersRequestReason,
@@ -5494,6 +5497,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListInvoicesResponsePageInfo": ".invoices",
     "ListLivestreamsResponse": ".livestreams",
     "ListLivestreamsResponsePageInfo": ".livestreams",
+    "ListMailingAddressesResponse": ".mailing_addresses",
+    "ListMailingAddressesResponsePageInfo": ".mailing_addresses",
     "ListMembersRequestAccessLevel": ".members",
     "ListMembersRequestDirection": ".members",
     "ListMembersRequestMembershipStatus": ".members",
@@ -5763,6 +5768,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LogsAppsResponseDataItemLevel": ".apps",
     "LogsAppsResponseDataItemSource": ".apps",
     "LogsAppsResponsePageInfo": ".apps",
+    "MailingAddress": ".types",
     "MarkReadNotificationsResponse": ".notifications",
     "Market": ".types",
     "MarketInstrumentType": ".types",
@@ -7495,6 +7501,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ledger_accounts": ".ledger_accounts",
     "ledgers": ".ledgers",
     "livestreams": ".livestreams",
+    "mailing_addresses": ".mailing_addresses",
     "media": ".media",
     "members": ".members",
     "memberships": ".memberships",
@@ -9200,6 +9207,8 @@ __all__ = [
     "ListInvoicesResponsePageInfo",
     "ListLivestreamsResponse",
     "ListLivestreamsResponsePageInfo",
+    "ListMailingAddressesResponse",
+    "ListMailingAddressesResponsePageInfo",
     "ListMembersRequestAccessLevel",
     "ListMembersRequestDirection",
     "ListMembersRequestMembershipStatus",
@@ -9469,6 +9478,7 @@ __all__ = [
     "LogsAppsResponseDataItemLevel",
     "LogsAppsResponseDataItemSource",
     "LogsAppsResponsePageInfo",
+    "MailingAddress",
     "MarkReadNotificationsResponse",
     "Market",
     "MarketInstrumentType",
@@ -11201,6 +11211,7 @@ __all__ = [
     "ledger_accounts",
     "ledgers",
     "livestreams",
+    "mailing_addresses",
     "media",
     "members",
     "memberships",

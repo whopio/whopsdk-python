@@ -72,6 +72,7 @@ if typing.TYPE_CHECKING:
     from .invoices.client import AsyncInvoicesClient, InvoicesClient
     from .ledger_accounts.client import AsyncLedgerAccountsClient, LedgerAccountsClient
     from .livestreams.client import AsyncLivestreamsClient, LivestreamsClient
+    from .mailing_addresses.client import AsyncMailingAddressesClient, MailingAddressesClient
     from .media.client import AsyncMediaClient, MediaClient
     from .members.client import AsyncMembersClient, MembersClient
     from .memberships.client import AsyncMembershipsClient, MembershipsClient
@@ -267,6 +268,7 @@ class BaseWhop:
         self._invoices: typing.Optional[InvoicesClient] = None
         self._ledger_accounts: typing.Optional[LedgerAccountsClient] = None
         self._livestreams: typing.Optional[LivestreamsClient] = None
+        self._mailing_addresses: typing.Optional[MailingAddressesClient] = None
         self._media: typing.Optional[MediaClient] = None
         self._members: typing.Optional[MembersClient] = None
         self._memberships: typing.Optional[MembershipsClient] = None
@@ -808,6 +810,14 @@ class BaseWhop:
         return self._livestreams
 
     @property
+    def mailing_addresses(self):
+        if self._mailing_addresses is None:
+            from .mailing_addresses.client import MailingAddressesClient  # noqa: E402
+
+            self._mailing_addresses = MailingAddressesClient(client_wrapper=self._client_wrapper)
+        return self._mailing_addresses
+
+    @property
     def media(self):
         if self._media is None:
             from .media.client import MediaClient  # noqa: E402
@@ -1323,6 +1333,7 @@ class AsyncBaseWhop:
         self._invoices: typing.Optional[AsyncInvoicesClient] = None
         self._ledger_accounts: typing.Optional[AsyncLedgerAccountsClient] = None
         self._livestreams: typing.Optional[AsyncLivestreamsClient] = None
+        self._mailing_addresses: typing.Optional[AsyncMailingAddressesClient] = None
         self._media: typing.Optional[AsyncMediaClient] = None
         self._members: typing.Optional[AsyncMembersClient] = None
         self._memberships: typing.Optional[AsyncMembershipsClient] = None
@@ -1862,6 +1873,14 @@ class AsyncBaseWhop:
 
             self._livestreams = AsyncLivestreamsClient(client_wrapper=self._client_wrapper)
         return self._livestreams
+
+    @property
+    def mailing_addresses(self):
+        if self._mailing_addresses is None:
+            from .mailing_addresses.client import AsyncMailingAddressesClient  # noqa: E402
+
+            self._mailing_addresses = AsyncMailingAddressesClient(client_wrapper=self._client_wrapper)
+        return self._mailing_addresses
 
     @property
     def media(self):

@@ -1472,6 +1472,12 @@ src/whop_sdk/livestreams/raw_client.py
 src/whop_sdk/livestreams/types/__init__.py
 src/whop_sdk/livestreams/types/list_livestreams_response.py
 src/whop_sdk/livestreams/types/list_livestreams_response_page_info.py
+src/whop_sdk/mailing_addresses/__init__.py
+src/whop_sdk/mailing_addresses/client.py
+src/whop_sdk/mailing_addresses/raw_client.py
+src/whop_sdk/mailing_addresses/types/__init__.py
+src/whop_sdk/mailing_addresses/types/list_mailing_addresses_response.py
+src/whop_sdk/mailing_addresses/types/list_mailing_addresses_response_page_info.py
 src/whop_sdk/media/__init__.py
 src/whop_sdk/media/client.py
 src/whop_sdk/media/raw_client.py
@@ -3559,6 +3565,7 @@ src/whop_sdk/types/livestream_recap_status.py
 src/whop_sdk/types/livestream_recording_status.py
 src/whop_sdk/types/livestream_viewers_point.py
 src/whop_sdk/types/livestream_viewership.py
+src/whop_sdk/types/mailing_address.py
 src/whop_sdk/types/market.py
 src/whop_sdk/types/market_instrument_type.py
 src/whop_sdk/types/marketplace_statuses.py

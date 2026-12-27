@@ -901,6 +901,7 @@ if typing.TYPE_CHECKING:
     from .livestream_recording_status import LivestreamRecordingStatus
     from .livestream_viewers_point import LivestreamViewersPoint
     from .livestream_viewership import LivestreamViewership
+    from .mailing_address import MailingAddress
     from .market import Market
     from .market_instrument_type import MarketInstrumentType
     from .marketplace_statuses import MarketplaceStatuses
@@ -2551,6 +2552,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LivestreamRecordingStatus": ".livestream_recording_status",
     "LivestreamViewersPoint": ".livestream_viewers_point",
     "LivestreamViewership": ".livestream_viewership",
+    "MailingAddress": ".mailing_address",
     "Market": ".market",
     "MarketInstrumentType": ".market_instrument_type",
     "MarketplaceStatuses": ".marketplace_statuses",
@@ -4211,6 +4213,7 @@ __all__ = [
     "LivestreamRecordingStatus",
     "LivestreamViewersPoint",
     "LivestreamViewership",
+    "MailingAddress",
     "Market",
     "MarketInstrumentType",
     "MarketplaceStatuses",
