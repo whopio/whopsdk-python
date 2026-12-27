@@ -11,7 +11,7 @@ from typing import Any, Awaitable, Callable, Dict, Iterator, List, Tuple
 import httpx
 import pytest
 
-from whop_sdk import AsyncWhop, Whop
+from whop_sdk import AsyncWhop, Whop, WhopEnvironment
 from whop_sdk.errors.not_found_error import NotFoundError
 from whop_sdk.lib import oidc
 from whop_sdk.lib.oidc import (
@@ -64,6 +64,17 @@ def async_recording_client(
 
 async def async_identity_token() -> str:
     return "id-token"
+
+
+def not_found(_request: httpx.Request) -> httpx.Response:
+    return httpx.Response(404, json={"error": {"type": "not_found", "message": "Not found."}})
+
+
+def retrieve_user(token: Callable[[], str], environment: WhopEnvironment) -> httpx.Request:
+    api_client, api_requests = recording_client(not_found)
+    with pytest.raises(NotFoundError):
+        Whop(token=token, environment=environment, httpx_client=api_client).users.retrieve("user_xxxxxxxxxxxxx")
+    return api_requests[0]
 
 
 def wait_for_renewal(token: Callable[[], str]) -> None:
@@ -163,17 +174,19 @@ def test_exchanges_the_identity_token_for_an_access_token_assuming_the_role() ->
     }
 
 
-def test_sends_the_exchange_to_the_base_url_it_is_given() -> None:
-    client, requests = recording_client(exchange_responses("whop-token-1"))
+def test_the_deprecated_base_url_warns_and_still_overrides_the_clients_environment() -> None:
+    exchange_client, exchanges = recording_client(exchange_responses("whop-token-1"))
 
-    oidc_token(
-        role_id=ROLE_ID,
-        identity_token=lambda: "id-token",
-        base_url="https://sandbox-api.whop.com/api/v1/",
-        http_client=client,
-    )()
+    with pytest.warns(DeprecationWarning, match="`base_url` is deprecated"):
+        token = oidc_token(
+            role_id=ROLE_ID,
+            identity_token=lambda: "id-token",
+            base_url="https://proxy.example.com/api/v1/",
+            http_client=exchange_client,
+        )
+    retrieve_user(token, WhopEnvironment.SANDBOX)
 
-    assert str(requests[0].url) == "https://sandbox-api.whop.com/api/v1/access_tokens/exchange"
+    assert [str(request.url) for request in exchanges] == ["https://proxy.example.com/api/v1/access_tokens/exchange"]
 
 
 @pytest.mark.parametrize(("draw", "renew_before_expiry"), [(0.0, 2 * 60), (1.0, 10 * 60)])
@@ -637,9 +650,7 @@ def test_requires_a_role() -> None:
 
 def test_authenticates_the_clients_requests_with_the_exchanged_token() -> None:
     exchange_client, _requests = recording_client(exchange_responses("whop-token-1"))
-    api_client, api_requests = recording_client(
-        lambda _request: httpx.Response(404, json={"error": {"type": "not_found", "message": "Not found."}})
-    )
+    api_client, api_requests = recording_client(not_found)
     whop = Whop(
         token=oidc_token(role_id=ROLE_ID, identity_token=lambda: "id-token", http_client=exchange_client),
         httpx_client=api_client,
@@ -650,6 +661,24 @@ def test_authenticates_the_clients_requests_with_the_exchanged_token() -> None:
         whop.users.retrieve("user_xxxxxxxxxxxxx")
 
     assert api_requests[0].headers["Authorization"] == "Bearer whop-token-1"
+
+
+def test_exchanges_at_each_clients_environment_and_shares_the_token_between_clients_of_one() -> None:
+    exchange_client, exchanges = recording_client(exchange_responses("sandbox-token", "production-token"))
+    token = oidc_token(role_id=ROLE_ID, identity_token=lambda: "id-token", http_client=exchange_client)
+    sandbox, production = WhopEnvironment.SANDBOX, WhopEnvironment.PRODUCTION
+
+    requests = [retrieve_user(token, environment) for environment in (sandbox, production, sandbox)]
+
+    assert [(request.url.host, request.headers["Authorization"]) for request in requests] == [
+        ("sandbox-api.whop.com", "Bearer sandbox-token"),
+        ("api.whop.com", "Bearer production-token"),
+        ("sandbox-api.whop.com", "Bearer sandbox-token"),
+    ]
+    assert [str(request.url) for request in exchanges] == [
+        "https://sandbox-api.whop.com/api/v1/access_tokens/exchange",
+        "https://api.whop.com/api/v1/access_tokens/exchange",
+    ]
 
 
 @pytest.mark.asyncio
@@ -847,21 +876,31 @@ async def test_async_cancelling_one_caller_leaves_the_exchange_running_for_the_o
 
 
 @pytest.mark.asyncio
-async def test_authenticates_the_async_clients_requests_with_the_exchanged_token() -> None:
-    exchange_client, _requests = async_recording_client(exchange_responses("whop-token-1"))
-    api_client, api_requests = async_recording_client(
-        lambda _request: httpx.Response(404, json={"error": {"type": "not_found", "message": "Not found."}})
+async def test_authenticates_the_async_clients_requests_with_a_token_exchanged_at_its_environment() -> None:
+    sync_client, sync_exchanges = recording_client(exchange_responses("whop-token-1"))
+    async_client, async_exchanges = async_recording_client(exchange_responses("whop-token-1"))
+    api_client, api_requests = async_recording_client(not_found)
+    from_async_token = AsyncWhop(
+        environment=WhopEnvironment.SANDBOX,
+        async_token=async_oidc_token(role_id=ROLE_ID, identity_token=async_identity_token, http_client=async_client),
+        httpx_client=api_client,
+        max_retries=0,
     )
-    whop = AsyncWhop(
-        async_token=async_oidc_token(role_id=ROLE_ID, identity_token=async_identity_token, http_client=exchange_client),
+    from_token = AsyncWhop(
+        environment=WhopEnvironment.SANDBOX,
+        token=oidc_token(role_id=ROLE_ID, identity_token=lambda: "id-token", http_client=sync_client),
         httpx_client=api_client,
         max_retries=0,
     )
 
-    with pytest.raises(NotFoundError):
-        await whop.users.retrieve("user_xxxxxxxxxxxxx")
+    for whop in (from_async_token, from_token):
+        with pytest.raises(NotFoundError):
+            await whop.users.retrieve("user_xxxxxxxxxxxxx")
 
-    assert api_requests[0].headers["Authorization"] == "Bearer whop-token-1"
+    assert [str(request.url) for request in (*async_exchanges, *sync_exchanges)] == [
+        "https://sandbox-api.whop.com/api/v1/access_tokens/exchange"
+    ] * 2
+    assert [request.headers["Authorization"] for request in api_requests] == ["Bearer whop-token-1"] * 2
 
 
 def test_github_actions_identity_token_requests_the_whop_audience(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -15,6 +15,10 @@ generated client code, so it survives the client being regenerated.
 
     whop = Whop(token=oidc_token(role_id="aurl_xxxxxxxxxxxxx", identity_token=github_actions_identity_token()))
 
+The exchange goes to the API the client itself uses, so a client with its ``environment`` set needs
+nothing more here. Clients of the same API that share one of these share its access token. Called by
+anything but a client, it exchanges with ``base_url``, or else production.
+
 ``AsyncWhop`` takes ``async_oidc_token`` as its ``async_token``, with an async identity token source, so
 neither the identity token request nor the exchange blocks the event loop:
 
@@ -40,6 +44,7 @@ import os
 import random
 import threading
 import time
+import warnings
 from types import TracebackType
 from typing import Any, Awaitable, Callable, Dict, Optional, Tuple, TypeVar, Union
 
@@ -139,17 +144,27 @@ class _OidcToken:
         self,
         role_id: str,
         identity_token: Callable[[], str],
-        base_url: str,
+        exchange_url: str,
         http_client: Optional[httpx.Client],
+        *,
+        follows_client: bool,
     ) -> None:
         self._role_id = role_id
         self._identity_token = identity_token
-        self._exchange_url = _exchange_url(base_url)
+        self._exchange_url = exchange_url
         self._http_client = http_client
+        self._by_exchange_url: Optional[Dict[str, _OidcToken]] = {} if follows_client else None
         self._lock = threading.Lock()
         self._token: Optional[_AccessToken] = None
         self._renewal: Optional[concurrent.futures.Future[str]] = None
         self._failure: Optional[_FailedRenewal] = None
+
+    def for_client(self, base_url: str) -> _OidcToken:
+        exchange_url = _exchange_url(base_url)
+        if self._by_exchange_url is None or exchange_url == self._exchange_url:
+            return self
+        token = _OidcToken(self._role_id, self._identity_token, exchange_url, self._http_client, follows_client=False)
+        return self._by_exchange_url.setdefault(exchange_url, token)
 
     def __call__(self) -> str:
         with self._lock:
@@ -194,16 +209,28 @@ class _AsyncOidcToken:
         self,
         role_id: str,
         identity_token: Callable[[], Awaitable[str]],
-        base_url: str,
+        exchange_url: str,
         http_client: Optional[httpx.AsyncClient],
+        *,
+        follows_client: bool,
     ) -> None:
         self._role_id = role_id
         self._identity_token = identity_token
-        self._exchange_url = _exchange_url(base_url)
+        self._exchange_url = exchange_url
         self._http_client = http_client
+        self._by_exchange_url: Optional[Dict[str, _AsyncOidcToken]] = {} if follows_client else None
         self._token: Optional[_AccessToken] = None
         self._renewal: Optional[asyncio.Task[str]] = None
         self._failure: Optional[_FailedRenewal] = None
+
+    def for_client(self, base_url: str) -> _AsyncOidcToken:
+        exchange_url = _exchange_url(base_url)
+        if self._by_exchange_url is None or exchange_url == self._exchange_url:
+            return self
+        token = _AsyncOidcToken(
+            self._role_id, self._identity_token, exchange_url, self._http_client, follows_client=False
+        )
+        return self._by_exchange_url.setdefault(exchange_url, token)
 
     async def __call__(self) -> str:
         token = self._token
@@ -243,7 +270,7 @@ def oidc_token(
     *,
     role_id: str,
     identity_token: Callable[[], str],
-    base_url: str = _DEFAULT_BASE_URL,
+    base_url: Optional[str] = None,
     http_client: Optional[httpx.Client] = None,
 ) -> Callable[[], str]:
     """A ``token`` for the client that exchanges your provider's identity token for a Whop access token.
@@ -251,18 +278,22 @@ def oidc_token(
     ``role_id`` is the role to assume, prefixed ``aurl_``; a trust linked to it must accept the
     identity token. ``identity_token`` returns a token from your provider and is called again for
     every exchange, on a background thread, so return a fresh token rather than a stored one.
-    ``base_url`` points the exchange at another environment, for example
-    ``https://sandbox-api.whop.com/api/v1``.
+
+    The exchange goes to the API the client itself uses. ``base_url`` is deprecated: it sends the
+    exchange somewhere else. Pass what this returns to the client as it is and set the client's
+    ``environment`` instead; the exchange can't follow it through a function of your own.
     """
     _require_role(role_id)
-    return _OidcToken(role_id, identity_token, base_url, http_client)
+    return _OidcToken(
+        role_id, identity_token, _exchange_url_for(base_url), http_client, follows_client=base_url is None
+    )
 
 
 def async_oidc_token(
     *,
     role_id: str,
     identity_token: Callable[[], Awaitable[str]],
-    base_url: str = _DEFAULT_BASE_URL,
+    base_url: Optional[str] = None,
     http_client: Optional[httpx.AsyncClient] = None,
 ) -> Callable[[], Awaitable[str]]:
     """An ``async_token`` for ``AsyncWhop``: ``oidc_token`` on ``httpx.AsyncClient``, with an async ``identity_token``.
@@ -270,7 +301,14 @@ def async_oidc_token(
     Cancelling a coroutine that awaits an exchange leaves the exchange running for the others.
     """
     _require_role(role_id)
-    return _AsyncOidcToken(role_id, identity_token, base_url, http_client)
+    return _AsyncOidcToken(
+        role_id, identity_token, _exchange_url_for(base_url), http_client, follows_client=base_url is None
+    )
+
+
+def token_for_client(token: Any, base_url: str) -> Any:
+    """The ``token`` a client of the API at ``base_url`` sends: one of this module's, exchanged there, or ``token``."""
+    return token.for_client(base_url) if isinstance(token, (_OidcToken, _AsyncOidcToken)) else token
 
 
 def github_actions_identity_token(
@@ -328,6 +366,18 @@ def async_google_cloud_identity_token(
 def _require_role(role_id: str) -> None:
     if not role_id:
         raise OidcTokenError("Pass the role to assume as `role_id`.")
+
+
+def _exchange_url_for(base_url: Optional[str]) -> str:
+    if base_url is None:
+        return _exchange_url(_DEFAULT_BASE_URL)
+    warnings.warn(
+        "`base_url` is deprecated: pass this token to the client as it is, and the exchange follows the "
+        "client's `environment`.",
+        DeprecationWarning,
+        stacklevel=3,
+    )
+    return _exchange_url(base_url)
 
 
 def _exchange_url(base_url: str) -> str:
