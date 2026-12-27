@@ -107,9 +107,9 @@ class OidcTokenError(Exception):
 
 
 class _AccessToken:
-    def __init__(self, value: str, expires_in: float) -> None:
+    def __init__(self, value: str, sent_at: float, expires_in: float) -> None:
         self.value = value
-        self._expires_at = time.monotonic() + expires_in
+        self._expires_at = sent_at + expires_in
         self._renew_at = self._expires_at - _renew_before_expiry(expires_in)
 
     def fresh(self) -> bool:
@@ -117,6 +117,9 @@ class _AccessToken:
 
     def valid(self) -> bool:
         return time.monotonic() < self._expires_at - _VALID_UNTIL_BEFORE_EXPIRY_SECONDS
+
+    def expired(self) -> bool:
+        return time.monotonic() >= self._expires_at
 
 
 class _FailedRenewal:
@@ -156,7 +159,7 @@ class _OidcToken:
         self._by_exchange_url: Optional[Dict[str, _OidcToken]] = {} if follows_client else None
         self._lock = threading.Lock()
         self._token: Optional[_AccessToken] = None
-        self._renewal: Optional[concurrent.futures.Future[str]] = None
+        self._renewal: Optional[concurrent.futures.Future[Optional[str]]] = None
         self._failure: Optional[_FailedRenewal] = None
 
     def for_client(self, base_url: str) -> _OidcToken:
@@ -173,14 +176,19 @@ class _OidcToken:
                 return token.value
             if self._failure is not None and self._failure.waiting():
                 return self._failure.valid_token_or_raise(token)
+            valid = _valid(token)
             if self._renewal is None:
-                self._renewal = _in_background(self._renew)
+                self._renewal = _in_background(lambda: self._renew(began_valid=valid))
             renewal = self._renewal
-        if token is not None and token.valid():
+        if token is not None and valid:
             return token.value
-        return renewal.result()
+        renewed = renewal.result()
+        return self() if renewed is None else renewed
 
-    def _renew(self) -> str:
+    def _renew(self, *, began_valid: bool) -> Optional[str]:
+        """``None`` for a renewal that began with a valid token and ended with an expired one. The deadline is
+        too short for that unless the process was frozen meanwhile, so the renewal's error or token is out of
+        date, and callers exchange again."""
         try:
             attempt = _in_background(self._exchange)
             if not concurrent.futures.wait([attempt], timeout=_RENEWAL_TIMEOUT_SECONDS).done:
@@ -189,6 +197,8 @@ class _OidcToken:
         except Exception as error:
             with self._lock:
                 self._renewal = None
+                if began_valid and _expired(self._token):
+                    return None
                 self._failure = _FailedRenewal(error, self._failure)
                 return self._failure.valid_token_or_raise(self._token)
         except BaseException:
@@ -197,11 +207,12 @@ class _OidcToken:
             raise
         with self._lock:
             self._token, self._failure, self._renewal = token, None, None
-        return token.value
+        return None if began_valid and token.expired() else token.value
 
     def _exchange(self) -> _AccessToken:
         body = _exchange_body(self._role_id, self._identity_token())
-        return _exchanged(_send(self._http_client, "POST", self._exchange_url, json=body))
+        sent_at = time.monotonic()
+        return _exchanged(_send(self._http_client, "POST", self._exchange_url, json=body), sent_at)
 
 
 class _AsyncOidcToken:
@@ -220,7 +231,7 @@ class _AsyncOidcToken:
         self._http_client = http_client
         self._by_exchange_url: Optional[Dict[str, _AsyncOidcToken]] = {} if follows_client else None
         self._token: Optional[_AccessToken] = None
-        self._renewal: Optional[asyncio.Task[str]] = None
+        self._renewal: Optional[asyncio.Task[Optional[str]]] = None
         self._failure: Optional[_FailedRenewal] = None
 
     def for_client(self, base_url: str) -> _AsyncOidcToken:
@@ -238,14 +249,17 @@ class _AsyncOidcToken:
             return token.value
         if self._failure is not None and self._failure.waiting():
             return self._failure.valid_token_or_raise(token)
+        valid = _valid(token)
         if self._renewal is None:
-            self._renewal = asyncio.create_task(self._renew())
+            self._renewal = asyncio.create_task(self._renew(began_valid=valid))
             self._renewal.add_done_callback(_retrieve_outcome)
-        if token is not None and token.valid():
+        if token is not None and valid:
             return token.value
-        return await asyncio.shield(self._renewal)
+        renewed = await asyncio.shield(self._renewal)
+        return await self() if renewed is None else renewed
 
-    async def _renew(self) -> str:
+    async def _renew(self, *, began_valid: bool) -> Optional[str]:
+        """``None`` as in ``_OidcToken._renew``."""
         attempt = asyncio.ensure_future(self._exchange())
         try:
             done, _pending = await asyncio.wait({attempt}, timeout=_RENEWAL_TIMEOUT_SECONDS)
@@ -253,17 +267,20 @@ class _AsyncOidcToken:
                 raise _timed_out()
             token = attempt.result()
         except Exception as error:
+            if began_valid and _expired(self._token):
+                return None
             self._failure = _FailedRenewal(error, self._failure)
             return self._failure.valid_token_or_raise(self._token)
         finally:
             attempt.cancel()
             self._renewal = None
         self._token, self._failure = token, None
-        return token.value
+        return None if began_valid and token.expired() else token.value
 
     async def _exchange(self) -> _AccessToken:
         body = _exchange_body(self._role_id, await self._identity_token())
-        return _exchanged(await _async_send(self._http_client, "POST", self._exchange_url, json=body))
+        sent_at = time.monotonic()
+        return _exchanged(await _async_send(self._http_client, "POST", self._exchange_url, json=body), sent_at)
 
 
 def oidc_token(
@@ -393,7 +410,7 @@ def _exchange_body(role_id: str, identity_token: str) -> Dict[str, str]:
     }
 
 
-def _exchanged(response: httpx.Response) -> _AccessToken:
+def _exchanged(response: httpx.Response, sent_at: float) -> _AccessToken:
     payload = _json_or_none(response)
     if response.is_error:
         error = (payload or {}).get("error") or {}
@@ -407,7 +424,15 @@ def _exchanged(response: httpx.Response) -> _AccessToken:
     expires_in = (payload or {}).get("expires_in")
     if not isinstance(access_token, str) or not isinstance(expires_in, (int, float)):
         raise OidcTokenError("The token exchange returned no access token.", status=response.status_code)
-    return _AccessToken(access_token, expires_in)
+    return _AccessToken(access_token, sent_at, expires_in)
+
+
+def _valid(token: Optional[_AccessToken]) -> bool:
+    return token is not None and token.valid()
+
+
+def _expired(token: Optional[_AccessToken]) -> bool:
+    return token is not None and token.expired()
 
 
 def _renew_before_expiry(expires_in: float) -> float:
@@ -467,7 +492,7 @@ def _in_background(work: Callable[[], _T]) -> concurrent.futures.Future[_T]:
     return future
 
 
-def _retrieve_outcome(renewal: asyncio.Task[str]) -> None:
+def _retrieve_outcome(renewal: asyncio.Task[Optional[str]]) -> None:
     if not renewal.cancelled():
         renewal.exception()
 

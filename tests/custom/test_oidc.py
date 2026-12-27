@@ -337,6 +337,78 @@ def test_callers_with_no_valid_token_wait_for_the_renewal_and_share_its_outcome(
     assert len(requests) == 2
 
 
+@pytest.mark.parametrize("ending", ["failed", "returned a token that has expired since"])
+def test_exchanges_again_after_the_renewal_the_process_was_frozen_in(
+    clock: Dict[str, float], helper: Helper, ending: str
+) -> None:
+    ended = httpx.Response(503) if ending == "failed" else issued("whop-token-2")
+    responses = [issued("whop-token-1"), ended, issued("whop-token-3")]
+
+    def respond(_request: httpx.Request) -> httpx.Response:
+        if len(responses) == 2:
+            clock["value"] += 3 * 3600
+        return responses.pop(0)
+
+    token, requests = helper(respond)
+    assert token() == "whop-token-1"
+    clock["value"] += 3600 - 60
+    assert token() == "whop-token-1"
+
+    assert token() == "whop-token-3"
+    assert len(requests) == 3
+
+
+def test_raises_the_error_of_a_renewal_that_began_over_30_seconds_before_expiry_and_failed_within_them(
+    clock: Dict[str, float], helper: Helper
+) -> None:
+    responses = [
+        issued("whop-token-1"),
+        httpx.Response(429, headers={"Retry-After": "60"}, json=NETWORK_RATE_LIMITED),
+    ]
+
+    def respond(_request: httpx.Request) -> httpx.Response:
+        if len(responses) == 1:
+            clock["value"] += 2
+        return responses.pop(0)
+
+    token, requests = helper(respond)
+    assert token() == "whop-token-1"
+    clock["value"] += 3600 - 31
+    assert token() == "whop-token-1"
+
+    with pytest.raises(OidcTokenError) as raised:
+        token()
+    assert raised.value.status == 429
+    assert len(requests) == 2
+
+
+def test_callers_waiting_for_the_renewal_the_process_was_frozen_in_exchange_again(clock: Dict[str, float]) -> None:
+    renewal_started = threading.Event()
+    thaw = threading.Event()
+    responses = [issued("whop-token-1"), httpx.Response(503), issued("whop-token-3")]
+
+    def respond(_request: httpx.Request) -> httpx.Response:
+        if len(responses) == 2:
+            renewal_started.set()
+            thaw.wait(timeout=5)
+        return responses.pop(0)
+
+    client, requests = recording_client(respond)
+    token = oidc_token(role_id=ROLE_ID, identity_token=lambda: "id-token", http_client=client)
+    assert token() == "whop-token-1"
+    clock["value"] += 3600 - 60
+    assert token() == "whop-token-1"
+    assert renewal_started.wait(timeout=5)
+    clock["value"] += 3 * 3600
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        waiting = [pool.submit(token) for _ in range(3)]
+        time.sleep(0.2)
+        thaw.set()
+        assert [caller.result(timeout=5) for caller in waiting] == ["whop-token-3"] * 3
+    assert len(requests) == 3
+
+
 def test_a_hung_identity_token_source_times_out_at_the_renewal_deadline_and_the_next_renewal_proceeds(
     clock: Dict[str, float], monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -795,6 +867,23 @@ async def test_async_callers_with_no_valid_token_wait_for_the_renewal_and_share_
 
     assert await asyncio.gather(*(token() for _ in range(5))) == ["whop-token-2"] * 5
     assert len(requests) == 2
+
+
+@pytest.mark.asyncio
+async def test_async_callers_waiting_for_the_renewal_the_process_was_frozen_in_exchange_again(
+    clock: Dict[str, float],
+) -> None:
+    client, requests = async_recording_client(
+        in_order(issued("whop-token-1"), httpx.Response(503), issued("whop-token-3"))
+    )
+    token = async_oidc_token(role_id=ROLE_ID, identity_token=async_identity_token, http_client=client)
+    assert await token() == "whop-token-1"
+    clock["value"] += 3600 - 60
+    assert await token() == "whop-token-1"
+    clock["value"] += 3 * 3600
+
+    assert await asyncio.gather(*(token() for _ in range(3))) == ["whop-token-3"] * 3
+    assert len(requests) == 3
 
 
 @pytest.mark.asyncio
