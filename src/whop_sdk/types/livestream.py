@@ -6,9 +6,16 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .livestream_recap import LivestreamRecap
 from .livestream_recording_status import LivestreamRecordingStatus
+from .livestream_status import LivestreamStatus
+from .user_summary import UserSummary
 
 
 class Livestream(UniversalBaseModel):
+    bounty_submission_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the bounty submission this livestream records proof for. `null` for a regular livestream.
+    """
+
     created_at: str = pydantic.Field()
     """
     When the livestream was created, as an ISO 8601 timestamp.
@@ -19,9 +26,29 @@ class Livestream(UniversalBaseModel):
     When the livestream ended, as an ISO 8601 timestamp. `null` while it is live or before it starts.
     """
 
+    experience_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the livestreams experience the livestream is in, prefixed `exp_`. `null` when the experience no longer exists.
+    """
+
+    host: typing.Optional[UserSummary] = pydantic.Field(default=None)
+    """
+    User who hosts the livestream. `null` when the host account no longer exists.
+    """
+
     id: str = pydantic.Field()
     """
     Livestream ID, prefixed `lfeed_`.
+    """
+
+    live_reactions_enabled: bool = pydantic.Field()
+    """
+    Whether viewers can send live reactions, the emoji that float over the video.
+    """
+
+    opens_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. `null` when the livestream was not scheduled.
     """
 
     pinned_at: typing.Optional[str] = pydantic.Field(default=None)
@@ -46,12 +73,22 @@ class Livestream(UniversalBaseModel):
 
     recording_url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, or when it was deleted.
+    A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.
+    """
+
+    scheduled_at: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the host plans to go live, as an ISO 8601 timestamp. `null` when the livestream was not scheduled.
     """
 
     started_at: typing.Optional[str] = pydantic.Field(default=None)
     """
     When the livestream went live, as an ISO 8601 timestamp. `null` before it starts.
+    """
+
+    status: LivestreamStatus = pydantic.Field()
+    """
+    Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted.
     """
 
     thumbnail_url: typing.Optional[str] = pydantic.Field(default=None)

@@ -6,9 +6,19 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .delete_livestreams_response import DeleteLivestreamsResponse
+    from .list_livestreams_request_direction import ListLivestreamsRequestDirection
+    from .list_livestreams_request_order import ListLivestreamsRequestOrder
+    from .list_livestreams_request_recording_statuses_item import ListLivestreamsRequestRecordingStatusesItem
+    from .list_livestreams_request_status import ListLivestreamsRequestStatus
     from .list_livestreams_response import ListLivestreamsResponse
     from .list_livestreams_response_page_info import ListLivestreamsResponsePageInfo
 _dynamic_imports: typing.Dict[str, str] = {
+    "DeleteLivestreamsResponse": ".delete_livestreams_response",
+    "ListLivestreamsRequestDirection": ".list_livestreams_request_direction",
+    "ListLivestreamsRequestOrder": ".list_livestreams_request_order",
+    "ListLivestreamsRequestRecordingStatusesItem": ".list_livestreams_request_recording_statuses_item",
+    "ListLivestreamsRequestStatus": ".list_livestreams_request_status",
     "ListLivestreamsResponse": ".list_livestreams_response",
     "ListLivestreamsResponsePageInfo": ".list_livestreams_response_page_info",
 }
@@ -35,4 +45,12 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["ListLivestreamsResponse", "ListLivestreamsResponsePageInfo"]
+__all__ = [
+    "DeleteLivestreamsResponse",
+    "ListLivestreamsRequestDirection",
+    "ListLivestreamsRequestOrder",
+    "ListLivestreamsRequestRecordingStatusesItem",
+    "ListLivestreamsRequestStatus",
+    "ListLivestreamsResponse",
+    "ListLivestreamsResponsePageInfo",
+]

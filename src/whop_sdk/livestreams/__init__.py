@@ -6,8 +6,21 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import ListLivestreamsResponse, ListLivestreamsResponsePageInfo
+    from .types import (
+        DeleteLivestreamsResponse,
+        ListLivestreamsRequestDirection,
+        ListLivestreamsRequestOrder,
+        ListLivestreamsRequestRecordingStatusesItem,
+        ListLivestreamsRequestStatus,
+        ListLivestreamsResponse,
+        ListLivestreamsResponsePageInfo,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
+    "DeleteLivestreamsResponse": ".types",
+    "ListLivestreamsRequestDirection": ".types",
+    "ListLivestreamsRequestOrder": ".types",
+    "ListLivestreamsRequestRecordingStatusesItem": ".types",
+    "ListLivestreamsRequestStatus": ".types",
     "ListLivestreamsResponse": ".types",
     "ListLivestreamsResponsePageInfo": ".types",
 }
@@ -34,4 +47,12 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["ListLivestreamsResponse", "ListLivestreamsResponsePageInfo"]
+__all__ = [
+    "DeleteLivestreamsResponse",
+    "ListLivestreamsRequestDirection",
+    "ListLivestreamsRequestOrder",
+    "ListLivestreamsRequestRecordingStatusesItem",
+    "ListLivestreamsRequestStatus",
+    "ListLivestreamsResponse",
+    "ListLivestreamsResponsePageInfo",
+]

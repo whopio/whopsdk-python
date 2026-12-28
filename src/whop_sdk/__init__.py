@@ -879,6 +879,7 @@ if typing.TYPE_CHECKING:
         LivestreamRecapMoment,
         LivestreamRecapStatus,
         LivestreamRecordingStatus,
+        LivestreamStatus,
         LivestreamViewersPoint,
         LivestreamViewership,
         MailingAddress,
@@ -2816,7 +2817,15 @@ if typing.TYPE_CHECKING:
         PostFinancialActivityFundsAvailablePayloadApiVersion,
         PostFinancialActivityFundsAvailablePayloadType,
     )
-    from .livestreams import ListLivestreamsResponse, ListLivestreamsResponsePageInfo
+    from .livestreams import (
+        DeleteLivestreamsResponse,
+        ListLivestreamsRequestDirection,
+        ListLivestreamsRequestOrder,
+        ListLivestreamsRequestRecordingStatusesItem,
+        ListLivestreamsRequestStatus,
+        ListLivestreamsResponse,
+        ListLivestreamsResponsePageInfo,
+    )
     from .mailing_addresses import ListMailingAddressesResponse, ListMailingAddressesResponsePageInfo
     from .media import GenerateMediaRequestAdVideo, GenerateMediaRequestResolution, GenerateMediaRequestType
     from .members import (
@@ -4808,6 +4817,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DeleteCheckoutConfigurationsResponse": ".checkout_configurations",
     "DeleteExternalAccountsResponse": ".external_accounts",
     "DeleteInvoicesResponse": ".invoices",
+    "DeleteLivestreamsResponse": ".livestreams",
     "DeletePaymentMethodDomainsResponse": ".payment_method_domains",
     "DeletePaymentMethodResponse": ".payment_methods",
     "DeletePlansResponse": ".plans",
@@ -5495,6 +5505,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListInvoicesRequestStatusesItem": ".invoices",
     "ListInvoicesResponse": ".invoices",
     "ListInvoicesResponsePageInfo": ".invoices",
+    "ListLivestreamsRequestDirection": ".livestreams",
+    "ListLivestreamsRequestOrder": ".livestreams",
+    "ListLivestreamsRequestRecordingStatusesItem": ".livestreams",
+    "ListLivestreamsRequestStatus": ".livestreams",
     "ListLivestreamsResponse": ".livestreams",
     "ListLivestreamsResponsePageInfo": ".livestreams",
     "ListMailingAddressesResponse": ".mailing_addresses",
@@ -5760,6 +5774,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LivestreamRecapMoment": ".types",
     "LivestreamRecapStatus": ".types",
     "LivestreamRecordingStatus": ".types",
+    "LivestreamStatus": ".types",
     "LivestreamViewersPoint": ".types",
     "LivestreamViewership": ".types",
     "LogsAppsRequestLevel": ".apps",
@@ -8518,6 +8533,7 @@ __all__ = [
     "DeleteCheckoutConfigurationsResponse",
     "DeleteExternalAccountsResponse",
     "DeleteInvoicesResponse",
+    "DeleteLivestreamsResponse",
     "DeletePaymentMethodDomainsResponse",
     "DeletePaymentMethodResponse",
     "DeletePlansResponse",
@@ -9205,6 +9221,10 @@ __all__ = [
     "ListInvoicesRequestStatusesItem",
     "ListInvoicesResponse",
     "ListInvoicesResponsePageInfo",
+    "ListLivestreamsRequestDirection",
+    "ListLivestreamsRequestOrder",
+    "ListLivestreamsRequestRecordingStatusesItem",
+    "ListLivestreamsRequestStatus",
     "ListLivestreamsResponse",
     "ListLivestreamsResponsePageInfo",
     "ListMailingAddressesResponse",
@@ -9470,6 +9490,7 @@ __all__ = [
     "LivestreamRecapMoment",
     "LivestreamRecapStatus",
     "LivestreamRecordingStatus",
+    "LivestreamStatus",
     "LivestreamViewersPoint",
     "LivestreamViewership",
     "LogsAppsRequestLevel",

@@ -1470,6 +1470,11 @@ src/whop_sdk/livestreams/__init__.py
 src/whop_sdk/livestreams/client.py
 src/whop_sdk/livestreams/raw_client.py
 src/whop_sdk/livestreams/types/__init__.py
+src/whop_sdk/livestreams/types/delete_livestreams_response.py
+src/whop_sdk/livestreams/types/list_livestreams_request_direction.py
+src/whop_sdk/livestreams/types/list_livestreams_request_order.py
+src/whop_sdk/livestreams/types/list_livestreams_request_recording_statuses_item.py
+src/whop_sdk/livestreams/types/list_livestreams_request_status.py
 src/whop_sdk/livestreams/types/list_livestreams_response.py
 src/whop_sdk/livestreams/types/list_livestreams_response_page_info.py
 src/whop_sdk/mailing_addresses/__init__.py
@@ -3563,6 +3568,7 @@ src/whop_sdk/types/livestream_recap_message.py
 src/whop_sdk/types/livestream_recap_moment.py
 src/whop_sdk/types/livestream_recap_status.py
 src/whop_sdk/types/livestream_recording_status.py
+src/whop_sdk/types/livestream_status.py
 src/whop_sdk/types/livestream_viewers_point.py
 src/whop_sdk/types/livestream_viewership.py
 src/whop_sdk/types/mailing_address.py
