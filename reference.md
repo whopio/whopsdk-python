@@ -42050,7 +42050,7 @@ client.payouts.create(
 <dl>
 <dd>
 
-**speed:** `typing.Optional[CreatePayoutsRequestSpeed]` — How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected.
+**speed:** `typing.Optional[CreatePayoutsRequestSpeed]` — How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
     
 </dd>
 </dl>
@@ -42195,7 +42195,7 @@ client.payouts.create_quote(
 <dl>
 <dd>
 
-**speed:** `typing.Optional[CreateQuotePayoutsRequestSpeed]` — How fast the funds should arrive.
+**speed:** `typing.Optional[CreateQuotePayoutsRequestSpeed]` — How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
     
 </dd>
 </dl>

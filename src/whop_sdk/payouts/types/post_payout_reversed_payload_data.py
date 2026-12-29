@@ -104,7 +104,7 @@ class PostPayoutReversedPayloadData(UniversalBaseModel):
     object: PostPayoutReversedPayloadDataObject
     payer_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the entity processing the payout.
+    Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
     """
 
     payout_method: typing.Optional[PostPayoutReversedPayloadDataPayoutMethod] = pydantic.Field(default=None)

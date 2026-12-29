@@ -104,7 +104,7 @@ class CreatePayoutsResponse(UniversalBaseModel):
     object: CreatePayoutsResponseObject
     payer_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the entity processing the payout. Null until the payout settles.
+    Display name of the payout rail this payout used, such as `ACH Bank Deposit`. Null until the payout settles.
     """
 
     payout_method: typing.Optional[CreatePayoutsResponsePayoutMethod] = pydantic.Field(default=None)
