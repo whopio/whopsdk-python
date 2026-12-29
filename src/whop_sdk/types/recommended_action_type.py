@@ -8,6 +8,7 @@ RecommendedActionType = typing.Union[
         "create_email_automation",
         "send_message_blast",
         "send_email_blast",
+        "blast_customers_for_feedback",
         "test_revised_chat_automation",
         "test_revised_email_automation",
         "test_revised_automation",
