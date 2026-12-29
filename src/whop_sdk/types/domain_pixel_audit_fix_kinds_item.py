@@ -3,6 +3,19 @@
 import typing
 
 DomainPixelAuditFixKindsItem = typing.Union[
-    typing.Literal["tracking", "goal", "landing_page", "budget", "settings", "delivery", "creative", "other"],
+    typing.Literal[
+        "tracking",
+        "goal",
+        "landing_page",
+        "budget",
+        "offer",
+        "settings",
+        "cost_target",
+        "network_copy",
+        "copy_delivery",
+        "delivery",
+        "creative",
+        "other",
+    ],
     typing.Any,
 ]
