@@ -10850,7 +10850,7 @@ client.authorized_roles.list()
 <dl>
 <dd>
 
-**account_id:** `typing.Optional[str]` — Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.
+**account_id:** `typing.Optional[str]` — Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.
     
 </dd>
 </dl>
@@ -10914,7 +10914,7 @@ client.authorized_roles.list()
 <dl>
 <dd>
 
-Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles.
+Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 </dd>
 </dl>
 </dd>
@@ -11079,7 +11079,7 @@ client.authorized_roles.retrieve(
 <dl>
 <dd>
 
-Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope.
+Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 </dd>
 </dl>
 </dd>
@@ -11152,7 +11152,7 @@ client.authorized_roles.delete(
 <dl>
 <dd>
 
-Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and changing its permissions requires a user session. An OAuth token needs the `authorized_role:manage` scope.
+Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and an OAuth token can't change its permissions. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 </dd>
 </dl>
 </dd>

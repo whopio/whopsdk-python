@@ -48,7 +48,7 @@ class RawAuthorizedRolesClient:
         Parameters
         ----------
         account_id : typing.Optional[str]
-            Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.
+            Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -169,7 +169,7 @@ class RawAuthorizedRolesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AuthorizedRole]:
         """
-        Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles.
+        Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
         Parameters
         ----------
@@ -362,7 +362,7 @@ class RawAuthorizedRolesClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[DeleteAuthorizedRolesResponse]:
         """
-        Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope.
+        Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
         Parameters
         ----------
@@ -455,7 +455,7 @@ class RawAuthorizedRolesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AuthorizedRole]:
         """
-        Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and changing its permissions requires a user session. An OAuth token needs the `authorized_role:manage` scope.
+        Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and an OAuth token can't change its permissions. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
         Parameters
         ----------
@@ -587,7 +587,7 @@ class AsyncRawAuthorizedRolesClient:
         Parameters
         ----------
         account_id : typing.Optional[str]
-            Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.
+            Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.
 
         first : typing.Optional[int]
             Number of results to return from the start of the range.
@@ -711,7 +711,7 @@ class AsyncRawAuthorizedRolesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AuthorizedRole]:
         """
-        Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles.
+        Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
         Parameters
         ----------
@@ -904,7 +904,7 @@ class AsyncRawAuthorizedRolesClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[DeleteAuthorizedRolesResponse]:
         """
-        Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope.
+        Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
         Parameters
         ----------
@@ -997,7 +997,7 @@ class AsyncRawAuthorizedRolesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AuthorizedRole]:
         """
-        Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and changing its permissions requires a user session. An OAuth token needs the `authorized_role:manage` scope.
+        Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and an OAuth token can't change its permissions. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
         Parameters
         ----------

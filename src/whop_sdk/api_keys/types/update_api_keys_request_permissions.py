@@ -22,7 +22,7 @@ class UpdateApiKeysRequestPermissions(UniversalBaseModel):
 
     system_role: typing.Optional[UpdateApiKeysRequestPermissionsSystemRole] = pydantic.Field(default=None)
     """
-    A system role to inherit permissions from. Only Account API keys can use a system role.
+    A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
     """
 
     if IS_PYDANTIC_V2:
