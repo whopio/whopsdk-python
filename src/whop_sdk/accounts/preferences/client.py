@@ -95,6 +95,7 @@ class PreferencesClient:
         ads_scheduling_timezone: typing.Optional[str] = OMIT,
         ads_triple_whale_integration: typing.Optional[UpdatePreferencesRequestAdsTripleWhaleIntegration] = OMIT,
         affiliate_program: typing.Optional[UpdatePreferencesRequestAffiliateProgram] = OMIT,
+        allow_disabled_card_brands_on_rebills: typing.Optional[bool] = OMIT,
         apple_iap_fee_payer: typing.Optional[UpdatePreferencesRequestAppleIapFeePayer] = OMIT,
         cancellation_emails: typing.Optional[bool] = OMIT,
         card_application_image: typing.Optional[UpdatePreferencesRequestCardApplicationImage] = OMIT,
@@ -135,7 +136,7 @@ class PreferencesClient:
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
-        - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
+        - `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
 
         To update keys under more than one scope, the API key needs all of those scopes.
@@ -162,6 +163,9 @@ class PreferencesClient:
 
         affiliate_program : typing.Optional[UpdatePreferencesRequestAffiliateProgram]
             The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key.
+
+        allow_disabled_card_brands_on_rebills : typing.Optional[bool]
+            Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key.
 
         apple_iap_fee_payer : typing.Optional[UpdatePreferencesRequestAppleIapFeePayer]
             Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key.
@@ -270,6 +274,7 @@ class PreferencesClient:
             ads_scheduling_timezone=ads_scheduling_timezone,
             ads_triple_whale_integration=ads_triple_whale_integration,
             affiliate_program=affiliate_program,
+            allow_disabled_card_brands_on_rebills=allow_disabled_card_brands_on_rebills,
             apple_iap_fee_payer=apple_iap_fee_payer,
             cancellation_emails=cancellation_emails,
             card_application_image=card_application_image,
@@ -369,6 +374,7 @@ class AsyncPreferencesClient:
         ads_scheduling_timezone: typing.Optional[str] = OMIT,
         ads_triple_whale_integration: typing.Optional[UpdatePreferencesRequestAdsTripleWhaleIntegration] = OMIT,
         affiliate_program: typing.Optional[UpdatePreferencesRequestAffiliateProgram] = OMIT,
+        allow_disabled_card_brands_on_rebills: typing.Optional[bool] = OMIT,
         apple_iap_fee_payer: typing.Optional[UpdatePreferencesRequestAppleIapFeePayer] = OMIT,
         cancellation_emails: typing.Optional[bool] = OMIT,
         card_application_image: typing.Optional[UpdatePreferencesRequestCardApplicationImage] = OMIT,
@@ -409,7 +415,7 @@ class AsyncPreferencesClient:
         - `payment:manage`: `off_session_payment_rules`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
-        - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
+        - `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.
         - `affiliate:update`: `affiliate_program`.
 
         To update keys under more than one scope, the API key needs all of those scopes.
@@ -436,6 +442,9 @@ class AsyncPreferencesClient:
 
         affiliate_program : typing.Optional[UpdatePreferencesRequestAffiliateProgram]
             The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key.
+
+        allow_disabled_card_brands_on_rebills : typing.Optional[bool]
+            Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key.
 
         apple_iap_fee_payer : typing.Optional[UpdatePreferencesRequestAppleIapFeePayer]
             Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key.
@@ -552,6 +561,7 @@ class AsyncPreferencesClient:
             ads_scheduling_timezone=ads_scheduling_timezone,
             ads_triple_whale_integration=ads_triple_whale_integration,
             affiliate_program=affiliate_program,
+            allow_disabled_card_brands_on_rebills=allow_disabled_card_brands_on_rebills,
             apple_iap_fee_payer=apple_iap_fee_payer,
             cancellation_emails=cancellation_emails,
             card_application_image=card_application_image,

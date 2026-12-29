@@ -66,6 +66,11 @@ class UpdatePreferencesResponse(UniversalBaseModel):
     The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication.
     """
 
+    allow_disabled_card_brands_on_rebills: bool = pydantic.Field()
+    """
+    Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.
+    """
+
     apple_iap_fee_payer: UpdatePreferencesResponseAppleIapFeePayer = pydantic.Field()
     """
     Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.

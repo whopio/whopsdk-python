@@ -58138,7 +58138,7 @@ The required scope depends on which preferences you update.
 - `payment:manage`: `off_session_payment_rules`.
 - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
 - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
-- `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
+- `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.
 - `affiliate:update`: `affiliate_program`.
 
 To update keys under more than one scope, the API key needs all of those scopes.
@@ -58231,6 +58231,14 @@ client.accounts.preferences.update(
 <dd>
 
 **affiliate_program:** `typing.Optional[UpdatePreferencesRequestAffiliateProgram]` — The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allow_disabled_card_brands_on_rebills:** `typing.Optional[bool]` — Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key.
     
 </dd>
 </dl>
