@@ -65102,6 +65102,14 @@ client.users.preferences.update()
 <dl>
 <dd>
 
+**partner_lead_message:** `typing.Optional[str]` — First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **show_joined_whops:** `typing.Optional[bool]` — Whether to show the whops the user joined on their profile.
     
 </dd>

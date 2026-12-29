@@ -65,6 +65,7 @@ class PreferencesClient:
         *,
         bounty_worker_onboarding_dismissed: typing.Optional[bool] = OMIT,
         cards_auto_top_up: typing.Optional[bool] = OMIT,
+        partner_lead_message: typing.Optional[str] = OMIT,
         show_joined_whops: typing.Optional[bool] = OMIT,
         show_level: typing.Optional[bool] = OMIT,
         show_location: typing.Optional[bool] = OMIT,
@@ -83,6 +84,9 @@ class PreferencesClient:
 
         cards_auto_top_up : typing.Optional[bool]
             Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. Requires a cards balance and the `payout:account:update` permission.
+
+        partner_lead_message : typing.Optional[str]
+            First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message.
 
         show_joined_whops : typing.Optional[bool]
             Whether to show the whops the user joined on their profile.
@@ -124,6 +128,7 @@ class PreferencesClient:
         _response = self._raw_client.update(
             bounty_worker_onboarding_dismissed=bounty_worker_onboarding_dismissed,
             cards_auto_top_up=cards_auto_top_up,
+            partner_lead_message=partner_lead_message,
             show_joined_whops=show_joined_whops,
             show_level=show_level,
             show_location=show_location,
@@ -201,6 +206,7 @@ class AsyncPreferencesClient:
         *,
         bounty_worker_onboarding_dismissed: typing.Optional[bool] = OMIT,
         cards_auto_top_up: typing.Optional[bool] = OMIT,
+        partner_lead_message: typing.Optional[str] = OMIT,
         show_joined_whops: typing.Optional[bool] = OMIT,
         show_level: typing.Optional[bool] = OMIT,
         show_location: typing.Optional[bool] = OMIT,
@@ -219,6 +225,9 @@ class AsyncPreferencesClient:
 
         cards_auto_top_up : typing.Optional[bool]
             Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. Requires a cards balance and the `payout:account:update` permission.
+
+        partner_lead_message : typing.Optional[str]
+            First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message.
 
         show_joined_whops : typing.Optional[bool]
             Whether to show the whops the user joined on their profile.
@@ -268,6 +277,7 @@ class AsyncPreferencesClient:
         _response = await self._raw_client.update(
             bounty_worker_onboarding_dismissed=bounty_worker_onboarding_dismissed,
             cards_auto_top_up=cards_auto_top_up,
+            partner_lead_message=partner_lead_message,
             show_joined_whops=show_joined_whops,
             show_level=show_level,
             show_location=show_location,

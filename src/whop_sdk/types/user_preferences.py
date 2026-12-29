@@ -17,6 +17,11 @@ class UserPreferences(UniversalBaseModel):
     Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. `false` when the user has no cards balance.
     """
 
+    partner_lead_message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    First message that each new lead receives from the user as a Whop partner. `null` when Whop sends its standard message.
+    """
+
     show_joined_whops: bool = pydantic.Field()
     """
     Whether to show the whops the user joined on their profile.
