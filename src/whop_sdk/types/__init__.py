@@ -1362,6 +1362,7 @@ if typing.TYPE_CHECKING:
     from .recommended_action_ad_conversion_event_funnel_step import RecommendedActionAdConversionEventFunnelStep
     from .recommended_action_ad_conversion_event_preview import RecommendedActionAdConversionEventPreview
     from .recommended_action_ad_image_preview import RecommendedActionAdImagePreview
+    from .recommended_action_ad_image_preview_ad import RecommendedActionAdImagePreviewAd
     from .recommended_action_ad_image_preview_call_to_action import RecommendedActionAdImagePreviewCallToAction
     from .recommended_action_ad_video_preview import RecommendedActionAdVideoPreview
     from .recommended_action_ad_video_preview_call_to_action import RecommendedActionAdVideoPreviewCallToAction
@@ -3002,6 +3003,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecommendedActionAdConversionEventFunnelStep": ".recommended_action_ad_conversion_event_funnel_step",
     "RecommendedActionAdConversionEventPreview": ".recommended_action_ad_conversion_event_preview",
     "RecommendedActionAdImagePreview": ".recommended_action_ad_image_preview",
+    "RecommendedActionAdImagePreviewAd": ".recommended_action_ad_image_preview_ad",
     "RecommendedActionAdImagePreviewCallToAction": ".recommended_action_ad_image_preview_call_to_action",
     "RecommendedActionAdVideoPreview": ".recommended_action_ad_video_preview",
     "RecommendedActionAdVideoPreviewCallToAction": ".recommended_action_ad_video_preview_call_to_action",
@@ -4664,6 +4666,7 @@ __all__ = [
     "RecommendedActionAdConversionEventFunnelStep",
     "RecommendedActionAdConversionEventPreview",
     "RecommendedActionAdImagePreview",
+    "RecommendedActionAdImagePreviewAd",
     "RecommendedActionAdImagePreviewCallToAction",
     "RecommendedActionAdVideoPreview",
     "RecommendedActionAdVideoPreviewCallToAction",

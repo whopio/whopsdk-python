@@ -4,10 +4,12 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .recommended_action_ad_image_preview_ad import RecommendedActionAdImagePreviewAd
 from .recommended_action_ad_image_preview_call_to_action import RecommendedActionAdImagePreviewCallToAction
 
 
 class RecommendedActionAdImagePreview(UniversalBaseModel):
+    ads: typing.Optional[typing.List[RecommendedActionAdImagePreviewAd]] = None
     call_to_action: RecommendedActionAdImagePreviewCallToAction = pydantic.Field()
     """
     Button on the ad.
@@ -20,7 +22,7 @@ class RecommendedActionAdImagePreview(UniversalBaseModel):
 
     image_id: str = pydantic.Field()
     """
-    File ID of the ad's image, prefixed `file_`. Running the action adds an ad with this image to the ad group of the ad it was made from.
+    File ID of the ad's image, prefixed `file_`. Running the action creates an ad with this image.
     """
 
     image_url: str = pydantic.Field()
