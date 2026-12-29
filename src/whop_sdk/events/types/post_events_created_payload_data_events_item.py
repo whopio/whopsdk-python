@@ -52,6 +52,11 @@ class PostEventsCreatedPayloadDataEventsItem(UniversalBaseModel):
     Records the event relates to. Left out when the event has none.
     """
 
+    revision: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    On `checkout_started`, the copy's order. Copies of one event share its `id`. Keep the copy with the highest `revision`. Left out on other events, and without the `member:phone:read` permission.
+    """
+
     title: typing.Optional[str] = pydantic.Field(default=None)
     """
     The page title.
