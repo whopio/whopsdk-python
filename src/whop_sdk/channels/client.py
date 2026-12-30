@@ -61,6 +61,8 @@ class ChannelsClient:
         unread: typing.Optional[bool] = None,
         pinned: typing.Optional[bool] = None,
         viewed: typing.Optional[bool] = None,
+        experience_id: typing.Optional[str] = None,
+        joined: typing.Optional[bool] = None,
         requested: typing.Optional[bool] = None,
         has_messages: typing.Optional[bool] = None,
         order: typing.Optional[ListChannelsRequestOrder] = None,
@@ -123,6 +125,12 @@ class ChannelsClient:
         viewed : typing.Optional[bool]
             `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user.
 
+        experience_id : typing.Optional[str]
+            Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both.
+
+        joined : typing.Optional[bool]
+            `true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.
+
         requested : typing.Optional[bool]
             `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
 
@@ -145,7 +153,7 @@ class ChannelsClient:
             Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
 
         updated_after : typing.Optional[str]
-            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
+            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.
 
         created_before : typing.Optional[str]
             Return only channels created before this ISO 8601 timestamp.
@@ -195,6 +203,8 @@ class ChannelsClient:
             unread=unread,
             pinned=pinned,
             viewed=viewed,
+            experience_id=experience_id,
+            joined=joined,
             requested=requested,
             has_messages=has_messages,
             order=order,
@@ -748,6 +758,8 @@ class AsyncChannelsClient:
         unread: typing.Optional[bool] = None,
         pinned: typing.Optional[bool] = None,
         viewed: typing.Optional[bool] = None,
+        experience_id: typing.Optional[str] = None,
+        joined: typing.Optional[bool] = None,
         requested: typing.Optional[bool] = None,
         has_messages: typing.Optional[bool] = None,
         order: typing.Optional[ListChannelsRequestOrder] = None,
@@ -810,6 +822,12 @@ class AsyncChannelsClient:
         viewed : typing.Optional[bool]
             `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user.
 
+        experience_id : typing.Optional[str]
+            Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both.
+
+        joined : typing.Optional[bool]
+            `true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.
+
         requested : typing.Optional[bool]
             `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
 
@@ -832,7 +850,7 @@ class AsyncChannelsClient:
             Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
 
         updated_after : typing.Optional[str]
-            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
+            Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.
 
         created_before : typing.Optional[str]
             Return only channels created before this ISO 8601 timestamp.
@@ -891,6 +909,8 @@ class AsyncChannelsClient:
             unread=unread,
             pinned=pinned,
             viewed=viewed,
+            experience_id=experience_id,
+            joined=joined,
             requested=requested,
             has_messages=has_messages,
             order=order,
