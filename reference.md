@@ -14451,6 +14451,14 @@ client.card_transactions.list(
 <dl>
 <dd>
 
+**merchant_external_id:** `typing.Optional[str]` — Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `typing.Optional[ListCardTransactionsRequestOrder]` — The field to sort by. Defaults to `created_at`.
     
 </dd>

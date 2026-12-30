@@ -3,7 +3,7 @@
 import typing
 
 from .ledger_activity_resource_account_reference import LedgerActivityResourceAccountReference
-from .ledger_activity_resource_authorized_at import LedgerActivityResourceAuthorizedAt
+from .ledger_activity_resource_authorization_method import LedgerActivityResourceAuthorizationMethod
 from .ledger_activity_resource_bank import LedgerActivityResourceBank
 from .ledger_activity_resource_logo_url import LedgerActivityResourceLogoUrl
 from .ledger_activity_resource_name import LedgerActivityResourceName
@@ -17,5 +17,5 @@ LedgerActivityResource = typing.Union[
     LedgerActivityResourceOwner,
     LedgerActivityResourceBank,
     LedgerActivityResourceAccountReference,
-    LedgerActivityResourceAuthorizedAt,
+    LedgerActivityResourceAuthorizationMethod,
 ]

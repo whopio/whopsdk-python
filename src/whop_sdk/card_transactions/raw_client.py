@@ -38,6 +38,7 @@ class RawCardTransactionsClient:
         status: typing.Optional[ListCardTransactionsRequestStatus] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
+        merchant_external_id: typing.Optional[str] = None,
         order: typing.Optional[ListCardTransactionsRequestOrder] = None,
         direction: typing.Optional[ListCardTransactionsRequestDirection] = None,
         first: typing.Optional[int] = None,
@@ -74,6 +75,9 @@ class RawCardTransactionsClient:
 
         created_before : typing.Optional[str]
             Return only transactions authorized at or before this ISO 8601 timestamp.
+
+        merchant_external_id : typing.Optional[str]
+            Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
 
         order : typing.Optional[ListCardTransactionsRequestOrder]
             The field to sort by. Defaults to `created_at`.
@@ -114,6 +118,7 @@ class RawCardTransactionsClient:
                 "status": status,
                 "created_after": created_after,
                 "created_before": created_before,
+                "merchant_external_id": merchant_external_id,
                 "order": order,
                 "direction": direction,
                 "first": first,
@@ -147,6 +152,7 @@ class RawCardTransactionsClient:
                         status=status,
                         created_after=created_after,
                         created_before=created_before,
+                        merchant_external_id=merchant_external_id,
                         order=order,
                         direction=direction,
                         first=first,
@@ -306,6 +312,7 @@ class AsyncRawCardTransactionsClient:
         status: typing.Optional[ListCardTransactionsRequestStatus] = None,
         created_after: typing.Optional[str] = None,
         created_before: typing.Optional[str] = None,
+        merchant_external_id: typing.Optional[str] = None,
         order: typing.Optional[ListCardTransactionsRequestOrder] = None,
         direction: typing.Optional[ListCardTransactionsRequestDirection] = None,
         first: typing.Optional[int] = None,
@@ -342,6 +349,9 @@ class AsyncRawCardTransactionsClient:
 
         created_before : typing.Optional[str]
             Return only transactions authorized at or before this ISO 8601 timestamp.
+
+        merchant_external_id : typing.Optional[str]
+            Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
 
         order : typing.Optional[ListCardTransactionsRequestOrder]
             The field to sort by. Defaults to `created_at`.
@@ -382,6 +392,7 @@ class AsyncRawCardTransactionsClient:
                 "status": status,
                 "created_after": created_after,
                 "created_before": created_before,
+                "merchant_external_id": merchant_external_id,
                 "order": order,
                 "direction": direction,
                 "first": first,
@@ -417,6 +428,7 @@ class AsyncRawCardTransactionsClient:
                             status=status,
                             created_after=created_after,
                             created_before=created_before,
+                            merchant_external_id=merchant_external_id,
                             order=order,
                             direction=direction,
                             first=first,

@@ -4,14 +4,36 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .card_transaction_authorization_method import CardTransactionAuthorizationMethod
 from .card_transaction_status import CardTransactionStatus
 from .card_transaction_transaction_type import CardTransactionTransactionType
+from .money import Money
 
 
 class CardTransaction(UniversalBaseModel):
+    authorization_method: typing.Optional[CardTransactionAuthorizationMethod] = pydantic.Field(default=None)
+    """
+    How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods.
+    """
+
+    authorized_amount: typing.Optional[Money] = pydantic.Field(default=None)
+    """
+    Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount.
+    """
+
     card_id: str = pydantic.Field()
     """
     The card this transaction was charged to, prefixed `icrd_`.
+    """
+
+    card_last4: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Last four digits of the card this transaction was charged to.
+    """
+
+    card_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the card this transaction was charged to. Null when the card has no name.
     """
 
     cardholder_id: typing.Optional[str] = pydantic.Field(default=None)
@@ -69,6 +91,21 @@ class CardTransaction(UniversalBaseModel):
     Four-digit ISO 18245 merchant category code (MCC).
     """
 
+    merchant_city: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.
+    """
+
+    merchant_country: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.
+    """
+
+    merchant_external_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.
+    """
+
     merchant_icon_url: typing.Optional[str] = pydantic.Field(default=None)
     """
     URL of the enriched merchant logo. Null when no logo was matched.
@@ -84,6 +121,11 @@ class CardTransaction(UniversalBaseModel):
     When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
     """
 
+    statement_descriptor: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.
+    """
+
     status: CardTransactionStatus = pydantic.Field()
     """
     Current status of the transaction.
@@ -97,6 +139,11 @@ class CardTransaction(UniversalBaseModel):
     usd_amount: typing.Optional[float] = pydantic.Field(default=None)
     """
     Amount charged in USD. Negative when the merchant refunded the card.
+    """
+
+    wallet_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.
     """
 
     if IS_PYDANTIC_V2:

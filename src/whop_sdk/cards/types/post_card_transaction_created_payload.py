@@ -5,8 +5,8 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from ...types.card_transaction import CardTransaction
 from .post_card_transaction_created_payload_api_version import PostCardTransactionCreatedPayloadApiVersion
+from .post_card_transaction_created_payload_data import PostCardTransactionCreatedPayloadData
 from .post_card_transaction_created_payload_type import PostCardTransactionCreatedPayloadType
 
 
@@ -26,7 +26,7 @@ class PostCardTransactionCreatedPayload(UniversalBaseModel):
     The dated API version (Api-Version-Date) the payload is serialized to
     """
 
-    data: CardTransaction
+    data: PostCardTransactionCreatedPayloadData
     id: str = pydantic.Field()
     """
     A unique ID for every single webhook request

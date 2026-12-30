@@ -89,18 +89,43 @@ if typing.TYPE_CHECKING:
     from .post_card_frozen_payload_type import PostCardFrozenPayloadType
     from .post_card_transaction_completed_payload import PostCardTransactionCompletedPayload
     from .post_card_transaction_completed_payload_api_version import PostCardTransactionCompletedPayloadApiVersion
+    from .post_card_transaction_completed_payload_data import PostCardTransactionCompletedPayloadData
+    from .post_card_transaction_completed_payload_data_status import PostCardTransactionCompletedPayloadDataStatus
+    from .post_card_transaction_completed_payload_data_transaction_type import (
+        PostCardTransactionCompletedPayloadDataTransactionType,
+    )
     from .post_card_transaction_completed_payload_type import PostCardTransactionCompletedPayloadType
     from .post_card_transaction_created_payload import PostCardTransactionCreatedPayload
     from .post_card_transaction_created_payload_api_version import PostCardTransactionCreatedPayloadApiVersion
+    from .post_card_transaction_created_payload_data import PostCardTransactionCreatedPayloadData
+    from .post_card_transaction_created_payload_data_status import PostCardTransactionCreatedPayloadDataStatus
+    from .post_card_transaction_created_payload_data_transaction_type import (
+        PostCardTransactionCreatedPayloadDataTransactionType,
+    )
     from .post_card_transaction_created_payload_type import PostCardTransactionCreatedPayloadType
     from .post_card_transaction_declined_payload import PostCardTransactionDeclinedPayload
     from .post_card_transaction_declined_payload_api_version import PostCardTransactionDeclinedPayloadApiVersion
+    from .post_card_transaction_declined_payload_data import PostCardTransactionDeclinedPayloadData
+    from .post_card_transaction_declined_payload_data_status import PostCardTransactionDeclinedPayloadDataStatus
+    from .post_card_transaction_declined_payload_data_transaction_type import (
+        PostCardTransactionDeclinedPayloadDataTransactionType,
+    )
     from .post_card_transaction_declined_payload_type import PostCardTransactionDeclinedPayloadType
     from .post_card_transaction_reversed_payload import PostCardTransactionReversedPayload
     from .post_card_transaction_reversed_payload_api_version import PostCardTransactionReversedPayloadApiVersion
+    from .post_card_transaction_reversed_payload_data import PostCardTransactionReversedPayloadData
+    from .post_card_transaction_reversed_payload_data_status import PostCardTransactionReversedPayloadDataStatus
+    from .post_card_transaction_reversed_payload_data_transaction_type import (
+        PostCardTransactionReversedPayloadDataTransactionType,
+    )
     from .post_card_transaction_reversed_payload_type import PostCardTransactionReversedPayloadType
     from .post_card_transaction_updated_payload import PostCardTransactionUpdatedPayload
     from .post_card_transaction_updated_payload_api_version import PostCardTransactionUpdatedPayloadApiVersion
+    from .post_card_transaction_updated_payload_data import PostCardTransactionUpdatedPayloadData
+    from .post_card_transaction_updated_payload_data_status import PostCardTransactionUpdatedPayloadDataStatus
+    from .post_card_transaction_updated_payload_data_transaction_type import (
+        PostCardTransactionUpdatedPayloadDataTransactionType,
+    )
     from .post_card_transaction_updated_payload_type import PostCardTransactionUpdatedPayloadType
     from .post_card_updated_payload import PostCardUpdatedPayload
     from .post_card_updated_payload_api_version import PostCardUpdatedPayloadApiVersion
@@ -216,18 +241,33 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostCardFrozenPayloadType": ".post_card_frozen_payload_type",
     "PostCardTransactionCompletedPayload": ".post_card_transaction_completed_payload",
     "PostCardTransactionCompletedPayloadApiVersion": ".post_card_transaction_completed_payload_api_version",
+    "PostCardTransactionCompletedPayloadData": ".post_card_transaction_completed_payload_data",
+    "PostCardTransactionCompletedPayloadDataStatus": ".post_card_transaction_completed_payload_data_status",
+    "PostCardTransactionCompletedPayloadDataTransactionType": ".post_card_transaction_completed_payload_data_transaction_type",
     "PostCardTransactionCompletedPayloadType": ".post_card_transaction_completed_payload_type",
     "PostCardTransactionCreatedPayload": ".post_card_transaction_created_payload",
     "PostCardTransactionCreatedPayloadApiVersion": ".post_card_transaction_created_payload_api_version",
+    "PostCardTransactionCreatedPayloadData": ".post_card_transaction_created_payload_data",
+    "PostCardTransactionCreatedPayloadDataStatus": ".post_card_transaction_created_payload_data_status",
+    "PostCardTransactionCreatedPayloadDataTransactionType": ".post_card_transaction_created_payload_data_transaction_type",
     "PostCardTransactionCreatedPayloadType": ".post_card_transaction_created_payload_type",
     "PostCardTransactionDeclinedPayload": ".post_card_transaction_declined_payload",
     "PostCardTransactionDeclinedPayloadApiVersion": ".post_card_transaction_declined_payload_api_version",
+    "PostCardTransactionDeclinedPayloadData": ".post_card_transaction_declined_payload_data",
+    "PostCardTransactionDeclinedPayloadDataStatus": ".post_card_transaction_declined_payload_data_status",
+    "PostCardTransactionDeclinedPayloadDataTransactionType": ".post_card_transaction_declined_payload_data_transaction_type",
     "PostCardTransactionDeclinedPayloadType": ".post_card_transaction_declined_payload_type",
     "PostCardTransactionReversedPayload": ".post_card_transaction_reversed_payload",
     "PostCardTransactionReversedPayloadApiVersion": ".post_card_transaction_reversed_payload_api_version",
+    "PostCardTransactionReversedPayloadData": ".post_card_transaction_reversed_payload_data",
+    "PostCardTransactionReversedPayloadDataStatus": ".post_card_transaction_reversed_payload_data_status",
+    "PostCardTransactionReversedPayloadDataTransactionType": ".post_card_transaction_reversed_payload_data_transaction_type",
     "PostCardTransactionReversedPayloadType": ".post_card_transaction_reversed_payload_type",
     "PostCardTransactionUpdatedPayload": ".post_card_transaction_updated_payload",
     "PostCardTransactionUpdatedPayloadApiVersion": ".post_card_transaction_updated_payload_api_version",
+    "PostCardTransactionUpdatedPayloadData": ".post_card_transaction_updated_payload_data",
+    "PostCardTransactionUpdatedPayloadDataStatus": ".post_card_transaction_updated_payload_data_status",
+    "PostCardTransactionUpdatedPayloadDataTransactionType": ".post_card_transaction_updated_payload_data_transaction_type",
     "PostCardTransactionUpdatedPayloadType": ".post_card_transaction_updated_payload_type",
     "PostCardUpdatedPayload": ".post_card_updated_payload",
     "PostCardUpdatedPayloadApiVersion": ".post_card_updated_payload_api_version",
@@ -367,18 +407,33 @@ __all__ = [
     "PostCardFrozenPayloadType",
     "PostCardTransactionCompletedPayload",
     "PostCardTransactionCompletedPayloadApiVersion",
+    "PostCardTransactionCompletedPayloadData",
+    "PostCardTransactionCompletedPayloadDataStatus",
+    "PostCardTransactionCompletedPayloadDataTransactionType",
     "PostCardTransactionCompletedPayloadType",
     "PostCardTransactionCreatedPayload",
     "PostCardTransactionCreatedPayloadApiVersion",
+    "PostCardTransactionCreatedPayloadData",
+    "PostCardTransactionCreatedPayloadDataStatus",
+    "PostCardTransactionCreatedPayloadDataTransactionType",
     "PostCardTransactionCreatedPayloadType",
     "PostCardTransactionDeclinedPayload",
     "PostCardTransactionDeclinedPayloadApiVersion",
+    "PostCardTransactionDeclinedPayloadData",
+    "PostCardTransactionDeclinedPayloadDataStatus",
+    "PostCardTransactionDeclinedPayloadDataTransactionType",
     "PostCardTransactionDeclinedPayloadType",
     "PostCardTransactionReversedPayload",
     "PostCardTransactionReversedPayloadApiVersion",
+    "PostCardTransactionReversedPayloadData",
+    "PostCardTransactionReversedPayloadDataStatus",
+    "PostCardTransactionReversedPayloadDataTransactionType",
     "PostCardTransactionReversedPayloadType",
     "PostCardTransactionUpdatedPayload",
     "PostCardTransactionUpdatedPayloadApiVersion",
+    "PostCardTransactionUpdatedPayloadData",
+    "PostCardTransactionUpdatedPayloadDataStatus",
+    "PostCardTransactionUpdatedPayloadDataTransactionType",
     "PostCardTransactionUpdatedPayloadType",
     "PostCardUpdatedPayload",
     "PostCardUpdatedPayloadApiVersion",

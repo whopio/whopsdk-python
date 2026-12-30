@@ -384,6 +384,7 @@ if typing.TYPE_CHECKING:
     from .card_present_onboarding_ios_unsupported_reason import CardPresentOnboardingIosUnsupportedReason
     from .card_surcharge_preferences import CardSurchargePreferences
     from .card_transaction import CardTransaction
+    from .card_transaction_authorization_method import CardTransactionAuthorizationMethod
     from .card_transaction_legacy import CardTransactionLegacy
     from .card_transaction_list_item import CardTransactionListItem
     from .card_transaction_status import CardTransactionStatus
@@ -850,8 +851,11 @@ if typing.TYPE_CHECKING:
     from .ledger_activity_resource import LedgerActivityResource
     from .ledger_activity_resource_account_reference import LedgerActivityResourceAccountReference
     from .ledger_activity_resource_account_reference_object import LedgerActivityResourceAccountReferenceObject
-    from .ledger_activity_resource_authorized_at import LedgerActivityResourceAuthorizedAt
-    from .ledger_activity_resource_authorized_at_object import LedgerActivityResourceAuthorizedAtObject
+    from .ledger_activity_resource_authorization_method import LedgerActivityResourceAuthorizationMethod
+    from .ledger_activity_resource_authorization_method_authorization_method import (
+        LedgerActivityResourceAuthorizationMethodAuthorizationMethod,
+    )
+    from .ledger_activity_resource_authorization_method_object import LedgerActivityResourceAuthorizationMethodObject
     from .ledger_activity_resource_bank import LedgerActivityResourceBank
     from .ledger_activity_resource_bank_bank import LedgerActivityResourceBankBank
     from .ledger_activity_resource_bank_card import LedgerActivityResourceBankCard
@@ -2057,6 +2061,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CardPresentOnboarding_Ios": ".card_present_onboarding",
     "CardSurchargePreferences": ".card_surcharge_preferences",
     "CardTransaction": ".card_transaction",
+    "CardTransactionAuthorizationMethod": ".card_transaction_authorization_method",
     "CardTransactionLegacy": ".card_transaction_legacy",
     "CardTransactionListItem": ".card_transaction_list_item",
     "CardTransactionStatus": ".card_transaction_status",
@@ -2507,8 +2512,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LedgerActivityResource": ".ledger_activity_resource",
     "LedgerActivityResourceAccountReference": ".ledger_activity_resource_account_reference",
     "LedgerActivityResourceAccountReferenceObject": ".ledger_activity_resource_account_reference_object",
-    "LedgerActivityResourceAuthorizedAt": ".ledger_activity_resource_authorized_at",
-    "LedgerActivityResourceAuthorizedAtObject": ".ledger_activity_resource_authorized_at_object",
+    "LedgerActivityResourceAuthorizationMethod": ".ledger_activity_resource_authorization_method",
+    "LedgerActivityResourceAuthorizationMethodAuthorizationMethod": ".ledger_activity_resource_authorization_method_authorization_method",
+    "LedgerActivityResourceAuthorizationMethodObject": ".ledger_activity_resource_authorization_method_object",
     "LedgerActivityResourceBank": ".ledger_activity_resource_bank",
     "LedgerActivityResourceBankBank": ".ledger_activity_resource_bank_bank",
     "LedgerActivityResourceBankCard": ".ledger_activity_resource_bank_card",
@@ -3724,6 +3730,7 @@ __all__ = [
     "CardPresentOnboarding_Ios",
     "CardSurchargePreferences",
     "CardTransaction",
+    "CardTransactionAuthorizationMethod",
     "CardTransactionLegacy",
     "CardTransactionListItem",
     "CardTransactionStatus",
@@ -4174,8 +4181,9 @@ __all__ = [
     "LedgerActivityResource",
     "LedgerActivityResourceAccountReference",
     "LedgerActivityResourceAccountReferenceObject",
-    "LedgerActivityResourceAuthorizedAt",
-    "LedgerActivityResourceAuthorizedAtObject",
+    "LedgerActivityResourceAuthorizationMethod",
+    "LedgerActivityResourceAuthorizationMethodAuthorizationMethod",
+    "LedgerActivityResourceAuthorizationMethodObject",
     "LedgerActivityResourceBank",
     "LedgerActivityResourceBankBank",
     "LedgerActivityResourceBankCard",
