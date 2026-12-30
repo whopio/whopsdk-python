@@ -2,4 +2,6 @@
 
 import typing
 
-AutomationStepPreviewActionType = typing.Union[typing.Literal["email", "message", "logic_branch"], typing.Any]
+AutomationStepPreviewActionType = typing.Union[
+    typing.Literal["email", "message", "handwritten_card", "logic_branch"], typing.Any
+]

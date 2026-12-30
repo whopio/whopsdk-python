@@ -55,6 +55,12 @@ if typing.TYPE_CHECKING:
     from .retrieve_preferences_response_feedback_options_item_category import (
         RetrievePreferencesResponseFeedbackOptionsItemCategory,
     )
+    from .retrieve_preferences_response_handwritten_cards_payment_method import (
+        RetrievePreferencesResponseHandwrittenCardsPaymentMethod,
+    )
+    from .retrieve_preferences_response_handwritten_cards_payment_method_type import (
+        RetrievePreferencesResponseHandwrittenCardsPaymentMethodType,
+    )
     from .retrieve_preferences_response_merchant_of_record import RetrievePreferencesResponseMerchantOfRecord
     from .retrieve_preferences_response_preferred_settlement_currency import (
         RetrievePreferencesResponsePreferredSettlementCurrency,
@@ -96,6 +102,12 @@ if typing.TYPE_CHECKING:
     from .update_preferences_request_feedback_options_item import UpdatePreferencesRequestFeedbackOptionsItem
     from .update_preferences_request_feedback_options_item_category import (
         UpdatePreferencesRequestFeedbackOptionsItemCategory,
+    )
+    from .update_preferences_request_handwritten_cards_payment_method import (
+        UpdatePreferencesRequestHandwrittenCardsPaymentMethod,
+    )
+    from .update_preferences_request_handwritten_cards_payment_method_type import (
+        UpdatePreferencesRequestHandwrittenCardsPaymentMethodType,
     )
     from .update_preferences_request_merchant_of_record import UpdatePreferencesRequestMerchantOfRecord
     from .update_preferences_request_pos_receipt import UpdatePreferencesRequestPosReceipt
@@ -160,6 +172,12 @@ if typing.TYPE_CHECKING:
     from .update_preferences_response_feedback_options_item_category import (
         UpdatePreferencesResponseFeedbackOptionsItemCategory,
     )
+    from .update_preferences_response_handwritten_cards_payment_method import (
+        UpdatePreferencesResponseHandwrittenCardsPaymentMethod,
+    )
+    from .update_preferences_response_handwritten_cards_payment_method_type import (
+        UpdatePreferencesResponseHandwrittenCardsPaymentMethodType,
+    )
     from .update_preferences_response_merchant_of_record import UpdatePreferencesResponseMerchantOfRecord
     from .update_preferences_response_preferred_settlement_currency import (
         UpdatePreferencesResponsePreferredSettlementCurrency,
@@ -189,6 +207,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RetrievePreferencesResponseEconomicIntelligencePreviousPeriod": ".retrieve_preferences_response_economic_intelligence_previous_period",
     "RetrievePreferencesResponseFeedbackOptionsItem": ".retrieve_preferences_response_feedback_options_item",
     "RetrievePreferencesResponseFeedbackOptionsItemCategory": ".retrieve_preferences_response_feedback_options_item_category",
+    "RetrievePreferencesResponseHandwrittenCardsPaymentMethod": ".retrieve_preferences_response_handwritten_cards_payment_method",
+    "RetrievePreferencesResponseHandwrittenCardsPaymentMethodType": ".retrieve_preferences_response_handwritten_cards_payment_method_type",
     "RetrievePreferencesResponseMerchantOfRecord": ".retrieve_preferences_response_merchant_of_record",
     "RetrievePreferencesResponsePreferredSettlementCurrency": ".retrieve_preferences_response_preferred_settlement_currency",
     "RetrievePreferencesResponseSubscriptionFailureBehavior": ".retrieve_preferences_response_subscription_failure_behavior",
@@ -211,6 +231,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePreferencesRequestEconomicIntelligenceDurationKey": ".update_preferences_request_economic_intelligence_duration_key",
     "UpdatePreferencesRequestFeedbackOptionsItem": ".update_preferences_request_feedback_options_item",
     "UpdatePreferencesRequestFeedbackOptionsItemCategory": ".update_preferences_request_feedback_options_item_category",
+    "UpdatePreferencesRequestHandwrittenCardsPaymentMethod": ".update_preferences_request_handwritten_cards_payment_method",
+    "UpdatePreferencesRequestHandwrittenCardsPaymentMethodType": ".update_preferences_request_handwritten_cards_payment_method_type",
     "UpdatePreferencesRequestMerchantOfRecord": ".update_preferences_request_merchant_of_record",
     "UpdatePreferencesRequestPosReceipt": ".update_preferences_request_pos_receipt",
     "UpdatePreferencesRequestPosReceiptLogo": ".update_preferences_request_pos_receipt_logo",
@@ -242,6 +264,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePreferencesResponseEconomicIntelligencePreviousPeriod": ".update_preferences_response_economic_intelligence_previous_period",
     "UpdatePreferencesResponseFeedbackOptionsItem": ".update_preferences_response_feedback_options_item",
     "UpdatePreferencesResponseFeedbackOptionsItemCategory": ".update_preferences_response_feedback_options_item_category",
+    "UpdatePreferencesResponseHandwrittenCardsPaymentMethod": ".update_preferences_response_handwritten_cards_payment_method",
+    "UpdatePreferencesResponseHandwrittenCardsPaymentMethodType": ".update_preferences_response_handwritten_cards_payment_method_type",
     "UpdatePreferencesResponseMerchantOfRecord": ".update_preferences_response_merchant_of_record",
     "UpdatePreferencesResponsePreferredSettlementCurrency": ".update_preferences_response_preferred_settlement_currency",
     "UpdatePreferencesResponseSubscriptionFailureBehavior": ".update_preferences_response_subscription_failure_behavior",
@@ -291,6 +315,8 @@ __all__ = [
     "RetrievePreferencesResponseEconomicIntelligencePreviousPeriod",
     "RetrievePreferencesResponseFeedbackOptionsItem",
     "RetrievePreferencesResponseFeedbackOptionsItemCategory",
+    "RetrievePreferencesResponseHandwrittenCardsPaymentMethod",
+    "RetrievePreferencesResponseHandwrittenCardsPaymentMethodType",
     "RetrievePreferencesResponseMerchantOfRecord",
     "RetrievePreferencesResponsePreferredSettlementCurrency",
     "RetrievePreferencesResponseSubscriptionFailureBehavior",
@@ -313,6 +339,8 @@ __all__ = [
     "UpdatePreferencesRequestEconomicIntelligenceDurationKey",
     "UpdatePreferencesRequestFeedbackOptionsItem",
     "UpdatePreferencesRequestFeedbackOptionsItemCategory",
+    "UpdatePreferencesRequestHandwrittenCardsPaymentMethod",
+    "UpdatePreferencesRequestHandwrittenCardsPaymentMethodType",
     "UpdatePreferencesRequestMerchantOfRecord",
     "UpdatePreferencesRequestPosReceipt",
     "UpdatePreferencesRequestPosReceiptLogo",
@@ -344,6 +372,8 @@ __all__ = [
     "UpdatePreferencesResponseEconomicIntelligencePreviousPeriod",
     "UpdatePreferencesResponseFeedbackOptionsItem",
     "UpdatePreferencesResponseFeedbackOptionsItemCategory",
+    "UpdatePreferencesResponseHandwrittenCardsPaymentMethod",
+    "UpdatePreferencesResponseHandwrittenCardsPaymentMethodType",
     "UpdatePreferencesResponseMerchantOfRecord",
     "UpdatePreferencesResponsePreferredSettlementCurrency",
     "UpdatePreferencesResponseSubscriptionFailureBehavior",

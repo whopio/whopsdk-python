@@ -169,6 +169,11 @@ class AccountPreferences(UniversalBaseModel):
     """
 
     feedback_options: typing.List[FeedbackOption]
+    handwritten_cards_payment_method: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+    """
+
     invoice_reminder_emails: bool = pydantic.Field()
     """
     Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.

@@ -12,7 +12,7 @@ from .file import File
 class AutomationStepPreview(UniversalBaseModel):
     action_type: AutomationStepPreviewActionType = pydantic.Field()
     """
-    The step's action type: `email`, `message` or `logic_branch`.
+    The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`.
     """
 
     attachments: typing.List[File]
@@ -48,7 +48,7 @@ class AutomationStepPreview(UniversalBaseModel):
 
     text: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The message as plain text: the message on a `message` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.
+    The message as plain text: the message on a `message` or `handwritten_card` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.
     """
 
     if IS_PYDANTIC_V2:

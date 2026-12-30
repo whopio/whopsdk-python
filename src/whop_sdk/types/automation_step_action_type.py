@@ -2,4 +2,6 @@
 
 import typing
 
-AutomationStepActionType = typing.Union[typing.Literal["wait", "email", "message", "logic_branch"], typing.Any]
+AutomationStepActionType = typing.Union[
+    typing.Literal["wait", "email", "message", "handwritten_card", "logic_branch"], typing.Any
+]

@@ -4,7 +4,6 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .external_message_email_object import ExternalMessageEmailObject
 from .external_message_email_status import ExternalMessageEmailStatus
 
 
@@ -22,11 +21,6 @@ class ExternalMessageEmail(UniversalBaseModel):
     id: str = pydantic.Field()
     """
     The email's ID, prefixed `emsg_`.
-    """
-
-    object: ExternalMessageEmailObject = pydantic.Field()
-    """
-    Always `email_message`.
     """
 
     opened_at: typing.Optional[str] = pydantic.Field(default=None)

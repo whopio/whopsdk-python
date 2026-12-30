@@ -135,6 +135,8 @@ src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_economic_i
 src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_economic_intelligence_previous_period.py
 src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_feedback_options_item.py
 src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_feedback_options_item_category.py
+src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_handwritten_cards_payment_method.py
+src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_handwritten_cards_payment_method_type.py
 src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_merchant_of_record.py
 src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_preferred_settlement_currency.py
 src/whop_sdk/accounts/preferences/types/retrieve_preferences_response_subscription_failure_behavior.py
@@ -157,6 +159,8 @@ src/whop_sdk/accounts/preferences/types/update_preferences_request_dispute_insur
 src/whop_sdk/accounts/preferences/types/update_preferences_request_economic_intelligence_duration_key.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item_category.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_handwritten_cards_payment_method.py
+src/whop_sdk/accounts/preferences/types/update_preferences_request_handwritten_cards_payment_method_type.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_merchant_of_record.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt.py
 src/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo.py
@@ -188,6 +192,8 @@ src/whop_sdk/accounts/preferences/types/update_preferences_response_economic_int
 src/whop_sdk/accounts/preferences/types/update_preferences_response_economic_intelligence_previous_period.py
 src/whop_sdk/accounts/preferences/types/update_preferences_response_feedback_options_item.py
 src/whop_sdk/accounts/preferences/types/update_preferences_response_feedback_options_item_category.py
+src/whop_sdk/accounts/preferences/types/update_preferences_response_handwritten_cards_payment_method.py
+src/whop_sdk/accounts/preferences/types/update_preferences_response_handwritten_cards_payment_method_type.py
 src/whop_sdk/accounts/preferences/types/update_preferences_response_merchant_of_record.py
 src/whop_sdk/accounts/preferences/types/update_preferences_response_preferred_settlement_currency.py
 src/whop_sdk/accounts/preferences/types/update_preferences_response_subscription_failure_behavior.py
@@ -1557,6 +1563,8 @@ src/whop_sdk/messages/client.py
 src/whop_sdk/messages/raw_client.py
 src/whop_sdk/messages/types/__init__.py
 src/whop_sdk/messages/types/create_messages_request_attachments_item.py
+src/whop_sdk/messages/types/create_messages_request_external_message.py
+src/whop_sdk/messages/types/create_messages_request_external_message_object.py
 src/whop_sdk/messages/types/create_messages_request_gifs_item.py
 src/whop_sdk/messages/types/create_messages_request_link_previews_item.py
 src/whop_sdk/messages/types/create_messages_request_poll.py
@@ -3015,6 +3023,7 @@ src/whop_sdk/types/automation_step_branch_config.py
 src/whop_sdk/types/automation_step_config.py
 src/whop_sdk/types/automation_step_email_address_sender.py
 src/whop_sdk/types/automation_step_email_config.py
+src/whop_sdk/types/automation_step_handwritten_card_config.py
 src/whop_sdk/types/automation_step_message_config.py
 src/whop_sdk/types/automation_step_preview.py
 src/whop_sdk/types/automation_step_preview_action_type.py
@@ -3380,8 +3389,9 @@ src/whop_sdk/types/external_account_resource.py
 src/whop_sdk/types/external_account_resource_type.py
 src/whop_sdk/types/external_message.py
 src/whop_sdk/types/external_message_email.py
-src/whop_sdk/types/external_message_email_object.py
 src/whop_sdk/types/external_message_email_status.py
+src/whop_sdk/types/external_message_handwritten_card.py
+src/whop_sdk/types/external_message_handwritten_card_status.py
 src/whop_sdk/types/fee_markup.py
 src/whop_sdk/types/fee_markup_list_item.py
 src/whop_sdk/types/fee_markup_types.py

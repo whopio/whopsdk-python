@@ -9,6 +9,7 @@ from ..types.chat_message import ChatMessage
 from ..types.chat_reaction import ChatReaction
 from .raw_client import AsyncRawMessagesClient, RawMessagesClient
 from .types.create_messages_request_attachments_item import CreateMessagesRequestAttachmentsItem
+from .types.create_messages_request_external_message import CreateMessagesRequestExternalMessage
 from .types.create_messages_request_gifs_item import CreateMessagesRequestGifsItem
 from .types.create_messages_request_link_previews_item import CreateMessagesRequestLinkPreviewsItem
 from .types.create_messages_request_poll import CreateMessagesRequestPoll
@@ -140,7 +141,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -183,6 +184,7 @@ class MessagesClient:
         attachments: typing.Optional[typing.Sequence[CreateMessagesRequestAttachmentsItem]] = OMIT,
         auto_detect_links: typing.Optional[bool] = OMIT,
         email_address: typing.Optional[str] = OMIT,
+        external_message: typing.Optional[CreateMessagesRequestExternalMessage] = OMIT,
         gifs: typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]] = OMIT,
         id: typing.Optional[str] = OMIT,
         link_previews: typing.Optional[typing.Sequence[CreateMessagesRequestLinkPreviewsItem]] = OMIT,
@@ -209,6 +211,9 @@ class MessagesClient:
 
         email_address : typing.Optional[str]
             Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
+
+        external_message : typing.Optional[CreateMessagesRequestExternalMessage]
+            Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
 
         gifs : typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]]
             Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
@@ -237,7 +242,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -252,6 +257,7 @@ class MessagesClient:
             attachments=attachments,
             auto_detect_links=auto_detect_links,
             email_address=email_address,
+            external_message=external_message,
             gifs=gifs,
             id=id,
             link_previews=link_previews,
@@ -352,7 +358,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -414,7 +420,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -448,7 +454,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -502,7 +508,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -542,7 +548,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -578,7 +584,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -637,7 +643,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -676,7 +682,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -712,7 +718,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -751,7 +757,7 @@ class MessagesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -876,7 +882,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -926,6 +932,7 @@ class AsyncMessagesClient:
         attachments: typing.Optional[typing.Sequence[CreateMessagesRequestAttachmentsItem]] = OMIT,
         auto_detect_links: typing.Optional[bool] = OMIT,
         email_address: typing.Optional[str] = OMIT,
+        external_message: typing.Optional[CreateMessagesRequestExternalMessage] = OMIT,
         gifs: typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]] = OMIT,
         id: typing.Optional[str] = OMIT,
         link_previews: typing.Optional[typing.Sequence[CreateMessagesRequestLinkPreviewsItem]] = OMIT,
@@ -952,6 +959,9 @@ class AsyncMessagesClient:
 
         email_address : typing.Optional[str]
             Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
+
+        external_message : typing.Optional[CreateMessagesRequestExternalMessage]
+            Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
 
         gifs : typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]]
             Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
@@ -982,7 +992,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1003,6 +1013,7 @@ class AsyncMessagesClient:
             attachments=attachments,
             auto_detect_links=auto_detect_links,
             email_address=email_address,
+            external_message=external_message,
             gifs=gifs,
             id=id,
             link_previews=link_previews,
@@ -1105,7 +1116,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1176,7 +1187,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1218,7 +1229,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1280,7 +1291,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1328,7 +1339,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1374,7 +1385,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1441,7 +1452,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1489,7 +1500,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1535,7 +1546,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -1582,7 +1593,7 @@ class AsyncMessagesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-23",
+            "2026-12-25",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

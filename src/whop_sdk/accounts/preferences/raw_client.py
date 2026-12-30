@@ -32,6 +32,9 @@ from .types.update_preferences_request_economic_intelligence_duration_key import
     UpdatePreferencesRequestEconomicIntelligenceDurationKey,
 )
 from .types.update_preferences_request_feedback_options_item import UpdatePreferencesRequestFeedbackOptionsItem
+from .types.update_preferences_request_handwritten_cards_payment_method import (
+    UpdatePreferencesRequestHandwrittenCardsPaymentMethod,
+)
 from .types.update_preferences_request_merchant_of_record import UpdatePreferencesRequestMerchantOfRecord
 from .types.update_preferences_request_pos_receipt import UpdatePreferencesRequestPosReceipt
 from .types.update_preferences_request_preferred_settlement_currency import (
@@ -146,6 +149,7 @@ class RawPreferencesClient:
         ] = OMIT,
         failed_payment_emails: typing.Optional[bool] = OMIT,
         feedback_options: typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]] = OMIT,
+        handwritten_cards_payment_method: typing.Optional[UpdatePreferencesRequestHandwrittenCardsPaymentMethod] = OMIT,
         invoice_reminder_emails: typing.Optional[bool] = OMIT,
         merchant_of_record: typing.Optional[UpdatePreferencesRequestMerchantOfRecord] = OMIT,
         off_session_payment_rules: typing.Optional[bool] = OMIT,
@@ -159,13 +163,13 @@ class RawPreferencesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdatePreferencesResponse]:
         """
-        Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.
+        Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge`, `ads_payment_methods` and `handwritten_cards_payment_method` replace their stored value as a whole.
 
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
-        - `payment:manage`: `off_session_payment_rules`.
+        - `payment:manage`: `off_session_payment_rules`, `handwritten_cards_payment_method`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.
@@ -246,6 +250,9 @@ class RawPreferencesClient:
 
         feedback_options : typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]]
             Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
+
+        handwritten_cards_payment_method : typing.Optional[UpdatePreferencesRequestHandwrittenCardsPaymentMethod]
+            How the account pays for handwritten cards, replaced as a whole.
 
         invoice_reminder_emails : typing.Optional[bool]
             Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
@@ -339,6 +346,11 @@ class RawPreferencesClient:
                 "feedback_options": convert_and_respect_annotation_metadata(
                     object_=feedback_options,
                     annotation=typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem],
+                    direction="write",
+                ),
+                "handwritten_cards_payment_method": convert_and_respect_annotation_metadata(
+                    object_=handwritten_cards_payment_method,
+                    annotation=UpdatePreferencesRequestHandwrittenCardsPaymentMethod,
                     direction="write",
                 ),
                 "invoice_reminder_emails": invoice_reminder_emails,
@@ -534,6 +546,7 @@ class AsyncRawPreferencesClient:
         ] = OMIT,
         failed_payment_emails: typing.Optional[bool] = OMIT,
         feedback_options: typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]] = OMIT,
+        handwritten_cards_payment_method: typing.Optional[UpdatePreferencesRequestHandwrittenCardsPaymentMethod] = OMIT,
         invoice_reminder_emails: typing.Optional[bool] = OMIT,
         merchant_of_record: typing.Optional[UpdatePreferencesRequestMerchantOfRecord] = OMIT,
         off_session_payment_rules: typing.Optional[bool] = OMIT,
@@ -547,13 +560,13 @@ class AsyncRawPreferencesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdatePreferencesResponse]:
         """
-        Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.
+        Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge`, `ads_payment_methods` and `handwritten_cards_payment_method` replace their stored value as a whole.
 
         The required scope depends on which preferences you update.
 
         - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
         - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
-        - `payment:manage`: `off_session_payment_rules`.
+        - `payment:manage`: `off_session_payment_rules`, `handwritten_cards_payment_method`.
         - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
         - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
         - `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.
@@ -634,6 +647,9 @@ class AsyncRawPreferencesClient:
 
         feedback_options : typing.Optional[typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem]]
             Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
+
+        handwritten_cards_payment_method : typing.Optional[UpdatePreferencesRequestHandwrittenCardsPaymentMethod]
+            How the account pays for handwritten cards, replaced as a whole.
 
         invoice_reminder_emails : typing.Optional[bool]
             Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
@@ -727,6 +743,11 @@ class AsyncRawPreferencesClient:
                 "feedback_options": convert_and_respect_annotation_metadata(
                     object_=feedback_options,
                     annotation=typing.Sequence[UpdatePreferencesRequestFeedbackOptionsItem],
+                    direction="write",
+                ),
+                "handwritten_cards_payment_method": convert_and_respect_annotation_metadata(
+                    object_=handwritten_cards_payment_method,
+                    annotation=UpdatePreferencesRequestHandwrittenCardsPaymentMethod,
                     direction="write",
                 ),
                 "invoice_reminder_emails": invoice_reminder_emails,

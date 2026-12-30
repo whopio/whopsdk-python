@@ -8,6 +8,8 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         CreateMessagesRequestAttachmentsItem,
+        CreateMessagesRequestExternalMessage,
+        CreateMessagesRequestExternalMessageObject,
         CreateMessagesRequestGifsItem,
         CreateMessagesRequestLinkPreviewsItem,
         CreateMessagesRequestPoll,
@@ -34,6 +36,8 @@ if typing.TYPE_CHECKING:
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateMessagesRequestAttachmentsItem": ".types",
+    "CreateMessagesRequestExternalMessage": ".types",
+    "CreateMessagesRequestExternalMessageObject": ".types",
     "CreateMessagesRequestGifsItem": ".types",
     "CreateMessagesRequestLinkPreviewsItem": ".types",
     "CreateMessagesRequestPoll": ".types",
@@ -83,6 +87,8 @@ def __dir__():
 
 __all__ = [
     "CreateMessagesRequestAttachmentsItem",
+    "CreateMessagesRequestExternalMessage",
+    "CreateMessagesRequestExternalMessageObject",
     "CreateMessagesRequestGifsItem",
     "CreateMessagesRequestLinkPreviewsItem",
     "CreateMessagesRequestPoll",

@@ -22,6 +22,7 @@ from ..types.chat_message import ChatMessage
 from ..types.chat_reaction import ChatReaction
 from ..types.v1error_response import V1ErrorResponse
 from .types.create_messages_request_attachments_item import CreateMessagesRequestAttachmentsItem
+from .types.create_messages_request_external_message import CreateMessagesRequestExternalMessage
 from .types.create_messages_request_gifs_item import CreateMessagesRequestGifsItem
 from .types.create_messages_request_link_previews_item import CreateMessagesRequestLinkPreviewsItem
 from .types.create_messages_request_poll import CreateMessagesRequestPoll
@@ -262,6 +263,7 @@ class RawMessagesClient:
         attachments: typing.Optional[typing.Sequence[CreateMessagesRequestAttachmentsItem]] = OMIT,
         auto_detect_links: typing.Optional[bool] = OMIT,
         email_address: typing.Optional[str] = OMIT,
+        external_message: typing.Optional[CreateMessagesRequestExternalMessage] = OMIT,
         gifs: typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]] = OMIT,
         id: typing.Optional[str] = OMIT,
         link_previews: typing.Optional[typing.Sequence[CreateMessagesRequestLinkPreviewsItem]] = OMIT,
@@ -288,6 +290,9 @@ class RawMessagesClient:
 
         email_address : typing.Optional[str]
             Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
+
+        external_message : typing.Optional[CreateMessagesRequestExternalMessage]
+            Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
 
         gifs : typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]]
             Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
@@ -325,6 +330,9 @@ class RawMessagesClient:
                 "channel_id": channel_id,
                 "content": content,
                 "email_address": email_address,
+                "external_message": convert_and_respect_annotation_metadata(
+                    object_=external_message, annotation=CreateMessagesRequestExternalMessage, direction="write"
+                ),
                 "gifs": convert_and_respect_annotation_metadata(
                     object_=gifs, annotation=typing.Sequence[CreateMessagesRequestGifsItem], direction="write"
                 ),
@@ -1510,6 +1518,7 @@ class AsyncRawMessagesClient:
         attachments: typing.Optional[typing.Sequence[CreateMessagesRequestAttachmentsItem]] = OMIT,
         auto_detect_links: typing.Optional[bool] = OMIT,
         email_address: typing.Optional[str] = OMIT,
+        external_message: typing.Optional[CreateMessagesRequestExternalMessage] = OMIT,
         gifs: typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]] = OMIT,
         id: typing.Optional[str] = OMIT,
         link_previews: typing.Optional[typing.Sequence[CreateMessagesRequestLinkPreviewsItem]] = OMIT,
@@ -1536,6 +1545,9 @@ class AsyncRawMessagesClient:
 
         email_address : typing.Optional[str]
             Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
+
+        external_message : typing.Optional[CreateMessagesRequestExternalMessage]
+            Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
 
         gifs : typing.Optional[typing.Sequence[CreateMessagesRequestGifsItem]]
             Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
@@ -1573,6 +1585,9 @@ class AsyncRawMessagesClient:
                 "channel_id": channel_id,
                 "content": content,
                 "email_address": email_address,
+                "external_message": convert_and_respect_annotation_metadata(
+                    object_=external_message, annotation=CreateMessagesRequestExternalMessage, direction="write"
+                ),
                 "gifs": convert_and_respect_annotation_metadata(
                     object_=gifs, annotation=typing.Sequence[CreateMessagesRequestGifsItem], direction="write"
                 ),

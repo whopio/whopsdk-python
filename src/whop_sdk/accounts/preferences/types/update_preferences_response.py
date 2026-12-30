@@ -21,6 +21,9 @@ from .update_preferences_response_economic_intelligence_previous_period import (
     UpdatePreferencesResponseEconomicIntelligencePreviousPeriod,
 )
 from .update_preferences_response_feedback_options_item import UpdatePreferencesResponseFeedbackOptionsItem
+from .update_preferences_response_handwritten_cards_payment_method import (
+    UpdatePreferencesResponseHandwrittenCardsPaymentMethod,
+)
 from .update_preferences_response_merchant_of_record import UpdatePreferencesResponseMerchantOfRecord
 from .update_preferences_response_preferred_settlement_currency import (
     UpdatePreferencesResponsePreferredSettlementCurrency,
@@ -193,6 +196,13 @@ class UpdatePreferencesResponse(UniversalBaseModel):
     feedback_options: typing.List[UpdatePreferencesResponseFeedbackOptionsItem] = pydantic.Field()
     """
     The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
+    """
+
+    handwritten_cards_payment_method: typing.Optional[UpdatePreferencesResponseHandwrittenCardsPaymentMethod] = (
+        pydantic.Field(default=None)
+    )
+    """
+    How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
     """
 
     invoice_reminder_emails: bool = pydantic.Field()

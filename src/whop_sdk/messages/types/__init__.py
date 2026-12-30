@@ -7,6 +7,8 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .create_messages_request_attachments_item import CreateMessagesRequestAttachmentsItem
+    from .create_messages_request_external_message import CreateMessagesRequestExternalMessage
+    from .create_messages_request_external_message_object import CreateMessagesRequestExternalMessageObject
     from .create_messages_request_gifs_item import CreateMessagesRequestGifsItem
     from .create_messages_request_link_previews_item import CreateMessagesRequestLinkPreviewsItem
     from .create_messages_request_poll import CreateMessagesRequestPoll
@@ -32,6 +34,8 @@ if typing.TYPE_CHECKING:
     from .update_messages_request_link_previews_item import UpdateMessagesRequestLinkPreviewsItem
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateMessagesRequestAttachmentsItem": ".create_messages_request_attachments_item",
+    "CreateMessagesRequestExternalMessage": ".create_messages_request_external_message",
+    "CreateMessagesRequestExternalMessageObject": ".create_messages_request_external_message_object",
     "CreateMessagesRequestGifsItem": ".create_messages_request_gifs_item",
     "CreateMessagesRequestLinkPreviewsItem": ".create_messages_request_link_previews_item",
     "CreateMessagesRequestPoll": ".create_messages_request_poll",
@@ -81,6 +85,8 @@ def __dir__():
 
 __all__ = [
     "CreateMessagesRequestAttachmentsItem",
+    "CreateMessagesRequestExternalMessage",
+    "CreateMessagesRequestExternalMessageObject",
     "CreateMessagesRequestGifsItem",
     "CreateMessagesRequestLinkPreviewsItem",
     "CreateMessagesRequestPoll",

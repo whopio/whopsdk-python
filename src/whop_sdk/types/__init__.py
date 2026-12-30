@@ -320,6 +320,7 @@ if typing.TYPE_CHECKING:
     from .automation_step_config import AutomationStepConfig
     from .automation_step_email_address_sender import AutomationStepEmailAddressSender
     from .automation_step_email_config import AutomationStepEmailConfig
+    from .automation_step_handwritten_card_config import AutomationStepHandwrittenCardConfig
     from .automation_step_message_config import AutomationStepMessageConfig
     from .automation_step_preview import AutomationStepPreview
     from .automation_step_preview_action_type import AutomationStepPreviewActionType
@@ -701,10 +702,11 @@ if typing.TYPE_CHECKING:
     from .external_account_platform import ExternalAccountPlatform
     from .external_account_resource import ExternalAccountResource
     from .external_account_resource_type import ExternalAccountResourceType
-    from .external_message import ExternalMessage
+    from .external_message import ExternalMessage, ExternalMessage_EmailMessage, ExternalMessage_HandwrittenCard
     from .external_message_email import ExternalMessageEmail
-    from .external_message_email_object import ExternalMessageEmailObject
     from .external_message_email_status import ExternalMessageEmailStatus
+    from .external_message_handwritten_card import ExternalMessageHandwrittenCard
+    from .external_message_handwritten_card_status import ExternalMessageHandwrittenCardStatus
     from .fee_markup import FeeMarkup
     from .fee_markup_list_item import FeeMarkupListItem
     from .fee_markup_types import FeeMarkupTypes
@@ -1991,6 +1993,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AutomationStepConfig": ".automation_step_config",
     "AutomationStepEmailAddressSender": ".automation_step_email_address_sender",
     "AutomationStepEmailConfig": ".automation_step_email_config",
+    "AutomationStepHandwrittenCardConfig": ".automation_step_handwritten_card_config",
     "AutomationStepMessageConfig": ".automation_step_message_config",
     "AutomationStepPreview": ".automation_step_preview",
     "AutomationStepPreviewActionType": ".automation_step_preview_action_type",
@@ -2360,8 +2363,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExternalAccountResourceType": ".external_account_resource_type",
     "ExternalMessage": ".external_message",
     "ExternalMessageEmail": ".external_message_email",
-    "ExternalMessageEmailObject": ".external_message_email_object",
     "ExternalMessageEmailStatus": ".external_message_email_status",
+    "ExternalMessageHandwrittenCard": ".external_message_handwritten_card",
+    "ExternalMessageHandwrittenCardStatus": ".external_message_handwritten_card_status",
+    "ExternalMessage_EmailMessage": ".external_message",
+    "ExternalMessage_HandwrittenCard": ".external_message",
     "FeeMarkup": ".fee_markup",
     "FeeMarkupListItem": ".fee_markup_list_item",
     "FeeMarkupTypes": ".fee_markup_types",
@@ -3654,6 +3660,7 @@ __all__ = [
     "AutomationStepConfig",
     "AutomationStepEmailAddressSender",
     "AutomationStepEmailConfig",
+    "AutomationStepHandwrittenCardConfig",
     "AutomationStepMessageConfig",
     "AutomationStepPreview",
     "AutomationStepPreviewActionType",
@@ -4023,8 +4030,11 @@ __all__ = [
     "ExternalAccountResourceType",
     "ExternalMessage",
     "ExternalMessageEmail",
-    "ExternalMessageEmailObject",
     "ExternalMessageEmailStatus",
+    "ExternalMessageHandwrittenCard",
+    "ExternalMessageHandwrittenCardStatus",
+    "ExternalMessage_EmailMessage",
+    "ExternalMessage_HandwrittenCard",
     "FeeMarkup",
     "FeeMarkupListItem",
     "FeeMarkupTypes",
