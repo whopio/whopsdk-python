@@ -74,7 +74,7 @@ class AuthorizedRolesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -125,7 +125,7 @@ class AuthorizedRolesClient:
         from whop_sdk.authorized_roles import CreateAuthorizedRolesRequestPermissions
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -162,7 +162,7 @@ class AuthorizedRolesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -197,7 +197,7 @@ class AuthorizedRolesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -243,7 +243,7 @@ class AuthorizedRolesClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -315,7 +315,7 @@ class AsyncAuthorizedRolesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -375,7 +375,7 @@ class AsyncAuthorizedRolesClient:
         from whop_sdk.authorized_roles import CreateAuthorizedRolesRequestPermissions
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -420,7 +420,7 @@ class AsyncAuthorizedRolesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -463,7 +463,7 @@ class AsyncAuthorizedRolesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -517,7 +517,7 @@ class AsyncAuthorizedRolesClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )

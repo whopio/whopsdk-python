@@ -115,7 +115,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -186,7 +186,7 @@ class ShipmentsClient:
         )
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -243,7 +243,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -306,7 +306,7 @@ class ShipmentsClient:
         )
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -360,7 +360,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -406,7 +406,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -439,7 +439,7 @@ class ShipmentsClient:
         from whop_sdk import Whop
 
         client = Whop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -543,7 +543,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -623,7 +623,7 @@ class AsyncShipmentsClient:
         )
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -688,7 +688,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -759,7 +759,7 @@ class AsyncShipmentsClient:
         )
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -821,7 +821,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -875,7 +875,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
@@ -918,7 +918,7 @@ class AsyncShipmentsClient:
         from whop_sdk import AsyncWhop
 
         client = AsyncWhop(
-            "2026-12-25",
+            "2026-12-30",
             idempotency_key="YOUR_IDEMPOTENCY_KEY",
             token="YOUR_TOKEN",
         )
