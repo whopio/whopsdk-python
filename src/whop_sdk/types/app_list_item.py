@@ -57,6 +57,11 @@ class AppListItem(UniversalBaseModel):
     The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories.
     """
 
+    created_at: str = pydantic.Field()
+    """
+    When the app was created, as an ISO 8601 timestamp.
+    """
+
     creator: AppCreator = pydantic.Field()
     """
     The user who owns the publishing account.
