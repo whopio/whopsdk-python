@@ -32206,6 +32206,138 @@ client.mailing_addresses.list()
 </dl>
 </details>
 
+<details><summary><code>client.mailing_addresses.<a href="src/whop_sdk/mailing_addresses/client.py">create</a>(...) -> MailingAddress</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from whop_sdk import Whop
+from whop_sdk.environment import WhopEnvironment
+
+client = Whop(
+    token="<token>",
+    environment=WhopEnvironment.PRODUCTION,
+)
+
+client.mailing_addresses.create(
+    city="San Francisco",
+    country="US",
+    line1="500 Howard St",
+    member_id="mber_xxxxxxxxxxxxx",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**city:** `str` — City name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**country:** `str` — ISO 3166-1 alpha-2 country code, such as `US`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line1:** `str` — First line of the street address.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**member_id:** `str` — The member the address is for, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line2:** `typing.Optional[str]` — Second line of the street address, such as an apartment or suite.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — The recipient's full name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**postal_code:** `typing.Optional[str]` — Postal or ZIP code. Required in countries that use one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**state:** `typing.Optional[str]` — State, province, or region code, such as `CA`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.media.<a href="src/whop_sdk/media/client.py">generate</a>(...) -> MediaAsset</code></summary>
 <dl>

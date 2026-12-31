@@ -9,6 +9,9 @@ from ..types.mailing_address import MailingAddress
 from .raw_client import AsyncRawMailingAddressesClient, RawMailingAddressesClient
 from .types.list_mailing_addresses_response import ListMailingAddressesResponse
 
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
+
 
 class MailingAddressesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
@@ -82,6 +85,85 @@ class MailingAddressesClient:
         return self._raw_client.list(
             member_id=member_id, first=first, after=after, last=last, before=before, request_options=request_options
         )
+
+    def create(
+        self,
+        *,
+        city: str,
+        country: str,
+        line1: str,
+        member_id: str,
+        line2: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        postal_code: typing.Optional[str] = OMIT,
+        state: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> MailingAddress:
+        """
+        Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+
+        Parameters
+        ----------
+        city : str
+            City name.
+
+        country : str
+            ISO 3166-1 alpha-2 country code, such as `US`.
+
+        line1 : str
+            First line of the street address.
+
+        member_id : str
+            The member the address is for, prefixed `mber_`.
+
+        line2 : typing.Optional[str]
+            Second line of the street address, such as an apartment or suite.
+
+        name : typing.Optional[str]
+            The recipient's full name.
+
+        postal_code : typing.Optional[str]
+            Postal or ZIP code. Required in countries that use one.
+
+        state : typing.Optional[str]
+            State, province, or region code, such as `CA`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MailingAddress
+            mailing address created
+
+        Examples
+        --------
+        from whop_sdk import Whop
+
+        client = Whop(
+            "2026-12-30",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+        client.mailing_addresses.create(
+            city="San Francisco",
+            country="US",
+            line1="500 Howard St",
+            member_id="mber_xxxxxxxxxxxxx",
+        )
+        """
+        _response = self._raw_client.create(
+            city=city,
+            country=country,
+            line1=line1,
+            member_id=member_id,
+            line2=line2,
+            name=name,
+            postal_code=postal_code,
+            state=state,
+            request_options=request_options,
+        )
+        return _response.data
 
 
 class AsyncMailingAddressesClient:
@@ -165,3 +247,90 @@ class AsyncMailingAddressesClient:
         return await self._raw_client.list(
             member_id=member_id, first=first, after=after, last=last, before=before, request_options=request_options
         )
+
+    async def create(
+        self,
+        *,
+        city: str,
+        country: str,
+        line1: str,
+        member_id: str,
+        line2: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        postal_code: typing.Optional[str] = OMIT,
+        state: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> MailingAddress:
+        """
+        Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+
+        Parameters
+        ----------
+        city : str
+            City name.
+
+        country : str
+            ISO 3166-1 alpha-2 country code, such as `US`.
+
+        line1 : str
+            First line of the street address.
+
+        member_id : str
+            The member the address is for, prefixed `mber_`.
+
+        line2 : typing.Optional[str]
+            Second line of the street address, such as an apartment or suite.
+
+        name : typing.Optional[str]
+            The recipient's full name.
+
+        postal_code : typing.Optional[str]
+            Postal or ZIP code. Required in countries that use one.
+
+        state : typing.Optional[str]
+            State, province, or region code, such as `CA`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MailingAddress
+            mailing address created
+
+        Examples
+        --------
+        import asyncio
+
+        from whop_sdk import AsyncWhop
+
+        client = AsyncWhop(
+            "2026-12-30",
+            idempotency_key="YOUR_IDEMPOTENCY_KEY",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.mailing_addresses.create(
+                city="San Francisco",
+                country="US",
+                line1="500 Howard St",
+                member_id="mber_xxxxxxxxxxxxx",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create(
+            city=city,
+            country=country,
+            line1=line1,
+            member_id=member_id,
+            line2=line2,
+            name=name,
+            postal_code=postal_code,
+            state=state,
+            request_options=request_options,
+        )
+        return _response.data

@@ -5,17 +5,22 @@ from json.decoder import JSONDecodeError
 
 from ..core.api_error import ApiError
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from ..core.http_response import AsyncHttpResponse, HttpResponse
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..errors.bad_request_error import BadRequestError
+from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.mailing_address import MailingAddress
 from .types.list_mailing_addresses_response import ListMailingAddressesResponse
 from pydantic import ValidationError
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class RawMailingAddressesClient:
@@ -132,6 +137,150 @@ class RawMailingAddressesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create(
+        self,
+        *,
+        city: str,
+        country: str,
+        line1: str,
+        member_id: str,
+        line2: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        postal_code: typing.Optional[str] = OMIT,
+        state: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[MailingAddress]:
+        """
+        Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+
+        Parameters
+        ----------
+        city : str
+            City name.
+
+        country : str
+            ISO 3166-1 alpha-2 country code, such as `US`.
+
+        line1 : str
+            First line of the street address.
+
+        member_id : str
+            The member the address is for, prefixed `mber_`.
+
+        line2 : typing.Optional[str]
+            Second line of the street address, such as an apartment or suite.
+
+        name : typing.Optional[str]
+            The recipient's full name.
+
+        postal_code : typing.Optional[str]
+            Postal or ZIP code. Required in countries that use one.
+
+        state : typing.Optional[str]
+            State, province, or region code, such as `CA`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[MailingAddress]
+            mailing address created
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "mailing_addresses",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "city": city,
+                "country": country,
+                "line1": line1,
+                "line2": line2,
+                "member_id": member_id,
+                "name": name,
+                "postal_code": postal_code,
+                "state": state,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    MailingAddress,
+                    parse_obj_as(
+                        type_=MailingAddress,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -268,6 +417,150 @@ class AsyncRawMailingAddressesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create(
+        self,
+        *,
+        city: str,
+        country: str,
+        line1: str,
+        member_id: str,
+        line2: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        postal_code: typing.Optional[str] = OMIT,
+        state: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[MailingAddress]:
+        """
+        Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+
+        Parameters
+        ----------
+        city : str
+            City name.
+
+        country : str
+            ISO 3166-1 alpha-2 country code, such as `US`.
+
+        line1 : str
+            First line of the street address.
+
+        member_id : str
+            The member the address is for, prefixed `mber_`.
+
+        line2 : typing.Optional[str]
+            Second line of the street address, such as an apartment or suite.
+
+        name : typing.Optional[str]
+            The recipient's full name.
+
+        postal_code : typing.Optional[str]
+            Postal or ZIP code. Required in countries that use one.
+
+        state : typing.Optional[str]
+            State, province, or region code, such as `CA`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[MailingAddress]
+            mailing address created
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "mailing_addresses",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "city": city,
+                "country": country,
+                "line1": line1,
+                "line2": line2,
+                "member_id": member_id,
+                "name": name,
+                "postal_code": postal_code,
+                "state": state,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    MailingAddress,
+                    parse_obj_as(
+                        type_=MailingAddress,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
