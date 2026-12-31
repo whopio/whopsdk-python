@@ -10,6 +10,7 @@ ReplacePaymentRulesRequestConditionsAllItemField = typing.Union[
         "card_brand",
         "card_funding",
         "card_bin",
+        "card_currency_match",
         "billing_country",
         "billing_postal_code",
         "billing_city",
