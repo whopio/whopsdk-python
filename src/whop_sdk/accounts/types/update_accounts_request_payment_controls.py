@@ -8,11 +8,14 @@ from .update_accounts_request_payment_controls_reserve import UpdateAccountsRequ
 from .update_accounts_request_payment_controls_resolution_center_auto_refund import (
     UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund,
 )
+from .update_accounts_request_payment_controls_withdrawal_schedule import (
+    UpdateAccountsRequestPaymentControlsWithdrawalSchedule,
+)
 
 
 class UpdateAccountsRequestPaymentControls(UniversalBaseModel):
     """
-    Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+    Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
     """
 
     reserve: typing.Optional[UpdateAccountsRequestPaymentControlsReserve] = pydantic.Field(default=None)
@@ -25,6 +28,13 @@ class UpdateAccountsRequestPaymentControls(UniversalBaseModel):
     )
     """
     Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged.
+    """
+
+    withdrawal_schedule: typing.Optional[UpdateAccountsRequestPaymentControlsWithdrawalSchedule] = pydantic.Field(
+        default=None
+    )
+    """
+    How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from `GET` unchanged changes nothing.
     """
 
     if IS_PYDANTIC_V2:

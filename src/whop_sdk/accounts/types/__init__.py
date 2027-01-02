@@ -57,6 +57,12 @@ if typing.TYPE_CHECKING:
     from .update_accounts_request_payment_controls_resolution_center_auto_refund import (
         UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund,
     )
+    from .update_accounts_request_payment_controls_withdrawal_schedule import (
+        UpdateAccountsRequestPaymentControlsWithdrawalSchedule,
+    )
+    from .update_accounts_request_payment_controls_withdrawal_schedule_frequency import (
+        UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency,
+    )
     from .update_accounts_request_privacy_policy import UpdateAccountsRequestPrivacyPolicy
     from .update_accounts_request_return_policy import UpdateAccountsRequestReturnPolicy
     from .update_accounts_request_shipping_policy import UpdateAccountsRequestShippingPolicy
@@ -121,6 +127,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAccountsRequestPaymentControlsReserveAmountCurrency": ".update_accounts_request_payment_controls_reserve_amount_currency",
     "UpdateAccountsRequestPaymentControlsReserveSetBy": ".update_accounts_request_payment_controls_reserve_set_by",
     "UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund": ".update_accounts_request_payment_controls_resolution_center_auto_refund",
+    "UpdateAccountsRequestPaymentControlsWithdrawalSchedule": ".update_accounts_request_payment_controls_withdrawal_schedule",
+    "UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency": ".update_accounts_request_payment_controls_withdrawal_schedule_frequency",
     "UpdateAccountsRequestPrivacyPolicy": ".update_accounts_request_privacy_policy",
     "UpdateAccountsRequestReturnPolicy": ".update_accounts_request_return_policy",
     "UpdateAccountsRequestShippingPolicy": ".update_accounts_request_shipping_policy",
@@ -203,6 +211,8 @@ __all__ = [
     "UpdateAccountsRequestPaymentControlsReserveAmountCurrency",
     "UpdateAccountsRequestPaymentControlsReserveSetBy",
     "UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund",
+    "UpdateAccountsRequestPaymentControlsWithdrawalSchedule",
+    "UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency",
     "UpdateAccountsRequestPrivacyPolicy",
     "UpdateAccountsRequestReturnPolicy",
     "UpdateAccountsRequestShippingPolicy",

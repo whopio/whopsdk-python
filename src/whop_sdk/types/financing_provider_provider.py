@@ -16,7 +16,6 @@ FinancingProviderProvider = typing.Union[
         "alma",
         "splitit",
         "claritypay",
-        "flex_pay",
     ],
     typing.Any,
 ]

@@ -247,6 +247,8 @@ src/whop_sdk/accounts/types/update_accounts_request_payment_controls_reserve_amo
 src/whop_sdk/accounts/types/update_accounts_request_payment_controls_reserve_amount_currency.py
 src/whop_sdk/accounts/types/update_accounts_request_payment_controls_reserve_set_by.py
 src/whop_sdk/accounts/types/update_accounts_request_payment_controls_resolution_center_auto_refund.py
+src/whop_sdk/accounts/types/update_accounts_request_payment_controls_withdrawal_schedule.py
+src/whop_sdk/accounts/types/update_accounts_request_payment_controls_withdrawal_schedule_frequency.py
 src/whop_sdk/accounts/types/update_accounts_request_privacy_policy.py
 src/whop_sdk/accounts/types/update_accounts_request_return_policy.py
 src/whop_sdk/accounts/types/update_accounts_request_shipping_policy.py
@@ -426,8 +428,11 @@ src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item.py
 src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_dimension.py
 src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_impressions.py
 src/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_spend.py
+src/whop_sdk/ads/types/report_stats_ads_request_comments.py
 src/whop_sdk/ads/types/report_stats_ads_request_cost_cap.py
 src/whop_sdk/ads/types/report_stats_ads_request_impressions.py
+src/whop_sdk/ads/types/report_stats_ads_request_likes.py
+src/whop_sdk/ads/types/report_stats_ads_request_shares.py
 src/whop_sdk/ads/types/report_stats_ads_request_spend.py
 src/whop_sdk/ads/types/retrieve_ads_request_attribution_model.py
 src/whop_sdk/ads/types/update_ads_request_call_to_action.py
@@ -1533,6 +1538,7 @@ src/whop_sdk/members/types/__init__.py
 src/whop_sdk/members/types/ban_members_request_reason.py
 src/whop_sdk/members/types/list_members_request_access_level.py
 src/whop_sdk/members/types/list_members_request_direction.py
+src/whop_sdk/members/types/list_members_request_invoice_statuses_item.py
 src/whop_sdk/members/types/list_members_request_membership_status.py
 src/whop_sdk/members/types/list_members_request_most_recent_actions_item.py
 src/whop_sdk/members/types/list_members_request_order.py
@@ -3872,6 +3878,7 @@ src/whop_sdk/types/payment_processing_details.py
 src/whop_sdk/types/payment_providers.py
 src/whop_sdk/types/payment_qr.py
 src/whop_sdk/types/payment_qr_instructions.py
+src/whop_sdk/types/payment_qr_qr_format.py
 src/whop_sdk/types/payment_quote.py
 src/whop_sdk/types/payment_quote_line_item.py
 src/whop_sdk/types/payment_quote_located_by.py

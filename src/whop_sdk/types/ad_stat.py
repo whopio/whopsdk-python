@@ -35,6 +35,11 @@ class AdStat(UniversalBaseModel):
     Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
     """
 
+    comments: int = pydantic.Field()
+    """
+    Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour.
+    """
+
     cost_cap: typing.Optional[Money] = pydantic.Field(default=None)
     """
     The cost cap the runner last reported for the ad. `null` when it reported none.
@@ -48,6 +53,16 @@ class AdStat(UniversalBaseModel):
     impressions: int = pydantic.Field()
     """
     The ad's impressions in the hour.
+    """
+
+    likes: int = pydantic.Field()
+    """
+    Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour.
+    """
+
+    shares: int = pydantic.Field()
+    """
+    Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour.
     """
 
     spend: Money = pydantic.Field()

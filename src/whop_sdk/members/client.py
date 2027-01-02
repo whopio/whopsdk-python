@@ -12,6 +12,7 @@ from .raw_client import AsyncRawMembersClient, RawMembersClient
 from .types.ban_members_request_reason import BanMembersRequestReason
 from .types.list_members_request_access_level import ListMembersRequestAccessLevel
 from .types.list_members_request_direction import ListMembersRequestDirection
+from .types.list_members_request_invoice_statuses_item import ListMembersRequestInvoiceStatusesItem
 from .types.list_members_request_membership_status import ListMembersRequestMembershipStatus
 from .types.list_members_request_most_recent_actions_item import ListMembersRequestMostRecentActionsItem
 from .types.list_members_request_order import ListMembersRequestOrder
@@ -66,6 +67,9 @@ class MembersClient:
             typing.Union[
                 ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]
             ]
+        ] = None,
+        invoice_statuses: typing.Optional[
+            typing.Union[ListMembersRequestInvoiceStatusesItem, typing.Sequence[ListMembersRequestInvoiceStatusesItem]]
         ] = None,
         membership_status: typing.Optional[ListMembersRequestMembershipStatus] = None,
         product_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -132,6 +136,9 @@ class MembersClient:
         most_recent_actions : typing.Optional[typing.Union[ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]]]
             Only return members whose `most_recent_action` is one of these values.
 
+        invoice_statuses : typing.Optional[typing.Union[ListMembersRequestInvoiceStatusesItem, typing.Sequence[ListMembersRequestInvoiceStatusesItem]]]
+            Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.
+
         membership_status : typing.Optional[ListMembersRequestMembershipStatus]
             `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
 
@@ -160,7 +167,7 @@ class MembersClient:
             `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
 
         query : typing.Optional[str]
-            Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+            Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
 
         created_after : typing.Optional[str]
             Only members who joined after this ISO 8601 timestamp.
@@ -242,6 +249,7 @@ class MembersClient:
             usd_total_spent_min=usd_total_spent_min,
             usd_total_spent_max=usd_total_spent_max,
             most_recent_actions=most_recent_actions,
+            invoice_statuses=invoice_statuses,
             membership_status=membership_status,
             product_ids=product_ids,
             variant_ids=variant_ids,
@@ -602,6 +610,9 @@ class AsyncMembersClient:
                 ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]
             ]
         ] = None,
+        invoice_statuses: typing.Optional[
+            typing.Union[ListMembersRequestInvoiceStatusesItem, typing.Sequence[ListMembersRequestInvoiceStatusesItem]]
+        ] = None,
         membership_status: typing.Optional[ListMembersRequestMembershipStatus] = None,
         product_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         variant_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -667,6 +678,9 @@ class AsyncMembersClient:
         most_recent_actions : typing.Optional[typing.Union[ListMembersRequestMostRecentActionsItem, typing.Sequence[ListMembersRequestMostRecentActionsItem]]]
             Only return members whose `most_recent_action` is one of these values.
 
+        invoice_statuses : typing.Optional[typing.Union[ListMembersRequestInvoiceStatusesItem, typing.Sequence[ListMembersRequestInvoiceStatusesItem]]]
+            Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.
+
         membership_status : typing.Optional[ListMembersRequestMembershipStatus]
             `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
 
@@ -695,7 +709,7 @@ class AsyncMembersClient:
             `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
 
         query : typing.Optional[str]
-            Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+            Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
 
         created_after : typing.Optional[str]
             Only members who joined after this ISO 8601 timestamp.
@@ -786,6 +800,7 @@ class AsyncMembersClient:
             usd_total_spent_min=usd_total_spent_min,
             usd_total_spent_max=usd_total_spent_max,
             most_recent_actions=most_recent_actions,
+            invoice_statuses=invoice_statuses,
             membership_status=membership_status,
             product_ids=product_ids,
             variant_ids=variant_ids,

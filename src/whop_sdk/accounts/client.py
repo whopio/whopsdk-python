@@ -218,12 +218,12 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Account:
         """
-        Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation.
+        Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
 
         Parameters
         ----------
         affiliate_code : typing.Optional[str]
-            A saved partner referral link code for this new business account. An existing primary user referral takes priority. Used with user tokens creating top-level accounts.
+            Code of a partner referral link. The link's partner becomes the new account's partner. The code cannot pay anyone on your platform's team. A code that cannot be used returns a 400 for a new subaccount and has no effect for other accounts. A request that returns an existing subaccount does not change its partner.
 
         blueprint_id : typing.Optional[str]
             The blueprint App ID, prefixed `app_`. Creates a hosted website for the account and queues its deployment asynchronously; the Account response does not report deployment completion.
@@ -619,7 +619,7 @@ class AccountsClient:
             The description of the industry type when industry_type is other.
 
         payment_controls : typing.Optional[UpdateAccountsRequestPaymentControls]
-            Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+            Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
 
         privacy_policy : typing.Optional[UpdateAccountsRequestPrivacyPolicy]
             The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.
@@ -1259,12 +1259,12 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Account:
         """
-        Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation.
+        Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
 
         Parameters
         ----------
         affiliate_code : typing.Optional[str]
-            A saved partner referral link code for this new business account. An existing primary user referral takes priority. Used with user tokens creating top-level accounts.
+            Code of a partner referral link. The link's partner becomes the new account's partner. The code cannot pay anyone on your platform's team. A code that cannot be used returns a 400 for a new subaccount and has no effect for other accounts. A request that returns an existing subaccount does not change its partner.
 
         blueprint_id : typing.Optional[str]
             The blueprint App ID, prefixed `app_`. Creates a hosted website for the account and queues its deployment asynchronously; the Account response does not report deployment completion.
@@ -1705,7 +1705,7 @@ class AsyncAccountsClient:
             The description of the industry type when industry_type is other.
 
         payment_controls : typing.Optional[UpdateAccountsRequestPaymentControls]
-            Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+            Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
 
         privacy_policy : typing.Optional[UpdateAccountsRequestPrivacyPolicy]
             The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.

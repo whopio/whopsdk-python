@@ -58,6 +58,11 @@ class Ad(UniversalBaseModel):
     The number of clicks.
     """
 
+    comments: float = pydantic.Field()
+    """
+    Comments on the ad in this period, as reported. Zero when none were reported.
+    """
+
     completed_registration_value: float = pydantic.Field()
     """
     USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
@@ -207,9 +212,19 @@ class Ad(UniversalBaseModel):
     Whop pixel-attributed leads, last-click.
     """
 
+    likes: float = pydantic.Field()
+    """
+    Likes on the ad in this period, as reported. Zero when none were reported.
+    """
+
     link_clicks: float = pydantic.Field()
     """
     Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
+    """
+
+    post_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
     """
 
     primary_texts: typing.List[AdText]
@@ -257,6 +272,11 @@ class Ad(UniversalBaseModel):
     schedules: float = pydantic.Field()
     """
     Whop pixel-attributed schedule events, last-click.
+    """
+
+    shares: float = pydantic.Field()
+    """
+    Shares of the ad in this period, as reported. Zero when none were reported.
     """
 
     spend: float = pydantic.Field()

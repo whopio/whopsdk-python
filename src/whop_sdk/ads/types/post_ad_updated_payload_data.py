@@ -71,6 +71,11 @@ class PostAdUpdatedPayloadData(UniversalBaseModel):
     """
 
     issues: typing.List[AdPlatformIssue]
+    post_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+    """
+
     primary_texts: typing.List[AdText]
     reference_files: typing.List[File]
     status: PostAdUpdatedPayloadDataStatus = pydantic.Field()

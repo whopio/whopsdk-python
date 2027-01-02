@@ -41,8 +41,11 @@ if typing.TYPE_CHECKING:
     from .report_stats_ads_request_breakdowns_item_dimension import ReportStatsAdsRequestBreakdownsItemDimension
     from .report_stats_ads_request_breakdowns_item_impressions import ReportStatsAdsRequestBreakdownsItemImpressions
     from .report_stats_ads_request_breakdowns_item_spend import ReportStatsAdsRequestBreakdownsItemSpend
+    from .report_stats_ads_request_comments import ReportStatsAdsRequestComments
     from .report_stats_ads_request_cost_cap import ReportStatsAdsRequestCostCap
     from .report_stats_ads_request_impressions import ReportStatsAdsRequestImpressions
+    from .report_stats_ads_request_likes import ReportStatsAdsRequestLikes
+    from .report_stats_ads_request_shares import ReportStatsAdsRequestShares
     from .report_stats_ads_request_spend import ReportStatsAdsRequestSpend
     from .retrieve_ads_request_attribution_model import RetrieveAdsRequestAttributionModel
     from .update_ads_request_call_to_action import UpdateAdsRequestCallToAction
@@ -89,8 +92,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReportStatsAdsRequestBreakdownsItemDimension": ".report_stats_ads_request_breakdowns_item_dimension",
     "ReportStatsAdsRequestBreakdownsItemImpressions": ".report_stats_ads_request_breakdowns_item_impressions",
     "ReportStatsAdsRequestBreakdownsItemSpend": ".report_stats_ads_request_breakdowns_item_spend",
+    "ReportStatsAdsRequestComments": ".report_stats_ads_request_comments",
     "ReportStatsAdsRequestCostCap": ".report_stats_ads_request_cost_cap",
     "ReportStatsAdsRequestImpressions": ".report_stats_ads_request_impressions",
+    "ReportStatsAdsRequestLikes": ".report_stats_ads_request_likes",
+    "ReportStatsAdsRequestShares": ".report_stats_ads_request_shares",
     "ReportStatsAdsRequestSpend": ".report_stats_ads_request_spend",
     "RetrieveAdsRequestAttributionModel": ".retrieve_ads_request_attribution_model",
     "UpdateAdsRequestCallToAction": ".update_ads_request_call_to_action",
@@ -161,8 +167,11 @@ __all__ = [
     "ReportStatsAdsRequestBreakdownsItemDimension",
     "ReportStatsAdsRequestBreakdownsItemImpressions",
     "ReportStatsAdsRequestBreakdownsItemSpend",
+    "ReportStatsAdsRequestComments",
     "ReportStatsAdsRequestCostCap",
     "ReportStatsAdsRequestImpressions",
+    "ReportStatsAdsRequestLikes",
+    "ReportStatsAdsRequestShares",
     "ReportStatsAdsRequestSpend",
     "RetrieveAdsRequestAttributionModel",
     "UpdateAdsRequestCallToAction",

@@ -1213,6 +1213,7 @@ if typing.TYPE_CHECKING:
     from .payment_providers import PaymentProviders
     from .payment_qr import PaymentQr
     from .payment_qr_instructions import PaymentQrInstructions
+    from .payment_qr_qr_format import PaymentQrQrFormat
     from .payment_quote import PaymentQuote
     from .payment_quote_line_item import PaymentQuoteLineItem
     from .payment_quote_located_by import PaymentQuoteLocatedBy
@@ -2862,6 +2863,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaymentProviders": ".payment_providers",
     "PaymentQr": ".payment_qr",
     "PaymentQrInstructions": ".payment_qr_instructions",
+    "PaymentQrQrFormat": ".payment_qr_qr_format",
     "PaymentQuote": ".payment_quote",
     "PaymentQuoteLineItem": ".payment_quote_line_item",
     "PaymentQuoteLocatedBy": ".payment_quote_located_by",
@@ -4531,6 +4533,7 @@ __all__ = [
     "PaymentProviders",
     "PaymentQr",
     "PaymentQrInstructions",
+    "PaymentQrQrFormat",
     "PaymentQuote",
     "PaymentQuoteLineItem",
     "PaymentQuoteLocatedBy",

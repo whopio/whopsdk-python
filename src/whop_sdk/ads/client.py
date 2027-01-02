@@ -28,8 +28,11 @@ from .types.report_issues_ads_request_issues_item import ReportIssuesAdsRequestI
 from .types.report_issues_ads_response import ReportIssuesAdsResponse
 from .types.report_stats_ads_request_bid_cap import ReportStatsAdsRequestBidCap
 from .types.report_stats_ads_request_breakdowns_item import ReportStatsAdsRequestBreakdownsItem
+from .types.report_stats_ads_request_comments import ReportStatsAdsRequestComments
 from .types.report_stats_ads_request_cost_cap import ReportStatsAdsRequestCostCap
 from .types.report_stats_ads_request_impressions import ReportStatsAdsRequestImpressions
+from .types.report_stats_ads_request_likes import ReportStatsAdsRequestLikes
+from .types.report_stats_ads_request_shares import ReportStatsAdsRequestShares
 from .types.report_stats_ads_request_spend import ReportStatsAdsRequestSpend
 from .types.retrieve_ads_request_attribution_model import RetrieveAdsRequestAttributionModel
 from .types.update_ads_request_call_to_action import UpdateAdsRequestCallToAction
@@ -116,15 +119,18 @@ class AdsClient:
         *,
         ad_id: str,
         hour_started_at: dt.datetime,
-        spend: ReportStatsAdsRequestSpend,
         bid_cap: typing.Optional[ReportStatsAdsRequestBidCap] = OMIT,
         breakdowns: typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]] = OMIT,
+        comments: typing.Optional[ReportStatsAdsRequestComments] = OMIT,
         cost_cap: typing.Optional[ReportStatsAdsRequestCostCap] = OMIT,
         impressions: typing.Optional[ReportStatsAdsRequestImpressions] = OMIT,
+        likes: typing.Optional[ReportStatsAdsRequestLikes] = OMIT,
+        shares: typing.Optional[ReportStatsAdsRequestShares] = OMIT,
+        spend: typing.Optional[ReportStatsAdsRequestSpend] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdStat:
         """
-        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
+        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. After the campaign is completed, send impressions, likes, comments, and shares without raising spend. Leave spend out then and Whop keeps the spend already recorded for the hour. A higher spend on a completed campaign is refused. Likes, comments, and shares are zero when left out, which replaces what the hour held. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
 
         Parameters
         ----------
@@ -134,20 +140,29 @@ class AdsClient:
         hour_started_at : dt.datetime
             Start of the hour, on the hour, for an hour that has already started.
 
-        spend : ReportStatsAdsRequestSpend
-            Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
-
         bid_cap : typing.Optional[ReportStatsAdsRequestBidCap]
             The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
 
         breakdowns : typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]]
             The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
 
+        comments : typing.Optional[ReportStatsAdsRequestComments]
+            Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.
+
         cost_cap : typing.Optional[ReportStatsAdsRequestCostCap]
             The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
 
         impressions : typing.Optional[ReportStatsAdsRequestImpressions]
             The ad's impressions in the hour so far. Zero when left out.
+
+        likes : typing.Optional[ReportStatsAdsRequestLikes]
+            Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.
+
+        shares : typing.Optional[ReportStatsAdsRequestShares]
+            Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.
+
+        spend : typing.Optional[ReportStatsAdsRequestSpend]
+            Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -173,17 +188,19 @@ class AdsClient:
             hour_started_at=datetime.datetime.fromisoformat(
                 "2026-01-01 12:00:00+00:00",
             ),
-            spend=1.1,
         )
         """
         _response = self._raw_client.report_stats(
             ad_id=ad_id,
             hour_started_at=hour_started_at,
-            spend=spend,
             bid_cap=bid_cap,
             breakdowns=breakdowns,
+            comments=comments,
             cost_cap=cost_cap,
             impressions=impressions,
+            likes=likes,
+            shares=shares,
+            spend=spend,
             request_options=request_options,
         )
         return _response.data
@@ -339,6 +356,7 @@ class AdsClient:
         creatives: typing.Optional[typing.Sequence[CreateAdsRequestCreativesItem]] = OMIT,
         descriptions: typing.Optional[typing.Sequence[CreateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[CreateAdsRequestHeadlinesItem]] = OMIT,
+        post_url: typing.Optional[str] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]] = OMIT,
         reference_files: typing.Optional[typing.Sequence[CreateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
@@ -371,6 +389,9 @@ class AdsClient:
 
         headlines : typing.Optional[typing.Sequence[CreateAdsRequestHeadlinesItem]]
             The headline shown on the ad.
+
+        post_url : typing.Optional[str]
+            An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
 
         primary_texts : typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
@@ -414,6 +435,7 @@ class AdsClient:
             creatives=creatives,
             descriptions=descriptions,
             headlines=headlines,
+            post_url=post_url,
             primary_texts=primary_texts,
             reference_files=reference_files,
             title=title,
@@ -525,6 +547,7 @@ class AdsClient:
         creatives: typing.Optional[typing.Sequence[UpdateAdsRequestCreativesItem]] = OMIT,
         descriptions: typing.Optional[typing.Sequence[UpdateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[UpdateAdsRequestHeadlinesItem]] = OMIT,
+        post_url: typing.Optional[str] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]] = OMIT,
         reference_files: typing.Optional[typing.Sequence[UpdateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
@@ -551,6 +574,9 @@ class AdsClient:
 
         headlines : typing.Optional[typing.Sequence[UpdateAdsRequestHeadlinesItem]]
             The headline shown on the ad.
+
+        post_url : typing.Optional[str]
+            An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
 
         primary_texts : typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
@@ -594,6 +620,7 @@ class AdsClient:
             creatives=creatives,
             descriptions=descriptions,
             headlines=headlines,
+            post_url=post_url,
             primary_texts=primary_texts,
             reference_files=reference_files,
             title=title,
@@ -919,15 +946,18 @@ class AsyncAdsClient:
         *,
         ad_id: str,
         hour_started_at: dt.datetime,
-        spend: ReportStatsAdsRequestSpend,
         bid_cap: typing.Optional[ReportStatsAdsRequestBidCap] = OMIT,
         breakdowns: typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]] = OMIT,
+        comments: typing.Optional[ReportStatsAdsRequestComments] = OMIT,
         cost_cap: typing.Optional[ReportStatsAdsRequestCostCap] = OMIT,
         impressions: typing.Optional[ReportStatsAdsRequestImpressions] = OMIT,
+        likes: typing.Optional[ReportStatsAdsRequestLikes] = OMIT,
+        shares: typing.Optional[ReportStatsAdsRequestShares] = OMIT,
+        spend: typing.Optional[ReportStatsAdsRequestSpend] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdStat:
         """
-        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
+        Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. After the campaign is completed, send impressions, likes, comments, and shares without raising spend. Leave spend out then and Whop keeps the spend already recorded for the hour. A higher spend on a completed campaign is refused. Likes, comments, and shares are zero when left out, which replaces what the hour held. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
 
         Parameters
         ----------
@@ -937,20 +967,29 @@ class AsyncAdsClient:
         hour_started_at : dt.datetime
             Start of the hour, on the hour, for an hour that has already started.
 
-        spend : ReportStatsAdsRequestSpend
-            Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
-
         bid_cap : typing.Optional[ReportStatsAdsRequestBidCap]
             The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
 
         breakdowns : typing.Optional[typing.Sequence[ReportStatsAdsRequestBreakdownsItem]]
             The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
 
+        comments : typing.Optional[ReportStatsAdsRequestComments]
+            Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.
+
         cost_cap : typing.Optional[ReportStatsAdsRequestCostCap]
             The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
 
         impressions : typing.Optional[ReportStatsAdsRequestImpressions]
             The ad's impressions in the hour so far. Zero when left out.
+
+        likes : typing.Optional[ReportStatsAdsRequestLikes]
+            Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.
+
+        shares : typing.Optional[ReportStatsAdsRequestShares]
+            Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.
+
+        spend : typing.Optional[ReportStatsAdsRequestSpend]
+            Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -980,7 +1019,6 @@ class AsyncAdsClient:
                 hour_started_at=datetime.datetime.fromisoformat(
                     "2026-01-01 12:00:00+00:00",
                 ),
-                spend=1.1,
             )
 
 
@@ -989,11 +1027,14 @@ class AsyncAdsClient:
         _response = await self._raw_client.report_stats(
             ad_id=ad_id,
             hour_started_at=hour_started_at,
-            spend=spend,
             bid_cap=bid_cap,
             breakdowns=breakdowns,
+            comments=comments,
             cost_cap=cost_cap,
             impressions=impressions,
+            likes=likes,
+            shares=shares,
+            spend=spend,
             request_options=request_options,
         )
         return _response.data
@@ -1158,6 +1199,7 @@ class AsyncAdsClient:
         creatives: typing.Optional[typing.Sequence[CreateAdsRequestCreativesItem]] = OMIT,
         descriptions: typing.Optional[typing.Sequence[CreateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[CreateAdsRequestHeadlinesItem]] = OMIT,
+        post_url: typing.Optional[str] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]] = OMIT,
         reference_files: typing.Optional[typing.Sequence[CreateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
@@ -1190,6 +1232,9 @@ class AsyncAdsClient:
 
         headlines : typing.Optional[typing.Sequence[CreateAdsRequestHeadlinesItem]]
             The headline shown on the ad.
+
+        post_url : typing.Optional[str]
+            An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
 
         primary_texts : typing.Optional[typing.Sequence[CreateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
@@ -1241,6 +1286,7 @@ class AsyncAdsClient:
             creatives=creatives,
             descriptions=descriptions,
             headlines=headlines,
+            post_url=post_url,
             primary_texts=primary_texts,
             reference_files=reference_files,
             title=title,
@@ -1368,6 +1414,7 @@ class AsyncAdsClient:
         creatives: typing.Optional[typing.Sequence[UpdateAdsRequestCreativesItem]] = OMIT,
         descriptions: typing.Optional[typing.Sequence[UpdateAdsRequestDescriptionsItem]] = OMIT,
         headlines: typing.Optional[typing.Sequence[UpdateAdsRequestHeadlinesItem]] = OMIT,
+        post_url: typing.Optional[str] = OMIT,
         primary_texts: typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]] = OMIT,
         reference_files: typing.Optional[typing.Sequence[UpdateAdsRequestReferenceFilesItem]] = OMIT,
         title: typing.Optional[str] = OMIT,
@@ -1394,6 +1441,9 @@ class AsyncAdsClient:
 
         headlines : typing.Optional[typing.Sequence[UpdateAdsRequestHeadlinesItem]]
             The headline shown on the ad.
+
+        post_url : typing.Optional[str]
+            An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
 
         primary_texts : typing.Optional[typing.Sequence[UpdateAdsRequestPrimaryTextsItem]]
             The primary text shown in the ad body. Several entries make text variations.
@@ -1445,6 +1495,7 @@ class AsyncAdsClient:
             creatives=creatives,
             descriptions=descriptions,
             headlines=headlines,
+            post_url=post_url,
             primary_texts=primary_texts,
             reference_files=reference_files,
             title=title,

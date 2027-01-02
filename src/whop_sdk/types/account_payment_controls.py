@@ -88,7 +88,7 @@ class AccountPaymentControls(UniversalBaseModel):
 
     withdrawal_schedule: AccountWithdrawalScheduleControl = pydantic.Field()
     """
-    How the account's balance automatically withdraws.
+    How the account's balance automatically withdraws. You can change it with `PATCH /accounts/{id}`.
     """
 
     if IS_PYDANTIC_V2:

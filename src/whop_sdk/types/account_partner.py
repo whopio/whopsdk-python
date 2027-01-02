@@ -13,7 +13,7 @@ class AccountPartner(UniversalBaseModel):
     badges: typing.List[UserBadge]
     email: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Email address for contacting the partner. Null when the partner has not added their own email address.
+    Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an `affiliate_code`.
     """
 
     id: str = pydantic.Field()
@@ -33,7 +33,7 @@ class AccountPartner(UniversalBaseModel):
 
     referring_account: typing.Optional[AccountSummary] = pydantic.Field(default=None)
     """
-    Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral.
+    Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. Also `null` for a subaccount whose partner came from an `affiliate_code`.
     """
 
     username: str = pydantic.Field()

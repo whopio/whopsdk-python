@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .money import Money
+from .payment_qr_qr_format import PaymentQrQrFormat
 
 
 class PaymentQr(UniversalBaseModel):
@@ -35,12 +36,12 @@ class PaymentQr(UniversalBaseModel):
 
     qr_code: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded.
+    The QR code to show the buyer. `qr_format` says how to show it.
     """
 
-    qr_format: typing.Optional[str] = pydantic.Field(default=None)
+    qr_format: typing.Optional[PaymentQrQrFormat] = pydantic.Field(default=None)
     """
-    How `qr_code` is encoded.
+    How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is.
     """
 
     if IS_PYDANTIC_V2:
